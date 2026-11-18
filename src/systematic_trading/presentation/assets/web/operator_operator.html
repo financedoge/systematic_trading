@@ -639,7 +639,8 @@
         <div id="performance-hover" class="performance-note" role="status" aria-live="polite">Hover or tap for dates and values. Drag across the chart to select a period; use arrow keys to inspect points.</div>
         <div id="performance-alignment" class="performance-note"></div>
         <div id="performance-spot-note" class="performance-note" role="status"></div>
-        <div class="performance-note">Account NAV changes include deposits and withdrawals; cash flows are not adjusted. Statistics use available observations. Gaps longer than seven days appear as breaks in the chart.</div>
+        <div id="performance-account-gaps" class="warnings" role="status" hidden></div>
+        <div class="performance-note">Account NAV changes include deposits and withdrawals; cash flows are not adjusted. Missing account sessions and gaps longer than seven days break the chart line. Risk statistics are unavailable across missing account sessions.</div>
         <div id="performance-legend" class="legend"></div>
         <div id="performance-analysis" class="analysis-table"></div>
         <div id="performance-periods" class="analysis-table"></div>
@@ -1043,7 +1044,14 @@
       const strategyAll = allocationComparison && payload.strategy_comparison_start_date
         ? strategyRaw.filter(point => point.trade_date >= payload.strategy_comparison_start_date)
         : strategyRaw;
-      const accountAll = normalizedPerformanceSeries(payload.account || []);
+      const accountAll = accountSeriesWithGaps(payload.account || [], completedPayload.account_gaps || []);
+      const accountGaps = completedPayload.account_gaps || [];
+      const gapNote = el("performance-account-gaps");
+      gapNote.hidden = !accountGaps.length;
+      const latestGap = accountGaps.at(-1);
+      gapNote.textContent = latestGap
+        ? `Actual account P&L unavailable on ${latestGap.trade_date}${accountGaps.length > 1 ? ` (${accountGaps.length} missing sessions in total)` : ''}. ${latestGap.message} Last saved account value: ${completedPayload.account?.at(-1)?.trade_date || 'unavailable'}. Dates use New York time. Stored daily accounting is shown separately below.`
+        : '';
       // The aligned chart begins at the strategy's verified account-NAV anchor.
       // Keep the full reset-to-date account series for its summary above.
       const chartAccountAll = allocationComparison && payload.strategy_comparison_start_date
@@ -1108,6 +1116,14 @@
       `;
       renderPerformanceAnalysis(strategy, account);
       renderPerformancePeriods(payload.theoretical_periods || []);
+    }
+
+    function accountSeriesWithGaps(series, gaps) {
+      const points = normalizedPerformanceSeries(series);
+      return points.map((point, i) => {
+        const missing = i > 0 && gaps.some(gap => gap.trade_date > points[i-1].trade_date && gap.trade_date < point.trade_date);
+        return missing ? {...point, break_before:true, observation_gap:true} : point;
+      });
     }
 
     function normalizedPerformanceSeries(series) {
@@ -1328,6 +1344,9 @@
       const last = points[points.length - 1];
       const days = Math.max((last.time - first.time) / 86400000, 1);
       stats.totalReturn = last.index / first.index - 1;
+      // Endpoint NAV change remains observable; path-dependent risk statistics
+      // cannot treat a missing session as a measured daily return.
+      if (points.slice(1).some(p => p.observation_gap)) return stats;
       const returns = [];
       const gaps = [];
       for (let index = 1; index < points.length; index += 1) {

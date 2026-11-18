@@ -341,7 +341,10 @@ def dashboard_performance(request: Request) -> DashboardPerformance:
         strategy_raw, strategy_base_date, strategy_extension_count = _strategy_nav_points(strategy_payload, store, warnings)
     else:
         strategy_raw = []
-    account_raw, reset_at, tracking_start = _account_nav_points(settings, store, warnings)
+    latest_market_data_date = _latest_market_data_date(store)
+    account_gaps: list[dict] = []
+    account_raw, reset_at, tracking_start = _account_nav_points(
+        settings, store, warnings, account_gaps, latest_market_data_date)
     allocation = getattr(request.app.state, 'allocation_analytics', {})
     from systematic_trading.portfolio.allocation_analytics import period_for
     if strategy_analytics:
@@ -366,7 +369,6 @@ def dashboard_performance(request: Request) -> DashboardPerformance:
     strategy_by_date = {point.trade_date: point for point in strategy_series}
     anchor = next((point for point in account_series if tracking_start is not None
                    and point.trade_date >= tracking_start and point.trade_date in strategy_by_date), None)
-    latest_market_data_date = _latest_market_data_date(store)
     return DashboardPerformance(
         theoretical_contract=comparison.get('contract'),
         theoretical_base_nav_cnh=comparison.get('base_nav_cnh'),
@@ -383,6 +385,7 @@ def dashboard_performance(request: Request) -> DashboardPerformance:
         latest_market_data_date=latest_market_data_date,
         strategy_extension_count=strategy_extension_count,
         account_source_count=len(account_raw),
+        account_gaps=account_gaps,
         account_reset_at=reset_at,
         account_tracking_start_date=tracking_start,
         account_alignment_date=anchor.trade_date if anchor else None,
@@ -1679,6 +1682,8 @@ def _account_nav_points(
     settings: AppSettings,
     store: TradingStore,
     warnings: list[str],
+    gaps: list[dict] | None = None,
+    through: date | None = None,
 ) -> tuple[list[tuple[date, Decimal]], datetime | None, date | None]:
     baseline = store.latest_pnl_baseline()
     reset_at = None
@@ -1749,15 +1754,37 @@ def _account_nav_points(
             f"Examples: {', '.join(backdated_examples)}."
         )
     points: list[tuple[date, Decimal]] = []
+    valuation_issues: dict[date, list[str]] = {}
     for as_of, snapshot in sorted(daily.items()):
+        issues: list[str] = []
         valuation, _, _ = _value_account_snapshot(
             store=store,
             account_snapshot=snapshot,
             as_of=as_of,
-            warnings=warnings,
+            warnings=issues,
         )
+        warnings.extend(issues)
         if valuation is not None and valuation.nav_cnh > 0:
             points.append((as_of, valuation.nav_cnh))
+        else:
+            valuation_issues[as_of] = issues or ["Account NAV is not positive."]
+    if gaps is not None and through is not None:
+        from systematic_trading.live.trading_calendar import is_us_trading_day, us_trading_dates_after
+        start = tracking_start or min(daily, default=None)
+        if start is not None and start <= through:
+            expected = ([start] if is_us_trading_day(start) else []) + us_trading_dates_after(start, through)
+            available = {day for day, _ in points}
+            for day in expected:
+                if day in available:
+                    continue
+                reason = "incomplete_valuation" if day in daily else "missing_account_snapshot"
+                message = ("; ".join(valuation_issues[day]) if day in daily else
+                           "No valid same-day broker account observation was captured. "
+                           "A later snapshot or stored-price PnL cannot replace the missing account NAV.")
+                gaps.append(dict(trade_date=day.isoformat(), reason=reason, message=message))
+            if gaps:
+                warnings.append(f"Actual account PnL unavailable for {len(gaps)} session(s), latest {gaps[-1]['trade_date']}: "
+                                f"{gaps[-1]['message']}")
     if reset_at is not None:
         warnings.append(f"Account performance starts at the confirmed IB reset on {reset_day}; earlier snapshots remain in audit history.")
     if tracking_start is None:

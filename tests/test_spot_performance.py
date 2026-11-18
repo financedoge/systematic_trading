@@ -77,6 +77,79 @@ def test_missing_cached_publication_leaves_broker_pnl_available():
     assert result.performance['strategy'] is None
 
 
+@pytest.mark.parametrize('failure', ['missing_strategy', 'mismatched_strategy'])
+def test_account_endpoint_survives_unavailable_strategy_publication(monkeypatch, failure):
+    import json
+    from types import SimpleNamespace
+    from systematic_trading.research import spot_performance as module
+    broker, source = inputs()
+    basis = source['spot_basis']
+    payload = dict(latest_market_data_date='2026-10-02', account=[dict(nav_cnh='10000')],
+                   allocation_timeline=[dict(version='new', label='New',
+                                            allocations=[dict(strategy_key='s', weight='1')])])
+    if failure == 'mismatched_strategy':
+        payload.update(theoretical_periods=[basis['period'] | dict(through='2026-10-02')],
+                       strategy=[dict(trade_date='2026-10-02', nav_cnh='9000')],
+                       theoretical_sources={'s':dict(publication='v1')})
+    analytics = SimpleNamespace(
+        latest=lambda source: dict(version='batch', provenance=json.dumps(dict(root='audited'))),
+        document=lambda *a: ({'payload':json.dumps(dict(app_tracking=True,
+            current_allocation={'valuation_date':'2026-10-02'}, input_provenance={'batch':'old'}))}, {'version':'v1'}))
+    reader = SimpleNamespace(used={'SPY':'verified'}, rows=lambda *a: [dict(trade_date='2026-10-02', raw_close='100')])
+    monkeypatch.setattr(module, 'GovernedInputs', lambda *a: reader)
+    monkeypatch.setattr(module, '_spot_account', lambda *a: (basis['account'], SimpleNamespace(episode_id='episode')))
+    store = SimpleNamespace(list_fx_rates=lambda *a, **k: [SimpleNamespace(rate_date=NOW.date().replace(day=2), rate=D(7))])
+    prepared = module.prepare_spot_basis(None, store, analytics, payload)
+    assert prepared['id'] and prepared['session'] == '2026-10-05'
+    assert 'components' not in prepared
+    if failure == 'mismatched_strategy':
+        assert any('same completed session and batch' in w for w in prepared['warnings'])
+    marked = module.mark_spot_performance(broker, {'spot_basis':prepared}, now=NOW)
+    assert D(marked.performance['account']['nav_cnh']) == 10700
+    assert marked.performance['account']['provisional'] is True
+    assert marked.performance['strategy'] is None
+
+
+@pytest.mark.parametrize('failure', ['identity', 'cash_age', 'expired_mark', 'fx'])
+def test_independent_account_endpoint_preserves_evidence_guards(monkeypatch, failure):
+    from types import SimpleNamespace
+    from systematic_trading.research import spot_performance as module
+    broker, payload = inputs()
+    basis = payload['spot_basis']
+    del basis['components']
+    if failure == 'identity': broker.account = 'DU2'
+    if failure == 'cash_age': basis['account']['captured_at'] = '2026-10-05T13:00:00Z'
+    if failure == 'expired_mark':
+        broker.positions[0].stale = True
+        broker.positions[0].received_at = NOW.replace(hour=13)
+    if failure == 'fx':
+        monkeypatch.setattr(module, 'GovernedInputs', lambda *a: SimpleNamespace(used={}, rows=lambda *a: [
+            dict(trade_date='2026-10-02', raw_close='100')]))
+        monkeypatch.setattr(module, '_spot_account', lambda *a: (basis['account'], SimpleNamespace(episode_id='episode')))
+        analytics = SimpleNamespace(latest=lambda *a: dict(version='batch', provenance='{"root":"audited"}'))
+        # Account positions require USD/CNH even when its cash is all CNH.
+        prepared = module.prepare_spot_basis(None, SimpleNamespace(list_fx_rates=lambda *a, **k: []), analytics,
+            dict(latest_market_data_date='2026-10-02', account=[dict(nav_cnh='10000')]))
+        assert 'id' not in prepared
+        assert 'Missing USD/CNH FX' in prepared['warnings'][0]
+        return
+    result = mark_spot_performance(broker, payload, now=NOW)
+    assert result.performance['account'] is None
+    assert result.performance['strategy'] is None
+
+
+def test_latest_received_account_point_is_explicitly_stale_and_never_extends_strategy():
+    from datetime import timedelta
+    broker, payload = inputs()
+    broker.positions[0].stale = True
+    broker.positions[0].received_at = NOW - timedelta(seconds=45)
+    result = mark_spot_performance(broker, payload, now=NOW)
+    assert result.performance['strategy'] is None
+    account = result.performance['account']
+    assert D(account['nav_cnh']) == 10700 and account['stale'] is True
+    assert datetime.fromisoformat(account['received_at']) == NOW-timedelta(seconds=45)
+
+
 @pytest.mark.parametrize('kind,minute,currency,accepted', [
     ('broker_live',1,'CNH',True), ('legacy',1,'CNH',False),
     ('broker_live',-20,'CNH',False), ('broker_live',10,'CNH',False),

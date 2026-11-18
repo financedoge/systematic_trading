@@ -127,3 +127,32 @@ assert.equal(el('performance-chart').innerHTML,'rendered-panel',
   'A panel that already has values is never replaced by the pending placeholder');
 `, context);
 console.log('Operator performance behavior checks passed');
+vm.runInContext(`
+const missingMonday = [{trade_date:'2026-11-09',reason:'missing_account_snapshot',message:'No valid same-day broker account observation was captured.'}];
+const recovered = accountSeriesWithGaps([
+  {trade_date:'2026-11-06',index:100,nav_cnh:1000},
+  {trade_date:'2026-11-08',index:101,nav_cnh:1010},
+  {trade_date:'2026-11-10',index:102,nav_cnh:1020,provisional:true}
+], missingMonday);
+assert.equal(recovered[1].break_before,undefined);
+assert.equal(recovered[2].break_before,true,'A live endpoint must not bridge the missing close');
+const gapSvg = performanceSvg([], recovered, {});
+assert.match(gapSvg, /class="account-line" d="M [^"]+ M /);
+const gapStats = performanceStats('Account',recovered);
+assert.ok(Math.abs(gapStats.totalReturn-0.02)<1e-9);
+assert.equal(gapStats.sharpe,null);
+assert.equal(gapStats.maxDrawdown,null);
+const actualOnly = performanceWithSpot({account:recovered.slice(0,2),strategy:[],
+  spot_basis:{id:'actual-only'},account_gaps:missingMonday},
+  {status:'live',connected:true,performance:{basis_id:'actual-only',strategy:null,account:recovered[2]}});
+assert.equal(actualOnly.account.at(-1).trade_date,'2026-11-10');
+assert.equal(actualOnly.strategy.length,0,'Actual account does not require a strategy preview');
+lastLivePnl = null;
+renderPerformance({strategy:[],account:recovered.slice(0,2),account_gaps:missingMonday});
+assert.equal(el('performance-account-gaps').hidden,false);
+assert.match(el('performance-account-gaps').textContent,/2026-11-09/);
+assert.match(el('performance-account-gaps').textContent,/2026-11-08/);
+assert.match(el('performance-account-gaps').textContent,/New York/);
+renderPerformance({strategy:[],account:[],account_gaps:[]});
+assert.equal(el('performance-account-gaps').hidden,true);
+`,context);

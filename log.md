@@ -1,5 +1,58 @@
 # Project Log
 
+## 2026-11-10 — Missing November 9 Actual PnL investigated
+
+The actual account chart stopped at November 8 because no valid November 9
+New York account capture exists. Retained logs show IB 2110 server disconnection,
+execution timeouts, account-summary timeouts and repeated bounded circuit retries
+through that session. EOD also lacked current market/FX inputs. By inspection on
+November 10, broker reconciliation was matched and EOD had caught up through
+November 9, with stored-price cumulative PnL -47,253.29 CNH (snapshot eebf120eb9d9).
+This is separate ledger accounting, not a substitute for missing account NAV.
+The underlying connectivity interruption is external; reconnect had already
+recovered and current account snapshots resumed before this repair.
+
+Fixed a reporting defect: missing sessions were silently omitted and later points
+could draw across the hole. Added completed-session account-gap metadata with
+separate missing-capture and incomplete-valuation reasons, a prominent dated
+message, line breaks including live endpoints, and unavailable path-risk metrics
+across missing sessions while retaining observable endpoint NAV change. Preserve
+New York capture boundaries, opening resets, calendar holidays and missing values;
+do not backdate a current snapshot or synthesize a broker account value. The new
+account projection contract causes normal app-owned republication.
+
+Inspected direct/transitive FR25 dependency impact; no strategy version, pin,
+approval, reconciliation or execution authority changed. Validation: 61 focused
+tests passed and one disposable legacy ClickHouse integration test skipped; scoped
+Ruff and all 15 executable contracts passed. Incident, replay and test receipts
+are in `var/maintenance/pnl-20261109/`. Dashboard/dispatcher reloaded normally;
+served publication verification passed with the November 9 gap explicitly
+identified. Recovering actual November 9 NAV would require authentic historical
+broker evidence, not a current account query.
+
+The operator additionally requested the latest actual point on the chart. The
+live feed was healthy but its account preview was suppressed by an unrelated
+strategy weights/catalog batch mismatch. Added an independently prepared account
+spot basis using the existing observed holdings/cash, audited close/FX inputs,
+account identity and historical return anchor. Strategy preview failure leaves
+this account endpoint available. Fresh marks retain the existing live status;
+same-session position marks up to ten minutes old can supply an explicitly stale
+account point, timestamped by its oldest position callback. Older marks, stale
+cash, account/quantity/currency mismatch and missing FX still block valuation.
+No strategy, reconciliation or execution guard changes. The endpoint remains
+provisional and cannot fill the missing November 9 historical close. Expanded
+regression suite: 88 passed, one legacy ClickHouse integration skip. Scoped Ruff,
+documentation links and all executable pins pass. Final guarded reload completed;
+reconciliation is matched and the live endpoint is independent of the still
+unavailable strategy preview. Exercised the served chart JavaScript with real
+API responses: November 10 actual account point rendered at NAV 816,511.61 CNH,
+comparison PnL -47,748.56 CNH, explicitly provisional/stale with oldest callback
+23:42:26 Shanghai. This is a changing intraday value, not November 9 closing PnL.
+Saved `var/maintenance/pnl-20261109/chart-verified.json`. The missing historical
+session remains visibly broken and explained. No further action is required to
+display the latest endpoint; an official November 9 value requires historical
+broker evidence.
+
 ## 2026-11-10 — Package recovery-only NAS backup and startup fixes
 
 Operator requested commit and push. Reviewed the recovery-only configuration,

@@ -66,6 +66,20 @@ def test_latest_holdings_prefers_capture_timestamp_over_filename(dashboard):
     assert client.get("/api/v1/dashboard/holdings").json()["account_nav_cnh"] == "120.00"
 
 
+def test_performance_exposes_missing_closed_session_without_inventing_nav(dashboard, monkeypatch):
+    from systematic_trading.web import api
+    client, store, root = dashboard
+    opening = snapshot(root, "opening.json", day="2026-11-06", captured="2026-11-06T22:00:00Z")
+    store.save_pnl_baseline(PnLBaseline(cutoff_at=datetime(2026, 11, 6, 22, tzinfo=UTC),
+        account_reset_at=datetime(2026, 11, 6, 22, tzinfo=UTC), account_snapshot_path=str(opening)))
+    monkeypatch.setattr(api, "_latest_market_data_date", lambda *a: date(2026, 11, 9))
+    payload = performance(client)
+    assert [r['trade_date'] for r in payload['account']] == ['2026-11-06']
+    assert [(g['trade_date'], g['reason']) for g in payload['account_gaps']] == [
+        ('2026-11-09', 'missing_account_snapshot')]
+    assert payload['latest_account_nav_cnh'] == '100.00'
+
+
 def test_legacy_reset_report_and_bad_timestamps_do_not_break_history(dashboard):
     client, store, root = dashboard
     reset = snapshot(root, "reset.json", captured=None, cash="100")

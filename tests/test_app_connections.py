@@ -125,6 +125,48 @@ def test_account_chart_preserves_opening_anchor_and_rejects_backdating(store, tm
     assert len(excluded) == 1 and "Excluded 2 backdated" in excluded[0]
 
 
+def test_account_gaps_distinguish_missing_observation_from_valuation(store, tmp_path, monkeypatch):
+    from systematic_trading.web import api
+    cutoff = session_end(date(2026, 11, 5))
+    store.save_pnl_baseline(PnLBaseline(cutoff_at=cutoff, account_reset_at=cutoff,
+                                      account_snapshot_path="opening.json"))
+    opening = LiveAccountSnapshotInput(as_of=date(2026, 11, 5), captured_at=cutoff,
+                                      cash=[dict(currency="CNH", amount=1000)])
+    friday = opening.model_copy(update=dict(as_of=date(2026, 11, 6),
+        captured_at=datetime(2026, 11, 6, 22, tzinfo=UTC)))
+    # A Tuesday capture cannot supply Monday's missing historical observation.
+    backdated = opening.model_copy(update=dict(as_of=date(2026, 11, 9),
+        captured_at=datetime(2026, 11, 10, 15, tzinfo=UTC)))
+    unpriced = LiveAccountSnapshotInput(as_of=date(2026, 11, 10),
+        captured_at=datetime(2026, 11, 10, 22, tzinfo=UTC), cash=opening.cash,
+        positions=[dict(symbol="SPY", quantity=1, currency="USD")])
+    monkeypatch.setattr(api, "_account_snapshots", lambda *a: [
+        (tmp_path / "opening.json", opening), (tmp_path / "friday.json", friday),
+        (tmp_path / "bad-monday.json", backdated), (tmp_path / "tuesday.json", unpriced)])
+    warnings, gaps = [], []
+    points, _, _ = api._account_nav_points(AppSettings(), store, warnings, gaps, date(2026, 11, 10))
+    assert [str(day) for day, _ in points] == ["2026-11-05", "2026-11-06"]
+    assert [(g['trade_date'], g['reason']) for g in gaps] == [
+        ('2026-11-09', 'missing_account_snapshot'), ('2026-11-10', 'incomplete_valuation')]
+    assert 'same-day broker' in gaps[0]['message']
+    assert 'SPY' in gaps[1]['message']
+    assert any('Actual account PnL unavailable for 2 session(s)' in w for w in warnings)
+    # Do not declare the current, not-yet-published session missing.
+    gaps = []
+    api._account_nav_points(AppSettings(), store, [], gaps, date(2026, 11, 9))
+    assert [g['trade_date'] for g in gaps] == ['2026-11-09']
+
+
+def test_account_gap_calendar_excludes_market_holidays(store, tmp_path, monkeypatch):
+    from systematic_trading.web import api
+    opening = LiveAccountSnapshotInput(as_of=date(2026, 7, 2),
+        captured_at=datetime(2026, 7, 2, 22, tzinfo=UTC), cash=[dict(currency="CNH", amount=1000)])
+    monkeypatch.setattr(api, "_account_snapshots", lambda *a: [(tmp_path / "opening.json", opening)])
+    gaps = []
+    api._account_nav_points(AppSettings(), store, [], gaps, date(2026, 7, 6))
+    assert [g['trade_date'] for g in gaps] == ['2026-07-06']
+
+
 def test_cash_events_are_idempotent_scoped_and_bridge_explains_flow(store):
     cutoff=session_end(date(2026,7,31))
     store.save_pnl_baseline(PnLBaseline(cutoff_at=cutoff,account_reset_at=cutoff,account_id="DU123"))

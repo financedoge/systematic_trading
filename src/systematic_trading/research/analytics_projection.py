@@ -333,7 +333,9 @@ def publish_dashboard(settings, store, analytics):
     allocation_token = allocation_revision(store)
     ledger_token = allocation_ledger_revision(store)
     from systematic_trading.portfolio.allocation_performance import CONTRACT
-    inputs = {"allocation": allocation_token, "allocation_ledger": ledger_token, "contract": CONTRACT, "baseline": baseline_token, "market": analytics.market_revision(),
+    inputs = {"allocation": allocation_token, "allocation_ledger": ledger_token, "contract": CONTRACT,
+              "account_contract": "account-observation-gaps-v1", "spot_contract": "independent-account-v2",
+              "baseline": baseline_token, "market": analytics.market_revision(),
               "account": (analytics.latest("account-history") or {}).get("version"),
               "strategy": (analytics.latest("strategy-serving") or {}).get("version")}
     if not inputs["account"]:

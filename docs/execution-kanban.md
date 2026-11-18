@@ -1,5 +1,38 @@
 # Execution Kanban
 
+## Actual PnL incident — 2026-11-10 (deployed and verified)
+
+November 9 New York account history is missing because IB Gateway lost server
+connectivity (2110), execution reads timed out and account-summary capture failed.
+No valid account observation exists for that date. On November 10 reconciliation
+recovered and EOD stored-price accounting caught up through November 9; its
+cumulative CNH PnL is -47,253.29, separate from actual account NAV.
+
+Fixed silent account-history gaps: the API reports missing capture versus missing
+valuation per completed session, the chart shows the latest missing date/reason,
+and account lines cannot bridge missing sessions, including a provisional live
+endpoint. Endpoint NAV change remains available; path-dependent risk statistics
+are withheld across gaps. Historical observations remain unchanged. A versioned
+dashboard projection triggers republication. 61 focused tests pass, one explicit
+legacy ClickHouse test is skipped; Ruff and all 15 strategy pins pass. Dashboard
+and dispatcher reloaded with normal guarded scripts; final publication check is
+passed with November 9 explicitly reported as missing. Evidence:
+`var/maintenance/pnl-20261109/`. Operator then requested at least the latest
+actual chart point. Fixed the incorrect dependency on strategy-preview readiness:
+the account has its own validated cash/holdings/FX basis. Fresh marks produce a
+live provisional point; same-session marks up to ten minutes old produce an
+explicitly stale point timestamped by its oldest callback. Older marks, stale
+cash, account/quantity/currency mismatch and missing FX still block valuation.
+Strategy and execution guards remain intact.
+
+Final validation: 88 tests passed, one legacy ClickHouse skip; Ruff, documentation
+links and all strategy pins pass. Guarded reload completed. Verified the served
+HTML/JavaScript with the actual API payload: November 10 account dot rendered,
+NAV 816,511.61 CNH / comparison PnL -47,748.56 CNH at verification, explicitly
+provisional/stale with oldest callback 23:42:26 Shanghai. Values update with
+subsequent callbacks. November 9 stays missing; no historical NAV was fabricated.
+Receipt: `var/maintenance/pnl-20261109/chart-verified.json`.
+
 ## Recovery backup checkpoint — 2026-11-10 (packaged and verified)
 
 Operator requested commit and push of the completed recovery-only NAS transition,

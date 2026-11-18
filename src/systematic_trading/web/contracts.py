@@ -94,6 +94,7 @@ class DashboardPerformance(BaseModel):
     latest_market_data_date: date | None = None
     strategy_extension_count: int = 0
     account_source_count: int = 0
+    account_gaps: list[dict] = Field(default_factory=list)
     account_reset_at: datetime | None = None
     account_tracking_start_date: date | None = None
     account_alignment_date: date | None = None
