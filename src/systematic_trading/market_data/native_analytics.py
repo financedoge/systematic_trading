@@ -103,7 +103,8 @@ class NativeAnalyticsStore:
         publication = self.latest(source_id)
         if publication is None:
             return None
-        rows = self.lake.select([self._manifest(publication,'documents')],filters=[('point_key','=',key)],limit=1)
+        rows = self.lake.select([self._manifest(publication,'documents')],
+            filters=[('point_key','=',key)],limit=1,document_query=True)
         return (dict(payload=rows[0]['payload'],media_type=rows[0]['media_type']),publication) if rows else None
 
     @staticmethod

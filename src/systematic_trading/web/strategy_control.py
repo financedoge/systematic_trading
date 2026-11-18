@@ -55,7 +55,7 @@ def update_monitoring(body: MonitoringChange, request: Request):
 
 
 @router.get('')
-def status(request: Request):
+def status(request: Request, summary: bool = False):
     store, settings = request.app.state.store, request.app.state.settings
     state = control_state(store)
     monitoring = membership(settings,store)
@@ -82,6 +82,12 @@ def status(request: Request):
     for event in history:
         version = event.get('active', {}).get('version')
         event['first_execution_at'] = fills[version].isoformat() if version in fills else None
+    if summary:
+        history = [dict(
+            **{key: event.get(key) for key in ('at', 'kind', 'effective_close', 'first_execution_at', 'operator', 'reason')},
+            previous={'allocations': event['previous']['allocations']} if (event.get('previous') or {}).get('allocations') is not None else {},
+            state={'pending': {'change': {'effective_close': event['state']['pending'].get('change', {}).get('effective_close')}}}
+                  if (event.get('state') or {}).get('pending') else {}) for event in history]
     capital = None
     analytics = getattr(request.app.state,'analytics',None)
     saved = analytics.document('dashboard-serving','allocation-attribution') if analytics else None

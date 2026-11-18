@@ -1,5 +1,95 @@
 # Execution Kanban
 
+## Measured platform optimizations — 2026-11-18 (complete)
+
+Implemented dependency-scoped numerical reuse with fresh revalidation lineage,
+compact latest/daily account views and startup migration ordering, bounded
+operational connection pooling, optional small status/catalog responses,
+coalesced dashboard requests, hidden-tab polling suppression, and per-decision
+Alpha101/year-calendar reuse. Full APIs, pinned artifacts, availability timestamps,
+native validation, paper defaults and execution checks remain intact.
+
+Reloaded the native app and verified 72 concurrent endpoint probes without a
+timeout. During calculation, median status/catalog/holdings/performance reads
+were 1.50/1.29/1.71/0.12 seconds; holdings previously exceeded 30 seconds.
+Status/catalog payloads are approximately 83/49 KB. All 33,733 capture hashes
+verified; the compact path reproduced all 43 account NAV points and reset/tracking
+boundaries. All 15 strategy pins passed. Targeted suites, including isolated
+PostgreSQL transaction/recovery checks and JavaScript coalescing, passed.
+
+First full optimized publication `5ea96d8...` completed in 397.61 seconds
+(previously 482.29). All seven monitored strategy NAVs, benchmarks, allocations
+and metrics exactly match the prior result on equivalent consumed inputs.
+A read-only reuse rehearsal preserved 51,228 observations and all original
+native evidence; the first live identity-only refresh timing remains unmeasured.
+Final analytics errors are empty and strategy freshness is current.
+
+No Rust/C++ dependency was added: the measured parallel target stages represented
+only 3.9% of the former compute interval. Broader feature sharing, native-worker
+setup amortization, process separation and a compiled-kernel experiment remain
+follow-up options subject to measured end-to-end benefit. See the
+[implementation results](platform-performance-profile-20261118.md).
+
+## Platform profiling and optimization assessment — 2026-11-17/18 (complete; discussion)
+
+Completed live wall/GIL sampling, approximately 130 seconds of telemetry, six
+HTTP probe rounds, handler profiles and pinned calculation benchmarks. Report:
+[platform performance profile](platform-performance-profile-20261118.md).
+Evidence/diagnostic recipes: `var/maintenance/platform-profile-20261117/`.
+
+Highest-impact finding: repeated complete calculations with unchanged consumed
+file hashes/configuration and, in the latest comparison, unchanged frozen source;
+only enclosing catalog batch identities changed. The latest recorded compute
+interval was 482 seconds, 542 seconds including observed upfront preparation.
+Holdings still timed out at 30 seconds reading full account history. Operational
+PostgreSQL connection setup dominated warm performance-handler time; status and
+catalog responses carried about 962 KB and 1.48 MB.
+
+Five-recipe target benchmarks exactly matched 600 committed targets per run.
+A process-local Alpha101 history-reuse prototype reduced mean serial target time
+from 46.51 to 33.37 seconds (28.2%) in baseline/reuse/reuse/baseline order. FR25's
+2,734-session accounting matched committed results in 0.45 seconds unprofiled;
+51-ETF BroadTrend signals took 2.60 seconds with identical arrays and 701-session
+NAV. No native-kernel or whole-refresh speedup claim. Cold model fits and browser
+rendering remain unprofiled; short-lived restricted worker sampling was incomplete.
+
+Discuss dependency-scoped reuse, compact account projections, bounded operational
+pooling, smaller/single-flight UI reads, shared feature/calendar work, worker
+separation and only then a small parity-tested Rust feature kernel. No additional
+production code, strategy, worker settings, publication or broker-state changes.
+Sampling/profiler outputs are disposable diagnostic artifacts after this compact
+report and recipes are retained; they do not pin source bundles or model outputs.
+
+## Strategy status timeout and performance — 2026-11-17 (deployed and verified)
+
+Stack sampling proved full account-history reads (33,661 publications) occupied
+both bulk DuckDB slots, blocking strategy status, signals and the analytics
+watchdog. Added one independently bounded document slot (256 MB / one thread),
+retaining manifest/hash/version verification. Catalog profiling also found 1,197
+definition rebuilds and 174 retirement-directory scans per request. Read-only
+catalog renders now use one verified definition inventory and one targeted
+receipt scan; later requests and lifecycle writes still revalidate. Retirement
+lookup for 31 paths fell from 4.45 seconds to 0.02 seconds in isolated profiling.
+
+Guarded dashboard/dispatcher reload completed. Three concurrent-request rounds
+under background refresh returned HTTP 200 throughout: allocation status
+4.69–5.85 seconds (previously timed out after 25 seconds), catalog 3.64–4.91
+seconds (previously exceeded 20 seconds), signals 3.36–3.72 seconds and allocation
+attribution 1.14–1.74 seconds. Published strategies are current through November
+16; worker-startup readiness remains visible. No timeout was extended.
+
+Validation: storage/lifecycle/analytics suite 129 passed, eight environment skips;
+final definition-scope/catalog/dependency suite 85 passed, including cross-thread,
+changed-pack and exception cleanup checks. Reserved-lane regression holds both
+bulk slots while verifying a real pinned Parquet document. Scoped Ruff and all
+15 executable pins pass. Dependency/stack/served receipts:
+`var/maintenance/strategy-latency-20261117/`. Existing local changes retained.
+
+Next performance work: replace full-history scans for latest-account display
+with a verified compact projection, then profile complete calculation phases.
+No Rust/C++ rewrite or full-recalculation speedup is claimed by this repair.
+Paper/live, approval, reconciliation and executable contracts remain unchanged.
+
 ## Actual PnL incident — 2026-11-10 (deployed and verified)
 
 November 9 New York account history is missing because IB Gateway lost server

@@ -119,25 +119,38 @@ def account_capture_inventory(root):
 
 
 def import_account_histories(settings, analytics):
+    from systematic_trading.research.account_projection import CONTRACT, capture_metadata, documents
     root = settings.data_dir / "live" / "account_snapshots"
     inventory = account_capture_inventory(root)
     before = [signature for _, signature in inventory]
     index = analytics.publication_index("account-history/")
+    previous = analytics.document('account-history', 'capture-index')
+    saved = json.loads(previous[0]['payload']) if previous else {}
+    saved = saved.get('entries', {}) if saved.get('contract') == CONTRACT else {}
+    entries = {}
     current_sources, pending = set(), []
     for path, entry in inventory:
         source = "account-history/" + path.name
         current_sources.add(source)
         signature = [entry]
         prior = index.get(source)
-        if prior and json.loads(prior["provenance"]).get("signature") == signature:
+        unchanged = prior and json.loads(prior["provenance"]).get("signature") == signature
+        if unchanged and saved.get(path.name, {}).get('version') == prior['version']:
+            entries[path.name] = saved[path.name]
             continue
         raw = path.read_bytes()
         payload = json.loads(raw.decode("utf-8-sig"))
         if [list(row) for row in file_signature([path])] != signature:
             raise RuntimeError(f"Account capture changed during import: {path}")
+        version = digest(raw)
+        if unchanged and version != prior['version']:
+            raise ValueError(f'Account capture hash differs from its publication: {path}')
+        entries[path.name] = capture_metadata(path, payload, version)
+        if unchanged:
+            continue
         row = observation(path.name, "account_snapshot", path.name, {"path": str(path), "snapshot": payload},
                           payload.get("as_of"), payload.get("captured_at"))
-        pending.append((source, digest(raw), [row], {"signature": signature}))
+        pending.append((source, version, [row], {"signature": signature}))
     for source in index.keys() - current_sources:
         if index[source]["version"] != "removed":
             pending.append((source, "removed", [], {"removed": True}))
@@ -147,10 +160,11 @@ def import_account_histories(settings, analytics):
     if any(current.get(path) != signature for path, signature in inventory):
         raise RuntimeError("Account history changed during import; refresh will retry")
     changed = analytics.publish_batch(pending)
-    # Summary is a readiness marker. Individual immutable captures are stored
-    # once, not recopied every minute as the history grows.
-    changed |= analytics.publish("account-history", digest(encode(before)), [],
-                                 provenance={"file_signature": before, "count": len(inventory), "layout": "per_capture_v1"})
+    version = digest(encode([CONTRACT, before]))
+    if (analytics.latest('account-history') or {}).get('version') != version:
+        # Only latest/daily winners are duplicated, with their original hashes.
+        changed |= analytics.publish("account-history", version, [], documents(entries),
+                                     provenance={"file_signature": before, "count": len(inventory), "layout": "compact_v1"})
     return changed
 
 

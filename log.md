@@ -1,5 +1,153 @@
 # Project Log
 
+## 2026-11-18 — Profile-led optimizations deployed and verified
+
+Packaging verification for the operator-requested commit/push: 210 targeted
+tests passed, with two environment skips (legacy ClickHouse and unavailable
+Windows symlink privilege); the native PostgreSQL checks ran. Ruff and whitespace
+checks passed. Earlier verified PnL repairs are checkpointed separately from the
+performance work. Generated broker reconciliation state remains local.
+
+The operator approved implementing the measured optimization priorities. Added
+numerical-result reuse only when the consumed hashes, availability, definitions,
+models, configuration, SOTA, FX and loaded source identity match. Only the three
+catalog identity fields can differ. Fresh loaders and the existing final
+publication guards still run. A new immutable revalidation receipt links to the
+original calculation/native evidence; reports, original input lineage and
+availability timestamps are retained. A new implementation's first run performs
+a full replay. No strategy/dependency pin was regenerated.
+
+Account ingestion now publishes hash-bound latest/daily views and a compact
+capture index, with original captures retained. Native startup migrates the view
+before attempting NAV reconstruction. Daily selection preserves exact reset
+captures, funding/tracking boundaries, invalid/backdated warnings and gaps.
+Operational PostgreSQL uses a separate bounded 1–4 connection pool with checkout
+health checks and unchanged commit/rollback behavior. Browser status/catalog
+requests use smaller responses; full evidence APIs remain available. Dashboard
+requests coalesce in flight and hidden-tab dashboard/PnL/status polling pauses.
+Alpha101 histories are reused within each decision; holiday membership is cached
+by year without exposing mutable cached data.
+
+The full optimized publication `5ea96d8aad342a04b98607865ac5ef57aed58730854654401cca408924a7f086`
+passed the existing native validation path and completed its recorded compute
+interval in 397.61 seconds versus the earlier 482.29. All seven monitored
+strategies exactly match prior NAV/CNH NAV, benchmarks, current allocations and
+headline metrics on equivalent consumed inputs. The isolated target benchmark
+matched 600 cases per run and saved 17.9% mean serial elapsed time in the loaded
+ABBA comparison. BroadTrend's instrumented input loading fell from 16.35 to
+8.75 seconds with identical inputs, arrays and 701 NAV observations.
+
+Verified all 33,733 account capture hashes and exact parity of 43 daily NAV points,
+reset boundary and tracking start. Seventy-two concurrent served requests had no
+timeouts. During calculation, median status/catalog/holdings/performance latency
+was 1.50/1.29/1.71/0.12 seconds; holdings previously timed out beyond 30 seconds.
+Status/catalog bodies are approximately 83/49 KB. Targeted regressions passed,
+including disposable native PostgreSQL rollback/dead-connection recovery,
+publication-race refusal, summary rollback data and browser request coalescing;
+all 15 registered pins, Ruff and whitespace checks passed.
+
+The native dashboard/dispatcher were reloaded normally; final analytics errors
+are empty and strategy freshness is current. The transient dashboard race during
+the publication swap retried successfully while retaining the previous complete
+view. No broker/approval/reconciliation guard or live default changed.
+No Rust/C++ was introduced. A real-publication read-only reuse rehearsal took
+0.42 seconds for 51,228 observations and 25 documents, without publishing a
+synthetic batch; live identity-only refresh duration remains to be measured.
+Follow-ups are residual feature sharing, native setup/validation amortization,
+process separation and a kernel experiment only if measured total benefit
+justifies its maintenance cost. Details and evidence:
+[performance report](docs/platform-performance-profile-20261118.md),
+`var/maintenance/platform-profile-20261117/`.
+
+## 2026-11-18 — Measured platform profiling; optimization discussion prepared
+
+At the operator's request, profiled the running native platform and isolated
+hash-verified application inputs before selecting further implementation.
+[Full measurements and priorities](docs/platform-performance-profile-20261118.md).
+Read-only samplers/HTTP probes and deterministic computation benchmarks are in
+`var/maintenance/platform-profile-20261117/`, with hashed replay scripts.
+
+Four prior completed runs and the newly completed run share consumed-file hashes
+and configuration; adjacent input provenance changes only the three catalog batch
+IDs. Two comparisons before the earlier fix and the latest comparison also have
+identical frozen source files. The latest compute interval is 482.29 seconds,
+542.34 seconds from observed tracked-job start. Dependency-scoped numerical reuse
+with a new validated publication receipt is the leading calculation opportunity;
+simply dropping batch identity or skipping verification is not acceptable.
+
+Six-round HTTP medians: status 3.17 s, catalog 1.85 s, signals 1.99 s, performance
+1.24 s. Holdings timed out at 30 seconds; latest-account display still reads the
+entire capture history. Status transfers 962 KB, mostly historical allocation
+evidence. A separate warm performance handler profile spent 0.85 of 0.93 seconds
+opening/waiting on eight operational database connections. Candidate remedies:
+compact incremental publications, bounded operational pooling, small summary
+responses, demand-loaded history and single-flight/visibility-aware polling.
+
+The 120-date, five-recipe target workload is CPU-bound and exactly matched all
+600 committed cases. Alpha101 builds the same symbol history for each of 16 alphas.
+A separate process-local prototype reused it within the decision call: baseline
+46.28/46.74 seconds, reuse 32.38/34.37 seconds, 28.2% mean reduction with exact
+targets throughout. No application implementation was patched for this experiment.
+FR25 full accounting replay matched committed output over 2,734 sessions in 0.45
+seconds; BroadTrend signals over all 51 ETFs took 2.60 seconds and preserved all
+701 NAV observations. Calendar/input conversion and native validation setup are
+more material than those accounting/portfolio loops. The current app already
+parallelizes target calculation; serial prototype gains are not batch speedups.
+
+Recommend a small batched feature kernel only after reuse/preparation improvements.
+Rust/PyO3 is a reasonable new-kernel option, with Python reference parity, bounded
+array inputs, preserved rounding/missing-data/PIT semantics and native LEAN checks.
+No compiler implementation or overall speedup was measured. Cold model fitting,
+browser rendering and some short-lived restricted child stacks remain coverage
+limits; add complete stage/queue timings before selecting worker concurrency.
+
+This round changed documentation/diagnostic artifacts only. Production services
+continued normally; no additional runtime settings, strategies, publications,
+approvals or broker state were changed by diagnostics. Raw sampling/profiling
+outputs may be retired after retaining the compact report and recipes; no new
+protected bulky research dependency was created.
+
+## 2026-11-17 — Strategy status timeout isolated and report reads unblocked
+
+Operator reported the 20-second strategy-control freshness timeout and asked
+whether compiled Rust/C++ strategy/signal calculations would help. Reproduced
+status requests exceeding 25 seconds while strategy HTML/analytics status took
+less than one second. Isolated status reads took 3.72 seconds. Read-only py-spy
+stack snapshots identified both bulk query slots consumed by dashboard account
+history scans over 33,661 publications; strategy reports, signals, the operations
+lane, trading reads and watchdog queued behind the same semaphore. This incident
+is a query scheduling/serving bottleneck, not evidence for porting signal math.
+
+Added one separate document-read slot limited to 256 MB DuckDB engine memory and
+one thread. Bulk limits are unchanged; native publication selection, manifest
+identity, fragment hashes and missing/corrupt-input behavior remain enforced.
+Catalog profiling found 1,197 definition inventory rebuilds and 174 retirement
+directory scans. A render-scoped verified definition snapshot and one targeted
+receipt scan remove repeated work without a persistent cache. Changed definitions
+are checked on the next request; write/approval boundaries are outside the read
+scope. No recipe/pin regeneration or source substitution. No retirement/deletion.
+
+Dependency inspection covered all seven protected roots and transitive providers;
+all 15 executable pins still pass. Tests cover occupied bulk slots, packed source/
+version isolation, corruption, retirement ancestor precedence/new receipts, scope
+exception cleanup, worker-thread separation and changed model-pack detection.
+Storage/lifecycle/analytics suite: 129 passed, eight environment skips. After the
+final definition-scope optimization, catalog/dependency/lifecycle/assets/control
+suite: 85 passed (overlaps the first suite). Scoped Ruff passed.
+
+Normal guarded dashboard/dispatcher reload restored the native PostgreSQL/Parquet
+profile with a healthy paper Gateway probe. Final three concurrent-request rounds:
+status 4.69–5.85 s, strategy catalog 3.64–4.91 s, signals 3.36–3.72 s, attribution
+1.14–1.74 s; all HTTP 200. The published daily strategy dates reach November 16;
+startup readiness is still accurately reported while workers catch up. The UI's
+20-second bound stays intact. Evidence: `var/maintenance/strategy-latency-20261117/`.
+
+Remaining performance work is the large account-history scan and separately
+profiling full fit/replay/verification phases. Benchmark a narrowly scoped native
+kernel only if those measurements justify it; no full-calculation acceleration
+was established here. Existing pending local edits were preserved. Broker guards,
+paper authority, live-disabled posture and strategy definitions are unchanged.
+
 ## 2026-11-10 — Missing November 9 Actual PnL investigated
 
 The actual account chart stopped at November 8 because no valid November 9

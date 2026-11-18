@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from contextlib import nullcontext
+from functools import lru_cache
+from threading import Lock
 from datetime import UTC, date, datetime
 from decimal import Decimal
 from typing import Any
@@ -810,20 +812,41 @@ class PostgresStore(StrategyControlStore):
             )
         return self.get_platform_event_outbox_record(event_id)
 
-    def _connect(self) -> psycopg.Connection:
-        kwargs: dict[str, Any] = {
-            "host": self.config.host,
-            "port": self.config.port,
-            "dbname": self.config.database,
-            "user": self.config.user,
-            "sslmode": self.config.sslmode,
-            "application_name": self.config.application_name,
-            "options": "-c timezone=UTC",
-            "row_factory": dict_row,
-        }
-        if self.config.password:
-            kwargs["password"] = self.config.password
-        return psycopg.connect(**kwargs)
+    def _connect(self):
+        # The pool's context commits on success and rolls back on failure, just
+        # like the former psycopg connection context. Never retry a transaction.
+        return operational_pool(self.config).connection()
+
+
+_POOL_LOCK = Lock()
+
+
+def operational_pool(config):
+    # Concurrent first requests share one bounded pool as well.
+    with _POOL_LOCK:
+        return _operational_pool(config)
+
+
+@lru_cache(maxsize=8)
+def _operational_pool(config):
+    import atexit
+    from psycopg_pool import ConnectionPool
+    kwargs: dict[str, Any] = {
+        "host": config.host,
+        "port": config.port,
+        "dbname": config.database,
+        "user": config.user,
+        "sslmode": config.sslmode,
+        "application_name": config.application_name,
+        "options": "-c timezone=UTC",
+        "row_factory": dict_row,
+    }
+    if config.password:
+        kwargs["password"] = config.password
+    pool = ConnectionPool(kwargs=kwargs, min_size=1, max_size=4, timeout=10,
+                          check=ConnectionPool.check_connection, open=True)
+    atexit.register(pool.close)
+    return pool
 
 
 def _upsert_proposal(connection: psycopg.Connection, proposal: TradeProposal, *, updated_at: datetime) -> None:

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import date, datetime, time, timedelta
+from functools import lru_cache
 from zoneinfo import ZoneInfo
 
 
@@ -13,7 +14,7 @@ def latest_completed_us_session(now: datetime | None = None) -> date:
 def is_us_trading_day(value: date) -> bool:
     if value.weekday() >= 5:
         return False
-    return value not in us_market_holidays(value.year)
+    return value not in _us_market_holidays(value.year)
 
 
 def us_equity_market_close(value: date) -> time | None:
@@ -55,6 +56,12 @@ def us_trading_dates_after(start_date: date, end_date: date) -> list[date]:
 
 
 def us_market_holidays(year: int) -> set[date]:
+    # Retain the public mutable-set contract without exposing cached state.
+    return set(_us_market_holidays(year))
+
+
+@lru_cache(maxsize=128)
+def _us_market_holidays(year: int) -> frozenset[date]:
     holidays = {
         _observed_fixed_holiday(year, 1, 1),
         _nth_weekday(year, 1, 0, 3),
@@ -69,7 +76,7 @@ def us_market_holidays(year: int) -> set[date]:
     if year >= 2022:
         holidays.add(_observed_fixed_holiday(year, 6, 19))
     holidays.update({date(2012, 10, 29), date(2012, 10, 30), date(2018, 12, 5), date(2025, 1, 9)})
-    return {holiday for holiday in holidays if holiday.year == year}
+    return frozenset(holiday for holiday in holidays if holiday.year == year)
 
 
 def _observed_fixed_holiday(year: int, month: int, day: int) -> date:

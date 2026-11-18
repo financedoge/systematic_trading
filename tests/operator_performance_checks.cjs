@@ -156,3 +156,17 @@ assert.match(el('performance-account-gaps').textContent,/New York/);
 renderPerformance({strategy:[],account:[],account_gaps:[]});
 assert.equal(el('performance-account-gaps').hidden,true);
 `,context);
+
+vm.runInContext(`
+(async () => {
+  let finish, calls = 0;
+  refreshDashboardData = () => { calls++; return new Promise(resolve => { finish = resolve; }); };
+  const first = loadDashboardData(), overlapping = loadDashboardData();
+  assert.equal(first, overlapping, 'Overlapping dashboard refreshes share the same request');
+  assert.equal(calls, 1);
+  finish(); await first;
+  const next = loadDashboardData();
+  assert.notEqual(next, first, 'A completed request does not suppress the next refresh');
+  assert.equal(calls, 2); finish(); await next;
+})().catch(error => { throw error; });
+`,context);

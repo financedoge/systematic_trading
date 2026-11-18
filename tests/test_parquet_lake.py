@@ -1,4 +1,5 @@
 from contextlib import contextmanager
+from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 import json
 from threading import Lock
@@ -78,15 +79,47 @@ def test_shared_fragment_reads_only_selected_source_and_revision_once(lake):
     assert lake.select([dict(manifest,selection=('absent','one'))])==[]
 
 
-def test_corrupt_fragment_and_unsafe_reference_rejected(lake):
+@pytest.mark.parametrize('document_query', [False, True])
+def test_corrupt_fragment_and_unsafe_reference_rejected(lake, document_query):
     lake.replace('history','one',[dict(point_key='a')])
     manifest = lake.manifest('history')
     path = lake.root / manifest['fragments'][0]['path']
     path.write_bytes(b'corrupt')
     with pytest.raises(ValueError,match='checksum'):
-        lake.select([manifest])
+        lake.select([manifest], document_query=document_query)
     with pytest.raises(ValueError,match='Unsafe'):
         lake.verify_file(dict(path='../unrelated',sha256='0'*64))
+
+
+def test_published_documents_remain_readable_when_bulk_queries_are_busy(lake, monkeypatch):
+    from systematic_trading.market_data.native_analytics import NativeAnalyticsStore
+    from systematic_trading.storage.parquet_lake import QUERY_SLOTS
+
+    # Packed files can contain other sources/versions. The reserved lane must
+    # preserve both publication selection and point-key filtering.
+    rows = [dict(source_id=source, version=version, point_key=key,
+                 media_type='application/json', payload=payload)
+            for source, version, key, payload in [
+                ('strategies', 'old', 'status', '{"stale":true}'),
+                ('other', 'current', 'status', '{"wrong_source":true}'),
+                ('strategies', 'current', 'other', '{"wrong_key":true}'),
+                ('strategies', 'current', 'status', '{"ready":true}')]]
+    manifest = lake.replace('reports', 'packed', rows)
+    publication = dict(source_id='strategies', version='current', datasets={
+        'documents': dict(key='reports', revision='packed', manifest_sha256=digest(encode(manifest)))})
+    analytics = NativeAnalyticsStore(lake)
+    monkeypatch.setattr(analytics, 'latest', lambda source: publication)
+
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        with QUERY_SLOTS, QUERY_SLOTS:
+            future = executor.submit(analytics.document, 'strategies', 'status')
+            saved, actual_publication = future.result(timeout=5)
+        assert saved == dict(payload='{"ready":true}', media_type='application/json')
+        assert actual_publication == publication
+    assert analytics.document('strategies', 'missing') is None
+    publication['datasets']['documents']['manifest_sha256'] = '0' * 64
+    with pytest.raises(ValueError, match='manifest'):
+        analytics.document('strategies', 'status')
 
 
 def test_market_updates_keep_newer_observation_and_do_not_mutate_old_manifest(lake):

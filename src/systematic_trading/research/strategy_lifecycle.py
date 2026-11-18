@@ -5,7 +5,7 @@ import json
 from systematic_trading.execution.locks import ORDER_CONNECTION_LOCK
 from systematic_trading.market_data.analytics_store import digest, encode
 from systematic_trading.portfolio.strategy_allocation import control_state, scope_for, allocation_contract_issue
-from systematic_trading.research.strategy_catalog import registered_strategy_definition
+from systematic_trading.research.strategy_catalog import registered_strategy_definition, strategy_definition_read_scope
 
 SCOPE = 'strategy-monitoring-v1'
 
@@ -128,6 +128,7 @@ def calculation_ready(detail, state, through=None):
         and contract_issue(key) is None)
 
 
+@strategy_definition_read_scope()
 def decorate_catalog(payload, settings, store):
     state=membership(settings,store)
     through=payload.get('expected_through')
@@ -137,6 +138,9 @@ def decorate_catalog(payload, settings, store):
         payload['strategies'].append(dict(strategy_id=key,name=definition.name,lifecycle='monitored',
             app_tracking=False,report_available=False,report_url=None,allocation=[],
             accounting_currency='USD' if key in {'research_fallback_f3_v1','research_economic_context_ridge_v1','research_m1_14_v1','research_fr25_14_v1','research_fr25_alpha_tilt_5_v1','fr25_lifecycle_conditional_v1','broadtrend_full_pool_v1'} else 'CNH'))
+    from systematic_trading.storage.artifact_retention import retirements_for_paths
+    artifact_paths = [row['artifact_path'] for row in payload['strategies'] if row.get('artifact_path')]
+    retirements = retirements_for_paths(settings.data_dir, artifact_paths) if artifact_paths else {}
     for row in payload['strategies']:
         key=row['strategy_id'];ready=calculation_ready(row,state,through)
         # Monitoring a new pool does not extend the separately guarded broker
@@ -154,8 +158,7 @@ def decorate_catalog(payload, settings, store):
                 allocation_unavailable_reason=dependency_issue)
         if key in state['monitored'] and row.get('current_signal_available') is False:
             row['calculation_status'] = 'Historical only'
-        from systematic_trading.storage.artifact_retention import retirement_for_path
-        retirement = retirement_for_path(settings.data_dir, row['artifact_path']) if row.get('artifact_path') else None
+        retirement = retirements.get(row.get('artifact_path'))
         if retirement:
             row.update(artifact_retirement=retirement, exact_replay_available=False,
                        artifact_status='Detailed workspace retired; historical published report retained')

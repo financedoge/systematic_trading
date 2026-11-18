@@ -24,6 +24,51 @@ def test_every_executable_strategy_has_a_valid_pinned_contract_and_resolvable_de
     assert 'observed-fx' in receipt['services']
 
 
+def test_read_scope_reuses_verified_definitions_but_next_read_rechecks_pack(tmp_path, monkeypatch):
+    from systematic_trading.research import broadtrend, strategy_catalog
+
+    pack = tmp_path / 'pack.json'
+    pack.write_bytes(broadtrend.PACK.read_bytes())
+    monkeypatch.setattr(broadtrend, 'PACK', pack)
+    original, reads = broadtrend.model_pack, []
+
+    def counted():
+        reads.append(True)
+        return original()
+
+    monkeypatch.setattr(broadtrend, 'model_pack', counted)
+    with strategy_catalog.strategy_definition_read_scope():
+        for _ in range(3):
+            deps.validate_required([FR25, broadtrend.KEY])
+        assert len(reads) == 1
+        with pytest.raises(ValueError, match='executable definition'):
+            registered_strategy_definition('missing')
+    pack.write_text('{}')
+    with pytest.raises(ValueError, match='model pack changed'):
+        with strategy_catalog.strategy_definition_read_scope():
+            pass
+    with pytest.raises(ValueError, match='model pack changed'):
+        registered_strategy_definition(broadtrend.KEY)
+
+
+def test_read_scope_is_reset_on_exception_and_not_shared_with_worker_threads(monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from systematic_trading.research import strategy_catalog
+
+    original = registered_strategy_definitions()
+    changed = [replace(d, scheduler='changed') if d.key == FR25 else d for d in original]
+    monkeypatch.setattr(strategy_catalog, 'registered_strategy_definitions', lambda: original)
+    with pytest.raises(RuntimeError, match='render failed'):
+        with strategy_catalog.strategy_definition_read_scope():
+            monkeypatch.setattr(strategy_catalog, 'registered_strategy_definitions', lambda: changed)
+            assert registered_strategy_definition(FR25).scheduler != 'changed'
+            with ThreadPoolExecutor(max_workers=1) as executor:
+                assert executor.submit(registered_strategy_definition, FR25).result().scheduler == 'changed'
+            raise RuntimeError('render failed')
+    with pytest.raises(ValueError, match='existing version'):
+        deps.validate_required([FR25])
+
+
 def test_changed_ancestor_blocks_descendants_but_cosmetic_labels_do_not(monkeypatch):
     original = registered_strategy_definition
     parent = original(KEY)

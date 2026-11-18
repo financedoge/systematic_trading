@@ -20,6 +20,9 @@ from systematic_trading.market_data.analytics_store import digest, encode, times
 from systematic_trading.storage.postgres import PostgresStore
 
 QUERY_SLOTS = BoundedSemaphore(2)
+# Small published reports must remain readable while historical scans occupy
+# both bulk slots. Bound this lane independently; do not raise bulk concurrency.
+DOCUMENT_QUERY_SLOTS = BoundedSemaphore(1)
 INDEX_COLUMNS = ('point_key', 'entity', 'family', 'observed_at', 'available_at', 'source_id', 'version')
 
 
@@ -173,7 +176,7 @@ class ParquetLake:
             raise ValueError('Native manifest identity mismatch')
         return record['manifest']
 
-    def select(self, manifests, *, filters=(), order=(), limit=None):
+    def select(self, manifests, *, filters=(), order=(), limit=None, document_query=False):
         """Parameter-bound projections over explicitly pinned fragments."""
         paths, conditions, values = self.pinned_source(manifests)
         if not paths:
@@ -196,7 +199,7 @@ class ParquetLake:
             if not isinstance(limit,int) or limit < 0:
                 raise ValueError('Invalid row limit')
             query += ' LIMIT ?'; values.append(limit)
-        return [json.loads(row['record']) for row in self.query_files(query,values)]
+        return [json.loads(row['record']) for row in self.query_files(query,values,document_query=document_query)]
 
     def pinned_source(self,manifests):
         manifests=[m for m in manifests if m]
@@ -209,10 +212,13 @@ class ParquetLake:
             values.extend([[s[0] for s in selected],[s[1] for s in selected]])
         return paths,conditions,values
 
-    def query_files(self, query, parameters):
+    def query_files(self, query, parameters, *, document_query=False):
         """Internal fixed SQL only; callers bind all values and verified paths."""
         import duckdb
-        with QUERY_SLOTS, duckdb.connect(config=dict(memory_limit=self.memory_limit,threads=str(self.threads),
+        slots = DOCUMENT_QUERY_SLOTS if document_query else QUERY_SLOTS
+        memory_limit = '256MB' if document_query else self.memory_limit
+        threads = 1 if document_query else self.threads
+        with slots, duckdb.connect(config=dict(memory_limit=memory_limit,threads=str(threads),
                  max_temp_directory_size=self.spill_limit,temp_directory=str(self.root/'scratch'/uuid4().hex))) as connection:
             result = connection.execute(query,parameters)
             names = [column[0] for column in result.description]

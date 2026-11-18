@@ -829,7 +829,12 @@
       throw failure;
     }
 
-    async function loadDashboardData() {
+    let dashboardRefresh = null;
+    function loadDashboardData() {
+      if (!dashboardRefresh) dashboardRefresh = refreshDashboardData().finally(() => { dashboardRefresh = null; });
+      return dashboardRefresh;
+    }
+    async function refreshDashboardData() {
       const read = path => api(path, {signal: AbortSignal.timeout(45000)});
       const warning = id => error => {
         el(id).textContent = `Refresh failed: ${error.message}. Any displayed values are from the previous refresh; retrying automatically.`;
@@ -2177,7 +2182,7 @@
       if (state.performance.payload) renderPerformance(state.performance.payload);
     });
     loadLivePnl();
-    setInterval(loadLivePnl, 2000);
+    setInterval(() => { if (document.visibilityState === "visible") loadLivePnl(); }, 2000);
 
     el("perf-rebase-mode").addEventListener("change", event => {
       state.performance.rebaseMode = event.target.value;
@@ -2196,8 +2201,14 @@
       log(error.message, true);
     });
     setInterval(() => {
-      loadDashboardData().catch((error) => log(error.message, true));
+      if (document.visibilityState === "visible") loadDashboardData().catch((error) => log(error.message, true));
     }, 60000);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        loadLivePnl();
+        loadDashboardData().catch((error) => log(error.message, true));
+      }
+    });
     setInterval(() => {
       if (document.visibilityState === "visible") {
         loadProposals({ background: true }).catch((error) => log(error.message, true));

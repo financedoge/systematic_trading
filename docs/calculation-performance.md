@@ -1,5 +1,15 @@
 # Tracked-calculation performance: measurements and levers
 
+## November 18, 2026 — Current native platform profile
+
+See [the measured platform profile and implemented optimizations](platform-performance-profile-20261118.md)
+for HTTP/worker sampling, repeated-input invalidation, database connection costs,
+hash-verified CPU benchmarks and a process-local Python reuse experiment. The
+implemented changes include dependency-scoped reuse, compact account projections,
+operational connection pooling, smaller responses and bounded calculation reuse;
+compiled feature kernels are a later, measured option. The historical Docker
+recommendations below are not current deployment guidance.
+
 ## October 31, 2026 — Fixed native memory limits retired
 
 The operator removed the 4 GiB native process/Job ceiling and 10 GiB free-RAM

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from decimal import Decimal
 from typing import Any
@@ -196,7 +198,30 @@ def fr25_lifecycle_conditional_definition():
     return definition()
 
 
+_definition_read_snapshot = ContextVar('strategy_definition_read_snapshot', default=None)
+
+
+@contextmanager
+def strategy_definition_read_scope():
+    """One verified definition inventory for a read-only report render.
+
+    Never spans requests or wraps a lifecycle/approval write: those must read
+    and validate current executable contracts again at their commit boundary.
+    """
+    if _definition_read_snapshot.get() is not None:
+        yield
+        return
+    token = _definition_read_snapshot.set({d.key: d for d in registered_strategy_definitions()})
+    try:
+        yield
+    finally:
+        _definition_read_snapshot.reset(token)
+
+
 def registered_strategy_definition(key: str) -> StrategyDefinition:
+    snapshot = _definition_read_snapshot.get()
+    if snapshot is not None:
+        return snapshot.get(key) or _unknown_strategy(key)
     return next((d for d in registered_strategy_definitions() if d.key == key), None) or _unknown_strategy(key)
 
 

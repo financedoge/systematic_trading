@@ -118,6 +118,13 @@ recovery after a normal platform start.
 | Worker admission | No fixed free-RAM threshold; available RAM and estimated input copies guide parallel worker count, with at least one worker |
 | DuckDB | In-memory connection per query, 1 GB engine memory, two threads, two concurrent queries, 10 GB temporary spill limit per query |
 
+Published document reads have one separate reserved DuckDB slot (256 MB engine
+memory, one thread, the same spill limit). Large historical scans cannot occupy
+this slot; strategy status, report and signal readers retain the same manifest,
+fragment-hash and publication-version checks. This adds at most 256 MB of engine
+budget per process beyond the two bulk slots. It does not make bulk history
+scans cheaper or guarantee a response deadline under arbitrary host load.
+
 DuckDB's engine budget does not bound Python objects returned to the application.
 Analytics currently run in the API/analytics process, with typed queries and
 bounded fragments; a separate 3 GiB analytical process from the original plan is

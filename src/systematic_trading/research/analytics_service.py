@@ -358,6 +358,12 @@ class AnalyticsService:
         # full capture import can take minutes. The builder still checks reset,
         # allocation and publication identities, and reruns after that import.
         warming = self._performance_payload is None
+        if warming and self.settings.market_data_store_backend == 'parquet':
+            account = self.analytics.latest('account-history')
+            # The one-time compact-view migration must precede any NAV read.
+            # Otherwise startup enters the old full-capture scan before it can
+            # build the very projection that removes that scan.
+            warming = bool(account and json.loads(account['provenance']).get('layout') == 'compact_v1')
         if warming:
             jobs.insert(0, ('dashboard-serving', lambda: publish_dashboard(self.settings, self.store, self.analytics)))
         jobs.sort(key=lambda item: {"operations": 0, "research": 1, "archives": 2}[owner(item[0])])

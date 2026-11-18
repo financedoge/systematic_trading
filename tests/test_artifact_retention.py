@@ -4,7 +4,8 @@ import os
 import pytest
 
 from systematic_trading.storage.artifact_retention import (
-    fingerprint, inventory, record_retirement, retirement_for_path, validate_manifest, active_research_metadata,
+    fingerprint, inventory, record_retirement, retirement_for_path, retirements_for_paths,
+    validate_manifest, active_research_metadata,
 )
 
 
@@ -77,6 +78,39 @@ def test_receipt_cannot_claim_existing_target_deleted_and_lookup_is_explicit(tmp
     record_retirement(tmp_path, plan, row, status='retired')
     assert receipt.read_bytes() == before
     assert retirement_for_path(tmp_path, str(target / 'model'))['reason'] == row['reason']
+
+
+def test_batched_retirements_scan_once_preserve_ancestor_order_and_see_new_receipts(tmp_path, monkeypatch):
+    directory = tmp_path / 'maintenance/retirements'
+    directory.mkdir(parents=True)
+    parent = tmp_path / 'retired'
+    child = parent / 'model'
+    other = tmp_path / 'other'
+
+    def receipt(path, reason, status='retired'):
+        (directory / (fingerprint(str(path)) + '.v1.retired.json')).write_text(json.dumps(
+            dict(path=str(path), at='2026-11-17', reason=reason, status=status, manifest_sha256='a'*64)))
+
+    receipt(parent, 'parent')
+    receipt(child, 'child')
+    receipt(other, 'pending', status='intent')
+    (directory / ('f'*64 + '.v1.retired.json')).write_text('unrelated malformed receipt')
+    scandir, calls = os.scandir, []
+
+    def counted(path):
+        calls.append(path)
+        return scandir(path)
+
+    monkeypatch.setattr(os, 'scandir', counted)
+    paths = [str(child / 'fit'), str(parent / 'run'), str(other)]
+    actual = retirements_for_paths(tmp_path, paths)
+    assert len(calls) == 1
+    assert [actual[p]['reason'] if actual[p] else None for p in paths] == ['child', 'parent', None]
+    receipt(other, 'new')
+    assert retirement_for_path(tmp_path, str(other))['reason'] == 'new'
+    (directory / (fingerprint(str(child)) + '.v1.retired.json')).write_text('corrupt')
+    with pytest.raises(ValueError):
+        retirements_for_paths(tmp_path, paths)
 
 
 def test_closed_study_scope_cannot_retire_protocol_or_active_study(tmp_path):

@@ -117,14 +117,15 @@ class Alpha101FamilyTiltOverlay:
 
     def values_for(self, held, context):
         """Each alpha's value for the held names, computed from bars strictly before the decision."""
+        # All alphas consume the same immutable window in this decision. Keep
+        # reuse local: the next decision must receive its own causal history.
+        windows = {symbol: history(symbol, bars, self.lookback, (self.raw or {}).get(symbol))
+                   for symbol in held if (bars := context.bars_by_symbol.get(symbol))}
         per_alpha = {}
         for alpha in self.alphas:
             values = {}
             for symbol in held:
-                bars = context.bars_by_symbol.get(symbol)
-                if not bars:
-                    continue
-                window = history(symbol, bars, self.lookback, (self.raw or {}).get(symbol))
+                window = windows.get(symbol)
                 if window is None:
                     continue
                 value = lib.value(alpha, window)

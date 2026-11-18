@@ -134,16 +134,38 @@ def validate_manifest(manifest, current_guard, allowed_root):
 def retirement_for_path(data_dir, artifact_path):
     if not artifact_path:
         return None
-    target = Path(artifact_path).resolve()
+    return retirements_for_paths(data_dir, [artifact_path])[artifact_path]
+
+
+def retirements_for_paths(data_dir, artifact_paths):
+    """Inspect one directory snapshot, retaining only receipts for these paths.
+
+    No cross-request cache: a newly recorded retirement is visible on the next
+    read. Ancestor precedence and receipt validation match single-path lookup.
+    """
+    targets = {path: Path(path).resolve() for path in artifact_paths if path}
+    result = dict.fromkeys(targets)
     directory = Path(data_dir) / "maintenance/retirements"
-    if not directory.exists():
-        return None
-    for ancestor in (target, *target.parents):
-        for receipt in directory.glob(fingerprint(str(ancestor)) + ".*.retired.json"):
-            record = json.loads(receipt.read_text(encoding="utf8"))
-            if record.get("status") == "retired" and target.is_relative_to(Path(record["path"])):
-                return {k: record[k] for k in ("path", "at", "reason", "manifest_sha256")}
-    return None
+    if not targets or not directory.exists():
+        return result
+    ancestors = {path: [fingerprint(str(p)) for p in (target, *target.parents)]
+                 for path, target in targets.items()}
+    receipts = {key: [] for keys in ancestors.values() for key in keys}
+    with os.scandir(directory) as entries:
+        for entry in entries:
+            key, separator, suffix = entry.name.partition('.')
+            if key in receipts and separator and suffix.endswith('.retired.json'):
+                receipts[key].append(Path(entry.path))
+    for path, target in targets.items():
+        for key in ancestors[path]:
+            for receipt in receipts[key]:
+                record = json.loads(receipt.read_text(encoding="utf8"))
+                if record.get("status") == "retired" and target.is_relative_to(Path(record["path"])):
+                    result[path] = {k: record[k] for k in ("path", "at", "reason", "manifest_sha256")}
+                    break
+            if result[path] is not None:
+                break
+    return result
 
 
 def record_retirement(data_dir, manifest, row, *, status):

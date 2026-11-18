@@ -60,7 +60,7 @@ def retain_archived_reports(documents, observations, previous, keys, dependency_
 
 CALCULATION_PACKAGES = ("research", "lean", "signals", "portfolio", "backtest")
 CALCULATION_EXTRA_SOURCES = (
-    "recorders/economics.py", "runtime_io.py", "presentation/templates.py",
+    "recorders/economics.py", "runtime_io.py", "presentation/templates.py", "live/trading_calendar.py",
     "presentation/assets/backtest/reporting_html_template.html",
     "research/fr25_lifecycle_conditional_parameters.json",
     "research/fr25_lifecycle_inputs.json",
@@ -310,7 +310,6 @@ def _refresh_tracked_strategies(settings, store, analytics):
             if known not in known_dates or known == inputs['provenance']['price_through']:
                 refresh_usd(settings, analytics, known)
         snapshots, inputs['provenance']['usd'] = load_usd(analytics)
-        usd_models = prepare_usd_schedule(inputs['latest_bars'], snapshots)
     if any(o.kind == 'economic_ridge' for d in requested_definitions for o in d.overlays):
         from systematic_trading.research.economic_tracking import economic_inputs
         inputs['economic'] = economic_inputs(analytics,inputs['latest_bars'],p['start'])
@@ -342,6 +341,50 @@ def _refresh_tracked_strategies(settings, store, analytics):
     current = analytics.latest(SOURCE)
     if current and current["version"] == revision:
         return False
+    def validate_publication():
+        if analytics.latest("governance/catalog")["version"] != inputs["provenance"]["batch"]:
+            raise ValueError("Audited batch changed during calculation; retry against the new publication")
+        if effective_config(settings,store)!=config:
+            raise ValueError('Monitoring changed during calculation; catch-up must replay the current membership')
+        if sota_definition(store)!=selected_sota:
+            raise ValueError('SOTA changed during calculation; refresh matched benchmarks')
+        if calculation_plan(keys, selected_sota.key) != dependency_plan:
+            raise ValueError('Strategy dependencies changed during calculation; retain the last complete publication')
+        if asset_demand(settings, store) != asset_plan:
+            raise ValueError('Strategy asset demand changed during calculation; retain the last complete publication')
+        if calculation_code_hashes()!=_LOADED_CODE_HASHES:
+            raise ValueError("Calculation implementation changed before publication")
+        if needs_fx_bridge and analytics.latest('governance/fx-usd-cnh') != fx_publication:
+            raise ValueError('Observed FX publication changed during calculation; retry CNH conversion')
+        if conditional_definitions and verified_input_provenance() != inputs["provenance"]["fr25_conditional"]:
+            raise ValueError("Conditional input files changed before publication")
+        if broadtrend_inputs is not None and broadtrend.load_inputs(settings, analytics, config)['provenance'] != inputs['provenance']['broadtrend']:
+            raise ValueError('BroadTrend governed inputs changed before publication')
+        if inputs.get('economic'):
+            from systematic_trading.research.economic_tracking import economic_inputs
+            if economic_inputs(analytics,inputs['latest_bars'],p['start'])['provenance'] != inputs['provenance']['economic']:
+                raise ValueError('Economic decision inputs changed during calculation; retry publication')
+        if m1_inputs and m1_inputs.get('financial'):
+            from systematic_trading.research.fr25_tracking import economic_inputs as financial_inputs
+            if financial_inputs(analytics,m1_inputs['bars'],p['start'])['provenance']!=m1_inputs['financial']['provenance']:
+                raise ValueError('FR25 financial inputs changed during calculation; retry publication')
+
+    from systematic_trading.research.calculation_reuse import numerical_revision, reusable_publication
+    numerical_key = numerical_revision(config, inputs['provenance'], requested_definitions,
+        selected_sota, (fx_publication or {}).get('version'), _LOADED_CODE_HASHES)
+    reuse = reusable_publication(analytics, SOURCE, current, numerical_key, inputs['provenance'], keys)
+    if reuse is not None:
+        observations, documents, prior, receipt = reuse
+        validate_publication()
+        published = analytics.publish(SOURCE, revision, observations, documents,
+            provenance=dict(prior, inputs=inputs['provenance'], numerical_revision=numerical_key, reuse=receipt))
+        from systematic_trading.runtime_io import atomic_json
+        atomic_json(settings.data_dir/'run/strategy-compute.json', dict(
+            revision=revision, phase='complete', reused=True, reuse=receipt,
+            started_at=receipt['revalidated_at'], updated_at=datetime.now(UTC).isoformat()))
+        return published
+    if has_usd:
+        usd_models = prepare_usd_schedule(inputs['latest_bars'], snapshots)
     root = settings.data_dir / "tracked_strategies" / revision
     from systematic_trading.storage.artifact_budget import admit
     storage_budget=admit(settings)
@@ -571,32 +614,7 @@ def _refresh_tracked_strategies(settings, store, analytics):
     documents.extend(retain_idle_assets(analytics, asset_plan, documents))
     # Commit all strategies and benchmarks together. Readers retain the previous
     # complete version on failure; an incomplete native run never becomes NAV.
-    if analytics.latest("governance/catalog")["version"] != inputs["provenance"]["batch"]:
-        raise ValueError("Audited batch changed during calculation; retry against the new publication")
-    if effective_config(settings,store)!=config:
-        raise ValueError('Monitoring changed during calculation; catch-up must replay the current membership')
-    if sota_definition(store)!=selected_sota:
-        raise ValueError('SOTA changed during calculation; refresh matched benchmarks')
-    if calculation_plan(keys, selected_sota.key) != dependency_plan:
-        raise ValueError('Strategy dependencies changed during calculation; retain the last complete publication')
-    if asset_demand(settings, store) != asset_plan:
-        raise ValueError('Strategy asset demand changed during calculation; retain the last complete publication')
-    if calculation_code_hashes()!=_LOADED_CODE_HASHES:
-        raise ValueError("Calculation implementation changed before publication")
-    if needs_fx_bridge and analytics.latest('governance/fx-usd-cnh') != fx_publication:
-        raise ValueError('Observed FX publication changed during calculation; retry CNH conversion')
-    if conditional_definitions and verified_input_provenance() != inputs["provenance"]["fr25_conditional"]:
-        raise ValueError("Conditional input files changed before publication")
-    if broadtrend_inputs is not None and broadtrend.load_inputs(settings, analytics, config)['provenance'] != inputs['provenance']['broadtrend']:
-        raise ValueError('BroadTrend governed inputs changed before publication')
-    if inputs.get('economic'):
-        from systematic_trading.research.economic_tracking import economic_inputs
-        if economic_inputs(analytics,inputs['latest_bars'],p['start'])['provenance'] != inputs['provenance']['economic']:
-            raise ValueError('Economic decision inputs changed during calculation; retry publication')
-    if m1_inputs and m1_inputs.get('financial'):
-        from systematic_trading.research.fr25_tracking import economic_inputs as financial_inputs
-        if financial_inputs(analytics,m1_inputs['bars'],p['start'])['provenance']!=m1_inputs['financial']['provenance']:
-            raise ValueError('FR25 financial inputs changed during calculation; retry publication')
+    validate_publication()
     documents.append(dict(point_key="catalog", media_type="application/json", payload=encode([*keys,*archive_keys])))
     from systematic_trading.research.strategy_dependencies import load_registry
     documents.append(dict(point_key='dependencies', media_type='application/json',
@@ -604,7 +622,7 @@ def _refresh_tracked_strategies(settings, store, analytics):
     documents.append(dict(point_key='strategy-assets', media_type='application/json',
         payload=encode(dict(plan=asset_plan, registry=asset_registry()))))
     published = analytics.publish(SOURCE, revision, observations, documents,
-        provenance=dict(owner="application", inputs=inputs["provenance"], config=config,
+        provenance=dict(owner="application", inputs=inputs["provenance"], config=config, numerical_revision=numerical_key,
                         native_runs={k: r["run_id"] for k, r in receipts.items()}, model_training=model_receipts,
                         compute=compute))
     progress("complete")

@@ -632,7 +632,7 @@ def dashboard_portfolio_context(request: Request):
 
 
 @router.get("/strategies")
-def strategy_catalog(request: Request) -> dict[str, Any]:
+def strategy_catalog(request: Request, summary: bool = False) -> dict[str, Any]:
     saved = _published_strategy(request, "catalog")
     if saved is not None:
         from systematic_trading.portfolio.strategy_allocation import control_state
@@ -646,7 +646,12 @@ def strategy_catalog(request: Request) -> dict[str, Any]:
             row['trading_capital_weight'] = weights.get(row['strategy_id'], '0')
         from systematic_trading.research.strategy_lifecycle import decorate_catalog
         saved['expected_through']=saved.get('analytics',{}).get('refresh',{}).get('strategy_price_through')
-        return decorate_catalog(saved,_settings(request),control_store)
+        saved = decorate_catalog(saved,_settings(request),control_store)
+        if summary:
+            omitted = {'nav_series', 'cnh_nav_series', 'benchmark_series', 'input_provenance', 'economic_model',
+                       'holdings', 'allocation', 'current_allocation', 'strategy_definition', 'model_training', 'lean_receipts', 'usd_model'}
+            saved['strategies'] = [{k: v for k, v in row.items() if k not in omitted} for row in saved['strategies']]
+        return saved
     settings = _settings(request)
     store = StrategyMarketDataView(_store(request))
     artifacts = discover_strategy_artifacts(
@@ -1716,7 +1721,9 @@ def _account_nav_points(
                     break
     reset_name = str(reset_path).replace("\\", "/").rsplit("/", 1)[-1] if reset_path else None
     reset_day = reset_at.date() if reset_at else None
-    snapshots = _account_snapshots(settings, warnings)
+    snapshots = _projected_account_snapshots(settings, warnings, 'daily', reset_name=reset_name)
+    if snapshots is None:
+        snapshots = _account_snapshots(settings, warnings)
     reset_snapshot = next((s for p, s in snapshots if p.name == reset_name), None)
     if reset_snapshot is not None and reset_snapshot.as_of is not None:
         reset_day = reset_snapshot.as_of
@@ -1878,7 +1885,9 @@ def _latest_account_snapshot(
     settings: AppSettings,
     warnings: list[str],
 ) -> tuple[Path | None, LiveAccountSnapshotInput | None]:
-    snapshots = _account_snapshots(settings, warnings)
+    snapshots = _projected_account_snapshots(settings, warnings, 'latest')
+    if snapshots is None:
+        snapshots = _account_snapshots(settings, warnings)
     if not snapshots:
         return None, None
     snapshots.sort(key=lambda item: (
@@ -1886,6 +1895,46 @@ def _latest_account_snapshot(
         _snapshot_capture_time(*item),
     ))
     return snapshots[-1]
+
+
+def _projected_account_snapshots(settings, warnings, view, *, reset_name=None):
+    """Read verified serving views, with a legacy fallback before first migration."""
+    if not (settings.analytics_enabled and settings.market_data_store_backend == 'parquet'):
+        return None
+    from systematic_trading.market_data.analytics_store import AnalyticsStore
+    analytics = AnalyticsStore.from_settings(settings)
+    try:
+        saved = analytics.document('account-history', view)
+        if saved is None:
+            warnings.append('Account analytical serving view is awaiting its first verified publication.')
+            return []
+        payload = json.loads(saved[0]['payload'])
+        if payload.get('contract') != 1:
+            raise ValueError('Unsupported account projection contract')
+        values = ([payload['snapshot']] if payload.get('snapshot') else []) if view == 'latest' else payload['snapshots']
+        if view == 'daily':
+            warnings.extend(payload['warnings'])
+            excluded = [name for name in payload['backdated'] if name != reset_name]
+            if excluded:
+                warnings.append(f"Excluded {len(excluded)} backdated account observations from performance; "
+                                "capture dates do not match their stated sessions. Original evidence is retained. "
+                                f"Examples: {', '.join(excluded[:3])}.")
+            if reset_name and not any(Path(value['path']).name == reset_name for value in values):
+                # Read the exact capture version selected by this serving publication.
+                rows = analytics.pinned_rows('documents', 'account-history', saved[1]['version'], key='capture-index')
+                index = json.loads(rows[0]['payload'])['entries']
+                if reset_name in index:
+                    rows = analytics.pinned_rows('observations', 'account-history/'+reset_name, index[reset_name]['version'])
+                    if len(rows) != 1:
+                        raise ValueError('Reset account capture is missing from its pinned publication')
+                    values = [*values, json.loads(rows[0]['payload'])]
+        result = [(Path(value['path']), LiveAccountSnapshotInput.model_validate(value['snapshot'])) for value in values]
+        warnings.append(f"Account analytical history published at {saved[1]['published_at']} UTC.")
+        return result
+    except Exception as exc:
+        # A damaged compact publication must not silently change the chosen NAV.
+        warnings.append(f"Account analytical history unavailable: {exc}")
+        return []
 
 
 def _account_snapshot_date(path: Path) -> date | None:

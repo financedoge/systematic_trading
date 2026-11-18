@@ -48,7 +48,7 @@ JS = r"""
   const call=async(path='',body)=>{
     const controller=body?null:new AbortController();
     const timer=controller?setTimeout(()=>controller.abort(),20000):null;
-    try{const r=await fetch('/api/v1/portfolio/strategy-control'+path,
+    try{const r=await fetch('/api/v1/portfolio/strategy-control'+(path||'?summary=true'),
       body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{signal:controller.signal});
       const d=await r.json();if(!r.ok){const error=Error(errorText(d.detail));error.detail=d.detail;throw error}return d
     }catch(e){if(controller?.signal.aborted)throw Error('Status request timed out after 20 seconds. Freshness cannot be verified; inspect service health.');throw e}
@@ -189,7 +189,7 @@ JS = r"""
   }
   load();
   setInterval(async()=>{
-    if(loading)return;
+    if(loading||document.visibilityState==='hidden')return;
     if(!root.querySelector('#sc-editor') || root.querySelector('#sc-editor').hidden){load();return}
     // Keep errors visible while an operator has an editor open without erasing
     // their draft or reviving an obsolete review.
