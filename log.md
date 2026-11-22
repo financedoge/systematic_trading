@@ -1,5 +1,33 @@
 # Project Log
 
+## 2026-11-22 — Structured startup progress and CLI logs
+
+The operator requested visible stages and more readable startup output.
+`start_local_platform.ps1` now uses a presentation helper for ten numbered stages,
+an overall progress bar and current-stage activity, elapsed time, periodic
+heartbeats during foreground commands, timestamped colored messages and a final
+per-stage timing summary. Skips, nonfatal warnings and failures have distinct
+statuses; a failed check stops later stages. Plain foreground output is appended
+to `var/log/platform_startup.log`, separately from existing operational JSONL
+events and daemon logs. Color/progress can be disabled and the log path selected.
+
+Progress represents stage completion, not a fabricated ETA. Background analytics
+freshness remains a separate application health concern. Windows service/UAC
+control keeps its existing implementation and displays its wait limit. Foreground
+Python and child PowerShell commands stream both output pipes while updating
+progress, preserve exit-code decisions, and cannot wait indefinitely on a pipe
+inherited by a detached service. Existing launch order, database read/retention
+gates, optional-backup behavior, service identity checks, paper posture and
+broker authority remain unchanged.
+
+Validation: 28 focused tests passed across Windows PowerShell 5.1 and PowerShell 7;
+Ruff and whitespace checks passed. Fixtures covered fatal readiness/preparation/
+retention/operator failures, a nonfatal broker failure, skip states, silent-command
+heartbeats, quoting/Unicode, both output streams, progress cleanup, failed process
+creation and detached output handles. No production launch, restart, broker
+connection or retention operation was performed. The requested Linux version was
+not found among tracked or local launcher files; asked the operator for its path.
+
 ## 2026-11-18 — Profile-led optimizations deployed and verified
 
 Packaging verification for the operator-requested commit/push: 210 targeted

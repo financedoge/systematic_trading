@@ -111,6 +111,22 @@ Open `http://127.0.0.1:8000/platform` for health and `/operator` for trading.
 
 Structured operational logs are written to `var/log/platform_operations.jsonl`.
 
+The launcher displays ten numbered stages, an overall progress bar, current-stage
+activity and elapsed time, and a final per-stage timing summary. Green means
+completed, yellow means a nonfatal warning, red means startup stopped, and gray
+means skipped. During foreground commands a timestamped heartbeat appears every
+ten seconds, including when the command is silent. Progress counts completed
+stages, not predicted remaining time; background analytics can continue after
+the launcher finishes. Windows service start/restart and UAC waits retain their
+own status messages and wait limits.
+
+The same timestamped messages and foreground command output are appended without
+color codes to `var/log/platform_startup.log`; existing service logs and JSONL
+operation events remain available. Use `-StartupLogPath <path>` to choose another
+file, `-NoColor` (or `NO_COLOR`) to disable color, and `-NoProgress` to disable
+the updating bars. Redirected output automatically uses plain log lines.
+This checkout currently contains only the Windows platform launcher.
+
 Startup also runs local service recovery: missing services restart through their
 normal guarded launchers, with bounded backoff. Explicit stop scripts pause the
 corresponding target; full shutdown stops recovery first. Use `-SkipRecovery` to

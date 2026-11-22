@@ -111,8 +111,8 @@ def test_launcher_rejects_probe_failure_before_continuing(tmp_path, shell):
         pytest.skip(f"{shell} unavailable")
     source = Path("scripts/start_local_platform.ps1").resolve()
     text = source.read_text(encoding="utf-8")
-    assert text.index("    Assert-PostgresReady") < text.index('".\\scripts\\sync_databases.py" prepare')
-    assert text.index('".\\scripts\\sync_databases.py" prepare') < text.index("'maintain_research_storage.ps1'")
+    assert text.index("    Assert-PostgresReady") < text.index("'.\\scripts\\sync_databases.py', 'prepare'")
+    assert text.index("'.\\scripts\\sync_databases.py', 'prepare'") < text.index("'maintain_research_storage.ps1'")
     runner = tmp_path / "test-probe.ps1"
     runner.write_text(r'''
 param([string]$Source)
@@ -123,8 +123,9 @@ if ($errors.Count) { throw 'Parse failed' }
 $helper = $ast.Find({param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Assert-PostgresReady'}, $true)
 . ([scriptblock]::Create($helper.Extent.Text))
 $Python = 'Invoke-ProbeStub'; $ScriptDir = Split-Path -Parent $Source
-function Invoke-ProbeStub {
-    param($Path)
+function Invoke-StartupProcess {
+    param($FilePath, $ArgumentList, $Activity)
+    $Path = $ArgumentList[0]
     if ((Split-Path -Leaf $Path) -ne 'probe_postgres_readiness.py') { throw 'Wrong probe' }
     $global:LASTEXITCODE = $script:probeExit
 }

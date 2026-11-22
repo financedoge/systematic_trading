@@ -1,5 +1,23 @@
 # Execution Kanban
 
+## Startup CLI progress — 2026-11-22 (Windows complete; Linux path needed)
+
+Implemented ten numbered stages, native progress/activity indicators, elapsed
+time and ten-second heartbeats during foreground commands, timestamped/color-coded
+output, explicit warning/skip/failure results, and a final timing summary.
+Plain logs append to `var/log/platform_startup.log`; `-StartupLogPath`, `-NoColor`
+and `-NoProgress` control presentation. Percentages count stages, not predicted
+time remaining; startup completion is distinct from analytics freshness.
+
+28 focused tests pass, including isolated launcher runs in Windows PowerShell
+5.1 and PowerShell 7, database/retention/operator failure boundaries, nonfatal
+broker failures, silent commands, argument quoting, output draining and detached
+pipe handling. Ruff and whitespace checks pass. Launch order, existing JSONL
+events, service permissions and broker guards are preserved; no production
+services were restarted or storage maintenance executed for validation.
+No Linux/shell launcher exists in this checkout; its location was requested
+before extending the same presentation there.
+
 ## Measured platform optimizations — 2026-11-18 (complete)
 
 Implemented dependency-scoped numerical reuse with fresh revalidation lineage,

@@ -28,7 +28,10 @@ param(
     [switch]$NoElevation,
     [switch]$NoPostgresRestart,
     [int]$PostgresRestartTimeoutSeconds = 60,
-    [string]$OperationLogPath = "var\log\platform_operations.jsonl"
+    [string]$OperationLogPath = "var\log\platform_operations.jsonl",
+    [string]$StartupLogPath = "var\log\platform_startup.log",
+    [switch]$NoColor,
+    [switch]$NoProgress
 )
 
 $ErrorActionPreference = "Stop"
@@ -38,6 +41,8 @@ $Python = Join-Path $RepoRoot ".venv\Scripts\python.exe"
 $RunDir = Join-Path $RepoRoot "var\run"
 $LogDir = Join-Path $RepoRoot "var\log"
 $ResolvedOperationLogPath = if ([System.IO.Path]::IsPathRooted($OperationLogPath)) { $OperationLogPath } else { Join-Path $RepoRoot $OperationLogPath }
+$ResolvedStartupLogPath = if ([System.IO.Path]::IsPathRooted($StartupLogPath)) { $StartupLogPath } else { Join-Path $RepoRoot $StartupLogPath }
+. (Join-Path $ScriptDir 'startup_console.ps1')
 $ResolvedPostgresServiceName = if ($PostgresServiceName) {
     $PostgresServiceName
 } elseif ($env:ST_POSTGRES_SERVICE_NAME) {
@@ -102,12 +107,13 @@ function Wait-HttpHealth {
         try {
             $response = Invoke-WebRequest -Uri $Url -UseBasicParsing -TimeoutSec 2
             if ($response.StatusCode -lt 400) {
-                Write-Output "$Name health OK: $Url"
+                Write-StartupMessage "$Name health OK: $Url" -Level OK
                 return
             }
         } catch {
             Start-Sleep -Milliseconds 500
         }
+        Update-StartupProgress -Activity ("Waiting for {0} health; timeout in {1:N0}s" -f $Name, [Math]::Max(0, ($deadline - (Get-Date)).TotalSeconds))
     } while ((Get-Date) -lt $deadline)
 
     throw "$Name health did not respond before timeout: $Url"
@@ -115,7 +121,7 @@ function Wait-HttpHealth {
 
 function Initialize-PostgresService {
     if ($SkipPostgresServiceControl) {
-        Write-Output "PostgreSQL Windows service control skipped by request."
+        Write-StartupMessage "PostgreSQL Windows service control skipped by request."
         Write-OperationLog -Event "postgres_service_control_skipped" -Message "PostgreSQL Windows service start check skipped by request." -Details @{ service_name = $ResolvedPostgresServiceName }
         return
     }
@@ -123,19 +129,19 @@ function Initialize-PostgresService {
     $allowElevation = -not $NoElevation
     $service = Get-PostgresService -ServiceName $ResolvedPostgresServiceName
     if (-not $service.Found) {
-        Write-Output "PostgreSQL Windows service '$ResolvedPostgresServiceName' was not found; continuing with the configured PostgreSQL server."
+        Write-StartupMessage -Level WARN "PostgreSQL Windows service '$ResolvedPostgresServiceName' was not found; continuing with the configured PostgreSQL server."
         Write-OperationLog -Event "postgres_service_not_found" -Level "warning" -Message "Configured PostgreSQL Windows service was not found; assuming an externally managed server." -Details @{ service_name = $ResolvedPostgresServiceName }
         return
     }
     if ($service.Status -eq "Running") {
-        Write-Output "PostgreSQL Windows service '$ResolvedPostgresServiceName' is running."
+        Write-StartupMessage "PostgreSQL Windows service '$ResolvedPostgresServiceName' is running."
         Write-OperationLog -Event "postgres_service_running" -Message "Configured PostgreSQL Windows service is running." -Details @{ service_name = $ResolvedPostgresServiceName }
         return
     }
 
-    Write-Output "PostgreSQL Windows service '$ResolvedPostgresServiceName' is $($service.Status); starting it."
+    Write-StartupMessage "PostgreSQL Windows service '$ResolvedPostgresServiceName' is $($service.Status); starting it (service wait limit: 90s after administrator approval)."
     if ($allowElevation -and -not (Test-IsElevated)) {
-        Write-Output "Windows requires administrator permission to control the service. Approve the UAC prompt, or rerun from an Administrator PowerShell."
+        Write-StartupMessage "Windows requires administrator permission to control the service. Approve the UAC prompt, or rerun from an Administrator PowerShell."
     }
     Write-OperationLog -Event "postgres_service_start_requested" -Message "Configured PostgreSQL Windows service is not running; start requested." -Details @{ service_name = $ResolvedPostgresServiceName; status = $service.Status; elevation = $allowElevation }
     $result = Ensure-PostgresServiceStarted -ServiceName $ResolvedPostgresServiceName -AllowElevation:$allowElevation
@@ -143,14 +149,14 @@ function Initialize-PostgresService {
         Write-OperationLog -Event "postgres_service_start_failed" -Level "error" -Message $result.Error -Details @{ service_name = $ResolvedPostgresServiceName; elevation = [bool]$result.Elevated }
         throw "PostgreSQL service '$ResolvedPostgresServiceName' did not start: $($result.Error) From an Administrator PowerShell run: Start-Service -Name $ResolvedPostgresServiceName ; then retry start_local_platform.ps1. See docs/native-windows-runtime.md."
     }
-    Write-Output "PostgreSQL Windows service started."
+    Write-StartupMessage "PostgreSQL Windows service started."
     Write-OperationLog -Event "postgres_service_started" -Message "Configured PostgreSQL Windows service started." -Details @{ service_name = $ResolvedPostgresServiceName; elevation = [bool]$result.Elevated }
 }
 
 function Assert-PostgresReady {
     param([switch]$AllowServiceRestart)
 
-    & $Python (Join-Path $ScriptDir 'probe_postgres_readiness.py')
+    Invoke-StartupProcess -FilePath $Python -ArgumentList @((Join-Path $ScriptDir 'probe_postgres_readiness.py')) -Activity 'Checking authenticated PostgreSQL reads'
     if ($LASTEXITCODE -eq 0) {
         return
     }
@@ -158,9 +164,9 @@ function Assert-PostgresReady {
         throw "PostgreSQL read readiness failed. Startup stopped before backup preparation and research retention; inspect the SQL error above and docs/native-windows-runtime.md."
     }
 
-    Write-Output "PostgreSQL read readiness failed; restarting the configured Windows service once, as the runtime guide directs."
+    Write-StartupMessage -Level WARN "PostgreSQL read readiness failed; restarting the configured Windows service once (service wait limit: 90s after administrator approval)."
     if (-not $NoElevation -and -not (Test-IsElevated)) {
-        Write-Output "Windows requires administrator permission to restart the service. Approve the UAC prompt, or rerun from an Administrator PowerShell."
+        Write-StartupMessage "Windows requires administrator permission to restart the service. Approve the UAC prompt, or rerun from an Administrator PowerShell."
     }
     Write-OperationLog -Event "postgres_restart_requested" -Level "warning" -Message "PostgreSQL read readiness failed; one service restart requested before startup continues." -Details @{ service_name = $ResolvedPostgresServiceName; elevation = (-not [bool]$NoElevation) }
     $restart = Restart-PostgresService -ServiceName $ResolvedPostgresServiceName -AllowElevation:(-not $NoElevation)
@@ -172,9 +178,9 @@ function Assert-PostgresReady {
     $deadline = (Get-Date).AddSeconds($PostgresRestartTimeoutSeconds)
     do {
         Start-Sleep -Seconds 2
-        & $Python (Join-Path $ScriptDir 'probe_postgres_readiness.py')
+        Invoke-StartupProcess -FilePath $Python -ArgumentList @((Join-Path $ScriptDir 'probe_postgres_readiness.py')) -Activity 'Checking authenticated PostgreSQL reads'
         if ($LASTEXITCODE -eq 0) {
-            Write-Output "PostgreSQL read readiness recovered after the service restart."
+            Write-StartupMessage "PostgreSQL read readiness recovered after the service restart."
             Write-OperationLog -Event "postgres_readiness_recovered" -Message "PostgreSQL reads passed after one configured service restart." -Details @{ service_name = $ResolvedPostgresServiceName; elevation = [bool]$restart.Elevated }
             return
         }
@@ -187,12 +193,12 @@ function Assert-PostgresReady {
 function Update-IbTwsHealthState {
     $statePath = Join-Path $RunDir "ib_tws_api.state.json"
     Write-OperationLog -Event "ib_tws_health_probe_requested" -Message "IB TWS API health probe requested." -Details @{ state_path = $statePath }
-    & $Python ".\scripts\probe_ib_tws_health.py" --state-path $statePath
+    Invoke-StartupProcess -FilePath $Python -ArgumentList @('.\scripts\probe_ib_tws_health.py', '--state-path', $statePath) -Activity 'Waiting for IB API handshake (8s probe timeout)'
     if ($LASTEXITCODE -eq 0) {
-        Write-Output "IB TWS API health probe OK."
+        Write-StartupMessage "IB TWS API health probe OK."
         Write-OperationLog -Event "ib_tws_health_ok" -Message "IB TWS API health probe passed." -Details @{ state_path = $statePath }
     } else {
-        Write-Output "IB TWS API health probe failed. Check $statePath and the platform health page."
+        Write-StartupMessage -Level WARN "IB TWS API health probe failed. Check $statePath and the platform health page."
         Write-OperationLog -Event "ib_tws_health_failed" -Level "warning" -Message "IB TWS API health probe failed." -Details @{ state_path = $statePath; exit_code = $LASTEXITCODE }
     }
 }
@@ -210,12 +216,12 @@ function Start-RecorderService {
             # Only treat the recorder as running when the process identity matches.
             $existingState = Get-ServiceProcessState -ProcessId $existingPid -ExpectedScript "run_market_data_recorder_service.py"
             if ($existingState.Exists -and $existingState.Matches -ne $false) {
-                Write-Output "Market data recorder already appears to be running."
-                Write-Output "Recorder PID: $existingPidText"
+                Write-StartupMessage "Market data recorder already appears to be running."
+                Write-StartupMessage "Recorder PID: $existingPidText"
                 return
             }
             if ($existingState.Exists) {
-                Write-Output "Market data recorder PID $existingPidText belongs to another process ($($existingState.ProcessName)); removing the stale PID file."
+                Write-StartupMessage "Market data recorder PID $existingPidText belongs to another process ($($existingState.ProcessName)); removing the stale PID file."
             }
         }
         Remove-Item -LiteralPath $pidPath -Force
@@ -253,14 +259,14 @@ function Start-RecorderService {
         -PassThru
 
     Set-Content -LiteralPath $pidPath -Value ([string]$process.Id) -Encoding ascii
-    Write-Output "Market data recorder service started."
-    Write-Output "Recorder PID: $($process.Id)"
-    Write-Output "Recorder symbols: $symbolsArg"
-    Write-Output "Recorder market data mode: $RecorderMarketDataMode"
-    Write-Output "Recorder intraday feed: $RecorderIntradayFeed"
-    Write-Output "Recorder realtime chunk seconds: $RecorderRealtimeChunkSeconds"
-    Write-Output "Recorder gap-fill lookback minutes: $RecorderGapFillLookbackMinutes"
-    Write-Output "Recorder state: $statePath"
+    Write-StartupMessage "Market data recorder service started."
+    Write-StartupMessage "Recorder PID: $($process.Id)"
+    Write-StartupMessage "Recorder symbols: $symbolsArg"
+    Write-StartupMessage "Recorder market data mode: $RecorderMarketDataMode"
+    Write-StartupMessage "Recorder intraday feed: $RecorderIntradayFeed"
+    Write-StartupMessage "Recorder realtime chunk seconds: $RecorderRealtimeChunkSeconds"
+    Write-StartupMessage "Recorder gap-fill lookback minutes: $RecorderGapFillLookbackMinutes"
+    Write-StartupMessage "Recorder state: $statePath"
     Write-OperationLog `
         -Event "recorder_service_started" `
         -Message "Market data recorder service process started." `
@@ -277,10 +283,11 @@ function Start-RecorderService {
 
     # The guarded recorder launcher resumes recovery in its finally block; mirror
     # that here so a recorder failure after a normal platform start is repaired.
-    & $Python (Join-Path $ScriptDir "local_recovery.py") resume recorder
+    Invoke-StartupProcess -FilePath $Python -ArgumentList @((Join-Path $ScriptDir 'local_recovery.py'), 'resume', 'recorder') -Activity 'Resuming recorder recovery'
     if ($LASTEXITCODE -ne 0) { throw "Could not resume market data recorder recovery after startup." }
 }
 
+Initialize-StartupConsole -LogPath $ResolvedStartupLogPath -StageCount 10 -NoColor:$NoColor -NoProgress:$NoProgress
 Push-Location $RepoRoot
 try {
     $env:ST_TRANSACTIONAL_STORE_BACKEND = $TransactionalStoreBackend
@@ -311,29 +318,39 @@ try {
     # PostgreSQL is an external Windows service. Start it (or ask Windows for
     # administrator permission once) before any NATS/backup side effects, then
     # require authenticated reads; a failed read triggers one guided restart.
+    Start-StartupStage 'PostgreSQL readiness'
     Initialize-PostgresService
     Assert-PostgresReady -AllowServiceRestart:(-not $NoPostgresRestart)
     Write-OperationLog -Event "postgres_ready" -Message "Configured PostgreSQL catalog and application reads passed." -Details @{ probe = "probe_postgres_readiness.py"; service_name = $ResolvedPostgresServiceName }
 
+    Start-StartupStage 'NATS event bus'
     if (-not $SkipNats) {
         Write-OperationLog -Event "nats_start_requested" -Message "NATS JetStream startup requested." -Details @{ nats_url = $NatsUrl }
-        & (Join-Path $ScriptDir "start_nats_jetstream.ps1")
+        Invoke-StartupScript -Path (Join-Path $ScriptDir 'start_nats_jetstream.ps1') -Activity 'Starting native NATS JetStream'
         Wait-HttpHealth -Name "NATS JetStream" -Url "http://127.0.0.1:8222/healthz?js-enabled-only=true" -TimeoutSeconds 30
-        & $Python ".\scripts\configure_nats_stream.py" --nats-url $NatsUrl
+        Invoke-StartupProcess -FilePath $Python -ArgumentList @('.\scripts\configure_nats_stream.py', '--nats-url', $NatsUrl) -Activity 'Configuring NATS stream'
         if ($LASTEXITCODE -ne 0) {
             throw "NATS stream configuration failed with exit code $LASTEXITCODE"
         }
         Write-OperationLog -Event "nats_stream_configured" -Message "NATS JetStream stream configured." -Details @{ nats_url = $NatsUrl; stream = "ST_EVENTS" }
-    } elseif ($EventPublisher -eq "nats") {
-        Write-Output "NATS startup skipped; dispatcher will use existing NATS at $NatsUrl."
-        Write-OperationLog -Event "nats_start_skipped" -Message "NATS startup skipped; dispatcher will use existing NATS." -Details @{ nats_url = $NatsUrl }
+    } else {
+        Complete-StartupStage -Status SKIP -Message 'NATS launch skipped by request.'
+        if ($EventPublisher -eq "nats") {
+            Write-StartupMessage "NATS startup skipped; dispatcher will use existing NATS at $NatsUrl."
+            Write-OperationLog -Event "nats_start_skipped" -Message "NATS startup skipped; dispatcher will use existing NATS." -Details @{ nats_url = $NatsUrl }
+        }
     }
 
-    & $Python ".\scripts\sync_databases.py" prepare
+    Start-StartupStage 'Database preparation'
+    Invoke-StartupProcess -FilePath $Python -ArgumentList @('.\scripts\sync_databases.py', 'prepare') -Activity 'Checking local database and restore state'
     if ($LASTEXITCODE -ne 0) { throw "Local database preparation failed; inspect local restore state and backup logs." }
+    Start-StartupStage 'Guarded storage retention'
     if ($MarketDataStoreBackend -eq 'parquet') {
-        & (Join-Path $ScriptDir 'maintain_research_storage.ps1')
+        Invoke-StartupScript -Path (Join-Path $ScriptDir 'maintain_research_storage.ps1') -Activity 'Checking protected artifacts and guarded retention'
     }
+    if ($MarketDataStoreBackend -ne 'parquet') { Complete-StartupStage -Status SKIP -Message 'Not using the Parquet backend.' }
+
+    Start-StartupStage 'Backup supervisor'
     $syncConfig = Get-Content (Join-Path $RepoRoot "config\database-sync.json") -Raw | ConvertFrom-Json
     $syncAlreadyRunning = $false
     $syncPidPath = Join-Path $RunDir "database_sync.pid"
@@ -345,7 +362,7 @@ try {
         }
     }
     if ($syncConfig.enabled -and $syncAlreadyRunning) {
-        Write-Output "Database backup supervisor is already running."
+        Write-StartupMessage "Database backup supervisor is already running."
     } elseif ($syncConfig.enabled) {
         $syncProcess = Start-Process -FilePath $Python -ArgumentList @(".\scripts\sync_databases.py", "worker") `
             -WorkingDirectory $RepoRoot -WindowStyle Hidden `
@@ -355,41 +372,53 @@ try {
         while (-not (Test-Path (Join-Path $RunDir "database_sync.pid"))) {
             if ($syncProcess.HasExited -or (Get-Date) -gt $syncDeadline) {
                 if (-not $syncConfig.optional) { throw "NAS backup worker failed to start; check var/log/database_sync.err.log." }
-                Write-Warning "Optional backup worker did not start; local services will continue. Check var/log/database_sync.err.log."
+                Write-StartupMessage -Level WARN "Optional backup worker did not start; local services will continue. Check var/log/database_sync.err.log."
                 break
             }
+            Update-StartupProgress -Activity 'Waiting for backup worker PID (15s timeout)'
             Start-Sleep -Milliseconds 200
         }
     }
 
+    if (-not $syncConfig.enabled) { Complete-StartupStage -Status SKIP -Message 'Optional backup supervisor is disabled.' }
+
+    Start-StartupStage 'Broker connectivity'
     Update-IbTwsHealthState
 
+    Start-StartupStage 'Analytics backend'
     if (-not $SkipClickHouse -and $MarketDataStoreBackend -eq "clickhouse") {
         Write-OperationLog -Event "clickhouse_start_requested" -Message "ClickHouse startup requested." -Details @{ url = "http://127.0.0.1:8123" }
-        & (Join-Path $ScriptDir "start_clickhouse.ps1")
+        Invoke-StartupScript -Path (Join-Path $ScriptDir 'start_clickhouse.ps1') -Activity 'Starting explicitly selected legacy ClickHouse'
         Wait-HttpHealth -Name "ClickHouse" -Url "http://127.0.0.1:8123/ping" -TimeoutSeconds 45
         Write-OperationLog -Event "clickhouse_ready" -Message "ClickHouse health check passed." -Details @{ url = "http://127.0.0.1:8123/ping" }
     }
 
+    if ($SkipClickHouse -or $MarketDataStoreBackend -ne 'clickhouse') { Complete-StartupStage -Status SKIP -Message 'No external analytics service to launch for the selected options.' }
+
+    Start-StartupStage 'Operator and dispatcher'
     if (-not $SkipOperator) {
         Write-OperationLog -Event "operator_start_requested" -Message "Operator dashboard startup requested." -Details @{ host = $HostName; port = $Port; event_publisher = $EventPublisher; transactional_store_backend = $TransactionalStoreBackend; market_data_store_backend = $MarketDataStoreBackend }
-        & (Join-Path $ScriptDir "start_operator_dashboard.ps1") `
-            -HostName $HostName `
-            -Port $Port `
-            -EventPublisher $EventPublisher `
-            -NatsUrl $NatsUrl `
-            -TransactionalStoreBackend $TransactionalStoreBackend `
-            -MarketDataStoreBackend $MarketDataStoreBackend `
-            -OperationLogPath $ResolvedOperationLogPath
+        Invoke-StartupScript -Path (Join-Path $ScriptDir "start_operator_dashboard.ps1") -Activity 'Starting dashboard and event dispatcher; waiting for health' -ArgumentList @(
+            '-HostName', $HostName, '-Port', [string]$Port,
+            '-EventPublisher', $EventPublisher, '-NatsUrl', $NatsUrl,
+            '-TransactionalStoreBackend', $TransactionalStoreBackend,
+            '-MarketDataStoreBackend', $MarketDataStoreBackend,
+            '-OperationLogPath', $ResolvedOperationLogPath
+        )
     }
 
+    if ($SkipOperator) { Complete-StartupStage -Status SKIP -Message 'Operator launch skipped by request.' }
+
+    Start-StartupStage 'Market data recorder'
     if (-not $SkipMarketDataRecorder) {
         Start-RecorderService
     } else {
-        Write-Output "Market data recorder service not started because -SkipMarketDataRecorder was passed."
+        Complete-StartupStage -Status SKIP -Message 'Recorder launch skipped by request.'
+        Write-StartupMessage "Market data recorder service not started because -SkipMarketDataRecorder was passed."
         Write-OperationLog -Event "recorder_service_not_started" -Message "Market data recorder service was not started by request." -Details @{}
     }
 
+    Start-StartupStage 'Service recovery'
     if (-not $SkipRecovery) {
         $recoveryProfile = @{
             schema_version = 1
@@ -400,18 +429,29 @@ try {
         $profilePath = Join-Path $RunDir "local_recovery.profile.json"
         $recoveryProfile | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath ($profilePath + ".tmp") -Encoding utf8
         Move-Item -LiteralPath ($profilePath + ".tmp") -Destination $profilePath -Force
-        & $Python (Join-Path $ScriptDir "local_recovery.py") start
+        Invoke-StartupProcess -FilePath $Python -ArgumentList @((Join-Path $ScriptDir 'local_recovery.py'), 'start') -Activity 'Starting local recovery supervisor'
         if ($LASTEXITCODE -ne 0) { throw "Local recovery worker failed to start." }
     }
 
-    Write-Output "Local platform startup completed."
-    Write-Output "Operator URL: http://$HostName`:$Port/operator"
-    Write-Output "Platform health URL: http://$HostName`:$Port/platform"
+    if ($SkipRecovery) { Complete-StartupStage -Status SKIP -Message 'Recovery launch skipped by request.' }
+    Complete-StartupStage
+    if ($script:StartupConsole.Results.Status -contains 'WARN') {
+        Write-StartupMessage 'Local platform startup completed with warnings; review the stages below.' -Level WARN
+    } else {
+        Write-StartupMessage 'Local platform startup completed.' -Level OK
+    }
+    Write-StartupMessage 'Background data refresh continues in the app; startup completion does not mean analytics are current.'
+    if (-not $SkipOperator) {
+        Write-StartupMessage "Operator URL: http://$HostName`:$Port/operator"
+        Write-StartupMessage "Platform health URL: http://$HostName`:$Port/platform"
+    }
     Write-OperationLog `
         -Event "local_platform_start_completed" `
         -Message "Local platform startup completed." `
         -Details @{ operator_url = "http://$HostName`:$Port/operator"; platform_url = "http://$HostName`:$Port/platform" }
 } catch {
+    Complete-StartupStage -Status ERROR -Message $_.Exception.Message
+    Write-StartupMessage "Startup stopped: $($_.Exception.Message)" -Level ERROR
     Write-OperationLog `
         -Event "local_platform_start_failed" `
         -Level "error" `
@@ -419,5 +459,6 @@ try {
         -Details @{ error = [string]$_ }
     throw
 } finally {
+    Close-StartupConsole
     Pop-Location
 }
