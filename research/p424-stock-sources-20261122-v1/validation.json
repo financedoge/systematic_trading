@@ -1,0 +1,29 @@
+{
+  "archives_verified": 8,
+  "backtests": 0,
+  "documentation": {
+    "documents": 141,
+    "errors": 0,
+    "links": 991
+  },
+  "funds": 29,
+  "licensed_rows_exported": 0,
+  "new_tests": 15,
+  "original_snapshots": 232,
+  "price_downloads": 0,
+  "prior_tests": 52,
+  "publications": 0,
+  "recipe_sha256": {
+    "scripts/audit_p424_stock_sources.py": "01e4ba5c9676969efbbd1832040e0f559e116ef07af8302417dd382befd8cd8d",
+    "scripts/inventory_p424_stock_catalog.py": "8fc20856c34abd3b09888fb8666e3011fa3544e736dac9f23acbb22616937615",
+    "scripts/review_vgk_pooled_sources.py": "eabfc3dbf347387d537e75443f66ceb62426c56e9fc29be6182127c8a7d1d6e5",
+    "tests/test_p424_stock_sources.py": "c9269ebfe3b0a8b72a71d4f23c0d7837cb105a4a4efca856c4e7f5224383d182",
+    "tests/test_vgk_pooled_review.py": "682dd1e1a71e3e2b6d31675217a8aa1de7d4c76702cd36eaee694b36baae1ced"
+  },
+  "retained_query_payloads_verified": 74,
+  "ruff": "passed",
+  "status": "source_gap_audit_complete",
+  "tests": "passed",
+  "total_tests": 67,
+  "vgk_pooled_checks": 8
+}

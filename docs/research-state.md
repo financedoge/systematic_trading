@@ -1,5 +1,25 @@
 # Research State
 
+## P4.24 stock-source and identity qualification — 2026-11-22 (complete)
+
+Verified all eight retained WRDS archive manifests and 74 payloads; checked all
+232 original holdings snapshots across 29 funds against dated retained CRSP IDs.
+Public source demand: 3,904 checksum-valid CUSIPs and 3,559 non-US ISINs, with
+foreign, missing and conflicting cases preserved. No retained broad long CRSP
+return panel: the broad extract is 64 raw-price sessions; the full-field pilot
+has 11 securities and no positive delisting example. The older governed catalog
+has 1,071 audited-with-limitations / 3,482 review / 803 unavailable entries and
+requires a separate identity/return/action audit. It is not a certified total-
+return or historical-availability panel.
+
+Independent VGK pooled-series review passes eight sources while preserving the
+old single-class exclusion and pooled NAV semantics. IWM June 2026 has one
+checksum-valid but conflicting Marqeta CUSIP/ISIN, retained for event review.
+67 focused tests and Ruff pass. Prepared exact bounded identity/schema refresh
+and CIZ return/event rules; no downloads, licensed-row exports, publication or
+performance test. Next: execute that bounded metadata/identity capture, then
+qualify long return and action histories. [Findings](../research/p424-stock-sources-20261122-v1/report.md).
+
 ## P4.24 full-cohort holdings source check — November 22, 2026
 
 Captured or reused all 235 frozen filings for all 29 equity funds: eight quarterly

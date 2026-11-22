@@ -101,3 +101,11 @@ tests/test_p424_readiness.py -text whitespace=blank-at-eol,blank-at-eof,space-be
 tests/test_p424_filings.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 tests/test_p424_xml_audit.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 tests/test_p424_holdings_extension.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Stock-source audit keeps exact evidence and runner bytes.
+research/p424-stock-sources-20261122-v1/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/audit_p424_stock_sources.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/inventory_p424_stock_catalog.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/review_vgk_pooled_sources.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/test_p424_stock_sources.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/test_vgk_pooled_review.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

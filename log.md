@@ -1,5 +1,34 @@
 # Project Log
 
+## 2026-11-22 — P4.24 stock-source gaps and VGK pooled-series review
+
+Continued the next prerequisite with frozen offline source rules. Verified eight
+WRDS manifests and 74 retained payloads, including legacy compressed-only receipts
+and explicit failed/incomplete captures. No new WRDS extract or online price data.
+Checked all 232 original snapshots and 64,952 common-equity line observations;
+prepared 3,904 valid CUSIPs and 3,559 non-US ISINs from public SEC sources only.
+Foreign bridges, dated-identity gaps and original weights remain explicit. IWM's
+June 2026 Marqeta line has valid but contradictory CUSIP/ISIN fields (0.044048870609%
+NAV); no correction or substitution was made. Licensed rows remain local.
+
+The broad CRSP archive has 64 raw-price sessions. The full-field 11-security pilot
+has no positive delisting-return case. A bounded GovernedInputs catalog/policy
+inspection found 1,071 limited audits, 3,482 review and 803 unavailable records;
+its long union date range is not full cohort coverage or a reinvestment total-
+return panel. Source releases/historical availability remain uncertified.
+
+Parallel independent VGK review verifies all eight sources under pooled-series
+identity/accounting semantics, preserving every class and pooled NAV. Retained
+prior exclusion unchanged; no ETF-class NAV or daily return admission. Confirmed
+CRSP CIZ return/event conventions from primary docs, including avoiding duplicate
+dividends/DLRET and retaining post-delist rows. Prepared a bounded dated-identity
+and global/event-schema capture plan before a larger daily return/event extract.
+
+15 new and 52 existing focused tests plus Ruff pass; no service, strategy,
+publication, allocation or execution change. Updated plan/state/Kanban. No
+performance outcome or weakest-ETF chart applies to this source-only audit.
+[Findings](research/p424-stock-sources-20261122-v1/report.md).
+
 ## 2026-11-22 — Full equity-cohort holdings source extension completed
 
 Operator requested the next research item. Froze all 235 candidates across the

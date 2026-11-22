@@ -1,0 +1,76 @@
+{
+  "cusip9_count": 3904,
+  "first_capture": {
+    "event_metadata": "Discover actual distribution/delisting tables and their columns before writing event SQL.",
+    "global_metadata": "Inspect entitled global security/price/corporate-action schema and column metadata. Existing CRSP/TAQ-only discovery does not establish global entitlement.",
+    "identity_chunk": 100,
+    "max_identity_rows_per_chunk": 20000,
+    "parameters": [
+      "100-key chunk from public-identifier-demand.json",
+      "2026-11-20",
+      "2023-08-31"
+    ],
+    "read_only": true,
+    "sql": "SELECT * FROM crsp_a_stock.stksecurityinfohist WHERE cusip9=ANY(%s) AND secinfostartdt<=%s AND secinfoenddt>=%s ORDER BY cusip9,permno,secinfostartdt LIMIT 20001",
+    "statement_timeout_seconds": 90,
+    "stop_conditions": [
+      "SQL errors or missing permission retained; no substituted source.",
+      "Row count exceeds bound; repartition explicitly before any price request.",
+      "Ambiguous, missing, or contradictory identity remains excluded."
+    ]
+  },
+  "licensed_archive_policy": "All new WRDS responses remain locally retained with exact SQL/parameters, capture time, fields, counts and compressed/decoded checksums; no licensed rows in Git.",
+  "non_us_isin_count": 3559,
+  "preparation_window": [
+    "2023-08-31",
+    "2026-11-20"
+  ],
+  "primary_sources": [
+    {
+      "claim": "WRDS maps CIZ StkDlySecurityData to DSF_V2 (slide 27).",
+      "url": "https://wrds-www.wharton.upenn.edu/documents/2084/Webinar.pdf"
+    },
+    {
+      "claim": "Pages 16-17: DlyRet is total return; DlyRetx excludes ordinary dividends; DlyRetI is income return from ordinary dividends. Ordinary/nonordinary dividend amounts are already used in return calculation. DlyDelFlg Y identifies a delisting-return row. Page 31: NA is nonmissing; D1 is one calendar day, D* one trading day; DlyPrcFlg distinguishes closing trade TR and bid/ask BA.",
+      "url": "https://www.crsp.org/wp-content/uploads/guides/CRSP_US_Stock_%26_Indexes_Database_Guide_Flat_File_Format_2.0.pdf"
+    },
+    {
+      "claim": "DelistConvDaily: daily delisting fields are conventionally stored on the trading day immediately after the delisting date, not necessarily the payment date. DelistConvSlicing: an additional name interval covers post-delist time to payment.",
+      "url": "https://www.crsp.org/wp-content/uploads/appendix/FlagType_MU.html"
+    },
+    {
+      "claim": "CIZ monthly returns compound daily returns with dividends reinvested on ex-dates; legacy monthly holding-period returns used month-end reinvestment. Daily-compounding convention also changes delisting return treatment.",
+      "url": "https://www.crsp.org/crsp_pdf/crsp-us-stock-indexes-databases-siz-to-ciz-executive-summary/"
+    }
+  ],
+  "return_and_event_contract": {
+    "bounded_next_extract": [
+      "Pin cohort, date windows, PERMNO set, expected counts, source/table release or explicitly unknown release, capture time, exact SQL/parameters and both compressed/decompressed checksums.",
+      "Request explicit daily return, income, dividend amount, factor, volume and flag columns from crsp_a_stock.dsf_v2, plus dated security identity history. Preserve vendor rows including post-delist payoff rows; do not filter only current active US listings or require a positive trade close/open for every valid return.",
+      "Confirm actual exposed distribution and delisting table names/schema from metadata, then obtain bounded event receipts needed to reconcile at least one split, ordinary and nonordinary dividend, security change and delisting. Existing pilot has no positive delisting example.",
+      "Handle windows with prior observation support and complete terminal-event treatment; do not truncate at the last exchange price or silently assign zero to unknown delisting return."
+    ],
+    "decision": "Do not start a strategy test or large extract until the frozen cohort identity and source gap report is complete.",
+    "identity": [
+      "Use the full frozen original holdings cohort and dated CUSIP9-to-PERMNO identity intervals at both report and decision dates; preserve unmatched, ambiguous, changed-identity and unavailable cases.",
+      "Retained US identities are partial evidence only. Discover relevant global schema/table metadata and licensing first; do not infer unavailable global observations from a CRSP-only search."
+    ],
+    "publication_gate": "Retained source archives are for inspection/reconciliation. Audit and publish a pinned, hashed, supported continuous input version before any historical strategy calculation; capture time alone never certifies historical availability.",
+    "return_contract": [
+      "Treat CIZ DlyRet as the vendor total-return series, including rows marked DlyDelFlg Y; do not add cash dividends or append legacy DLRET a second time.",
+      "Use event tables to audit attribution and economic continuity, not to duplicate payments already in DlyRet. If an event or return is missing, retain explicit missingness and fail qualification rather than guess.",
+      "Retain DlyRetMissFlg and DlyRetDurFlg. NA means available; D2-D4 can represent ordinary weekend/holiday one-trading-period returns, so D1-only is invalid.",
+      "Distinguish observed trade prices, bid/ask prices, vendor total returns, and reconstructed adjusted prices. Qualify each separately; no silent basis substitution."
+    ]
+  },
+  "reuse_reviews": {
+    "holdings": "Reuse frozen SEC source hashes; pooled VGK series has independent versioned source review.",
+    "identity_checks": "Reuse checksum helpers and exact effective-date windows; no ticker-only join.",
+    "new_assets": "No runtime holdings, action or total-return asset registered in this source audit.",
+    "prices_adjusted_v1": "Reuse GovernedInputs checksum reader for existing audited versions; this does not turn back-adjusted prices into total returns.",
+    "wrds_capture": "Reuse setup_wrds_access read-only verify-full connection and retained query/response archive convention."
+  },
+  "scope": "All 29 frozen equity funds; VGK pooled-series observations retained separately; no strategy horizon or performance period selected.",
+  "source_demand_sha256": "38576a10e54ccb5cee101ee8d00146b161c8b48dbe4595344e0642418358f3d4",
+  "status": "ready_for_bounded_metadata_and_identity_capture_not_bulk_price_download"
+}

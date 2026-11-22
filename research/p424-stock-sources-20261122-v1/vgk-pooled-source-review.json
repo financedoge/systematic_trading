@@ -1,0 +1,1041 @@
+{
+  "all_eight_pass_pooled_series_diagnostic": true,
+  "contract_proposal": {
+    "class_order": "irrelevant; duplicates and unknown classes fail",
+    "denominator": "series net assets, never ETF-class NAV",
+    "etf_class_expenses": null,
+    "etf_class_nav": null,
+    "historical_available_at": null,
+    "identity_unit": "CIK + investment-company file + series; retain all reported class IDs",
+    "qualified_daily_etf_return_series": null,
+    "runtime_publication": false,
+    "target_class": "C000015906"
+  },
+  "filings": [
+    {
+      "accepted_new_york": "2024-12-27 11:13:36",
+      "accession": "0001752724-24-297703",
+      "all_checks": {
+        "all_classes_in_same_registry_series": true,
+        "balance_within_two_cents": true,
+        "bulk_cshNotRptdInCorD": true,
+        "bulk_netAssets": true,
+        "bulk_totAssets": true,
+        "bulk_totLiabs": true,
+        "classes_unique": true,
+        "form": true,
+        "header_cik": true,
+        "header_series": true,
+        "one_series_group": true,
+        "positive_series_nav": true,
+        "regCik": true,
+        "regFileNumber": true,
+        "regLei": true,
+        "regName": true,
+        "repPdDate": true,
+        "repPdEnd": true,
+        "root_namespace": true,
+        "seriesId": true,
+        "target_class_exactly_once": true,
+        "weights_within_point_zero_two_pp": true
+      },
+      "as_of": "2024-10-31",
+      "availability": {
+        "exact_intraday_dissemination": null,
+        "first_eligible_close_date": "2024-12-30",
+        "first_eligible_next_open_date": "2024-12-31",
+        "historical_available_at": null,
+        "public_index_day": "2024-12-27",
+        "status": "conditional_source_rule_not_runtime_publication"
+      },
+      "balance_residual_usd": "0.00",
+      "cash_outside_positions_usd": "18142405.20000000",
+      "categories": {
+        "DE": 3,
+        "DFE": 13,
+        "EC": 1262,
+        "EP": 9,
+        "STIV": 2
+      },
+      "filed_positions_pct_series_nav": "99.791140477317",
+      "identity": {
+        "regCik": "0000857489",
+        "regFileNumber": "811-05972",
+        "regLei": "549300UR5XWDVDO7NP96",
+        "regName": "VANGUARD INTERNATIONAL EQUITY INDEX FUNDS",
+        "repPdDate": "2024-10-31",
+        "repPdEnd": "2024-10-31",
+        "seriesId": "S000005787"
+      },
+      "monthly_class_return_disclosures": [
+        {
+          "class_id": "C000015903",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000015904",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000015905",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000015906",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000096107",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        }
+      ],
+      "other_net_assets_usd": "33085889.78000000",
+      "passed": true,
+      "position_count": 1289,
+      "positions_usd": "24476403708.66000000",
+      "public_index_row": "857489|VANGUARD INTERNATIONAL EQUITY INDEX FUNDS|NPORT-P|20241227|edgar/data/857489/0001752724-24-297703.txt",
+      "reported_classes": [
+        "C000015903",
+        "C000015904",
+        "C000015905",
+        "C000015906",
+        "C000096107"
+      ],
+      "series_accounting": {
+        "cshNotRptdInCorD": "18142405.20000000",
+        "netAssets": "24527632003.64",
+        "totAssets": "24538882051.89",
+        "totLiabs": "11250048.25"
+      },
+      "source_sha256": "d011d3d0efda83ca2137a0eec3dfb2536dcf472a56b2c7c3660afc47ff555233",
+      "weight_residual_percentage_points": "-6.0440100032347600E-10"
+    },
+    {
+      "accepted_new_york": "2025-03-31 15:22:20",
+      "accession": "0001752724-25-076353",
+      "all_checks": {
+        "all_classes_in_same_registry_series": true,
+        "balance_within_two_cents": true,
+        "bulk_cshNotRptdInCorD": true,
+        "bulk_netAssets": true,
+        "bulk_totAssets": true,
+        "bulk_totLiabs": true,
+        "classes_unique": true,
+        "form": true,
+        "header_cik": true,
+        "header_series": true,
+        "one_series_group": true,
+        "positive_series_nav": true,
+        "regCik": true,
+        "regFileNumber": true,
+        "regLei": true,
+        "regName": true,
+        "repPdDate": true,
+        "repPdEnd": true,
+        "root_namespace": true,
+        "seriesId": true,
+        "target_class_exactly_once": true,
+        "weights_within_point_zero_two_pp": true
+      },
+      "as_of": "2025-01-31",
+      "availability": {
+        "exact_intraday_dissemination": null,
+        "first_eligible_close_date": "2025-04-01",
+        "first_eligible_next_open_date": "2025-04-02",
+        "historical_available_at": null,
+        "public_index_day": "2025-03-31",
+        "status": "conditional_source_rule_not_runtime_publication"
+      },
+      "balance_residual_usd": "0.00",
+      "cash_outside_positions_usd": "29105933.30000000",
+      "categories": {
+        "DE": 3,
+        "DFE": 14,
+        "EC": 1261,
+        "EP": 9,
+        "STIV": 2
+      },
+      "filed_positions_pct_series_nav": "99.965602738828",
+      "identity": {
+        "regCik": "0000857489",
+        "regFileNumber": "811-05972",
+        "regLei": "549300UR5XWDVDO7NP96",
+        "regName": "VANGUARD INTERNATIONAL EQUITY INDEX FUNDS",
+        "repPdDate": "2025-01-31",
+        "repPdEnd": "2025-10-31",
+        "seriesId": "S000005787"
+      },
+      "monthly_class_return_disclosures": [
+        {
+          "class_id": "C000015906",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000015905",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000015903",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000015904",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000096107",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        }
+      ],
+      "other_net_assets_usd": "-21111657.22000000",
+      "passed": true,
+      "position_count": 1289,
+      "positions_usd": "23233031157.90000000",
+      "public_index_row": "857489|VANGUARD INTERNATIONAL EQUITY INDEX FUNDS|NPORT-P|20250331|edgar/data/857489/0001752724-25-076353.txt",
+      "reported_classes": [
+        "C000015906",
+        "C000015905",
+        "C000015903",
+        "C000015904",
+        "C000096107"
+      ],
+      "series_accounting": {
+        "cshNotRptdInCorD": "29105933.30000000",
+        "netAssets": "23241025433.98",
+        "totAssets": "23249355012.19",
+        "totLiabs": "8329578.21"
+      },
+      "source_sha256": "dc9bbd3fabe8905b375184610a983b8906a9bfc1113ded04fb7d3b6d88f3e899",
+      "weight_residual_percentage_points": "-5.9195773192132204E-10"
+    },
+    {
+      "accepted_new_york": "2025-06-30 13:22:12",
+      "accession": "0001752724-25-163055",
+      "all_checks": {
+        "all_classes_in_same_registry_series": true,
+        "balance_within_two_cents": true,
+        "bulk_cshNotRptdInCorD": true,
+        "bulk_netAssets": true,
+        "bulk_totAssets": true,
+        "bulk_totLiabs": true,
+        "classes_unique": true,
+        "form": true,
+        "header_cik": true,
+        "header_series": true,
+        "one_series_group": true,
+        "positive_series_nav": true,
+        "regCik": true,
+        "regFileNumber": true,
+        "regLei": true,
+        "regName": true,
+        "repPdDate": true,
+        "repPdEnd": true,
+        "root_namespace": true,
+        "seriesId": true,
+        "target_class_exactly_once": true,
+        "weights_within_point_zero_two_pp": true
+      },
+      "as_of": "2025-04-30",
+      "availability": {
+        "exact_intraday_dissemination": null,
+        "first_eligible_close_date": "2025-07-01",
+        "first_eligible_next_open_date": "2025-07-02",
+        "historical_available_at": null,
+        "public_index_day": "2025-06-30",
+        "status": "conditional_source_rule_not_runtime_publication"
+      },
+      "balance_residual_usd": "0.00",
+      "cash_outside_positions_usd": "39957722.93000000",
+      "categories": {
+        "DE": 3,
+        "DFE": 51,
+        "EC": 1232,
+        "EP": 9,
+        "STIV": 2
+      },
+      "filed_positions_pct_series_nav": "100.542073770208",
+      "identity": {
+        "regCik": "0000857489",
+        "regFileNumber": "811-05972",
+        "regLei": "549300UR5XWDVDO7NP96",
+        "regName": "VANGUARD INTERNATIONAL EQUITY INDEX FUNDS",
+        "repPdDate": "2025-04-30",
+        "repPdEnd": "2025-10-31",
+        "seriesId": "S000005787"
+      },
+      "monthly_class_return_disclosures": [
+        {
+          "class_id": "C000015906",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000015905",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000015903",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000015904",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000096107",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        }
+      ],
+      "other_net_assets_usd": "-202219061.78000000",
+      "passed": true,
+      "position_count": 1297,
+      "positions_usd": "30095703541.58000000",
+      "public_index_row": "857489|VANGUARD INTERNATIONAL EQUITY INDEX FUNDS|NPORT-P|20250630|edgar/data/857489/0001752724-25-163055.txt",
+      "reported_classes": [
+        "C000015906",
+        "C000015905",
+        "C000015903",
+        "C000015904",
+        "C000096107"
+      ],
+      "series_accounting": {
+        "cshNotRptdInCorD": "39957722.93000000",
+        "netAssets": "29933442202.73",
+        "totAssets": "30035491442.96",
+        "totLiabs": "102049240.23"
+      },
+      "source_sha256": "d212e98a262128424dafc9a115c4144f30350a23ba9b78d90482a8654d36a1ab",
+      "weight_residual_percentage_points": "-4.965312218043747E-10"
+    },
+    {
+      "accepted_new_york": "2025-09-25 15:40:10",
+      "accession": "0000857489-25-000075",
+      "all_checks": {
+        "all_classes_in_same_registry_series": true,
+        "balance_within_two_cents": true,
+        "bulk_cshNotRptdInCorD": true,
+        "bulk_netAssets": true,
+        "bulk_totAssets": true,
+        "bulk_totLiabs": true,
+        "classes_unique": true,
+        "form": true,
+        "header_cik": true,
+        "header_series": true,
+        "one_series_group": true,
+        "positive_series_nav": true,
+        "regCik": true,
+        "regFileNumber": true,
+        "regLei": true,
+        "regName": true,
+        "repPdDate": true,
+        "repPdEnd": true,
+        "root_namespace": true,
+        "seriesId": true,
+        "target_class_exactly_once": true,
+        "weights_within_point_zero_two_pp": true
+      },
+      "as_of": "2025-07-31",
+      "availability": {
+        "exact_intraday_dissemination": null,
+        "first_eligible_close_date": "2025-09-26",
+        "first_eligible_next_open_date": "2025-09-29",
+        "historical_available_at": null,
+        "public_index_day": "2025-09-25",
+        "status": "conditional_source_rule_not_runtime_publication"
+      },
+      "balance_residual_usd": "0.00",
+      "cash_outside_positions_usd": "17211925.61000000",
+      "categories": {
+        "DE": 3,
+        "DFE": 15,
+        "EC": 1236,
+        "EP": 8,
+        "STIV": 2
+      },
+      "filed_positions_pct_series_nav": "100.119894743688",
+      "identity": {
+        "regCik": "0000857489",
+        "regFileNumber": "811-05972",
+        "regLei": "549300UR5XWDVDO7NP96",
+        "regName": "VANGUARD INTERNATIONAL EQUITY INDEX FUNDS",
+        "repPdDate": "2025-07-31",
+        "repPdEnd": "2025-10-31",
+        "seriesId": "S000005787"
+      },
+      "monthly_class_return_disclosures": [
+        {
+          "class_id": "C000015906",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000015905",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000015903",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000015904",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000096107",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        }
+      ],
+      "other_net_assets_usd": "-56628219.44000000",
+      "passed": true,
+      "position_count": 1264,
+      "positions_usd": "32915164158.92000000",
+      "public_index_row": "857489|VANGUARD INTERNATIONAL EQUITY INDEX FUNDS|NPORT-P|20250925|edgar/data/857489/0000857489-25-000075.txt",
+      "reported_classes": [
+        "C000015906",
+        "C000015905",
+        "C000015903",
+        "C000015904",
+        "C000096107"
+      ],
+      "series_accounting": {
+        "cshNotRptdInCorD": "17211925.61000000",
+        "netAssets": "32875747865.09",
+        "totAssets": "32883855898.32",
+        "totLiabs": "8108033.23"
+      },
+      "source_sha256": "c3e3e47fc6e17e19284f1a01876e0b936190ea41bd3d3d147e296b2716914560",
+      "weight_residual_percentage_points": "-5.829136214813715E-10"
+    },
+    {
+      "accepted_new_york": "2025-12-23 14:40:56",
+      "accession": "0000857489-25-000152",
+      "all_checks": {
+        "all_classes_in_same_registry_series": true,
+        "balance_within_two_cents": true,
+        "bulk_cshNotRptdInCorD": true,
+        "bulk_netAssets": true,
+        "bulk_totAssets": true,
+        "bulk_totLiabs": true,
+        "classes_unique": true,
+        "form": true,
+        "header_cik": true,
+        "header_series": true,
+        "one_series_group": true,
+        "positive_series_nav": true,
+        "regCik": true,
+        "regFileNumber": true,
+        "regLei": true,
+        "regName": true,
+        "repPdDate": true,
+        "repPdEnd": true,
+        "root_namespace": true,
+        "seriesId": true,
+        "target_class_exactly_once": true,
+        "weights_within_point_zero_two_pp": true
+      },
+      "as_of": "2025-10-31",
+      "availability": {
+        "exact_intraday_dissemination": null,
+        "first_eligible_close_date": "2025-12-24",
+        "first_eligible_next_open_date": "2025-12-26",
+        "historical_available_at": null,
+        "public_index_day": "2025-12-23",
+        "status": "conditional_source_rule_not_runtime_publication"
+      },
+      "balance_residual_usd": "0.00",
+      "cash_outside_positions_usd": "25072554.49000000",
+      "categories": {
+        "DE": 3,
+        "DFE": 14,
+        "EC": 1230,
+        "EP": 9,
+        "STIV": 2
+      },
+      "filed_positions_pct_series_nav": "99.956443491898",
+      "identity": {
+        "regCik": "0000857489",
+        "regFileNumber": "811-05972",
+        "regLei": "549300UR5XWDVDO7NP96",
+        "regName": "VANGUARD INTERNATIONAL EQUITY INDEX FUNDS",
+        "repPdDate": "2025-10-31",
+        "repPdEnd": "2025-10-31",
+        "seriesId": "S000005787"
+      },
+      "monthly_class_return_disclosures": [
+        {
+          "class_id": "C000015906",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000015905",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000015903",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000015904",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000096107",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        }
+      ],
+      "other_net_assets_usd": "-9715564.59000000",
+      "passed": true,
+      "position_count": 1258,
+      "positions_usd": "35242267592.56000000",
+      "public_index_row": "857489|VANGUARD INTERNATIONAL EQUITY INDEX FUNDS|NPORT-P|20251223|edgar/data/857489/0000857489-25-000152.txt",
+      "reported_classes": [
+        "C000015906",
+        "C000015905",
+        "C000015903",
+        "C000015904",
+        "C000096107"
+      ],
+      "series_accounting": {
+        "cshNotRptdInCorD": "25072554.49000000",
+        "netAssets": "35257624582.46",
+        "totAssets": "35281146694.47",
+        "totLiabs": "23522112.01"
+      },
+      "source_sha256": "f76c6eff9b17e29d52a6f43a55ea80cd99f7d2d393105d76d3e6624a4514b638",
+      "weight_residual_percentage_points": "-5.8946663603169014E-10"
+    },
+    {
+      "accepted_new_york": "2026-03-31 12:47:59",
+      "accession": "0000857489-26-000090",
+      "all_checks": {
+        "all_classes_in_same_registry_series": true,
+        "balance_within_two_cents": true,
+        "bulk_cshNotRptdInCorD": true,
+        "bulk_netAssets": true,
+        "bulk_totAssets": true,
+        "bulk_totLiabs": true,
+        "classes_unique": true,
+        "form": true,
+        "header_cik": true,
+        "header_series": true,
+        "one_series_group": true,
+        "positive_series_nav": true,
+        "regCik": true,
+        "regFileNumber": true,
+        "regLei": true,
+        "regName": true,
+        "repPdDate": true,
+        "repPdEnd": true,
+        "root_namespace": true,
+        "seriesId": true,
+        "target_class_exactly_once": true,
+        "weights_within_point_zero_two_pp": true
+      },
+      "as_of": "2026-01-31",
+      "availability": {
+        "exact_intraday_dissemination": null,
+        "first_eligible_close_date": "2026-04-01",
+        "first_eligible_next_open_date": "2026-04-02",
+        "historical_available_at": null,
+        "public_index_day": "2026-03-31",
+        "status": "conditional_source_rule_not_runtime_publication"
+      },
+      "balance_residual_usd": "0.00",
+      "cash_outside_positions_usd": "27281748.25000000",
+      "categories": {
+        "DE": 3,
+        "DFE": 12,
+        "EC": 1236,
+        "EP": 9,
+        "STIV": 2
+      },
+      "filed_positions_pct_series_nav": "100.157740668173",
+      "identity": {
+        "regCik": "0000857489",
+        "regFileNumber": "811-05972",
+        "regLei": "549300UR5XWDVDO7NP96",
+        "regName": "VANGUARD INTERNATIONAL EQUITY INDEX FUNDS",
+        "repPdDate": "2026-01-31",
+        "repPdEnd": "2026-10-31",
+        "seriesId": "S000005787"
+      },
+      "monthly_class_return_disclosures": [
+        {
+          "class_id": "C000015906",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000015905",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000015903",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000015904",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000096107",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        }
+      ],
+      "other_net_assets_usd": "-88987238.75000000",
+      "passed": true,
+      "position_count": 1262,
+      "positions_usd": "39180019734.91000000",
+      "public_index_row": "857489|VANGUARD INTERNATIONAL EQUITY INDEX FUNDS|NPORT-P|20260331|edgar/data/857489/0000857489-26-000090.txt",
+      "reported_classes": [
+        "C000015906",
+        "C000015905",
+        "C000015903",
+        "C000015904",
+        "C000096107"
+      ],
+      "series_accounting": {
+        "cshNotRptdInCorD": "27281748.25000000",
+        "netAssets": "39118314244.41",
+        "totAssets": "39195409581.79",
+        "totLiabs": "77095337.38"
+      },
+      "source_sha256": "7f5fb93e895580107a30b2b42595d1fd53b66df48bfcd70a6346d7b231a0c541",
+      "weight_residual_percentage_points": "-5.952552767062182E-10"
+    },
+    {
+      "accepted_new_york": "2026-06-26 15:27:52",
+      "accession": "0000857489-26-000185",
+      "all_checks": {
+        "all_classes_in_same_registry_series": true,
+        "balance_within_two_cents": true,
+        "bulk_cshNotRptdInCorD": true,
+        "bulk_netAssets": true,
+        "bulk_totAssets": true,
+        "bulk_totLiabs": true,
+        "classes_unique": true,
+        "form": true,
+        "header_cik": true,
+        "header_series": true,
+        "one_series_group": true,
+        "positive_series_nav": true,
+        "regCik": true,
+        "regFileNumber": true,
+        "regLei": true,
+        "regName": true,
+        "repPdDate": true,
+        "repPdEnd": true,
+        "root_namespace": true,
+        "seriesId": true,
+        "target_class_exactly_once": true,
+        "weights_within_point_zero_two_pp": true
+      },
+      "as_of": "2026-04-30",
+      "availability": {
+        "exact_intraday_dissemination": null,
+        "first_eligible_close_date": "2026-06-29",
+        "first_eligible_next_open_date": "2026-06-30",
+        "historical_available_at": null,
+        "public_index_day": "2026-06-26",
+        "status": "conditional_source_rule_not_runtime_publication"
+      },
+      "balance_residual_usd": "0.00",
+      "cash_outside_positions_usd": "24930255.09000000",
+      "categories": {
+        "DE": 3,
+        "DFE": 32,
+        "EC": 1219,
+        "EP": 9,
+        "STIV": 2
+      },
+      "filed_positions_pct_series_nav": "100.151287355543",
+      "identity": {
+        "regCik": "0000857489",
+        "regFileNumber": "811-05972",
+        "regLei": "549300UR5XWDVDO7NP96",
+        "regName": "VANGUARD INTERNATIONAL EQUITY INDEX FUNDS",
+        "repPdDate": "2026-04-30",
+        "repPdEnd": "2026-10-31",
+        "seriesId": "S000005787"
+      },
+      "monthly_class_return_disclosures": [
+        {
+          "class_id": "C000015903",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000015904",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000015905",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000015906",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000096107",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        }
+      ],
+      "other_net_assets_usd": "-82120495.51000000",
+      "passed": true,
+      "position_count": 1265,
+      "positions_usd": "37859582909.65000000",
+      "public_index_row": "857489|VANGUARD INTERNATIONAL EQUITY INDEX FUNDS|NPORT-P|20260626|edgar/data/857489/0000857489-26-000185.txt",
+      "reported_classes": [
+        "C000015903",
+        "C000015904",
+        "C000015905",
+        "C000015906",
+        "C000096107"
+      ],
+      "series_accounting": {
+        "cshNotRptdInCorD": "24930255.09000000",
+        "netAssets": "37802392669.23",
+        "totAssets": "37840510170.73",
+        "totLiabs": "38117501.50"
+      },
+      "source_sha256": "06ca6351b6dc953189d045237ca9a54dfdb073f9ebb80296d8dcd465885e6cb4",
+      "weight_residual_percentage_points": "-5.786433780886829E-10"
+    },
+    {
+      "accepted_new_york": "2026-09-28 16:25:44",
+      "accession": "0000857489-26-000269",
+      "all_checks": {
+        "all_classes_in_same_registry_series": true,
+        "balance_within_two_cents": true,
+        "bulk_cshNotRptdInCorD": true,
+        "bulk_netAssets": true,
+        "bulk_totAssets": true,
+        "bulk_totLiabs": true,
+        "classes_unique": true,
+        "form": true,
+        "header_cik": true,
+        "header_series": true,
+        "one_series_group": true,
+        "positive_series_nav": true,
+        "regCik": true,
+        "regFileNumber": true,
+        "regLei": true,
+        "regName": true,
+        "repPdDate": true,
+        "repPdEnd": true,
+        "root_namespace": true,
+        "seriesId": true,
+        "target_class_exactly_once": true,
+        "weights_within_point_zero_two_pp": true
+      },
+      "as_of": "2026-07-31",
+      "availability": {
+        "exact_intraday_dissemination": null,
+        "first_eligible_close_date": "2026-09-29",
+        "first_eligible_next_open_date": "2026-09-30",
+        "historical_available_at": null,
+        "public_index_day": "2026-09-28",
+        "status": "conditional_source_rule_not_runtime_publication"
+      },
+      "balance_residual_usd": "0.00",
+      "cash_outside_positions_usd": "35527777.85000000",
+      "categories": {
+        "DE": 3,
+        "DFE": 9,
+        "EC": 1223,
+        "EP": 8,
+        "STIV": 2
+      },
+      "filed_positions_pct_series_nav": "100.370073528261",
+      "identity": {
+        "regCik": "0000857489",
+        "regFileNumber": "811-05972",
+        "regLei": "549300UR5XWDVDO7NP96",
+        "regName": "VANGUARD INTERNATIONAL EQUITY INDEX FUNDS",
+        "repPdDate": "2026-07-31",
+        "repPdEnd": "2026-10-31",
+        "seriesId": "S000005787"
+      },
+      "monthly_class_return_disclosures": [
+        {
+          "class_id": "C000015906",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000015905",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000015903",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000015904",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        },
+        {
+          "class_id": "C000096107",
+          "disclosed_fields": [
+            "classId",
+            "rtn1",
+            "rtn2",
+            "rtn3"
+          ]
+        }
+      ],
+      "other_net_assets_usd": "-178040584.78000000",
+      "passed": true,
+      "position_count": 1245,
+      "positions_usd": "38651834822.88000000",
+      "public_index_row": "857489|VANGUARD INTERNATIONAL EQUITY INDEX FUNDS|NPORT-P|20260928|edgar/data/857489/0000857489-26-000269.txt",
+      "reported_classes": [
+        "C000015906",
+        "C000015905",
+        "C000015903",
+        "C000015904",
+        "C000096107"
+      ],
+      "series_accounting": {
+        "cshNotRptdInCorD": "35527777.85000000",
+        "netAssets": "38509322015.95",
+        "totAssets": "38517795269.65",
+        "totLiabs": "8473253.70"
+      },
+      "source_sha256": "a9cd783d16d221d6c671890e429455bc2242a7fcd35f6cce26091fd7bb46f49f",
+      "weight_residual_percentage_points": "-6.133158660247164E-10"
+    }
+  ],
+  "id": "p424-vgk-pooled-source-review-20261122-v1",
+  "input_hashes": {
+    "research/p424-holdings-20261122-v1/artifact-manifest.json": "2e416114ca8eaa3fc7ef11b9acbad199337c10e84c86a8a3bbb58fd763e59f93",
+    "research/p424-holdings-20261122-v1/capture.json": "dac76325acfb49d887fff803dff5260cc06adf78dee0d4f3e3bcd33017f2a324",
+    "research/p424-holdings-20261122-v1/metadata.json": "0f1c6701e0442b22ebaf7c096099080dd2859436a02bf1c490ea491a55956a79",
+    "research/p424-holdings-20261122-v1/protocol.json": "8cffacc6c376ea6f553949fcbc26cea51326d0e96abdb5f49fed6fcbfd734424",
+    "research/p424-holdings-20261122-v1/vgk-class-review.json": "1d12e712b788ae92b5f9cf369683722620a71b82a353d8eb361465ad4b4ba2df",
+    "var/research/p421-quarter-20261104-v1/registry.gz": "bf97a3fa3b362c29ee4744a9b330ad1e54a99303f26d9bcd9d130e508f312c3a",
+    "var/research/p421-quarter-20261104-v1/registry.json": "af29a4d6e95ec37e8ac3a04180b66474462833fdda19b8e8e8173a13c5279846"
+  },
+  "limitations": [
+    "Registry association is corroboration, not certification of all historical class availability.",
+    "Absent registry class C000038995 is not assumed active or retired; only reported classes are reviewed.",
+    "No ETF-class NAV, fee or return reconstruction. Non-equities and residual net assets remain explicit.",
+    "Class-tagged monthly return disclosures exist and may support later reconciliation; they are not a qualified daily ETF or constituent-return history.",
+    "No prices, returns, strategy admission, backtest, publication or execution authority."
+  ],
+  "observed_classes": [
+    "C000015903",
+    "C000015904",
+    "C000015905",
+    "C000015906",
+    "C000096107"
+  ],
+  "registered_classes_not_observed": [
+    "C000038995"
+  ],
+  "registry_source": {
+    "bytes": 7561794,
+    "content_range": null,
+    "prefix": null,
+    "retrieved_at": "2026-11-04T14:39:37.596400+00:00",
+    "sha256": "3fda2bbe552034e76a5a1c7b03017006159d8a01fb0d19b368f9db8eb08326c2",
+    "url": "https://www.sec.gov/files/investment/data/other/investment-company-series-and-class-information/investment-company-series-class-2024.csv"
+  },
+  "retained_exclusion": "The frozen single-class qualification remains unchanged. This review does not admit VGK.",
+  "review_type": "independent_diagnostic_not_source_admission",
+  "reviewed_at": "2026-11-22T12:22:35.946601+00:00",
+  "runner_sha256": "eabfc3dbf347387d537e75443f66ceb62426c56e9fc29be6182127c8a7d1d6e5",
+  "scope": "eight frozen VGK accessions only",
+  "source_manifest_sha256": "2e416114ca8eaa3fc7ef11b9acbad199337c10e84c86a8a3bbb58fd763e59f93"
+}

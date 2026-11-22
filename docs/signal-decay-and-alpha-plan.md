@@ -2,6 +2,16 @@
 
 ## Current checkpoint — November 22, 2026
 
+**Current stock-source checkpoint:** the [full-cohort source/identity audit](../research/p424-stock-sources-20261122-v1/report.md)
+verified eight archives and 232 original snapshots. The existing broad CRSP panel
+is only 64 raw-price sessions; longer governed histories still need independent
+identity/action/return qualification. Prepared a public 3,904-CUSIP / 3,559-non-US-
+ISIN demand and a bounded identity/global-schema refresh. One Marqeta CUSIP/ISIN
+conflict remains explicit. Independent VGK pooled-series checks pass eight filings,
+without claiming ETF-class NAV/returns or changing the old frozen exclusion.
+67 tests pass. Next: bounded source metadata/dated identity capture, then explicit
+CIZ total-return and corporate-action/delisting qualification before publication.
+
 **Latest continuation:** the [full-cohort source check](../research/p424-holdings-20261122-v1/report.md)
 captured or reused all 235 filings across 29 equity funds, with eight quarterly
 observations each and three amendments. All 520 XML/index/daily-feed sources

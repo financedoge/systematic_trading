@@ -1,0 +1,8 @@
+{
+  "generated_bulk_outputs": [],
+  "licensed_archives": "All eight original WRDS source archives retained locally; none copied into Git or retired.",
+  "next_action": "Bounded dated identity/global and event schema discovery; freeze subsequent daily-return/event capture before network extraction.",
+  "public_identifier_demand": "Derived only from hash-verified public SEC XML; retained for next bounded query.",
+  "retired_paths": [],
+  "status": "retain_compact_prerequisite_evidence"
+}

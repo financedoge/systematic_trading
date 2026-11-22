@@ -1,0 +1,41 @@
+{
+  "archive_manifests": {
+    "D:\\systematic_trading_data\\source-archives\\wrds\\access-20261107T091054970317Z\\manifest.json": "de542dc95897163aaedb6df82b3b60c4e0c31378a6885a742eeaeca16e7426b1",
+    "D:\\systematic_trading_data\\source-archives\\wrds\\access-20261107T091155271163Z\\manifest.json": "5b529709630f1179f8416828c0bc7abbadf32dd01bcf3b3e0190d3db90756ef9",
+    "D:\\systematic_trading_data\\source-archives\\wrds\\alpha33-20261107T154546535682Z\\manifest.json": "eff83e32184bd4458d45bb1361725314d613f36a967eed7b5e469c5da19b55eb",
+    "D:\\systematic_trading_data\\source-archives\\wrds\\alpha33-20261107T154857395500Z\\manifest.json": "370be4b4e68b7494417a1542939559b76d5f29f54790f84e5069aac966a5a0c5",
+    "D:\\systematic_trading_data\\source-archives\\wrds\\holdings-access-20261107T144503716650Z\\manifest.json": "b24238b51c81e3a530c181e5c78280b5866080621ea4f0d1d901625d03e5ae83",
+    "D:\\systematic_trading_data\\source-archives\\wrds\\holdings-coverage-20261107T144818212103Z\\manifest.json": "1569fe24f09296d9d87dc1cddafc08a39dd1be8ccaf03165f8fa1fd7070b4fd9",
+    "D:\\systematic_trading_data\\source-archives\\wrds\\holdings-identity-20261107T151345004149Z\\manifest.json": "4ea011153e46b2d58a7b4b808bcb3bdda5bcb77c8b295f577b82cc457ccccf12",
+    "D:\\systematic_trading_data\\source-archives\\wrds\\pilot-20261107T141349139724Z\\manifest.json": "f3693dd033fcb38cae04b64874faa2a344e8d7882c37cc4932a7cc73500aa887"
+  },
+  "frozen_at": "2026-11-22T12:17:16.201790+00:00",
+  "id": "p424-stock-sources-20261122-v1",
+  "input_hashes": {
+    "research/p421-alpha33-pilot-20261108-v2/protocol.json": "6d172def097c01cec0c3db8b7492d3e41c5325355c900a0bad7b28ab5a754777",
+    "research/p421-alpha33-pilot-20261108-v2/publication.json": "8f4b2d43c7787cad2ef6bc927141d84600c5c6cefc8a7955c7ea221b14786c05",
+    "research/p424-holdings-20261122-v1/artifact-manifest.json": "2e416114ca8eaa3fc7ef11b9acbad199337c10e84c86a8a3bbb58fd763e59f93",
+    "research/p424-holdings-20261122-v1/assessment.json": "82e202562dd2a9c03ab5c9ee7ca234d9633aa755c58077e7e932f44a57edaedb",
+    "research/p424-holdings-20261122-v1/capture.json": "dac76325acfb49d887fff803dff5260cc06adf78dee0d4f3e3bcd33017f2a324",
+    "research/p424-holdings-20261122-v1/protocol.json": "8cffacc6c376ea6f553949fcbc26cea51326d0e96abdb5f49fed6fcbfd734424",
+    "scripts/audit_holdings_identity.py": "c218ac0032c4db550f4c3df5a29bb11fa5e830d5e0532d839c6f3316171ba2b9",
+    "scripts/audit_p424_filings.py": "7207b3de2d6757d8a114dfe356492a4b4b47fcddf4c8929a29cfbcea8768cc21",
+    "scripts/extend_p424_holdings.py": "312061c823c45bb991440feedc38973c94ab4f2e073595bb8b3159a16d9fca3e",
+    "src/systematic_trading/research/strategy_assets.json": "d6b842ccd78766d47766173063fd27cf511e510b42de7820a4fae6442afb9b7f"
+  },
+  "preparation_window": [
+    "2023-08-31",
+    "2026-11-20"
+  ],
+  "rules": [
+    "Inspect all eight retained WRDS archives; incomplete captures and failed probes are not qualified sources.",
+    "Measure every original report across all 29 funds; keep VGK pooled-series diagnostics separate from the existing exclusion.",
+    "Re-use checksum helpers. Accept a direct valid CUSIP or consistent US-ISIN embedded CUSIP; foreign ISIN requires an explicit crosswalk.",
+    "Require exactly one dated identity at the report date and the same permanent identifier at the conditional decision date. No ticker-only matching.",
+    "Source-row spans and identity matches are diagnostics, not price or return admission. No forward filling or return calculation.",
+    "Retain all WRDS extracts locally. Output only aggregate counts, fields, dates, hashes and query recipe metadata, never licensed rows.",
+    "The target extraction window 2023-08-31 through 2026-11-20 is a preparation envelope, not a selected signal horizon or performance period."
+  ],
+  "runtime_publication": false,
+  "strategy_authority": false
+}
