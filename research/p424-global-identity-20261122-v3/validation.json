@@ -1,0 +1,31 @@
+{
+  "backtests": 0,
+  "checked_at": "2026-11-22T14:39:27.962319+00:00",
+  "doc_errors": 0,
+  "docs_checked": 141,
+  "focused_tests_passed": 157,
+  "frozen_capture_inputs_verified": 39,
+  "implementation_hashes": {
+    "scripts/audit_p424_global_identity.py": "e0fdd8e2cae8ce85fe6d27045401f8fdeeb35cdc770204769a4ab63417a2e6d9",
+    "scripts/audit_p424_global_identity_v2.py": "830af0e4233bb4d09122fd77f029eed0b30f717ea2d4993e76b45c9501b55f29",
+    "scripts/capture_p424_global_identity.py": "5c0deea13b822b449a2e1a6cae802189d4f2b278f261d1ceb6fa1e737a8005a6",
+    "scripts/capture_p424_global_identity_v2.py": "e922d4a3a8afa15f9eb7b3af96a26f0f156cdc8a27f318bfeac6f34372ca1b07",
+    "scripts/capture_p424_global_identity_v3.py": "3eef856939a12bb80658426c350a3f490200e8730b76396bcf6bc6ecd8beb03c",
+    "scripts/inspect_p424_identifier_routing.py": "5e8ba6350616760df271fe6b2f4181cb4a35e4791e183141e3e1a4df2d618a27",
+    "scripts/review_p424_global_identity_capture_v3.py": "bae377b12f1b0fac852bd8e8ce415fc85633a7f806bb2fdba6385073547ec6c9",
+    "scripts/review_p424_global_identity_v3.py": "f3cc094ecb485b2710057e15998c1de2a367d9cee660c069f76e6b04d2c7bdf4",
+    "tests/test_p424_global_identity_audit.py": "45a985d81e4d1cac4c78733b03bfe7baccbaf0950768779f46918125eebccc0a",
+    "tests/test_p424_global_identity_capture.py": "9f560c868b969ad0a45d2d5899b47e2391e3af11bc92697b608290abaad6f4b1",
+    "tests/test_p424_global_identity_v2_audit.py": "b5095d1691b21b4a297186c197cb75f9a3119f9abb407c32f1f3ed4f6a1e44b2"
+  },
+  "independent_capture_review": "passed",
+  "independent_count_weight_review_and_replay": "passed",
+  "licensed_mappings_exported": 0,
+  "local_links_checked": 1000,
+  "new_global_identity_tests": 47,
+  "previous_seals_unchanged": true,
+  "price_or_fx_rows_downloaded": 0,
+  "primary_assessment_replay": "passed",
+  "publications": 0,
+  "ruff": "passed"
+}

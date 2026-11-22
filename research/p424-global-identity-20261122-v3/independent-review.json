@@ -1,0 +1,854 @@
+{
+  "admitted_global_identities": 0,
+  "aggregate": {
+    "ambiguity_max_snapshot_pct_nav": "99.727421121758",
+    "ambiguity_min_snapshot_pct_nav": "0",
+    "candidate_max_snapshot_pct_nav": "99.889951637267",
+    "candidate_min_snapshot_pct_nav": "0",
+    "exclusion_and_candidate_counts": {
+      "finite_interval_date_gap_at_decision": 48,
+      "finite_interval_date_gap_at_report": 15,
+      "multiple_issues_at_decision": 8,
+      "multiple_issues_at_report": 9430,
+      "no_history_for_item": 119,
+      "same_finite_issue_candidate_at_report_and_decision": 27888
+    },
+    "first_ambiguity_company_counts": {
+      "same_company_multiple_issues": 9438
+    },
+    "first_ambiguity_company_weights_pct_nav_summed": {
+      "same_company_multiple_issues": "5317.178335663829"
+    },
+    "foreign_position_occurrences": 37508,
+    "snapshots": 232,
+    "weights_pct_nav_summed_across_snapshots": {
+      "finite_interval_date_gap_at_decision": "9.341133256363",
+      "finite_interval_date_gap_at_report": "0.704820016952",
+      "multiple_issues_at_decision": "4.094987918190",
+      "multiple_issues_at_report": "5313.083347745639",
+      "no_history_for_item": "10.461906626698",
+      "same_finite_issue_candidate_at_report_and_decision": "5419.863476578138"
+    }
+  },
+  "all_history_multiple_pair_isin_counts": {
+    "multiple_companies": 2,
+    "same_company_multiple_issues": 792
+  },
+  "assessment_sha256": "4b75be065c97dafbc8a06c2e0c0b5b03e809072be70b5fefb66e6a9f6ab20740",
+  "audit_runner_sha256": "830af0e4233bb4d09122fd77f029eed0b30f717ea2d4993e76b45c9501b55f29",
+  "by_fund": {
+    "EEM": {
+      "ambiguity_max_snapshot_pct_nav": "21.635116308955",
+      "ambiguity_min_snapshot_pct_nav": "17.699176633338",
+      "candidate_max_snapshot_pct_nav": "77.985475404321",
+      "candidate_min_snapshot_pct_nav": "74.455338619176",
+      "exclusion_and_candidate_counts": {
+        "finite_interval_date_gap_at_decision": 12,
+        "multiple_issues_at_report": 507,
+        "no_history_for_item": 1,
+        "same_finite_issue_candidate_at_report_and_decision": 8861
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 507
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "163.100996294985"
+      },
+      "foreign_position_occurrences": 9381,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "finite_interval_date_gap_at_decision": "1.528288779047",
+        "multiple_issues_at_report": "163.100996294985",
+        "no_history_for_item": "0.056946661810",
+        "same_finite_issue_candidate_at_report_and_decision": "606.103054369284"
+      }
+    },
+    "EFA": {
+      "ambiguity_max_snapshot_pct_nav": "69.433750016495",
+      "ambiguity_min_snapshot_pct_nav": "68.345886519319",
+      "candidate_max_snapshot_pct_nav": "29.663635253338",
+      "candidate_min_snapshot_pct_nav": "28.686505975174",
+      "exclusion_and_candidate_counts": {
+        "finite_interval_date_gap_at_decision": 4,
+        "finite_interval_date_gap_at_report": 7,
+        "multiple_issues_at_report": 2625,
+        "no_history_for_item": 1,
+        "same_finite_issue_candidate_at_report_and_decision": 2874
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 2625
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "552.575852123138"
+      },
+      "foreign_position_occurrences": 5511,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "finite_interval_date_gap_at_decision": "0.259758569140",
+        "finite_interval_date_gap_at_report": "0.138012313512",
+        "multiple_issues_at_report": "552.575852123138",
+        "no_history_for_item": "0.008720943999",
+        "same_finite_issue_candidate_at_report_and_decision": "234.349316756228"
+      }
+    },
+    "EWA": {
+      "ambiguity_max_snapshot_pct_nav": "37.144002577566",
+      "ambiguity_min_snapshot_pct_nav": "29.947742072229",
+      "candidate_max_snapshot_pct_nav": "66.397940435600",
+      "candidate_min_snapshot_pct_nav": "54.050808368868",
+      "exclusion_and_candidate_counts": {
+        "multiple_issues_at_report": 104,
+        "same_finite_issue_candidate_at_report_and_decision": 270
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 104
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "267.471696240059"
+      },
+      "foreign_position_occurrences": 374,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "multiple_issues_at_report": "267.471696240059",
+        "same_finite_issue_candidate_at_report_and_decision": "493.735599661287"
+      }
+    },
+    "EWC": {
+      "ambiguity_max_snapshot_pct_nav": "99.727421121758",
+      "ambiguity_min_snapshot_pct_nav": "99.648431105554",
+      "candidate_max_snapshot_pct_nav": "0",
+      "candidate_min_snapshot_pct_nav": "0",
+      "exclusion_and_candidate_counts": {
+        "multiple_issues_at_report": 670
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 670
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "797.485524657772"
+      },
+      "foreign_position_occurrences": 670,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "multiple_issues_at_report": "797.485524657772"
+      }
+    },
+    "EWG": {
+      "ambiguity_max_snapshot_pct_nav": "95.540886497283",
+      "ambiguity_min_snapshot_pct_nav": "90.881720947844",
+      "candidate_max_snapshot_pct_nav": "4.980557531087",
+      "candidate_min_snapshot_pct_nav": "3.859747060019",
+      "exclusion_and_candidate_counts": {
+        "multiple_issues_at_report": 322,
+        "same_finite_issue_candidate_at_report_and_decision": 76
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 322
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "737.183611385013"
+      },
+      "foreign_position_occurrences": 398,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "multiple_issues_at_report": "737.183611385013",
+        "same_finite_issue_candidate_at_report_and_decision": "36.520363085700"
+      }
+    },
+    "EWH": {
+      "ambiguity_max_snapshot_pct_nav": "6.921243152089",
+      "ambiguity_min_snapshot_pct_nav": "2.310182816133",
+      "candidate_max_snapshot_pct_nav": "92.202030439938",
+      "candidate_min_snapshot_pct_nav": "85.821009863993",
+      "exclusion_and_candidate_counts": {
+        "multiple_issues_at_report": 23,
+        "same_finite_issue_candidate_at_report_and_decision": 182
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 23
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "42.235392600443"
+      },
+      "foreign_position_occurrences": 205,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "multiple_issues_at_report": "42.235392600443",
+        "same_finite_issue_candidate_at_report_and_decision": "725.787733777835"
+      }
+    },
+    "EWJ": {
+      "ambiguity_max_snapshot_pct_nav": "49.075698981133",
+      "ambiguity_min_snapshot_pct_nav": "47.453869959964",
+      "candidate_max_snapshot_pct_nav": "52.077530669152",
+      "candidate_min_snapshot_pct_nav": "49.963538468253",
+      "exclusion_and_candidate_counts": {
+        "multiple_issues_at_report": 353,
+        "same_finite_issue_candidate_at_report_and_decision": 1135
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 353
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "386.199609779558"
+      },
+      "foreign_position_occurrences": 1488,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "multiple_issues_at_report": "386.199609779558",
+        "same_finite_issue_candidate_at_report_and_decision": "408.996294973109"
+      }
+    },
+    "EWT": {
+      "ambiguity_max_snapshot_pct_nav": "0",
+      "ambiguity_min_snapshot_pct_nav": "0",
+      "candidate_max_snapshot_pct_nav": "99.853754656027",
+      "candidate_min_snapshot_pct_nav": "98.946423162113",
+      "exclusion_and_candidate_counts": {
+        "same_finite_issue_candidate_at_report_and_decision": 707
+      },
+      "first_ambiguity_company_counts": {},
+      "first_ambiguity_company_weights_pct_nav_summed": {},
+      "foreign_position_occurrences": 707,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "same_finite_issue_candidate_at_report_and_decision": "796.915143835437"
+      }
+    },
+    "EWU": {
+      "ambiguity_max_snapshot_pct_nav": "85.185449191607",
+      "ambiguity_min_snapshot_pct_nav": "80.042518927710",
+      "candidate_max_snapshot_pct_nav": "18.996904016620",
+      "candidate_min_snapshot_pct_nav": "14.071328835222",
+      "exclusion_and_candidate_counts": {
+        "finite_interval_date_gap_at_decision": 1,
+        "multiple_issues_at_report": 388,
+        "same_finite_issue_candidate_at_report_and_decision": 214
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 388
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "655.920851398018"
+      },
+      "foreign_position_occurrences": 603,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "finite_interval_date_gap_at_decision": "0.259155612593",
+        "multiple_issues_at_report": "655.920851398018",
+        "same_finite_issue_candidate_at_report_and_decision": "135.889299589619"
+      }
+    },
+    "EWY": {
+      "ambiguity_max_snapshot_pct_nav": "32.520986913373",
+      "ambiguity_min_snapshot_pct_nav": "23.570121484926",
+      "candidate_max_snapshot_pct_nav": "74.097449593107",
+      "candidate_min_snapshot_pct_nav": "65.509108946407",
+      "exclusion_and_candidate_counts": {
+        "multiple_issues_at_report": 16,
+        "same_finite_issue_candidate_at_report_and_decision": 654
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 16
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "205.578877199039"
+      },
+      "foreign_position_occurrences": 670,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "multiple_issues_at_report": "205.578877199039",
+        "same_finite_issue_candidate_at_report_and_decision": "576.525445787732"
+      }
+    },
+    "IAT": {
+      "ambiguity_max_snapshot_pct_nav": "0",
+      "ambiguity_min_snapshot_pct_nav": "0",
+      "candidate_max_snapshot_pct_nav": "1.717047114807",
+      "candidate_min_snapshot_pct_nav": "1.262555512626",
+      "exclusion_and_candidate_counts": {
+        "same_finite_issue_candidate_at_report_and_decision": 8
+      },
+      "first_ambiguity_company_counts": {},
+      "first_ambiguity_company_weights_pct_nav_summed": {},
+      "foreign_position_occurrences": 8,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "same_finite_issue_candidate_at_report_and_decision": "11.872253195285"
+      }
+    },
+    "IBB": {
+      "ambiguity_max_snapshot_pct_nav": "4.837815046018",
+      "ambiguity_min_snapshot_pct_nav": "1.845078525561",
+      "candidate_max_snapshot_pct_nav": "1.499234271047",
+      "candidate_min_snapshot_pct_nav": "0.896670755651",
+      "exclusion_and_candidate_counts": {
+        "finite_interval_date_gap_at_decision": 2,
+        "multiple_issues_at_report": 113,
+        "same_finite_issue_candidate_at_report_and_decision": 73
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 113
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "22.435262307840"
+      },
+      "foreign_position_occurrences": 188,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "finite_interval_date_gap_at_decision": "0.189519692658",
+        "multiple_issues_at_report": "22.435262307840",
+        "same_finite_issue_candidate_at_report_and_decision": "9.628135110191"
+      }
+    },
+    "INDA": {
+      "ambiguity_max_snapshot_pct_nav": "0",
+      "ambiguity_min_snapshot_pct_nav": "0",
+      "candidate_max_snapshot_pct_nav": "99.889951637267",
+      "candidate_min_snapshot_pct_nav": "97.621124183481",
+      "exclusion_and_candidate_counts": {
+        "finite_interval_date_gap_at_decision": 6,
+        "no_history_for_item": 1,
+        "same_finite_issue_candidate_at_report_and_decision": 1263
+      },
+      "first_ambiguity_company_counts": {},
+      "first_ambiguity_company_weights_pct_nav_summed": {},
+      "foreign_position_occurrences": 1270,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "finite_interval_date_gap_at_decision": "5.681284206801",
+        "no_history_for_item": "0.278350042452",
+        "same_finite_issue_candidate_at_report_and_decision": "791.322027477229"
+      }
+    },
+    "ITA": {
+      "ambiguity_max_snapshot_pct_nav": "0",
+      "ambiguity_min_snapshot_pct_nav": "0",
+      "candidate_max_snapshot_pct_nav": "2.119595538658",
+      "candidate_min_snapshot_pct_nav": "0",
+      "exclusion_and_candidate_counts": {
+        "same_finite_issue_candidate_at_report_and_decision": 2
+      },
+      "first_ambiguity_company_counts": {},
+      "first_ambiguity_company_weights_pct_nav_summed": {},
+      "foreign_position_occurrences": 2,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "same_finite_issue_candidate_at_report_and_decision": "4.066250141258"
+      }
+    },
+    "IWM": {
+      "ambiguity_max_snapshot_pct_nav": "4.977806982277",
+      "ambiguity_min_snapshot_pct_nav": "3.651739744422",
+      "candidate_max_snapshot_pct_nav": "3.211947812518",
+      "candidate_min_snapshot_pct_nav": "2.701909415404",
+      "exclusion_and_candidate_counts": {
+        "finite_interval_date_gap_at_decision": 8,
+        "multiple_issues_at_decision": 3,
+        "multiple_issues_at_report": 609,
+        "same_finite_issue_candidate_at_report_and_decision": 464
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 612
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "34.371383583527"
+      },
+      "foreign_position_occurrences": 1084,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "finite_interval_date_gap_at_decision": "0.314943590842",
+        "multiple_issues_at_decision": "0.626767039806",
+        "multiple_issues_at_report": "33.744616543721",
+        "same_finite_issue_candidate_at_report_and_decision": "23.537222198147"
+      }
+    },
+    "MCHI": {
+      "ambiguity_max_snapshot_pct_nav": "52.582566527283",
+      "ambiguity_min_snapshot_pct_nav": "46.241206390064",
+      "candidate_max_snapshot_pct_nav": "48.982629051657",
+      "candidate_min_snapshot_pct_nav": "40.550260113291",
+      "exclusion_and_candidate_counts": {
+        "finite_interval_date_gap_at_decision": 2,
+        "multiple_issues_at_report": 312,
+        "same_finite_issue_candidate_at_report_and_decision": 4167
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 312
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "396.532308971680"
+      },
+      "foreign_position_occurrences": 4481,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "finite_interval_date_gap_at_decision": "0.692360279442",
+        "multiple_issues_at_report": "396.532308971680",
+        "same_finite_issue_candidate_at_report_and_decision": "353.593966442243"
+      }
+    },
+    "MDY": {
+      "ambiguity_max_snapshot_pct_nav": "6.161419960949",
+      "ambiguity_min_snapshot_pct_nav": "3.314000675307",
+      "candidate_max_snapshot_pct_nav": "1.237641613096",
+      "candidate_min_snapshot_pct_nav": "0.249316792079",
+      "exclusion_and_candidate_counts": {
+        "multiple_issues_at_decision": 3,
+        "multiple_issues_at_report": 124,
+        "same_finite_issue_candidate_at_report_and_decision": 27
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 127
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "36.837586626422"
+      },
+      "foreign_position_occurrences": 154,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "multiple_issues_at_decision": "1.048600796946",
+        "multiple_issues_at_report": "35.788985829476",
+        "same_finite_issue_candidate_at_report_and_decision": "5.793068155743"
+      }
+    },
+    "SOXX": {
+      "ambiguity_max_snapshot_pct_nav": "5.373079673092",
+      "ambiguity_min_snapshot_pct_nav": "3.633423795033",
+      "candidate_max_snapshot_pct_nav": "2.210135535883",
+      "candidate_min_snapshot_pct_nav": "0",
+      "exclusion_and_candidate_counts": {
+        "multiple_issues_at_report": 12,
+        "same_finite_issue_candidate_at_report_and_decision": 4
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 12
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "33.746390142357"
+      },
+      "foreign_position_occurrences": 16,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "multiple_issues_at_report": "33.746390142357",
+        "same_finite_issue_candidate_at_report_and_decision": "7.702588009553"
+      }
+    },
+    "SPY": {
+      "ambiguity_max_snapshot_pct_nav": "3.107871936124",
+      "ambiguity_min_snapshot_pct_nav": "2.756645839982",
+      "candidate_max_snapshot_pct_nav": "0.105856938192",
+      "candidate_min_snapshot_pct_nav": "0.053505430923",
+      "exclusion_and_candidate_counts": {
+        "multiple_issues_at_decision": 1,
+        "multiple_issues_at_report": 202,
+        "same_finite_issue_candidate_at_report_and_decision": 25
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 203
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "23.289135518584"
+      },
+      "foreign_position_occurrences": 228,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "multiple_issues_at_decision": "0.038473728631",
+        "multiple_issues_at_report": "23.250661789953",
+        "same_finite_issue_candidate_at_report_and_decision": "0.561339045047"
+      }
+    },
+    "VGK": {
+      "ambiguity_max_snapshot_pct_nav": "74.957746947583",
+      "ambiguity_min_snapshot_pct_nav": "73.659630661684",
+      "candidate_max_snapshot_pct_nav": "24.035992359952",
+      "candidate_min_snapshot_pct_nav": "22.534726252153",
+      "exclusion_and_candidate_counts": {
+        "finite_interval_date_gap_at_decision": 13,
+        "finite_interval_date_gap_at_report": 8,
+        "multiple_issues_at_report": 2888,
+        "no_history_for_item": 116,
+        "same_finite_issue_candidate_at_report_and_decision": 6865
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 2888
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "593.648081975332"
+      },
+      "foreign_position_occurrences": 9890,
+      "pooled_series_only": true,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "finite_interval_date_gap_at_decision": "0.415822525840",
+        "finite_interval_date_gap_at_report": "0.566807703440",
+        "multiple_issues_at_report": "593.648081975332",
+        "no_history_for_item": "10.117888978437",
+        "same_finite_issue_candidate_at_report_and_decision": "187.540043389313"
+      }
+    },
+    "XLB": {
+      "ambiguity_max_snapshot_pct_nav": "26.814910033052",
+      "ambiguity_min_snapshot_pct_nav": "21.996118922624",
+      "candidate_max_snapshot_pct_nav": "2.730340402441",
+      "candidate_min_snapshot_pct_nav": "0",
+      "exclusion_and_candidate_counts": {
+        "multiple_issues_at_decision": 1,
+        "multiple_issues_at_report": 32,
+        "same_finite_issue_candidate_at_report_and_decision": 2
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 33
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "201.862679805364"
+      },
+      "foreign_position_occurrences": 35,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "multiple_issues_at_decision": "2.381146352807",
+        "multiple_issues_at_report": "199.481533452557",
+        "same_finite_issue_candidate_at_report_and_decision": "4.770094167921"
+      }
+    },
+    "XLC": {
+      "ambiguity_max_snapshot_pct_nav": "0",
+      "ambiguity_min_snapshot_pct_nav": "0",
+      "candidate_max_snapshot_pct_nav": "0",
+      "candidate_min_snapshot_pct_nav": "0",
+      "exclusion_and_candidate_counts": {},
+      "first_ambiguity_company_counts": {},
+      "first_ambiguity_company_weights_pct_nav_summed": {},
+      "foreign_position_occurrences": 0,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {}
+    },
+    "XLE": {
+      "ambiguity_max_snapshot_pct_nav": "4.475317210191",
+      "ambiguity_min_snapshot_pct_nav": "3.436917030076",
+      "candidate_max_snapshot_pct_nav": "0",
+      "candidate_min_snapshot_pct_nav": "0",
+      "exclusion_and_candidate_counts": {
+        "multiple_issues_at_report": 8
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 8
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "31.617179468256"
+      },
+      "foreign_position_occurrences": 8,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "multiple_issues_at_report": "31.617179468256"
+      }
+    },
+    "XLI": {
+      "ambiguity_max_snapshot_pct_nav": "7.435743137706",
+      "ambiguity_min_snapshot_pct_nav": "6.491338008945",
+      "candidate_max_snapshot_pct_nav": "0",
+      "candidate_min_snapshot_pct_nav": "0",
+      "exclusion_and_candidate_counts": {
+        "multiple_issues_at_report": 40
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 40
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "55.706388525624"
+      },
+      "foreign_position_occurrences": 40,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "multiple_issues_at_report": "55.706388525624"
+      }
+    },
+    "XLK": {
+      "ambiguity_max_snapshot_pct_nav": "3.881653742245",
+      "ambiguity_min_snapshot_pct_nav": "2.686298439560",
+      "candidate_max_snapshot_pct_nav": "0",
+      "candidate_min_snapshot_pct_nav": "0",
+      "exclusion_and_candidate_counts": {
+        "multiple_issues_at_report": 33
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 33
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "25.848189935956"
+      },
+      "foreign_position_occurrences": 33,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "multiple_issues_at_report": "25.848189935956"
+      }
+    },
+    "XLP": {
+      "ambiguity_max_snapshot_pct_nav": "1.163854381749",
+      "ambiguity_min_snapshot_pct_nav": "0.618337881471",
+      "candidate_max_snapshot_pct_nav": "0",
+      "candidate_min_snapshot_pct_nav": "0",
+      "exclusion_and_candidate_counts": {
+        "multiple_issues_at_report": 8
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 8
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "6.419136625834"
+      },
+      "foreign_position_occurrences": 8,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "multiple_issues_at_report": "6.419136625834"
+      }
+    },
+    "XLU": {
+      "ambiguity_max_snapshot_pct_nav": "0",
+      "ambiguity_min_snapshot_pct_nav": "0",
+      "candidate_max_snapshot_pct_nav": "0",
+      "candidate_min_snapshot_pct_nav": "0",
+      "exclusion_and_candidate_counts": {},
+      "first_ambiguity_company_counts": {},
+      "first_ambiguity_company_weights_pct_nav_summed": {},
+      "foreign_position_occurrences": 0,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {}
+    },
+    "XLV": {
+      "ambiguity_max_snapshot_pct_nav": "2.892130691064",
+      "ambiguity_min_snapshot_pct_nav": "2.107115588536",
+      "candidate_max_snapshot_pct_nav": "0",
+      "candidate_min_snapshot_pct_nav": "0",
+      "exclusion_and_candidate_counts": {
+        "multiple_issues_at_report": 16
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 16
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "20.387709720082"
+      },
+      "foreign_position_occurrences": 16,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "multiple_issues_at_report": "20.387709720082"
+      }
+    },
+    "XLY": {
+      "ambiguity_max_snapshot_pct_nav": "3.853984305955",
+      "ambiguity_min_snapshot_pct_nav": "2.952245727480",
+      "candidate_max_snapshot_pct_nav": "0.703151952426",
+      "candidate_min_snapshot_pct_nav": "0.249097149898",
+      "exclusion_and_candidate_counts": {
+        "multiple_issues_at_report": 25,
+        "same_finite_issue_candidate_at_report_and_decision": 15
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 25
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "26.724490778946"
+      },
+      "foreign_position_occurrences": 40,
+      "pooled_series_only": false,
+      "snapshots": 8,
+      "weights_pct_nav_summed_across_snapshots": {
+        "multiple_issues_at_report": "26.724490778946",
+        "same_finite_issue_candidate_at_report_and_decision": "4.654237409977"
+      }
+    }
+  },
+  "by_report_year": {
+    "2024": {
+      "ambiguity_max_snapshot_pct_nav": "99.673201237572",
+      "ambiguity_min_snapshot_pct_nav": "0",
+      "candidate_max_snapshot_pct_nav": "99.822577449253",
+      "candidate_min_snapshot_pct_nav": "0",
+      "exclusion_and_candidate_counts": {
+        "finite_interval_date_gap_at_decision": 8,
+        "finite_interval_date_gap_at_report": 2,
+        "multiple_issues_at_decision": 2,
+        "multiple_issues_at_report": 1664,
+        "no_history_for_item": 17,
+        "same_finite_issue_candidate_at_report_and_decision": 5919
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 1666
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "1166.715810633419"
+      },
+      "foreign_position_occurrences": 7612,
+      "snapshots": 56,
+      "weights_pct_nav_summed_across_snapshots": {
+        "finite_interval_date_gap_at_decision": "2.489715168614",
+        "finite_interval_date_gap_at_report": "0.061284756724",
+        "multiple_issues_at_decision": "0.256881811944",
+        "multiple_issues_at_report": "1166.458928821475",
+        "no_history_for_item": "1.734154935285",
+        "same_finite_issue_candidate_at_report_and_decision": "1322.070798579856"
+      }
+    },
+    "2025": {
+      "ambiguity_max_snapshot_pct_nav": "99.727421121758",
+      "ambiguity_min_snapshot_pct_nav": "0",
+      "candidate_max_snapshot_pct_nav": "99.853754656027",
+      "candidate_min_snapshot_pct_nav": "0",
+      "exclusion_and_candidate_counts": {
+        "finite_interval_date_gap_at_decision": 30,
+        "finite_interval_date_gap_at_report": 8,
+        "multiple_issues_at_decision": 6,
+        "multiple_issues_at_report": 4711,
+        "no_history_for_item": 57,
+        "same_finite_issue_candidate_at_report_and_decision": 13900
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 4717
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "2656.296782861832"
+      },
+      "foreign_position_occurrences": 18712,
+      "snapshots": 116,
+      "weights_pct_nav_summed_across_snapshots": {
+        "finite_interval_date_gap_at_decision": "6.363929624033",
+        "finite_interval_date_gap_at_report": "0.187241579341",
+        "multiple_issues_at_decision": "3.838106106246",
+        "multiple_issues_at_report": "2652.458676755586",
+        "no_history_for_item": "4.864132259477",
+        "same_finite_issue_candidate_at_report_and_decision": "2707.984550076517"
+      }
+    },
+    "2026": {
+      "ambiguity_max_snapshot_pct_nav": "99.705867699315",
+      "ambiguity_min_snapshot_pct_nav": "0",
+      "candidate_max_snapshot_pct_nav": "99.889951637267",
+      "candidate_min_snapshot_pct_nav": "0",
+      "exclusion_and_candidate_counts": {
+        "finite_interval_date_gap_at_decision": 10,
+        "finite_interval_date_gap_at_report": 5,
+        "multiple_issues_at_report": 3055,
+        "no_history_for_item": 45,
+        "same_finite_issue_candidate_at_report_and_decision": 8069
+      },
+      "first_ambiguity_company_counts": {
+        "same_company_multiple_issues": 3055
+      },
+      "first_ambiguity_company_weights_pct_nav_summed": {
+        "same_company_multiple_issues": "1494.165742168578"
+      },
+      "foreign_position_occurrences": 11184,
+      "snapshots": 60,
+      "weights_pct_nav_summed_across_snapshots": {
+        "finite_interval_date_gap_at_decision": "0.487488463716",
+        "finite_interval_date_gap_at_report": "0.456293680887",
+        "multiple_issues_at_report": "1494.165742168578",
+        "no_history_for_item": "3.863619431936",
+        "same_finite_issue_candidate_at_report_and_decision": "1389.808127921765"
+      }
+    }
+  },
+  "capture_manifest_sha256": "f1726d62afb9e85edf5204e570546a6413ea8a8080886be43d5aef42e1ae3999",
+  "capture_runner_sha256": "3eef856939a12bb80658426c350a3f490200e8730b76396bcf6bc6ecd8beb03c",
+  "common_recorded_end_dates": [
+    [
+      "2900-01-01",
+      4218
+    ],
+    [
+      "2024-12-29",
+      4
+    ],
+    [
+      "2026-03-01",
+      4
+    ],
+    [
+      "2024-10-01",
+      4
+    ],
+    [
+      "2025-05-08",
+      3
+    ],
+    [
+      "2026-09-30",
+      3
+    ],
+    [
+      "2025-05-06",
+      3
+    ],
+    [
+      "2026-01-14",
+      3
+    ]
+  ],
+  "distinct_returned_isins": 3527,
+  "earliest_recorded_start_date": "1994-07-01",
+  "first_exclusion_ambiguity_unique_isin_counts": {
+    "same_company_multiple_issues": 791
+  },
+  "latest_recorded_end_date": "2900-01-01",
+  "licensed_rows_exported": 0,
+  "limits": [
+    "Weights are sums of source NAV percentages across repeated fund snapshots, not portfolio weights or return estimates.",
+    "Per-year groupings use report year; decision dates remain separately checked at each snapshot.",
+    "The literal 2900-01-01 endpoint is treated as a finite recorded date by the declared diagnostic. Its vendor sentinel meaning is unqualified and no real-world lifetime is inferred.",
+    "Historical multi-pair ISIN counts are distinct from actual-date ambiguity; point-in-time report and decision totals overlap and must not be summed as unique positions.",
+    "Same company with multiple issues suggests issue/listing disambiguation is needed; it does not establish interchangeable listings, currencies or a primary issue.",
+    "Cross-company ambiguity requires separate company/issue reconciliation. No first-issue selection, current-master fallback or CRSP/global union was applied.",
+    "All candidate matches remain taxonomy-unqualified and unadmitted; source intervals do not certify historical publication availability."
+  ],
+  "mappings_exported": 0,
+  "point_in_time_active_pair_count_histogram": {
+    "decision:2": 9263,
+    "decision:3": 139,
+    "report:2": 9290,
+    "report:3": 140
+  },
+  "point_in_time_ambiguity_counts": {
+    "decision:same_company_multiple_issues": 9402,
+    "report:same_company_multiple_issues": 9430
+  },
+  "point_in_time_ambiguity_weights_pct_nav_summed": {
+    "decision:same_company_multiple_issues": "5298.122939441641",
+    "report:same_company_multiple_issues": "5313.083347745639"
+  },
+  "protocol_sha256": "a55af8c67b9f7f6649bafdab6ba2067908f2ade31f67ade51afc3f037fae469d",
+  "public_identifier_conflicts_retained": 1,
+  "publications": 0,
+  "recorded_end_date_2900_01_01_rows": 4218,
+  "review_runner_sha256": "f3cc094ecb485b2710057e15998c1de2a367d9cee660c069f76e6b04d2c7bdf4",
+  "source_rows": 4339,
+  "source_table": "comp_na_daily_all.sec_idhist",
+  "status": "independent_finite_interval_and_ambiguity_review_passed_no_admission",
+  "unresolved_prior_crsp_foreign_isin_overlap": 435
+}

@@ -1,5 +1,52 @@
 # Execution Kanban
 
+## P4.24 global historical identifier capture — 2026-11-22 (complete)
+
+Captured 4,339 distinct source records for 3,527/3,559 frozen foreign ISINs
+from the verified sec_idhist route; all 36 batches and 232 holdings snapshots /
+29 funds audited. There are 27,888 consistent report/decision issue candidates;
+9,438 holdings observations have competing issues, 63 have date gaps and 119
+have no returned history. NULL/reversed/duplicate source intervals: zero.
+Explicit year-2900 endpoints remain intact; no historical-availability claim.
+
+The failed connection and successful empty old-table capture remain preserved.
+A bounded diagnosis showed g_sec_history contains flags rather than ISIN items;
+new routing uses observed sec_idhist fields, the same cohort and query limits.
+All licensed extracts remain locally reusable. No prices, FX, publication or
+performance calculation. Next: dated listing/primary-issue, currency and quote-
+unit qualification for ambiguous mappings, then bounded return/action diagnostics;
+U.S. 2026 source coverage remains unresolved.
+[Findings](../research/p424-global-identity-20261122-v3/report.md).
+
+## P4.24 identity refresh and global source discovery — 2026-11-22 (complete)
+
+The restored WRDS login passed. All 40 frozen identity batches completed:
+10,262 intervals for 3,270/3,904 requested CUSIPs; all 232 snapshots / 29 funds
+replayed. Paired report/decision matches rose from 16,401 to 17,444 observations.
+Returned intervals stop by 2025-12-31; 2026 identity coverage remains missing.
+Foreign identities, six missing identifiers, the Marqeta conflict and VGK pooled
+scope remain explicit. Identity matches confer no price/return admission.
+
+Two retained captures contain 147 query receipts / 133 payloads and 14 explicit
+permission denials. The second metadata pass found readable global historical
+identifier intervals (g_sec_history), price/return-factor and action component
+tables. Monthly/quarterly CRSP alias checks were denied; no fresher source was
+established. Next: the prepared bounded history capture for all 3,559 foreign
+ISINs, then qualified U.S. coverage and return/event diagnostics. No licensed
+rows entered Git, no price rows downloaded, no publication or performance run.
+[Findings](../research/p424-identity-capture-20261122-v2/report.md).
+
+## P4.24 bounded identity/schema capture — 2026-11-22 (awaiting WRDS login)
+
+Froze the next 3,904-CUSIP / 40-batch identity capture and bounded global/CRSP
+metadata discovery. The connection failed before any query; the saved WRDS
+login file is absent, and the existing proxy route to WRDS was separately
+verified. Retained the incomplete attempt and source hashes unchanged. No new
+coverage, entitlement or return evidence was obtained. Offline capture/audit
+guards are prepared; no publication or strategy change. Next: restore the local
+WRDS login, then make an explicitly versioned capture with the same scope.
+[Attempt and resume instructions](../research/p424-identity-capture-20261122-v1/report.md).
+
 ## P4.24 stock-source and identity qualification — 2026-11-22 (complete)
 
 Verified all eight retained WRDS archive manifests and 74 payloads; checked all
@@ -143,6 +190,36 @@ HTTP 200 with the paused banner; allocation/SOTA control state is identical.
 Restore remains blocked. 53 lifecycle/dependency/asset tests and focused Ruff
 passed. Audit event: archive-fr25-conditional-20261122; local receipt:
 var/audit/fr25-conditional-archive-20261122.json.
+
+## FR25 per-holding trailing-stop rotation — 2026-11-22 (closed after operator review)
+
+Operator reviewed the findings and closed this round on November 22. Retain the
+compact evidence; no further research or deployment is scheduled. Allocated FR25
+remains unchanged. Any follow-up awaits a new operator request and declared test.
+
+Operator requests a research-only test of daily-close trailing stops, next-open
+replacement using refreshed rankings, and exclusion until the next monthly
+selection. Inspect pinned FR25/assets and audited coverage; predeclare fixed and
+1m/3m/12m/5y adaptive thresholds, chronological selection, costs/delays and winner
+dependence. Preserve allocated FR25 and all broker controls. Deliver a replayable
+study with full-pool scope/coverage, matched controls and weakest-ETF inspection.
+
+Completed on all 14 allocated-recipe candidates, audited through November 20;
+no broader-pool portability claim. 107 monthly target decisions match exactly.
+Eighteen stop candidates, chronological annual selection, cost/delay scenarios,
+cash-exit ablations, buyhold/simple momentum controls, winner withholding and six
+annual weakest-ETF inspections are retained. Selected adaptive CAGR/Sharpe is
+10.54%/1.006 versus monthly 11.17%/1.023; no robust improvement established.
+Tight stops help the recent correction by moving to cash, at substantial longer-run
+return cost. Independent native checks and synthetic event/accounting regressions
+cover the corrected cent-price and month-boundary pending-order conventions.
+See [findings](../research/fr25-stops-20261122-v1/findings.md). No allocation change;
+Operator disposition is recorded above; any new risk-budget hypothesis must be
+declared separately. Generated exploratory paths are classified for routine retirement.
+Final validation: 39 focused tests and Ruff pass; three native LEAN cases match
+fills/fees/cash/NAV exactly. The P4.20 assessment deliberately retains its broader
+supported-pool gap (`incomplete_evidence`); this scoped 14-member test cannot be
+used as a larger-pool or promotion acceptance.
 
 ## Startup CLI progress — 2026-11-22 (Windows complete; Linux path needed)
 

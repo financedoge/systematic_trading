@@ -1,0 +1,60 @@
+{
+  "completed_metadata_addendum": {
+    "capture_manifest_sha256": "48ed69ea0ec1cd88711a3767d37e9879112f8ba0a2b77dd432cf3122f8d26fd8",
+    "study": "research/p424-global-id-routing-20261122-v1"
+  },
+  "immediate_next_step": {
+    "bounds": {
+      "identity_queries": 36,
+      "keys_per_chunk": 100,
+      "rows_per_chunk": 10000,
+      "statement_timeout_seconds": 90,
+      "total_query_receipts_including_connection": 37
+    },
+    "capture_rules": [
+      "Freeze the final runner/protocol before execution and pin both source metadata manifests and the public demand hash.",
+      "Retain item exactly as returned. Do not guess or impose item=isin before vendor taxonomy or source evidence is qualified.",
+      "Preserve NULL efffrom/effthru records as unresolved interval evidence; the query deliberately retains them and does not infer open-ended validity.",
+      "Retain every payload, exact SQL/parameters, column/OID schema, counts, source release if available, capture time and compressed/decoded hashes locally.",
+      "Use read-only verified TLS and 90-second timeout; preserve sentinel N+1 overflow and stop, with no silent truncation, retry or source substitution.",
+      "Keep gvkey and iid as strings with leading zeros. Do not collapse issue-level identities to company-level gvkey.",
+      "Source capture only: no price, action, FX or return rows and no runtime publication or strategy calculation."
+    ],
+    "demand_count": 3559,
+    "demand_field": "non_us_isin",
+    "demand_path": "research/p424-stock-sources-20261122-v1/public-identifier-demand.json",
+    "kind": "bounded_frozen_cohort_global_identifier_history_source_capture",
+    "parameters": [
+      "Sorted 100-key chunk of frozen checksum-valid foreign ISIN demand",
+      "2026-11-20",
+      "2023-08-31"
+    ],
+    "preparation_window": [
+      "2023-08-31",
+      "2026-11-20"
+    ],
+    "qualification_after_capture": [
+      "Check every itemvalue against its exact requested chunk; verify source hashes/schema/counts and typed dates.",
+      "Profile item codes and missing endpoints before choosing the supported ISIN taxonomy and date policy. Retain ambiguous/contradictory histories as exclusions.",
+      "Require separately supported report-date and conditional-decision-date issue mappings; do not infer historical availability from capture time.",
+      "Do not treat NULL endpoints as earliest/latest dates or use current g_security/g_secnamesd rows to fill interval gaps.",
+      "Keep all 29 fund reports in the aggregate audit, including unmatched global positions and separate VGK pooled-series diagnostics."
+    ],
+    "required_columns": [
+      "gvkey",
+      "iid",
+      "item",
+      "itemvalue",
+      "efffrom",
+      "effthru"
+    ],
+    "sql": "SELECT gvkey,iid,item,itemvalue,efffrom,effthru FROM comp_na_daily_all.sec_idhist WHERE itemvalue=ANY(%s) AND (efffrom<=%s OR efffrom IS NULL) AND (effthru>=%s OR effthru IS NULL) ORDER BY itemvalue,gvkey,iid,item,efffrom NULLS FIRST,effthru NULLS FIRST LIMIT 10001",
+    "status": "prepared_not_executed",
+    "table": "comp_na_daily_all.sec_idhist"
+  },
+  "parent_capture_manifest_sha256": "55e8f8786a1dfd8d7ca6a8cfc2c33316b7aeb927ebe5237ee95671735b0f563b",
+  "public_identifier_demand_sha256": "38576a10e54ccb5cee101ee8d00146b161c8b48dbe4595344e0642418358f3d4",
+  "routing_reason": "Old g_sec_history profile has EPF/MKTLIST/PRIHISTROW but no ISIN. Observed/readable sec_idhist has actual historical identifier fields; schema label is not a geographic coverage assertion.",
+  "scope": "Unchanged 3559 foreign ISIN demand, 232 original holdings snapshots and all29 funds; no price or strategy admission.",
+  "status": "prepared_not_executed"
+}

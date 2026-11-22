@@ -1,0 +1,13 @@
+{
+  "capture_ended_at": "2026-11-22T14:24:40.275675+00:00",
+  "capture_queries_attempted": 0,
+  "capture_started_at": "2026-11-22T14:23:48.596109+00:00",
+  "checked_at": "2026-11-22T14:25:51.242499+00:00",
+  "credential_file_present": true,
+  "inherited_pgpassword_present": false,
+  "passwords_read_or_exported": false,
+  "postgres_ssl_response": "S",
+  "proxy_connect_status": "HTTP/1.1 200 Connection established",
+  "tls_version": "TLSv1.3",
+  "verified_tls_handshake": true
+}

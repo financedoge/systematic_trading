@@ -1,0 +1,146 @@
+{
+  "capture_manifest_sha256": "48ed69ea0ec1cd88711a3767d37e9879112f8ba0a2b77dd432cf3122f8d26fd8",
+  "current_master_backfills": 0,
+  "interpretation": "Observed old history table has no ISIN item; replacement history table is readable. New capture required; current counts do not qualify historical mappings.",
+  "licensed_identifier_rows_exported": 0,
+  "results": {
+    "connection": [
+      {
+        "read_only": "on",
+        "statement_timeout": "90s"
+      }
+    ],
+    "current-global-overlap-count": [
+      {
+        "exact_current_isins": 3239,
+        "exact_current_rows": 3239
+      }
+    ],
+    "old-history-item-profile": [
+      {
+        "first_end": "1988-12-29",
+        "first_start": "1900-01-01",
+        "item": "EPF",
+        "last_end": "2026-11-12",
+        "last_start": "2026-11-13",
+        "max_value_length": 1,
+        "min_value_length": 1,
+        "nonnull_values": 91686,
+        "null_ends": 90447,
+        "null_starts": 0,
+        "row_count": 91686
+      },
+      {
+        "first_end": "1993-07-28",
+        "first_start": "1900-01-01",
+        "item": "MKTLIST",
+        "last_end": "2026-01-23",
+        "last_start": "2019-11-14",
+        "max_value_length": 1,
+        "min_value_length": 1,
+        "nonnull_values": 5121,
+        "null_ends": 4940,
+        "null_starts": 0,
+        "row_count": 5121
+      },
+      {
+        "first_end": "1986-02-05",
+        "first_start": "1900-01-01",
+        "item": "PRIHISTROW",
+        "last_end": "2026-11-12",
+        "last_start": "2026-11-20",
+        "max_value_length": 3,
+        "min_value_length": 3,
+        "nonnull_values": 85604,
+        "null_ends": 81680,
+        "null_starts": 0,
+        "row_count": 85604
+      }
+    ],
+    "sec_idcurrent-columns": [
+      {
+        "description": "gvkey",
+        "name": "gvkey",
+        "not_null": false,
+        "ordinal": 1,
+        "type": "character varying(7)"
+      },
+      {
+        "description": "iid",
+        "name": "iid",
+        "not_null": false,
+        "ordinal": 2,
+        "type": "character varying(4)"
+      },
+      {
+        "description": "item",
+        "name": "item",
+        "not_null": false,
+        "ordinal": 3,
+        "type": "character varying(11)"
+      },
+      {
+        "description": "itemvalue",
+        "name": "itemvalue",
+        "not_null": false,
+        "ordinal": 4,
+        "type": "character varying(21)"
+      }
+    ],
+    "sec_idcurrent-read": [
+      {
+        "row_present": 1
+      }
+    ],
+    "sec_idhist-columns": [
+      {
+        "description": "Global Company Key - Security ID History",
+        "name": "gvkey",
+        "not_null": false,
+        "ordinal": 1,
+        "type": "character varying(7)"
+      },
+      {
+        "description": "Issue Id - Security ID History",
+        "name": "iid",
+        "not_null": false,
+        "ordinal": 2,
+        "type": "character varying(4)"
+      },
+      {
+        "description": "Security Identifier Type",
+        "name": "item",
+        "not_null": false,
+        "ordinal": 3,
+        "type": "character varying(11)"
+      },
+      {
+        "description": "Security Identifier Value",
+        "name": "itemvalue",
+        "not_null": false,
+        "ordinal": 4,
+        "type": "character varying(21)"
+      },
+      {
+        "description": "Effective From Date of Security",
+        "name": "efffrom",
+        "not_null": false,
+        "ordinal": 5,
+        "type": "date"
+      },
+      {
+        "description": "Effective Thru Date of Security",
+        "name": "effthru",
+        "not_null": false,
+        "ordinal": 6,
+        "type": "date"
+      }
+    ],
+    "sec_idhist-read": [
+      {
+        "row_present": 1
+      }
+    ]
+  },
+  "status": "routing_diagnostic_complete_no_identity_admission"
+}

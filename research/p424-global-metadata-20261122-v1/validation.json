@@ -1,0 +1,24 @@
+{
+  "aggregate_assessment_replay": "passed",
+  "checked_at": "2026-11-22T14:09:55.515829+00:00",
+  "doc_errors": 0,
+  "docs_checked": 141,
+  "focused_tests_passed": 110,
+  "frozen_input_hashes_unchanged": true,
+  "implementation_hashes": {
+    "scripts/audit_p424_global_metadata.py": "c86fa80abeb9823ac6cee066cbe2705c32db7915d59ee381ed4f885be9a8ffaa",
+    "scripts/capture_p424_identity_v2.py": "b1833154339c998f79323bf3130962571514023bf1ae20cce33996ef77651d64",
+    "scripts/inspect_p424_global_metadata.py": "e6197b11e9510e46901da897534d758b3e5aa6019f37d92d8275e34c995e38b8",
+    "scripts/review_p424_identity_v2.py": "eb5c3152844ddab5f50a6fa55545fdd773a6c4329d049fef32e2dc6bf8ff4b2e",
+    "tests/test_p424_global_metadata.py": "4fe27341f529ac105c4928b486fe756875b0183f1e17002ac3e738767ac1c483",
+    "tests/test_p424_global_metadata_capture.py": "0446c0a999c3020bfe99b68dcd7d814de84eb52a6a2f7415fe12c89eb1619e6f"
+  },
+  "licensed_observations_exported": 0,
+  "local_links_checked": 997,
+  "new_metadata_tests": 14,
+  "performance_runs": 0,
+  "price_rows_downloaded": 0,
+  "publications": 0,
+  "ruff": "passed",
+  "v1_failed_capture_unchanged": true
+}

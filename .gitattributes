@@ -109,3 +109,43 @@ scripts/inventory_p424_stock_catalog.py -text whitespace=blank-at-eol,blank-at-e
 scripts/review_vgk_pooled_sources.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 tests/test_p424_stock_sources.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 tests/test_vgk_pooled_review.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Retained P4.24 identity capture attempt and guards.
+research/p424-identity-capture-20261122-v1/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/capture_p424_identity.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/audit_p424_identity_capture.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/test_p424_identity_capture.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/test_p424_identity_capture_runner.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# P4.24 restored identity capture and metadata follow-up evidence.
+research/p424-identity-capture-20261122-v2/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+research/p424-global-metadata-20261122-v1/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/capture_p424_identity_v2.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/inspect_p424_global_metadata.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/audit_p424_global_metadata.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/review_p424_identity_v2.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/test_p424_global_metadata.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/test_p424_global_metadata_capture.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# P4.24 global identifier capture lineage and source evidence.
+research/p424-global-identity-20261122-v1/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+research/p424-global-identity-20261122-v2/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+research/p424-global-identity-20261122-v3/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+research/p424-global-id-routing-20261122-v1/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/capture_p424_global_identity.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/capture_p424_global_identity_v2.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/capture_p424_global_identity_v3.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/audit_p424_global_identity.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/audit_p424_global_identity_v2.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/inspect_p424_identifier_routing.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/review_p424_global_identity_capture_v3.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/test_p424_global_identity_capture.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/test_p424_global_identity_audit.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/test_p424_global_identity_v2_audit.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/review_p424_global_identity_v3.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Preserve frozen stop-study evidence and recipes byte-for-byte.
+research/fr25-stops-20261122-v1/** -text
+scripts/research_fr25_stops.py -text
+scripts/report_fr25_stops.py -text
+tests/test_fr25_stop_research.py -text

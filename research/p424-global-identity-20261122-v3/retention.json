@@ -1,0 +1,48 @@
+{
+  "archives": [
+    {
+      "archive": "D:\\systematic_trading_data\\source-archives\\wrds\\p424-global-identities-20261122T142348595098Z",
+      "bytes": 303180,
+      "files": 6,
+      "manifest_sha256": "a992ec7742ba37adeabadad77d6d2adfda20ef4bddb8b693b4f607eb64e94c39",
+      "payloads": 0,
+      "query_receipts": 0,
+      "status": "incomplete",
+      "study": "research/p424-global-identity-20261122-v1"
+    },
+    {
+      "archive": "D:\\systematic_trading_data\\source-archives\\wrds\\p424-global-identities-20261122T142708830791Z",
+      "bytes": 437464,
+      "files": 43,
+      "manifest_sha256": "55e8f8786a1dfd8d7ca6a8cfc2c33316b7aeb927ebe5237ee95671735b0f563b",
+      "payloads": 37,
+      "query_receipts": 37,
+      "status": "captured_pending_qualification",
+      "study": "research/p424-global-identity-20261122-v2"
+    },
+    {
+      "archive": "D:\\systematic_trading_data\\source-archives\\wrds\\p424-id-routing-20261122T143000421268Z",
+      "bytes": 365263,
+      "files": 13,
+      "manifest_sha256": "48ed69ea0ec1cd88711a3767d37e9879112f8ba0a2b77dd432cf3122f8d26fd8",
+      "payloads": 7,
+      "query_receipts": 7,
+      "status": "captured_pending_qualification",
+      "study": "research/p424-global-id-routing-20261122-v1"
+    },
+    {
+      "archive": "D:\\systematic_trading_data\\source-archives\\wrds\\p424-global-identities-20261122T143224438343Z",
+      "bytes": 494200,
+      "files": 43,
+      "manifest_sha256": "f1726d62afb9e85edf5204e570546a6413ea8a8080886be43d5aef42e1ae3999",
+      "payloads": 37,
+      "query_receipts": 37,
+      "status": "captured_pending_qualification",
+      "study": "research/p424-global-identity-20261122-v3"
+    }
+  ],
+  "disposable_generated_outputs": [],
+  "models_fitted": 0,
+  "policy": "Retain every WRDS extract, including failed/empty attempts and aggregate diagnostics, as locally reusable source evidence; no licensed rows in Git.",
+  "price_rows_downloaded": 0
+}

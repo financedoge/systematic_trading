@@ -1,0 +1,61 @@
+{
+  "capture_loop_unchanged_from_v2": true,
+  "capture_manifest_sha256": "f1726d62afb9e85edf5204e570546a6413ea8a8080886be43d5aef42e1ae3999",
+  "explicit_route_migration": "comp_global_daily.g_sec_history -> comp_na_daily_all.sec_idhist",
+  "frozen_input_hashes_verified": 39,
+  "historical_availability_certified": false,
+  "identity_queries": 36,
+  "item_row_counts": {
+    "ISIN": 4339
+  },
+  "licensed_rows_exported": 0,
+  "limits": [
+    "Counts and interval shape are source diagnostics, not item-taxonomy or interval-policy qualification.",
+    "Explicitly changed route/raw date fields preserve cohort, preparation window and every bound.",
+    "No licensed identifier mappings or source rows leave the local archive."
+  ],
+  "max_rows_per_chunk": 203,
+  "min_rows_per_chunk": 66,
+  "price_queries": 0,
+  "prior_captures_preserved": {
+    "1": {
+      "identity_rows": 0,
+      "query_receipts": 0,
+      "sealed_files": 5,
+      "status": "incomplete"
+    },
+    "2": {
+      "identity_rows": 0,
+      "query_receipts": 37,
+      "sealed_files": 4,
+      "status": "captured_pending_qualification"
+    }
+  },
+  "protocol_sha256": "a55af8c67b9f7f6649bafdab6ba2067908f2ade31f67ade51afc3f037fae469d",
+  "publications": 0,
+  "raw_date_fields": [
+    "efffrom",
+    "effthru"
+  ],
+  "read_only": true,
+  "requested_keys": 3559,
+  "returned_keys": 3527,
+  "review_runner_sha256": "bae377b12f1b0fac852bd8e8ce415fc85633a7f806bb2fdba6385073547ec6c9",
+  "source_column_oids": [
+    1043,
+    1043,
+    1043,
+    1043,
+    1082,
+    1082
+  ],
+  "source_release": null,
+  "source_row_counts": {
+    "null_from": 0,
+    "null_thru": 0,
+    "reversed_finite_interval": 0,
+    "rows": 4339
+  },
+  "status": "independent_capture_lineage_and_bounds_verified_no_identity_admission",
+  "tls": "verify-full"
+}

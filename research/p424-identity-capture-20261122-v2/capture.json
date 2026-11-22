@@ -1,0 +1,7 @@
+{
+  "archive": "D:\\systematic_trading_data\\source-archives\\wrds\\p424-identities-20261122T135558275953Z",
+  "manifest_sha256": "e9d2016f151a107498a29932c45166735baa4b5dfcc4d2904347b0c5d408d46e",
+  "protocol_sha256": "dab1de8d7e6caeee4c899a6c44d11cf0f50c0123e667ac4ed79cf739064beedd",
+  "runner_sha256": "b1833154339c998f79323bf3130962571514023bf1ae20cce33996ef77651d64",
+  "status": "captured_with_gaps"
+}

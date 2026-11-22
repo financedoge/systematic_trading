@@ -1,0 +1,89 @@
+{
+  "capture_runner": "scripts/capture_p424_identity_v2.py",
+  "frozen_at": "2026-11-22T13:55:57.783885+00:00",
+  "historical_availability_certified": false,
+  "id": "p424-identity-capture-20261122-v2",
+  "identity_query": {
+    "chunk_size": 100,
+    "max_rows": 20000,
+    "sql": "SELECT * FROM crsp_a_stock.stksecurityinfohist WHERE cusip9=ANY(%s) AND secinfostartdt<=%s AND secinfoenddt>=%s ORDER BY cusip9,permno,secinfostartdt LIMIT 20001",
+    "statement_timeout_seconds": 90
+  },
+  "input_hashes": {
+    "research/p424-holdings-20261122-v1/artifact-manifest.json": "2e416114ca8eaa3fc7ef11b9acbad199337c10e84c86a8a3bbb58fd763e59f93",
+    "research/p424-holdings-20261122-v1/capture.json": "dac76325acfb49d887fff803dff5260cc06adf78dee0d4f3e3bcd33017f2a324",
+    "research/p424-holdings-20261122-v1/protocol.json": "8cffacc6c376ea6f553949fcbc26cea51326d0e96abdb5f49fed6fcbfd734424",
+    "research/p424-identity-capture-20261122-v1/artifact-manifest.json": "66f7dffe7fd9536cb7c592ba47f2debd99ab4faa3a2cf2b1f7cc8451b8ca85bb",
+    "research/p424-identity-capture-20261122-v1/capture.json": "73377fc8a4b9d7cf7e3926a01bffe6d3b6d43622ed364999e8177c46184b97bd",
+    "research/p424-identity-capture-20261122-v1/protocol.json": "bb1db30a68f8e851e58d716e0dc96eeae410e28ce228a47489752c7f9ead7ce8",
+    "research/p424-stock-sources-20261122-v1/artifact-manifest.json": "73f2f7041e39bc637ebceb05a6404073a25da2908f28d41fa19fe45706fb0d53",
+    "research/p424-stock-sources-20261122-v1/assessment.json": "7708489b6b639a9f93e217783e547fdfa5a83472a9e4e67f36b15c1898b10635",
+    "research/p424-stock-sources-20261122-v1/next-capture-plan.json": "2145f05b4ba2cb21727bb74d49fb842df3bf78979e9400d45d4389516270b136",
+    "research/p424-stock-sources-20261122-v1/protocol.json": "a7a8b0ec00d1e8e41bf1b47b2a172690cb707db7ce7c1296e29aa9d17f20a638",
+    "research/p424-stock-sources-20261122-v1/public-identifier-demand.json": "38576a10e54ccb5cee101ee8d00146b161c8b48dbe4595344e0642418358f3d4",
+    "scripts/audit_holdings_identity.py": "c218ac0032c4db550f4c3df5a29bb11fa5e830d5e0532d839c6f3316171ba2b9",
+    "scripts/audit_p424_filings.py": "7207b3de2d6757d8a114dfe356492a4b4b47fcddf4c8929a29cfbcea8768cc21",
+    "scripts/audit_p424_identity_capture.py": "3c04939e6128a28bbd57aa0497d22d06b525c181ff45ec58501db136561a6314",
+    "scripts/audit_p424_stock_sources.py": "01e4ba5c9676969efbbd1832040e0f559e116ef07af8302417dd382befd8cd8d",
+    "scripts/capture_p424_identity.py": "a4e74f61abfd3dc6113759a80df24f261729c371f454a157860949f3ccdeab8b",
+    "scripts/capture_p424_identity_v2.py": "b1833154339c998f79323bf3130962571514023bf1ae20cce33996ef77651d64",
+    "scripts/extend_p424_holdings.py": "312061c823c45bb991440feedc38973c94ab4f2e073595bb8b3159a16d9fca3e",
+    "scripts/setup_wrds_access.py": "b527ebce76d9b4d6ec275a7f9de3e02e155a09d9bf4f4b2cb8aad366b79630f8",
+    "src/systematic_trading/research/strategy_assets.json": "d6b842ccd78766d47766173063fd27cf511e510b42de7820a4fae6442afb9b7f"
+  },
+  "metadata": {
+    "columns_sql": "SELECT a.attnum AS ordinal,a.attname AS name,\nformat_type(a.atttypid,a.atttypmod) AS type,a.attnotnull AS not_null,\ncol_description(c.oid,a.attnum) AS description FROM pg_attribute a\nJOIN pg_class c ON c.oid=a.attrelid JOIN pg_namespace n ON n.oid=c.relnamespace\nWHERE n.nspname=%s AND c.relname=%s AND a.attnum>0 AND NOT a.attisdropped\nORDER BY a.attnum LIMIT 501",
+    "constant_read_probe": "SELECT 1 AS row_present FROM <safely quoted observed schema.table> LIMIT 1",
+    "explicit_schema": "crsp_a_stock",
+    "global_table_priority": [
+      "g_security",
+      "g_secd",
+      "g_secm",
+      "g_names",
+      "g_company",
+      "g_sechist",
+      "g_secdel",
+      "g_secevent",
+      "g_exrt_dly",
+      "g_exrt_mth"
+    ],
+    "limits": "Metadata discovery is bounded and provider-pattern scoped; absence is not a universal entitlement conclusion.",
+    "max_candidate_schemas": 100,
+    "max_column_tables": 32,
+    "max_columns_per_table": 500,
+    "max_queries": 108,
+    "max_schemas": 2000,
+    "max_tables": 10000,
+    "schema_pattern": "^(comp($|_)|compg|compd|compm|datastream|worldscope|wscope|tr_ds|tr_world|refinitiv)",
+    "schemas_sql": "SELECT nspname AS schema,has_schema_privilege(oid,'USAGE') AS schema_usage\nFROM pg_namespace WHERE nspname<>'information_schema' AND left(nspname,3)<>'pg_'\nORDER BY nspname LIMIT 2001",
+    "selection": "Pinned runner selected_tables function",
+    "tables_sql": "SELECT n.nspname AS schema,c.relname AS relation,c.relkind AS kind,\nhas_schema_privilege(n.oid,'USAGE') AS schema_usage,\nhas_table_privilege(c.oid,'SELECT') AS table_select,obj_description(c.oid,'pg_class') AS description\nFROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace\nWHERE n.nspname=ANY(%s) AND c.relkind IN ('r','v','m','p','f')\nORDER BY n.nspname,c.relname LIMIT 10001"
+  },
+  "predecessor": "research/p424-identity-capture-20261122-v1",
+  "preparation_window": [
+    "2023-08-31",
+    "2026-11-20"
+  ],
+  "read_only": true,
+  "reuse_reviews": {
+    "identity": "Asset search identity returned no provider; reuse frozen checksum and dated-interval inspection helpers; no runtime asset created.",
+    "prices_adjusted_v1": {
+      "decision": "Existing governed provider remains the later publication path; no price reads or changes here.",
+      "sha256": "95820f8d59b4b1a0dde448f7d99f1956d29a1a2fe1cd91144b4a28516ab6b17c"
+    },
+    "wrds": "Reuse read-only verify-full setup helper and retained local archive convention."
+  },
+  "revision_reason": "Operator restored local login; same cohort, dates, SQL and bounds; retain failed attempt unchanged.",
+  "rules": [
+    "No price or corporate-action rows in this capture; catalog metadata and dated identities only.",
+    "All WRDS payloads, failed receipts, SQL, parameters, schema/OIDs and compressed/decoded hashes retained locally.",
+    "No retries, ticker joins, current-header substitutions, price backtests or Git export of licensed rows.",
+    "N+1 row sentinel: preserve payload and stop on overflow; independently failed queries remain explicit gaps.",
+    "Dated identities are source diagnostics, not certified historical availability or listing/currency qualification.",
+    "Reuse existing source readers/checksum/dated-match helpers; register no new asset or shared runtime pipeline."
+  ],
+  "runtime_publication": false,
+  "source_release": null,
+  "strategy_authority": false,
+  "tls": "verify-full"
+}

@@ -1,0 +1,7 @@
+{
+  "archive": "D:\\systematic_trading_data\\source-archives\\wrds\\p424-global-identities-20261122T142708830791Z",
+  "manifest_sha256": "55e8f8786a1dfd8d7ca6a8cfc2c33316b7aeb927ebe5237ee95671735b0f563b",
+  "protocol_sha256": "79c91cdfd92031f5b12a08c048118ce644b9bd9f34ce6794a6cb8bac69ee806a",
+  "runner_sha256": "e922d4a3a8afa15f9eb7b3af96a26f0f156cdc8a27f318bfeac6f34372ca1b07",
+  "status": "captured_pending_qualification"
+}

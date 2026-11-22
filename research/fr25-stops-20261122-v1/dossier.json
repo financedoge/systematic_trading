@@ -1,0 +1,154 @@
+{
+  "artifacts": [
+    {
+      "path": "research/fr25-stops-20261122-v1/protocol.json",
+      "roles": [
+        "protocol",
+        "published_input_verification"
+      ],
+      "sha256": "efd492709f84130a0f313b555fbb7017e9f52d1af7b065f25903b8c724312a21"
+    },
+    {
+      "path": "research/fr25-stops-20261122-v1/selection.json",
+      "roles": [
+        "selection",
+        "decay_stability"
+      ],
+      "sha256": "916117e8a0983bbc4289cae449e464a59666f1c1f6a6d9a940d00aa67aa17fb6"
+    },
+    {
+      "path": "research/fr25-stops-20261122-v1/summary.json",
+      "roles": [
+        "net_results",
+        "cost_delay",
+        "chronology"
+      ],
+      "sha256": "b1304c72a937b378fa317cfbf7c52c76698f77f940a312dee70457b9664e0287"
+    },
+    {
+      "path": "research/fr25-stops-20261122-v1/controls.json",
+      "roles": [
+        "matched_controls"
+      ],
+      "sha256": "56c1599412b724889759bf2250a5a6ed15df816961d5f363a1a4df0e278a2a9d"
+    },
+    {
+      "path": "research/fr25-stops-20261122-v1/uncertainty.json",
+      "roles": [
+        "uncertainty"
+      ],
+      "sha256": "76fea5500c5e50272b2ab12ecb218aab2422cc23f336e5eb3c656a7b91bcb0b4"
+    },
+    {
+      "path": "research/fr25-stops-20261122-v1/weakest.json",
+      "roles": [
+        "weakest_inspections"
+      ],
+      "sha256": "c35d9c1f3873f6b96bf970c3931a0f753c9ac5bfa937fea5dea8a6ac482cb8bc"
+    },
+    {
+      "path": "research/fr25-stops-20261122-v1/native-validation.json",
+      "roles": [
+        "independent_validation"
+      ],
+      "sha256": "39dd0828e40dc52198c33249fa64ccd7d6db947e2d57394637e346fb72a29aad"
+    },
+    {
+      "path": "research/fr25-stops-20261122-v1/findings.md",
+      "roles": [
+        "strategy_recipe"
+      ],
+      "sha256": "4bf4a1f71c58425f62a7f830b9e38e88e6a0be29a87dd60bf4f74511076da9fb"
+    },
+    {
+      "path": "research/fr25-stops-20261122-v1/source-amendments.json",
+      "roles": [
+        "strategy_recipe"
+      ],
+      "sha256": "056b20ea616decea7369df3e765c1f17f35d9dd482dcefe5b25667dd0072c4f6"
+    },
+    {
+      "path": "scripts/research_fr25_stops.py",
+      "roles": [
+        "strategy_recipe"
+      ],
+      "sha256": "13d1bec6d04371624320198b51ac9601b4e0609f49c0d321dababac9bd4b70d8"
+    },
+    {
+      "path": "scripts/report_fr25_stops.py",
+      "roles": [
+        "strategy_recipe"
+      ],
+      "sha256": "6f1158d597ea5dcdb55aaef838f752204febff8b4561326e2b68b1c16525b914"
+    },
+    {
+      "path": "docs/fr25-stop-rotation-20261122.md",
+      "roles": [
+        "strategy_recipe"
+      ],
+      "sha256": "df58e6e6d1ac856af55c0d61c123b4b345522a36af82d8c752af6119e8517d74"
+    }
+  ],
+  "candidate_id": "fr25_daily_trailing_rotation_research_v1",
+  "coverage_gaps": [
+    "No full broader-supported-pool transfer evidence; deliberately scoped to allocated 14-member recipe.",
+    "No fresh prospective evidence or intraday stop validation."
+  ],
+  "decay": [
+    {
+      "cadence_and_delay_interpretation": "Completed-close trigger, next-open fill plus one-session stress. Fixed fit cadence is annual; distance recomputes daily and stop never loosens.",
+      "half_life_sessions": null,
+      "horizons": [
+        21,
+        63,
+        252,
+        1260
+      ],
+      "method_uncertainty_and_caveats": "A path-dependent risk exit, not a forecast with an identified alpha half-life. Annual selector stability and net execution-delay evidence reported; null does not mean infinite lifetime.",
+      "signal": "Daily-close trailing protection",
+      "status": "not_applicable"
+    }
+  ],
+  "fixed_and_dynamic_evaluated": true,
+  "inputs": {
+    "activity_basis": "audited_raw",
+    "full_supported_pool": false,
+    "historical_availability": "reconstructed_or_unknown",
+    "historical_membership": "retrospective_or_unknown",
+    "limitations_and_missing_policy": "All 14 candidates of the explicitly requested allocated FR25 recipe. Larger supported universe not evaluated. Missing prices fail; no splice/fill. Parent monthly macro fallback retains availability; revised historical prices not PIT certified.",
+    "price_basis": "dividend_split_adjusted",
+    "publication_batch": "8d7b8b6d3a00385dac50bb1d05f11472925acdffaf3c83edb719133e6e33e213"
+  },
+  "net_verdict": "not_established",
+  "operator_disposition": "User authorized testing; no allocation or adoption instruction.",
+  "policy_sha256": "6335fdb51082f56eabea53b75be5c30b42fdcc4edf972a18dcb819614a9dac58",
+  "policy_version": "research-evidence-v1",
+  "preregistered_net_rule": "Maximize training net Sharpe with +0.05 primary improvement, <=0.5pp CAGR sacrifice and <=2pp drawdown worsening; cost/delay and neighbor support; otherwise monthly.",
+  "prospective_plan_or_gap": "No qualified new policy; retain research and review downside-versus-return budget before declaring another study. No recurring agent calculation.",
+  "purpose": "retain_research",
+  "sample": {
+    "claim": "retrospective_development",
+    "label_boundary_and_overlap": "Backward-only completed prices; no forward labels for stop thresholds. Frozen parent monthly rolling/financial models preserve completed-label embargo. Annual selection uses preceding three years only; years after the initial fold enter later training, as declared.",
+    "observations_captured_after_freeze": false,
+    "prior_search_and_multiplicity": "Prior FR25 and timing research inspected these eras. Eighteen stop policies, annual trailing-three-year selectors; uncertainty is conditional and not search-adjusted. Source amendments correct accounting and delayed-order scheduling, never thresholds or selection criteria.",
+    "recipe_frozen_at": "2026-11-22T04:51:54.983914+00:00",
+    "selection_basis": "training_only",
+    "trial_count": 18,
+    "windows": [
+      {
+        "end": "2020-12-31",
+        "prior_use": "previously_inspected",
+        "role": "calibration",
+        "start": "2018-01-02"
+      },
+      {
+        "end": "2026-11-20",
+        "prior_use": "previously_inspected",
+        "role": "evaluation",
+        "start": "2021-01-04"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "study_id": "fr25-stops-20261122-v1"
+}

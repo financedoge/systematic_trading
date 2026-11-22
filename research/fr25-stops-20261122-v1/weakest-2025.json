@@ -1,0 +1,2341 @@
+{
+  "chart": "weakest-2025-DBC.png",
+  "contribution": {
+    "net_pnl": -19246.190000000006,
+    "opening_nav_pp": -1.3030998907474671,
+    "share_net": -0.05350079106501689,
+    "share_positive": 0.0,
+    "symbol": "DBC"
+  },
+  "criterion": "Lowest net contribution / opening NAV; risky ETFs only",
+  "daily": [
+    {
+      "close": 20.887025833129883,
+      "date": "2025-01-02",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 1027300
+    },
+    {
+      "close": 20.780607223510742,
+      "date": "2025-01-03",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 760000
+    },
+    {
+      "close": 20.819305419921875,
+      "date": "2025-01-06",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 678700
+    },
+    {
+      "close": 20.91604995727539,
+      "date": "2025-01-07",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 787100
+    },
+    {
+      "close": 20.877351760864258,
+      "date": "2025-01-08",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 425600
+    },
+    {
+      "close": 21.438467025756836,
+      "date": "2025-01-10",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 1089400
+    },
+    {
+      "close": 21.5932559967041,
+      "date": "2025-01-13",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 1281800
+    },
+    {
+      "close": 21.583581924438477,
+      "date": "2025-01-14",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 476300
+    },
+    {
+      "close": 21.931861877441406,
+      "date": "2025-01-15",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 936700
+    },
+    {
+      "close": 21.83511734008789,
+      "date": "2025-01-16",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 743300
+    },
+    {
+      "close": 21.738372802734375,
+      "date": "2025-01-17",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 699600
+    },
+    {
+      "close": 21.631956100463867,
+      "date": "2025-01-21",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 661300
+    },
+    {
+      "close": 21.612606048583984,
+      "date": "2025-01-22",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 686100
+    },
+    {
+      "close": 21.53521156311035,
+      "date": "2025-01-23",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 920300
+    },
+    {
+      "close": 21.544885635375977,
+      "date": "2025-01-24",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 532200
+    },
+    {
+      "close": 21.21595573425293,
+      "date": "2025-01-27",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 957900
+    },
+    {
+      "close": 21.235305786132812,
+      "date": "2025-01-28",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 414700
+    },
+    {
+      "close": 21.274002075195312,
+      "date": "2025-01-29",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 1188300
+    },
+    {
+      "close": 21.293350219726562,
+      "date": "2025-01-30",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 862300
+    },
+    {
+      "close": 21.25465202331543,
+      "date": "2025-01-31",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 1622200
+    },
+    {
+      "close": 21.419116973876953,
+      "date": "2025-02-03",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 5927,
+      "stop": 0.0,
+      "volume": 1027100
+    },
+    {
+      "close": 21.47716522216797,
+      "date": "2025-02-04",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 5927,
+      "stop": 0.0,
+      "volume": 1188200
+    },
+    {
+      "close": 21.34172248840332,
+      "date": "2025-02-05",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 5927,
+      "stop": 0.0,
+      "volume": 629800
+    },
+    {
+      "close": 21.351396560668945,
+      "date": "2025-02-06",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 5927,
+      "stop": 0.0,
+      "volume": 1111400
+    },
+    {
+      "close": 21.36107063293457,
+      "date": "2025-02-07",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 5927,
+      "stop": 0.0,
+      "volume": 562700
+    },
+    {
+      "close": 21.670652389526367,
+      "date": "2025-02-10",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 5927,
+      "stop": 0.0,
+      "volume": 1099800
+    },
+    {
+      "close": 21.83511734008789,
+      "date": "2025-02-11",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 5927,
+      "stop": 0.0,
+      "volume": 693700
+    },
+    {
+      "close": 21.5932559967041,
+      "date": "2025-02-12",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 5927,
+      "stop": 0.0,
+      "volume": 801600
+    },
+    {
+      "close": 21.699676513671875,
+      "date": "2025-02-13",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 5927,
+      "stop": 0.0,
+      "volume": 717100
+    },
+    {
+      "close": 21.7093505859375,
+      "date": "2025-02-14",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 5927,
+      "stop": 0.0,
+      "volume": 1174400
+    },
+    {
+      "close": 22.02860450744629,
+      "date": "2025-02-18",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 5927,
+      "stop": 0.0,
+      "volume": 877300
+    },
+    {
+      "close": 22.20274543762207,
+      "date": "2025-02-19",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 5927,
+      "stop": 0.0,
+      "volume": 787400
+    },
+    {
+      "close": 22.231767654418945,
+      "date": "2025-02-20",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 5927,
+      "stop": 0.0,
+      "volume": 666700
+    },
+    {
+      "close": 21.92218589782715,
+      "date": "2025-02-21",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 5927,
+      "stop": 0.0,
+      "volume": 809600
+    },
+    {
+      "close": 21.844791412353516,
+      "date": "2025-02-24",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 5927,
+      "stop": 0.0,
+      "volume": 1058100
+    },
+    {
+      "close": 21.60293197631836,
+      "date": "2025-02-25",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 5927,
+      "stop": 0.0,
+      "volume": 1015600
+    },
+    {
+      "close": 21.419116973876953,
+      "date": "2025-02-26",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 5927,
+      "stop": 0.0,
+      "volume": 1308500
+    },
+    {
+      "close": 21.44814109802246,
+      "date": "2025-02-27",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 5927,
+      "stop": 0.0,
+      "volume": 1174400
+    },
+    {
+      "close": 21.283676147460938,
+      "date": "2025-02-28",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 5927,
+      "stop": 0.0,
+      "volume": 1814800
+    },
+    {
+      "close": 21.148235321044922,
+      "date": "2025-03-03",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 8485,
+      "stop": 0.0,
+      "volume": 3041000
+    },
+    {
+      "close": 21.21595573425293,
+      "date": "2025-03-04",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 8485,
+      "stop": 0.0,
+      "volume": 3014800
+    },
+    {
+      "close": 21.157909393310547,
+      "date": "2025-03-05",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 8485,
+      "stop": 0.0,
+      "volume": 2521500
+    },
+    {
+      "close": 21.051490783691406,
+      "date": "2025-03-06",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 8485,
+      "stop": 0.0,
+      "volume": 1985800
+    },
+    {
+      "close": 21.235305786132812,
+      "date": "2025-03-07",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 8485,
+      "stop": 0.0,
+      "volume": 1133900
+    },
+    {
+      "close": 21.099863052368164,
+      "date": "2025-03-10",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 8485,
+      "stop": 0.0,
+      "volume": 1741300
+    },
+    {
+      "close": 21.21595573425293,
+      "date": "2025-03-11",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 8485,
+      "stop": 0.0,
+      "volume": 2474400
+    },
+    {
+      "close": 21.21595573425293,
+      "date": "2025-03-12",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 8485,
+      "stop": 0.0,
+      "volume": 1231800
+    },
+    {
+      "close": 21.138561248779297,
+      "date": "2025-03-13",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 8485,
+      "stop": 0.0,
+      "volume": 1719400
+    },
+    {
+      "close": 21.25465202331543,
+      "date": "2025-03-14",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 8485,
+      "stop": 0.0,
+      "volume": 1467800
+    },
+    {
+      "close": 21.399770736694336,
+      "date": "2025-03-17",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 8485,
+      "stop": 0.0,
+      "volume": 1707800
+    },
+    {
+      "close": 21.351396560668945,
+      "date": "2025-03-18",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 8485,
+      "stop": 0.0,
+      "volume": 1660100
+    },
+    {
+      "close": 21.48683738708496,
+      "date": "2025-03-19",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 8485,
+      "stop": 0.0,
+      "volume": 1297400
+    },
+    {
+      "close": 21.525535583496094,
+      "date": "2025-03-20",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 8485,
+      "stop": 0.0,
+      "volume": 1301700
+    },
+    {
+      "close": 21.399770736694336,
+      "date": "2025-03-21",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 8485,
+      "stop": 0.0,
+      "volume": 1352900
+    },
+    {
+      "close": 21.47716522216797,
+      "date": "2025-03-24",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 8485,
+      "stop": 0.0,
+      "volume": 1766200
+    },
+    {
+      "close": 21.506187438964844,
+      "date": "2025-03-25",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 8485,
+      "stop": 0.0,
+      "volume": 1124200
+    },
+    {
+      "close": 21.47716522216797,
+      "date": "2025-03-26",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 8485,
+      "stop": 0.0,
+      "volume": 1089100
+    },
+    {
+      "close": 21.53521156311035,
+      "date": "2025-03-27",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 8485,
+      "stop": 0.0,
+      "volume": 875200
+    },
+    {
+      "close": 21.467491149902344,
+      "date": "2025-03-28",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 8485,
+      "stop": 0.0,
+      "volume": 2163300
+    },
+    {
+      "close": 21.767396926879883,
+      "date": "2025-03-31",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 8485,
+      "stop": 0.0,
+      "volume": 3256000
+    },
+    {
+      "close": 21.777070999145508,
+      "date": "2025-04-01",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 11860,
+      "stop": 0.0,
+      "volume": 3490500
+    },
+    {
+      "close": 21.912511825561523,
+      "date": "2025-04-02",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 11860,
+      "stop": 0.0,
+      "volume": 1848300
+    },
+    {
+      "close": 21.032142639160156,
+      "date": "2025-04-03",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 11860,
+      "stop": 0.0,
+      "volume": 3423800
+    },
+    {
+      "close": 20.267866134643555,
+      "date": "2025-04-04",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 11860,
+      "stop": 0.0,
+      "volume": 5190200
+    },
+    {
+      "close": 19.948610305786133,
+      "date": "2025-04-07",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 11860,
+      "stop": 0.0,
+      "volume": 5327500
+    },
+    {
+      "close": 19.50358772277832,
+      "date": "2025-04-08",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 11860,
+      "stop": 0.0,
+      "volume": 3650800
+    },
+    {
+      "close": 20.20981788635254,
+      "date": "2025-04-09",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 11860,
+      "stop": 0.0,
+      "volume": 3430100
+    },
+    {
+      "close": 19.958282470703125,
+      "date": "2025-04-10",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 11860,
+      "stop": 0.0,
+      "volume": 2439800
+    },
+    {
+      "close": 20.248516082763672,
+      "date": "2025-04-11",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 11860,
+      "stop": 0.0,
+      "volume": 1307900
+    },
+    {
+      "close": 20.258190155029297,
+      "date": "2025-04-14",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 11860,
+      "stop": 0.0,
+      "volume": 1178200
+    },
+    {
+      "close": 20.20981788635254,
+      "date": "2025-04-15",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 11860,
+      "stop": 0.0,
+      "volume": 816600
+    },
+    {
+      "close": 20.46135139465332,
+      "date": "2025-04-16",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 11860,
+      "stop": 0.0,
+      "volume": 888200
+    },
+    {
+      "close": 20.674190521240234,
+      "date": "2025-04-17",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 11860,
+      "stop": 0.0,
+      "volume": 1411100
+    },
+    {
+      "close": 20.500049591064453,
+      "date": "2025-04-21",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 11860,
+      "stop": 0.0,
+      "volume": 1429400
+    },
+    {
+      "close": 20.59679412841797,
+      "date": "2025-04-22",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 11860,
+      "stop": 0.0,
+      "volume": 793700
+    },
+    {
+      "close": 20.44200325012207,
+      "date": "2025-04-23",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 11860,
+      "stop": 0.0,
+      "volume": 1443100
+    },
+    {
+      "close": 20.625816345214844,
+      "date": "2025-04-24",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 11860,
+      "stop": 0.0,
+      "volume": 1256400
+    },
+    {
+      "close": 20.65484046936035,
+      "date": "2025-04-25",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 11860,
+      "stop": 0.0,
+      "volume": 903200
+    },
+    {
+      "close": 20.538747787475586,
+      "date": "2025-04-28",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 11860,
+      "stop": 0.0,
+      "volume": 1274000
+    },
+    {
+      "close": 20.277538299560547,
+      "date": "2025-04-29",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 11860,
+      "stop": 0.0,
+      "volume": 1139000
+    },
+    {
+      "close": 19.900236129760742,
+      "date": "2025-04-30",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 11860,
+      "stop": 0.0,
+      "volume": 2553900
+    },
+    {
+      "close": 19.996980667114258,
+      "date": "2025-05-01",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 3638200
+    },
+    {
+      "close": 20.08405113220215,
+      "date": "2025-05-02",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 1948100
+    },
+    {
+      "close": 19.967958450317383,
+      "date": "2025-05-05",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 1284200
+    },
+    {
+      "close": 20.267866134643555,
+      "date": "2025-05-06",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 1388200
+    },
+    {
+      "close": 20.01633071899414,
+      "date": "2025-05-07",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 1300700
+    },
+    {
+      "close": 20.277538299560547,
+      "date": "2025-05-08",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 520000
+    },
+    {
+      "close": 20.432329177856445,
+      "date": "2025-05-09",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 656600
+    },
+    {
+      "close": 20.567771911621094,
+      "date": "2025-05-12",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 1209900
+    },
+    {
+      "close": 20.887025833129883,
+      "date": "2025-05-13",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 445300
+    },
+    {
+      "close": 20.780607223510742,
+      "date": "2025-05-14",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 449600
+    },
+    {
+      "close": 20.57744598388672,
+      "date": "2025-05-15",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 490900
+    },
+    {
+      "close": 20.500049591064453,
+      "date": "2025-05-16",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 626800
+    },
+    {
+      "close": 20.471027374267578,
+      "date": "2025-05-19",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 683700
+    },
+    {
+      "close": 20.732234954833984,
+      "date": "2025-05-20",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 680000
+    },
+    {
+      "close": 20.70321273803711,
+      "date": "2025-05-21",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 921900
+    },
+    {
+      "close": 20.59679412841797,
+      "date": "2025-05-22",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 634000
+    },
+    {
+      "close": 20.712886810302734,
+      "date": "2025-05-23",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 444100
+    },
+    {
+      "close": 20.529071807861328,
+      "date": "2025-05-27",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 624700
+    },
+    {
+      "close": 20.46135139465332,
+      "date": "2025-05-28",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 590600
+    },
+    {
+      "close": 20.354934692382812,
+      "date": "2025-05-29",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 358800
+    },
+    {
+      "close": 20.20014190673828,
+      "date": "2025-05-30",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 419100
+    },
+    {
+      "close": 20.625816345214844,
+      "date": "2025-06-02",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 1477700
+    },
+    {
+      "close": 20.76125717163086,
+      "date": "2025-06-03",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 566700
+    },
+    {
+      "close": 20.683862686157227,
+      "date": "2025-06-04",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 871500
+    },
+    {
+      "close": 20.780607223510742,
+      "date": "2025-06-05",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 460200
+    },
+    {
+      "close": 20.945072174072266,
+      "date": "2025-06-06",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 1122800
+    },
+    {
+      "close": 20.964420318603516,
+      "date": "2025-06-09",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 737900
+    },
+    {
+      "close": 20.91604995727539,
+      "date": "2025-06-10",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 463600
+    },
+    {
+      "close": 21.25465202331543,
+      "date": "2025-06-11",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 829400
+    },
+    {
+      "close": 21.25465202331543,
+      "date": "2025-06-12",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 796900
+    },
+    {
+      "close": 21.912511825561523,
+      "date": "2025-06-13",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 1622600
+    },
+    {
+      "close": 21.8641414642334,
+      "date": "2025-06-16",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 2231300
+    },
+    {
+      "close": 22.328510284423828,
+      "date": "2025-06-17",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 1641600
+    },
+    {
+      "close": 22.38655662536621,
+      "date": "2025-06-18",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 1790200
+    },
+    {
+      "close": 22.50265121459961,
+      "date": "2025-06-20",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 989900
+    },
+    {
+      "close": 21.670652389526367,
+      "date": "2025-06-23",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 3334200
+    },
+    {
+      "close": 21.148235321044922,
+      "date": "2025-06-24",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 1732000
+    },
+    {
+      "close": 21.119211196899414,
+      "date": "2025-06-25",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 1541900
+    },
+    {
+      "close": 21.196605682373047,
+      "date": "2025-06-26",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 1288300
+    },
+    {
+      "close": 21.090187072753906,
+      "date": "2025-06-27",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 873200
+    },
+    {
+      "close": 21.099863052368164,
+      "date": "2025-06-30",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 1184000
+    },
+    {
+      "close": 21.21595573425293,
+      "date": "2025-07-01",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 585700
+    },
+    {
+      "close": 21.564233779907227,
+      "date": "2025-07-02",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 325600
+    },
+    {
+      "close": 21.5545597076416,
+      "date": "2025-07-03",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 202000
+    },
+    {
+      "close": 21.53521156311035,
+      "date": "2025-07-07",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 413100
+    },
+    {
+      "close": 21.60293197631836,
+      "date": "2025-07-08",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 557200
+    },
+    {
+      "close": 21.564233779907227,
+      "date": "2025-07-09",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 577300
+    },
+    {
+      "close": 21.496511459350586,
+      "date": "2025-07-10",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 347400
+    },
+    {
+      "close": 21.777070999145508,
+      "date": "2025-07-11",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 329700
+    },
+    {
+      "close": 21.5932559967041,
+      "date": "2025-07-14",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 562500
+    },
+    {
+      "close": 21.5545597076416,
+      "date": "2025-07-15",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 494700
+    },
+    {
+      "close": 21.583581924438477,
+      "date": "2025-07-16",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 313600
+    },
+    {
+      "close": 21.757720947265625,
+      "date": "2025-07-17",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 203300
+    },
+    {
+      "close": 21.796419143676758,
+      "date": "2025-07-18",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 762500
+    },
+    {
+      "close": 21.748046875,
+      "date": "2025-07-21",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 500600
+    },
+    {
+      "close": 21.7093505859375,
+      "date": "2025-07-22",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 334000
+    },
+    {
+      "close": 21.651302337646484,
+      "date": "2025-07-23",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 438200
+    },
+    {
+      "close": 21.670652389526367,
+      "date": "2025-07-24",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 347300
+    },
+    {
+      "close": 21.44814109802246,
+      "date": "2025-07-25",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 381900
+    },
+    {
+      "close": 21.670652389526367,
+      "date": "2025-07-28",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 373300
+    },
+    {
+      "close": 21.951210021972656,
+      "date": "2025-07-29",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 480300
+    },
+    {
+      "close": 21.9028377532959,
+      "date": "2025-07-30",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 1038500
+    },
+    {
+      "close": 21.719024658203125,
+      "date": "2025-07-31",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 656700
+    },
+    {
+      "close": 21.370746612548828,
+      "date": "2025-08-01",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 505900
+    },
+    {
+      "close": 21.293350219726562,
+      "date": "2025-08-04",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 558300
+    },
+    {
+      "close": 21.10953712463379,
+      "date": "2025-08-05",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 225300
+    },
+    {
+      "close": 21.06116485595703,
+      "date": "2025-08-06",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 530000
+    },
+    {
+      "close": 21.12888526916504,
+      "date": "2025-08-07",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 332800
+    },
+    {
+      "close": 21.12888526916504,
+      "date": "2025-08-08",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 536700
+    },
+    {
+      "close": 21.157909393310547,
+      "date": "2025-08-11",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 220800
+    },
+    {
+      "close": 21.07084083557129,
+      "date": "2025-08-12",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 201100
+    },
+    {
+      "close": 21.04181671142578,
+      "date": "2025-08-13",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 527100
+    },
+    {
+      "close": 21.12888526916504,
+      "date": "2025-08-14",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 394300
+    },
+    {
+      "close": 21.06116485595703,
+      "date": "2025-08-15",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 192700
+    },
+    {
+      "close": 21.080514907836914,
+      "date": "2025-08-18",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 658700
+    },
+    {
+      "close": 20.91604995727539,
+      "date": "2025-08-19",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 379700
+    },
+    {
+      "close": 21.148235321044922,
+      "date": "2025-08-20",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 443800
+    },
+    {
+      "close": 21.274002075195312,
+      "date": "2025-08-21",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 546000
+    },
+    {
+      "close": 21.36107063293457,
+      "date": "2025-08-22",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 252200
+    },
+    {
+      "close": 21.467491149902344,
+      "date": "2025-08-25",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 162400
+    },
+    {
+      "close": 21.30302619934082,
+      "date": "2025-08-26",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 236300
+    },
+    {
+      "close": 21.32237434387207,
+      "date": "2025-08-27",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 565600
+    },
+    {
+      "close": 21.457815170288086,
+      "date": "2025-08-28",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 147000
+    },
+    {
+      "close": 21.48683738708496,
+      "date": "2025-08-29",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 447500
+    },
+    {
+      "close": 21.83511734008789,
+      "date": "2025-09-02",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 630100
+    },
+    {
+      "close": 21.641630172729492,
+      "date": "2025-09-03",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 820100
+    },
+    {
+      "close": 21.48683738708496,
+      "date": "2025-09-04",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 414400
+    },
+    {
+      "close": 21.312700271606445,
+      "date": "2025-09-05",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 419100
+    },
+    {
+      "close": 21.457815170288086,
+      "date": "2025-09-08",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 316400
+    },
+    {
+      "close": 21.51586151123047,
+      "date": "2025-09-09",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 252700
+    },
+    {
+      "close": 21.66097640991211,
+      "date": "2025-09-10",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 282100
+    },
+    {
+      "close": 21.496511459350586,
+      "date": "2025-09-11",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 251100
+    },
+    {
+      "close": 21.62228012084961,
+      "date": "2025-09-12",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 300700
+    },
+    {
+      "close": 21.815767288208008,
+      "date": "2025-09-15",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 267000
+    },
+    {
+      "close": 22.038280487060547,
+      "date": "2025-09-16",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 195800
+    },
+    {
+      "close": 21.806095123291016,
+      "date": "2025-09-17",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 448000
+    },
+    {
+      "close": 21.7093505859375,
+      "date": "2025-09-18",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 190700
+    },
+    {
+      "close": 21.53521156311035,
+      "date": "2025-09-19",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 205000
+    },
+    {
+      "close": 21.53521156311035,
+      "date": "2025-09-22",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 325700
+    },
+    {
+      "close": 21.757720947265625,
+      "date": "2025-09-23",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 318500
+    },
+    {
+      "close": 21.9028377532959,
+      "date": "2025-09-24",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 309300
+    },
+    {
+      "close": 22.057626724243164,
+      "date": "2025-09-25",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 1415100
+    },
+    {
+      "close": 22.067302703857422,
+      "date": "2025-09-26",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 407600
+    },
+    {
+      "close": 21.88348960876465,
+      "date": "2025-09-29",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 192200
+    },
+    {
+      "close": 21.796419143676758,
+      "date": "2025-09-30",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 377300
+    },
+    {
+      "close": 21.757720947265625,
+      "date": "2025-10-01",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 565700
+    },
+    {
+      "close": 21.612606048583984,
+      "date": "2025-10-02",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 303300
+    },
+    {
+      "close": 21.680326461791992,
+      "date": "2025-10-03",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 356900
+    },
+    {
+      "close": 21.9028377532959,
+      "date": "2025-10-06",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 179600
+    },
+    {
+      "close": 21.989906311035156,
+      "date": "2025-10-07",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 241800
+    },
+    {
+      "close": 22.018930435180664,
+      "date": "2025-10-08",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 292500
+    },
+    {
+      "close": 21.815767288208008,
+      "date": "2025-10-09",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 168400
+    },
+    {
+      "close": 21.351396560668945,
+      "date": "2025-10-10",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 464200
+    },
+    {
+      "close": 21.62228012084961,
+      "date": "2025-10-13",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 282700
+    },
+    {
+      "close": 21.380420684814453,
+      "date": "2025-10-14",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 205300
+    },
+    {
+      "close": 21.457815170288086,
+      "date": "2025-10-15",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 164500
+    },
+    {
+      "close": 21.419116973876953,
+      "date": "2025-10-16",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 279200
+    },
+    {
+      "close": 21.399770736694336,
+      "date": "2025-10-17",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 1650600
+    },
+    {
+      "close": 21.612606048583984,
+      "date": "2025-10-20",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 185200
+    },
+    {
+      "close": 21.390094757080078,
+      "date": "2025-10-21",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 534200
+    },
+    {
+      "close": 21.728696823120117,
+      "date": "2025-10-22",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 397200
+    },
+    {
+      "close": 22.096324920654297,
+      "date": "2025-10-23",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 472300
+    },
+    {
+      "close": 22.106000900268555,
+      "date": "2025-10-24",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 268900
+    },
+    {
+      "close": 22.057626724243164,
+      "date": "2025-10-27",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 294900
+    },
+    {
+      "close": 21.85446548461914,
+      "date": "2025-10-28",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 181200
+    },
+    {
+      "close": 21.970558166503906,
+      "date": "2025-10-29",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 191000
+    },
+    {
+      "close": 21.98023223876953,
+      "date": "2025-10-30",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 183000
+    },
+    {
+      "close": 22.13502311706543,
+      "date": "2025-10-31",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 611000
+    },
+    {
+      "close": 22.299488067626953,
+      "date": "2025-11-03",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 786100
+    },
+    {
+      "close": 22.144697189331055,
+      "date": "2025-11-04",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 480200
+    },
+    {
+      "close": 22.076976776123047,
+      "date": "2025-11-05",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 375600
+    },
+    {
+      "close": 22.106000900268555,
+      "date": "2025-11-06",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 556000
+    },
+    {
+      "close": 22.15437126159668,
+      "date": "2025-11-07",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 305600
+    },
+    {
+      "close": 22.39623260498047,
+      "date": "2025-11-10",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 254400
+    },
+    {
+      "close": 22.54134750366211,
+      "date": "2025-11-11",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 268300
+    },
+    {
+      "close": 22.289813995361328,
+      "date": "2025-11-12",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 808900
+    },
+    {
+      "close": 22.173721313476562,
+      "date": "2025-11-13",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 291100
+    },
+    {
+      "close": 22.222091674804688,
+      "date": "2025-11-14",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 787700
+    },
+    {
+      "close": 22.193069458007812,
+      "date": "2025-11-17",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 353400
+    },
+    {
+      "close": 22.376882553100586,
+      "date": "2025-11-18",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 352200
+    },
+    {
+      "close": 22.15437126159668,
+      "date": "2025-11-19",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 965000
+    },
+    {
+      "close": 21.94153594970703,
+      "date": "2025-11-20",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 287000
+    },
+    {
+      "close": 21.796419143676758,
+      "date": "2025-11-21",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 528600
+    },
+    {
+      "close": 21.9028377532959,
+      "date": "2025-11-24",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 516300
+    },
+    {
+      "close": 21.786745071411133,
+      "date": "2025-11-25",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 224600
+    },
+    {
+      "close": 22.018930435180664,
+      "date": "2025-11-26",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 983400
+    },
+    {
+      "close": 22.309162139892578,
+      "date": "2025-11-28",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 236100
+    },
+    {
+      "close": 22.367210388183594,
+      "date": "2025-12-01",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 14879,
+      "stop": 0.0,
+      "volume": 679600
+    },
+    {
+      "close": 22.270465850830078,
+      "date": "2025-12-02",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 14879,
+      "stop": 0.0,
+      "volume": 525000
+    },
+    {
+      "close": 22.376882553100586,
+      "date": "2025-12-03",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 14879,
+      "stop": 0.0,
+      "volume": 140800
+    },
+    {
+      "close": 22.4349308013916,
+      "date": "2025-12-04",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 14879,
+      "stop": 0.0,
+      "volume": 195700
+    },
+    {
+      "close": 22.570371627807617,
+      "date": "2025-12-05",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 14879,
+      "stop": 0.0,
+      "volume": 502700
+    },
+    {
+      "close": 22.289813995361328,
+      "date": "2025-12-08",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 14879,
+      "stop": 0.0,
+      "volume": 784600
+    },
+    {
+      "close": 22.24144172668457,
+      "date": "2025-12-09",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 14879,
+      "stop": 0.0,
+      "volume": 294700
+    },
+    {
+      "close": 22.376882553100586,
+      "date": "2025-12-10",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 14879,
+      "stop": 0.0,
+      "volume": 387200
+    },
+    {
+      "close": 22.357534408569336,
+      "date": "2025-12-11",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 14879,
+      "stop": 0.0,
+      "volume": 534800
+    },
+    {
+      "close": 22.173721313476562,
+      "date": "2025-12-12",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 14879,
+      "stop": 0.0,
+      "volume": 425800
+    },
+    {
+      "close": 22.067302703857422,
+      "date": "2025-12-15",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 14879,
+      "stop": 0.0,
+      "volume": 252700
+    },
+    {
+      "close": 21.844791412353516,
+      "date": "2025-12-16",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 14879,
+      "stop": 0.0,
+      "volume": 392500
+    },
+    {
+      "close": 22.106000900268555,
+      "date": "2025-12-17",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 14879,
+      "stop": 0.0,
+      "volume": 504000
+    },
+    {
+      "close": 21.951210021972656,
+      "date": "2025-12-18",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 14879,
+      "stop": 0.0,
+      "volume": 211500
+    },
+    {
+      "close": 22.106000900268555,
+      "date": "2025-12-19",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 14879,
+      "stop": 0.0,
+      "volume": 282700
+    },
+    {
+      "close": 22.389999389648438,
+      "date": "2025-12-22",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 14879,
+      "stop": 0.0,
+      "volume": 511600
+    },
+    {
+      "close": 22.639999389648438,
+      "date": "2025-12-23",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 14879,
+      "stop": 0.0,
+      "volume": 642400
+    },
+    {
+      "close": 22.6299991607666,
+      "date": "2025-12-24",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 14879,
+      "stop": 0.0,
+      "volume": 362800
+    },
+    {
+      "close": 22.700000762939453,
+      "date": "2025-12-26",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 14879,
+      "stop": 0.0,
+      "volume": 686500
+    },
+    {
+      "close": 22.489999771118164,
+      "date": "2025-12-29",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 14879,
+      "stop": 0.0,
+      "volume": 539300
+    },
+    {
+      "close": 22.639999389648438,
+      "date": "2025-12-30",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 14879,
+      "stop": 0.0,
+      "volume": 597600
+    },
+    {
+      "close": 22.360000610351562,
+      "date": "2025-12-31",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 14879,
+      "stop": 0.0,
+      "volume": 931400
+    }
+  ],
+  "era": "2025",
+  "fills": [
+    {
+      "date": "2025-02-03",
+      "fee": "63.27",
+      "known_through": "2025-01-31",
+      "price": "21.35",
+      "quantity": 5927,
+      "reason": "monthly",
+      "symbol": "DBC"
+    },
+    {
+      "date": "2025-03-03",
+      "fee": "27.33",
+      "known_through": "2025-02-28",
+      "price": "21.37",
+      "quantity": 2558,
+      "reason": "monthly",
+      "symbol": "DBC"
+    },
+    {
+      "date": "2025-04-01",
+      "fee": "36.82",
+      "known_through": "2025-03-31",
+      "price": "21.82",
+      "quantity": 3375,
+      "reason": "monthly",
+      "symbol": "DBC"
+    },
+    {
+      "date": "2025-05-01",
+      "fee": "118.01",
+      "known_through": "2025-04-30",
+      "price": "19.90",
+      "quantity": -11860,
+      "reason": "monthly",
+      "symbol": "DBC"
+    },
+    {
+      "date": "2025-12-01",
+      "fee": "166.35",
+      "known_through": "2025-11-28",
+      "price": "22.36",
+      "quantity": 14879,
+      "reason": "monthly",
+      "symbol": "DBC"
+    }
+  ],
+  "outcomes": [
+    {
+      "entry": "2025-02-03",
+      "entry_price": 21.35,
+      "exit": "2025-05-01",
+      "exit_price": 19.9,
+      "net_pnl": -8716.395149241163,
+      "net_return": -0.06884731587606818,
+      "quantity": 5927
+    },
+    {
+      "entry": "2025-03-03",
+      "entry_price": 21.37,
+      "exit": "2025-05-01",
+      "exit_price": 19.9,
+      "net_pnl": -3813.0427470489103,
+      "net_return": -0.06971874109530718,
+      "quantity": 2558
+    },
+    {
+      "entry": "2025-04-01",
+      "entry_price": 21.82,
+      "exit": "2025-05-01",
+      "exit_price": 19.9,
+      "net_pnl": -6550.402103709956,
+      "net_return": -0.08890421496438838,
+      "quantity": 3375
+    }
+  ],
+  "symbol": "DBC"
+}

@@ -1,0 +1,63 @@
+{
+  "aggregate_source_findings": {
+    "exact_current_global_master_isins": 3239,
+    "interpretation": "The captured old table contains no ISIN item, explaining zero exact-ISIN history matches. Current-master overlap is existence evidence only. The newly observed identifier-history table is a justified next source route, not an admitted historical mapping.",
+    "isin_item_present_in_old_table_profile": false,
+    "old_table": "comp_global_daily.g_sec_history",
+    "old_table_item_row_counts": {
+      "EPF": 91686,
+      "MKTLIST": 5121,
+      "PRIHISTROW": 85604
+    },
+    "replacement_columns": [
+      "gvkey",
+      "iid",
+      "item",
+      "itemvalue",
+      "efffrom",
+      "effthru"
+    ],
+    "replacement_read_probe_succeeded": true,
+    "replacement_table": "comp_na_daily_all.sec_idhist"
+  },
+  "empty_history_capture_manifest_sha256": "55e8f8786a1dfd8d7ca6a8cfc2c33316b7aeb927ebe5237ee95671735b0f563b",
+  "historical_availability_certified": false,
+  "licensed_mappings_exported": 0,
+  "next_capture_contract": [
+    "Use the exact observed replacement fields and the same 3559 frozen foreign ISINs, without guessing item values or changing the full-fund scope.",
+    "Retain NULL efffrom/effthru rows as unknown, separate from explicit finite or far-future endpoints.",
+    "Preserve GVKEY/IID as strings and keep distinct issue mappings; no company-only deduplication or current-primary substitution.",
+    "Use ISO date strings or Python dates for year-2900 endpoints; pandas nanosecond timestamps can overflow and must not convert valid source dates into missing values.",
+    "Capture all source evidence first, then report observed taxonomy, endpoint patterns, overlaps and ambiguities before any identity or return admission."
+  ],
+  "prices_downloaded": 0,
+  "primary_sources": [
+    {
+      "not_supported": "It supplies no rule interpreting SQL NULL validity endpoints, and does not itself certify WRDS transformation or historical publication availability.",
+      "publisher": "S&P Global Market Intelligence",
+      "supported": "The SEC_IDHIST example on PDF page 5 uses efffrom/effthru and displays explicit 2900-01-01 endpoints, including an international ISIN. The migration guidance recommends SEC_IDHIST for identifier changes and distinguishes historical/current deliveries.",
+      "url": "https://www.support.marketplace.spglobal.com/content/dam/spglobal/mi/en/documents/marketplace/datasets/compustat/naandglobal/cusip-migration-notice.pdf"
+    },
+    {
+      "not_supported": "The public page contains no NULL efffrom/effthru convention.",
+      "publisher": "Wharton Research Data Services",
+      "supported": "The public guidance distinguishes sec_history from sec_idhist and warns that current-header identifiers can mislink historical securities.",
+      "url": "https://wrds-www.wharton.upenn.edu/pages/wrds-research/database-linking-matrix/using-compustat-historical-identifier-notebook/"
+    },
+    {
+      "access": "Redirected to login; notebook contents unavailable in this review.",
+      "publisher": "Wharton Research Data Services",
+      "url": "https://wrds-www.wharton.upenn.edu/jupyter/ResearchApps/CCM2025.ipynb/"
+    },
+    {
+      "access": "Redirected to login; detailed article contents unavailable in this review.",
+      "publisher": "Wharton Research Data Services",
+      "url": "https://wrds-www.wharton.upenn.edu/pages/support/support-articles/compustat/north-america/historical-tables-sec_history-and-sec_idhist/"
+    }
+  ],
+  "prior_semantics": "research/p424-global-identity-20261122-v1/source-semantics.json",
+  "provider_queries_by_reviewer": 0,
+  "reviewed_at": "2026-11-22T14:32:33.180090+00:00",
+  "routing_capture_manifest_sha256": "48ed69ea0ec1cd88711a3767d37e9879112f8ba0a2b77dd432cf3122f8d26fd8",
+  "status": "routing_diagnosis_supported_null_endpoint_rule_unresolved"
+}

@@ -1,0 +1,107 @@
+{
+  "completed_metadata_addendum": {
+    "capture_manifest_sha256": "72c03d70a246c919c1ba9454270c7c49f798f6c0f3844a066f59617940b42232",
+    "crsp_alias_read_results": "crsp: 4 successful CIZ probes; crspm/crspq: 8 denied probes (42501). No newer vintage established.",
+    "global_readable_tables": [
+      "g_sec_history",
+      "g_secnamesd",
+      "g_sec_dprc",
+      "g_sec_dtrt",
+      "g_sec_adjfact",
+      "g_sec_divid",
+      "g_sec_split"
+    ],
+    "study": "research/p424-global-metadata-20261122-v1"
+  },
+  "follow_on_global_identifier_pilot": {
+    "remaining_global_return_questions": [
+      "Obtain primary vendor/WRDS documentation for trfd, carryfwd, datadate/thrudate, ajexdi and quotation-unit handling before choosing a total-return formula.",
+      "Declare local versus base currency and gross/net dividend tax basis, and qualify FX separately.",
+      "Reconcile splits/dividends, non-trade observations and terminal-security treatment on bounded event cases before any global return admission."
+    ],
+    "status": "replaced_by_frozen_full_foreign_cohort_bounded_history_capture_above"
+  },
+  "follow_on_us_event_and_return_diagnostic": {
+    "daily_case_plan": "After event receipts are inspected, freeze at most eight dated cases and bounded daily windows sufficient to include the preceding price, event date, vendor delisting-return date and terminal observations. No full-cohort or long-panel daily capture at this stage.",
+    "delisting_sql": "SELECT permno,delistingdt,deldtprc,deldtprcflg,delactiontype,delstatustype,delreasontype,delpaymenttype,delpermno,delpermco,delret,delretmisstype,delnextdt,delnextprc,delnextprcflg,delamtdt,deldivamt,deldistype,deldlydt FROM crsp_a_stock.stkdelists WHERE permno=ANY(%s) AND (delistingdt BETWEEN %s AND %s OR deldlydt BETWEEN %s AND %s OR delamtdt BETWEEN %s AND %s OR delnextdt BETWEEN %s AND %s) ORDER BY permno,delistingdt,deldlydt LIMIT 257",
+    "distribution_sql": "SELECT permno,disexdt,disseqnbr,disordinaryflg,distype,disfreqtype,dispaymenttype,disdetailtype,distaxtype,disorigcurtype,disdivamt,disfacpr,disfacshr,disdeclaredt,disrecorddt,dispaydt,dispermno,dispermco,disamountsourcetype FROM crsp_a_stock.stkdistributions WHERE permno=ANY(%s) AND disexdt BETWEEN %s AND %s ORDER BY permno,disexdt,disseqnbr LIMIT 2001",
+    "event_bounds": {
+      "delisting_rows": 256,
+      "distribution_rows": 2000,
+      "permnos": 16
+    },
+    "event_window": "To be fixed from qualified source coverage within the frozen preparation envelope; do not assume 2026 coverage.",
+    "qualification": "Reconcile vendor DlyRet with event/flag evidence without adding dividends or delisting payments a second time; preserve unsupported rows and gaps; publish nothing from this source diagnostic.",
+    "required_cases": [
+      "ordinary dividend",
+      "nonordinary distribution",
+      "split/adjustment event",
+      "delisting with available return",
+      "missing/unsupported terminal treatment if present",
+      "identity change or non-trade price flag"
+    ],
+    "selection": "After source freshness is understood, choose up to 16 validated frozen-cohort PERMNOs deterministically by identifier/event coverage, including terminal-security histories; never select by return performance.",
+    "status": "recipe_outline_pending_freshness_and_separate_freeze"
+  },
+  "historical_availability_certified": false,
+  "immediate_next_step": {
+    "bounds": {
+      "identity_queries": 36,
+      "keys_per_chunk": 100,
+      "rows_per_chunk": 10000,
+      "statement_timeout_seconds": 90,
+      "total_query_receipts_including_connection": 37
+    },
+    "capture_rules": [
+      "Freeze the final runner/protocol before execution and pin both source metadata manifests and the public demand hash.",
+      "Retain item exactly as returned. Do not guess or impose item=isin before vendor taxonomy or source evidence is qualified.",
+      "Preserve NULL effdate/thrudate records as unresolved interval evidence; the query deliberately retains them and does not infer open-ended validity.",
+      "Retain every payload, exact SQL/parameters, column/OID schema, counts, source release if available, capture time and compressed/decoded hashes locally.",
+      "Use read-only verified TLS and 90-second timeout; preserve sentinel N+1 overflow and stop, with no silent truncation, retry or source substitution.",
+      "Keep gvkey and iid as strings with leading zeros. Do not collapse issue-level identities to company-level gvkey.",
+      "Source capture only: no price, action, FX or return rows and no runtime publication or strategy calculation."
+    ],
+    "demand_count": 3559,
+    "demand_field": "non_us_isin",
+    "demand_path": "research/p424-stock-sources-20261122-v1/public-identifier-demand.json",
+    "kind": "bounded_frozen_cohort_global_identifier_history_source_capture",
+    "parameters": [
+      "Sorted 100-key chunk of frozen checksum-valid foreign ISIN demand",
+      "2026-11-20",
+      "2023-08-31"
+    ],
+    "preparation_window": [
+      "2023-08-31",
+      "2026-11-20"
+    ],
+    "qualification_after_capture": [
+      "Check every itemvalue against its exact requested chunk; verify source hashes/schema/counts and typed dates.",
+      "Profile item codes and missing endpoints before choosing the supported ISIN taxonomy and date policy. Retain ambiguous/contradictory histories as exclusions.",
+      "Require separately supported report-date and conditional-decision-date issue mappings; do not infer historical availability from capture time.",
+      "Do not treat NULL endpoints as earliest/latest dates or use current g_security/g_secnamesd rows to fill interval gaps.",
+      "Keep all 29 fund reports in the aggregate audit, including unmatched global positions and separate VGK pooled-series diagnostics."
+    ],
+    "required_columns": [
+      "gvkey",
+      "iid",
+      "item",
+      "itemvalue",
+      "effdate",
+      "thrudate"
+    ],
+    "sql": "SELECT gvkey,iid,item,itemvalue,effdate,thrudate FROM comp_global_daily.g_sec_history WHERE itemvalue=ANY(%s) AND (effdate<=%s OR effdate IS NULL) AND (thrudate>=%s OR thrudate IS NULL) ORDER BY itemvalue,gvkey,iid,item,effdate NULLS FIRST,thrudate NULLS FIRST LIMIT 10001",
+    "status": "prepared_not_executed",
+    "table": "comp_global_daily.g_sec_history"
+  },
+  "parent_capture_manifest_sha256": "e9d2016f151a107498a29932c45166735baa4b5dfcc4d2904347b0c5d408d46e",
+  "public_identifier_demand_sha256": "38576a10e54ccb5cee101ee8d00146b161c8b48dbe4595344e0642418358f3d4",
+  "required_before_any_price_performance_admission": [
+    "Understand annual-versus-fresher source availability and preserve missing 2026 coverage explicitly.",
+    "Complete dated identity and return/action qualification; do not infer completeness from a current master or metadata timestamp.",
+    "Publish audited continuous histories with pinned batch/hash before strategy calculations; this prepared plan registers no asset and runs no backtest."
+  ],
+  "runtime_publication": false,
+  "scope": "All 29 frozen funds; no narrower research universe or performance period selected.",
+  "status": "prepared_not_executed",
+  "strategy_authority": false
+}

@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "case": "monthly-c5d0",
+      "exact_fills_fees": true,
+      "max_nav_aggregation_rounding_usd": 0.0,
+      "receipt_sha256": "523db93bc56db5f8505fdeb82309005096dbff7dd78627201c6b1c6d2281ae5f",
+      "status": "succeeded"
+    },
+    {
+      "case": "adaptive-c5d0",
+      "exact_fills_fees": true,
+      "max_nav_aggregation_rounding_usd": 0.0,
+      "receipt_sha256": "4ee10a8a16509de7fb8a0c5fd89e989ce6531dcc2ca7e124094858b235c6fbf5",
+      "status": "succeeded"
+    },
+    {
+      "case": "adaptive-c20d1",
+      "exact_fills_fees": true,
+      "max_nav_aggregation_rounding_usd": 0.0,
+      "receipt_sha256": "466bdcc9957da51041f927991e14ea588197303a2b7a50ee065e6f7e10f94994",
+      "status": "succeeded"
+    }
+  ],
+  "scope": "Independent native orders, fills, fees, cash and cent-rounded NAV. Also verifies exact requested fills against the standard app engine. Does not independently establish correctness of stop signals."
+}

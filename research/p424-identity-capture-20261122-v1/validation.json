@@ -1,0 +1,18 @@
+{
+  "actual_incomplete_capture_rejected": true,
+  "assessment_created": false,
+  "checked_at": "2026-11-22T13:48:48.818888+00:00",
+  "doc_errors": 0,
+  "docs_checked": 141,
+  "focused_tests_passed": 96,
+  "frozen_input_hashes_verified": 15,
+  "implementation_hashes": {
+    "scripts/audit_p424_identity_capture.py": "3c04939e6128a28bbd57aa0497d22d06b525c181ff45ec58501db136561a6314",
+    "scripts/capture_p424_identity.py": "a4e74f61abfd3dc6113759a80df24f261729c371f454a157860949f3ccdeab8b",
+    "tests/test_p424_identity_capture.py": "163dc63f5a9ebd007c63fcd8d24d1cd4d700e179b11c10e9cca2b67874022638",
+    "tests/test_p424_identity_capture_runner.py": "253b6d860cfb8102526d5d2651c4f12953b6df483f004b06f8322d7844f959ce"
+  },
+  "local_links_checked": 994,
+  "ruff": "passed",
+  "tests": "8 focused P4.24 test modules; synthetic capture/identity guards and prior holdings/source regressions; no online calls in tests."
+}

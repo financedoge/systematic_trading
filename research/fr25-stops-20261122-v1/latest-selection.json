@@ -1,0 +1,32 @@
+{
+  "adaptive": {
+    "eligible": [],
+    "passing": {
+      "adaptive-1260-0.75": false,
+      "adaptive-1260-1": false,
+      "adaptive-1260-1.5": false,
+      "adaptive-21-0.75": false,
+      "adaptive-21-1": false,
+      "adaptive-21-1.5": false,
+      "adaptive-252-0.75": false,
+      "adaptive-252-1": false,
+      "adaptive-252-1.5": false,
+      "adaptive-63-0.75": false,
+      "adaptive-63-1": false,
+      "adaptive-63-1.5": false
+    },
+    "selected": "monthly"
+  },
+  "fixed": {
+    "eligible": [],
+    "passing": {
+      "fixed-0.03": false,
+      "fixed-0.05": false,
+      "fixed-0.075": false,
+      "fixed-0.1": false,
+      "fixed-0.15": false,
+      "fixed-0.2": false
+    },
+    "selected": "monthly"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-11-22T13:46:42.881161+00:00",
+  "connection_error_type": "OperationalError",
+  "credential_file_present": false,
+  "finding": "The standard saved WRDS password file is absent; proxy CONNECT succeeded. Authentication and table access remain unverified.",
+  "inherited_pgpassword_present": false,
+  "local_proxy_reachable": true,
+  "next_action": "Operator restores login with existing interactive setup; then explicitly version a new capture attempt.",
+  "passwords_read_or_exported": false,
+  "pgpassfile_configured": false,
+  "proxy_wrds_connect_status": 200,
+  "queries_attempted": 0,
+  "sqlstate": null,
+  "standard_alternative_credential_files_present": false,
+  "status": "awaiting_local_WRDS_login"
+}

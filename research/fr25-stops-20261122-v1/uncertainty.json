@@ -1,0 +1,10 @@
+{
+  "block_sessions": 21,
+  "conditional_adaptive_minus_monthly_sharpe_95": [
+    -0.13667238726894684,
+    0.10448961928319436
+  ],
+  "draws": 2000,
+  "interpretation": "Descriptive conditional interval; no formal superiority claim.",
+  "selection_corrected": false
+}

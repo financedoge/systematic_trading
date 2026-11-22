@@ -1,0 +1,11 @@
+{
+  "archive": "D:\\systematic_trading_data\\source-archives\\wrds\\p424-identities-20261122T134229485370Z",
+  "bytes": 304803,
+  "disposable_outputs": [],
+  "files": 6,
+  "licensed_rows_exported": 0,
+  "manifest_sha256": "4e5c15d4b96284e0ad22b37e048c937e60b7eddab58011a94ef6f539af7dfd86",
+  "policy": "Keep this incomplete WRDS source attempt and supporting recipe locally; never overwrite it with a successful recapture.",
+  "source_rows_captured": 0,
+  "status": "retain_incomplete_capture_and_recipe"
+}

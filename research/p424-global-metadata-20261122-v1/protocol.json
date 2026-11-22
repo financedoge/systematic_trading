@@ -1,0 +1,57 @@
+{
+  "alias_schemas": [
+    "crsp",
+    "crspa",
+    "crspm",
+    "crspq",
+    "crsp_a_stock_new"
+  ],
+  "alias_table_names": [
+    "stksecurityinfohist",
+    "dsf_v2",
+    "stkdistributions",
+    "stkdelists"
+  ],
+  "columns_sql": "SELECT a.attnum AS ordinal,a.attname AS name,\nformat_type(a.atttypid,a.atttypmod) AS type,a.attnotnull AS not_null,\ncol_description(c.oid,a.attnum) AS description FROM pg_attribute a\nJOIN pg_class c ON c.oid=a.attrelid JOIN pg_namespace n ON n.oid=c.relnamespace\nWHERE n.nspname=%s AND c.relname=%s AND a.attnum>0 AND NOT a.attisdropped\nORDER BY a.attnum LIMIT 501",
+  "connection_sql": "SELECT current_setting('transaction_read_only') AS read_only, current_setting('statement_timeout') AS statement_timeout",
+  "constant_read_probe": "SELECT 1 AS row_present FROM <safely quoted observed schema.table> LIMIT 1",
+  "frozen_at": "2026-11-22T14:02:00.035087+00:00",
+  "global_schema": "comp_global_daily",
+  "global_tables": [
+    "g_sec_history",
+    "g_secnamesd",
+    "g_sec_dprc",
+    "g_sec_dtrt",
+    "g_sec_adjfact",
+    "g_sec_divid",
+    "g_sec_split"
+  ],
+  "historical_availability_certified": false,
+  "id": "p424-global-metadata-20261122-v1",
+  "input_hashes": {
+    "research/p424-identity-capture-20261122-v2/assessment.json": "2857b4535f54760c564f8e77804ccdc3c167fe79930acc842dff85f471e1797c",
+    "research/p424-identity-capture-20261122-v2/capture.json": "2184851eb7be3eaf47c059298bf9ff351bdf37cdbb6b07c4ecfc1b717a894929",
+    "research/p424-identity-capture-20261122-v2/protocol.json": "dab1de8d7e6caeee4c899a6c44d11cf0f50c0123e667ac4ed79cf739064beedd",
+    "scripts/audit_p424_stock_sources.py": "01e4ba5c9676969efbbd1832040e0f559e116ef07af8302417dd382befd8cd8d",
+    "scripts/capture_p424_identity.py": "a4e74f61abfd3dc6113759a80df24f261729c371f454a157860949f3ccdeab8b",
+    "scripts/inspect_p424_global_metadata.py": "e6197b11e9510e46901da897534d758b3e5aa6019f37d92d8275e34c995e38b8",
+    "scripts/setup_wrds_access.py": "b527ebce76d9b4d6ec275a7f9de3e02e155a09d9bf4f4b2cb8aad366b79630f8"
+  },
+  "max_alias_tables": 20,
+  "max_columns": 500,
+  "max_queries": 56,
+  "max_table_rows": 10000,
+  "parent_capture_manifest_sha256": "e9d2016f151a107498a29932c45166735baa4b5dfcc4d2904347b0c5d408d46e",
+  "purpose": "Inspect previously observed historical-identifier and component-price metadata plus CRSP alias access. No price/identity/event data rows.",
+  "read_only": true,
+  "rules": [
+    "No retries, source substitutions or licensed observations in Git.",
+    "Capture and retain denied queries as evidence; column metadata alone does not establish usable access.",
+    "Stop and retain N+1 overflow; preserve all source receipts and supporting files."
+  ],
+  "scope": "All 29 equity funds remain research candidates; metadata is not universe admission.",
+  "source_release": null,
+  "statement_timeout_seconds": 90,
+  "tables_sql": "SELECT n.nspname AS schema,c.relname AS relation,c.relkind AS kind,\nhas_schema_privilege(n.oid,'USAGE') AS schema_usage,\nhas_table_privilege(c.oid,'SELECT') AS table_select,obj_description(c.oid,'pg_class') AS description\nFROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace\nWHERE n.nspname=ANY(%s) AND c.relkind IN ('r','v','m','p','f')\nORDER BY n.nspname,c.relname LIMIT 10001",
+  "tls": "verify-full"
+}

@@ -1,0 +1,356 @@
+{
+  "events": [
+    {
+      "date": "2026-10-07",
+      "eligible": [
+        "XLE",
+        "SPY",
+        "DBC",
+        "EWJ",
+        "VGK"
+      ],
+      "excluded": [
+        "EWH",
+        "EWY"
+      ],
+      "kind": "stop",
+      "policy": "fixed-0.03",
+      "replacements": [
+        [
+          "EWY",
+          null,
+          "89640.72"
+        ]
+      ],
+      "stopped": [
+        "EWY"
+      ]
+    },
+    {
+      "date": "2026-10-14",
+      "eligible": [],
+      "excluded": [
+        "EWH",
+        "EWJ",
+        "EWY"
+      ],
+      "kind": "stop",
+      "policy": "fixed-0.03",
+      "replacements": [
+        [
+          "EWJ",
+          null,
+          "229057.60"
+        ]
+      ],
+      "stopped": [
+        "EWJ"
+      ]
+    },
+    {
+      "date": "2026-10-30",
+      "excluded": [],
+      "kind": "monthly",
+      "policy": "fixed-0.03",
+      "stopped": []
+    },
+    {
+      "date": "2026-11-02",
+      "eligible": [],
+      "excluded": [
+        "DBC",
+        "SPY",
+        "XLE"
+      ],
+      "kind": "stop",
+      "policy": "fixed-0.03",
+      "replacements": [
+        [
+          "DBC",
+          null,
+          "201479.22"
+        ],
+        [
+          "SPY",
+          null,
+          "312873.60"
+        ],
+        [
+          "XLE",
+          null,
+          "280634.25"
+        ]
+      ],
+      "stopped": [
+        "DBC",
+        "SPY",
+        "XLE"
+      ]
+    },
+    {
+      "date": "2026-11-05",
+      "eligible": [],
+      "excluded": [
+        "DBC",
+        "EWJ",
+        "SPY",
+        "XLE"
+      ],
+      "kind": "stop",
+      "policy": "fixed-0.03",
+      "replacements": [
+        [
+          "EWJ",
+          null,
+          "177579.12"
+        ]
+      ],
+      "stopped": [
+        "EWJ"
+      ]
+    },
+    {
+      "date": "2026-11-06",
+      "eligible": [],
+      "excluded": [
+        "DBC",
+        "EWJ",
+        "SPY",
+        "VGK",
+        "XLB",
+        "XLE"
+      ],
+      "kind": "stop",
+      "policy": "fixed-0.03",
+      "replacements": [
+        [
+          "VGK",
+          null,
+          "218886.17"
+        ],
+        [
+          "XLB",
+          null,
+          "384741.70"
+        ]
+      ],
+      "stopped": [
+        "VGK",
+        "XLB"
+      ]
+    }
+  ],
+  "fills": [
+    {
+      "date": "2026-10-01",
+      "fee": "104.64",
+      "known_through": "2026-09-30",
+      "price": "32.37",
+      "quantity": 6465,
+      "reason": "monthly",
+      "symbol": "DBC"
+    },
+    {
+      "date": "2026-10-01",
+      "fee": "162.60",
+      "known_through": "2026-09-30",
+      "price": "22.14",
+      "quantity": -14688,
+      "reason": "monthly",
+      "symbol": "EWH"
+    },
+    {
+      "date": "2026-10-01",
+      "fee": "116.81",
+      "known_through": "2026-09-30",
+      "price": "97.75",
+      "quantity": 2390,
+      "reason": "monthly",
+      "symbol": "EWJ"
+    },
+    {
+      "date": "2026-10-01",
+      "fee": "44.97",
+      "known_through": "2026-09-30",
+      "price": "184.29",
+      "quantity": 488,
+      "reason": "monthly",
+      "symbol": "EWY"
+    },
+    {
+      "date": "2026-10-01",
+      "fee": "171.06",
+      "known_through": "2026-09-30",
+      "price": "76.35",
+      "quantity": -4481,
+      "reason": "monthly",
+      "symbol": "HYG"
+    },
+    {
+      "date": "2026-10-01",
+      "fee": "238.48",
+      "known_through": "2026-09-30",
+      "price": "764.36",
+      "quantity": 624,
+      "reason": "monthly",
+      "symbol": "SPY"
+    },
+    {
+      "date": "2026-10-01",
+      "fee": "170.86",
+      "known_through": "2026-09-30",
+      "price": "86.16",
+      "quantity": 3966,
+      "reason": "monthly",
+      "symbol": "VGK"
+    },
+    {
+      "date": "2026-10-01",
+      "fee": "114.61",
+      "known_through": "2026-09-30",
+      "price": "61.16",
+      "quantity": 3748,
+      "reason": "monthly",
+      "symbol": "XLE"
+    },
+    {
+      "date": "2026-10-08",
+      "fee": "43.76",
+      "known_through": "2026-10-07",
+      "price": "179.35",
+      "quantity": -488,
+      "reason": "stop",
+      "symbol": "EWY"
+    },
+    {
+      "date": "2026-10-15",
+      "fee": "112.90",
+      "known_through": "2026-10-14",
+      "price": "94.48",
+      "quantity": -2390,
+      "reason": "stop",
+      "symbol": "EWJ"
+    },
+    {
+      "date": "2026-11-02",
+      "fee": "4.23",
+      "known_through": "2026-10-30",
+      "price": "32.78",
+      "quantity": -258,
+      "reason": "monthly",
+      "symbol": "DBC"
+    },
+    {
+      "date": "2026-11-02",
+      "fee": "93.47",
+      "known_through": "2026-10-30",
+      "price": "92.91",
+      "quantity": 2012,
+      "reason": "monthly",
+      "symbol": "EWJ"
+    },
+    {
+      "date": "2026-11-02",
+      "fee": "78.98",
+      "known_through": "2026-10-30",
+      "price": "759.45",
+      "quantity": -208,
+      "reason": "monthly",
+      "symbol": "SPY"
+    },
+    {
+      "date": "2026-11-02",
+      "fee": "64.14",
+      "known_through": "2026-10-30",
+      "price": "87.93",
+      "quantity": -1459,
+      "reason": "monthly",
+      "symbol": "VGK"
+    },
+    {
+      "date": "2026-11-02",
+      "fee": "197.11",
+      "known_through": "2026-10-30",
+      "price": "53.23",
+      "quantity": 7406,
+      "reason": "monthly",
+      "symbol": "XLB"
+    },
+    {
+      "date": "2026-11-02",
+      "fee": "14.63",
+      "known_through": "2026-10-30",
+      "price": "68.85",
+      "quantity": 425,
+      "reason": "monthly",
+      "symbol": "XLE"
+    },
+    {
+      "date": "2026-11-03",
+      "fee": "100.55",
+      "known_through": "2026-11-02",
+      "price": "32.40",
+      "quantity": -6207,
+      "reason": "stop",
+      "symbol": "DBC"
+    },
+    {
+      "date": "2026-11-03",
+      "fee": "156.57",
+      "known_through": "2026-11-02",
+      "price": "752.73",
+      "quantity": -416,
+      "reason": "stop",
+      "symbol": "SPY"
+    },
+    {
+      "date": "2026-11-03",
+      "fee": "139.02",
+      "known_through": "2026-11-02",
+      "price": "66.63",
+      "quantity": -4173,
+      "reason": "stop",
+      "symbol": "XLE"
+    },
+    {
+      "date": "2026-11-06",
+      "fee": "88.33",
+      "known_through": "2026-11-05",
+      "price": "87.80",
+      "quantity": -2012,
+      "reason": "stop",
+      "symbol": "EWJ"
+    },
+    {
+      "date": "2026-11-09",
+      "fee": "111.72",
+      "known_through": "2026-11-06",
+      "price": "89.13",
+      "quantity": -2507,
+      "reason": "stop",
+      "symbol": "VGK"
+    },
+    {
+      "date": "2026-11-09",
+      "fee": "195.33",
+      "known_through": "2026-11-06",
+      "price": "52.75",
+      "quantity": -7406,
+      "reason": "stop",
+      "symbol": "XLB"
+    }
+  ],
+  "policy": "fixed-0.03",
+  "selection_status": "Diagnostic only; failed chronological selection",
+  "xlb_fifo": [
+    {
+      "entry": "2026-11-02",
+      "entry_price": 53.23,
+      "exit": "2026-11-09",
+      "exit_price": 52.75,
+      "net_pnl": -3947.319999999977,
+      "net_return": -0.010007948663867117,
+      "quantity": 7406
+    }
+  ]
+}

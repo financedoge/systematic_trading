@@ -1,0 +1,80 @@
+[
+  {
+    "chart": "weakest-2021-GLD.png",
+    "contribution": {
+      "net_pnl": -23595.54,
+      "opening_nav_pp": -2.048495117205228,
+      "share_net": -0.23358329159882624,
+      "share_positive": 0.0,
+      "symbol": "GLD"
+    },
+    "criterion": "Lowest net contribution / opening NAV; risky ETFs only",
+    "era": "2021",
+    "symbol": "GLD"
+  },
+  {
+    "chart": "weakest-2022-SPY.png",
+    "contribution": {
+      "net_pnl": -45864.789999999986,
+      "opening_nav_pp": -3.660798390221487,
+      "share_net": -1.064324330219824,
+      "share_positive": 0.0,
+      "symbol": "SPY"
+    },
+    "criterion": "Lowest net contribution / opening NAV; risky ETFs only",
+    "era": "2022",
+    "symbol": "SPY"
+  },
+  {
+    "chart": "weakest-2023-DBC.png",
+    "contribution": {
+      "net_pnl": -16289.809999999998,
+      "opening_nav_pp": -1.256972546234231,
+      "share_net": -0.14285041554258704,
+      "share_positive": 0.0,
+      "symbol": "DBC"
+    },
+    "criterion": "Lowest net contribution / opening NAV; risky ETFs only",
+    "era": "2023",
+    "symbol": "DBC"
+  },
+  {
+    "chart": "weakest-2024-LQD.png",
+    "contribution": {
+      "net_pnl": -29290.100000000002,
+      "opening_nav_pp": -2.0773268632162947,
+      "share_net": -0.43739834144610656,
+      "share_positive": 0.0,
+      "symbol": "LQD"
+    },
+    "criterion": "Lowest net contribution / opening NAV; risky ETFs only",
+    "era": "2024",
+    "symbol": "LQD"
+  },
+  {
+    "chart": "weakest-2025-DBC.png",
+    "contribution": {
+      "net_pnl": -19246.190000000006,
+      "opening_nav_pp": -1.3030998907474671,
+      "share_net": -0.05350079106501689,
+      "share_positive": 0.0,
+      "symbol": "DBC"
+    },
+    "criterion": "Lowest net contribution / opening NAV; risky ETFs only",
+    "era": "2025",
+    "symbol": "DBC"
+  },
+  {
+    "chart": "weakest-2026-XLB.png",
+    "contribution": {
+      "net_pnl": -37238.720000000016,
+      "opening_nav_pp": -2.027489808491779,
+      "share_net": -0.1572427955284423,
+      "share_positive": 0.0,
+      "symbol": "XLB"
+    },
+    "criterion": "Lowest net contribution / opening NAV; risky ETFs only",
+    "era": "2026",
+    "symbol": "XLB"
+  }
+]

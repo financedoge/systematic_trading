@@ -1,0 +1,303 @@
+{
+  "ambiguous_decision_occurrences": 0,
+  "ambiguous_report_occurrences": 0,
+  "assessment_sha256": "2857b4535f54760c564f8e77804ccdc3c167fe79930acc842dff85f471e1797c",
+  "capture_manifest_sha256": "e9d2016f151a107498a29932c45166735baa4b5dfcc4d2904347b0c5d408d46e",
+  "changed_permno_occurrences": 0,
+  "checks": {
+    "all_protocol_inputs_and_archive_files_verified": true,
+    "all_successful_payload_compressed_decoded_hashes_counts_and_shapes_verified": true,
+    "deterministic_metadata_schema_and_table_selection_recomputed": true,
+    "exact_identity_partitions_query_membership_dates_and_bounds": true,
+    "full_232_snapshot_29_fund_count_and_weight_replay": true,
+    "identity_schema_and_postgres_oids_consistent": true,
+    "no_admission_or_licensed_rows_exported": true,
+    "v1_seal_unchanged": true,
+    "vgk_pooled_only_and_public_conflict_preserved": true
+  },
+  "conclusions": [
+    "Every captured identity interval ends by 2025-12-31; no 2026 report or decision date can match these returned records.",
+    "This is a coverage statement about the requested cohort, query window and retained capture, not a global maximum or release-date claim about the entire table.",
+    "Schema usage alone does not establish table SELECT entitlement, data recency or interchangeable identity semantics for unqueried schemas.",
+    "Missing report/decision identities are separated into absent requested keys, dates before or after captured intervals, and internal interval gaps.",
+    "Metadata privilege failures, foreign identifier reconciliation, public conflict, conditional historical availability and return qualification remain unresolved."
+  ],
+  "counts_by_report_year": {
+    "2024": {
+      "foreign_isin_requires_bridge": 7169,
+      "missing_dated_identity_at_decision": 57,
+      "missing_dated_identity_at_report": 301,
+      "missing_identifier": 2,
+      "report_and_decision_identity_match": 6931
+    },
+    "2025": {
+      "foreign_isin_requires_bridge": 17138,
+      "missing_dated_identity_at_decision": 3603,
+      "missing_dated_identity_at_report": 1259,
+      "missing_identifier": 1,
+      "report_and_decision_identity_match": 10513
+    },
+    "2026": {
+      "conflicting_cusip_and_isin": 1,
+      "foreign_isin_requires_bridge": 9426,
+      "missing_dated_identity_at_report": 8548,
+      "missing_identifier": 3
+    }
+  },
+  "failed_constant_read_metadata": [
+    {
+      "sqlstate": "42501",
+      "table": [
+        "comp_global_daily_old",
+        "g_security"
+      ]
+    },
+    {
+      "sqlstate": "42501",
+      "table": [
+        "comp_global_daily_old",
+        "g_secd"
+      ]
+    },
+    {
+      "sqlstate": "42501",
+      "table": [
+        "comp_global_daily_old",
+        "g_secm"
+      ]
+    },
+    {
+      "sqlstate": "42501",
+      "table": [
+        "comp_global_daily_old",
+        "g_names"
+      ]
+    },
+    {
+      "sqlstate": "42501",
+      "table": [
+        "comp_global_daily_old",
+        "g_company"
+      ]
+    },
+    {
+      "sqlstate": "42501",
+      "table": [
+        "comp_global_daily_old",
+        "g_exrt_dly"
+      ]
+    }
+  ],
+  "internal_interval_gap_occurrences": 0,
+  "key_latest_end_date_counts": [
+    [
+      "2025-12-31",
+      3038
+    ],
+    [
+      "2025-06-30",
+      8
+    ],
+    [
+      "2025-08-29",
+      5
+    ],
+    [
+      "2025-08-18",
+      5
+    ],
+    [
+      "2025-03-31",
+      4
+    ],
+    [
+      "2025-12-08",
+      3
+    ],
+    [
+      "2025-04-28",
+      3
+    ],
+    [
+      "2025-05-30",
+      3
+    ]
+  ],
+  "key_latest_end_year_counts": {
+    "2024": 43,
+    "2025": 3227
+  },
+  "keys_without_returned_records": 634,
+  "latest_returned_end_date": "2025-12-31",
+  "missing_identity_decomposition": {
+    "decision:after_latest_returned_interval": 3660,
+    "report:after_latest_returned_interval": 6919,
+    "report:before_earliest_returned_interval": 3,
+    "report:no_returned_record_for_requested_key": 3186
+  },
+  "missing_identity_weights_pct_nav_summed_across_snapshots": {
+    "decision:after_latest_returned_interval": "1643.418610347325",
+    "report:after_latest_returned_interval": "3215.654390453746",
+    "report:before_earliest_returned_interval": "1.539635155555",
+    "report:no_returned_record_for_requested_key": "514.683848004964"
+  },
+  "most_common_returned_end_dates": [
+    [
+      "2025-12-31",
+      3038
+    ],
+    [
+      "2023-09-28",
+      2949
+    ],
+    [
+      "2023-09-30",
+      2948
+    ],
+    [
+      "2024-06-19",
+      287
+    ],
+    [
+      "2024-06-20",
+      110
+    ],
+    [
+      "2024-03-11",
+      45
+    ],
+    [
+      "2024-06-23",
+      44
+    ],
+    [
+      "2024-06-16",
+      31
+    ]
+  ],
+  "protocol_sha256": "dab1de8d7e6caeee4c899a6c44d11cf0f50c0123e667ac4ed79cf739064beedd",
+  "query_count": 107,
+  "query_status_counts": {
+    "captured": 101,
+    "failed": 6
+  },
+  "relevant_schema_catalog_metadata": [
+    {
+      "schema": "crsp_a_stock",
+      "schema_usage": true
+    },
+    {
+      "schema": "crsp_a_stock10",
+      "schema_usage": false
+    },
+    {
+      "schema": "crsp_a_stock62",
+      "schema_usage": false
+    },
+    {
+      "schema": "crsp_a_stock62_new",
+      "schema_usage": false
+    },
+    {
+      "schema": "crsp_a_stock62_old",
+      "schema_usage": false
+    },
+    {
+      "schema": "crsp_a_stock_new",
+      "schema_usage": true
+    },
+    {
+      "schema": "crsp_a_stock_old",
+      "schema_usage": false
+    },
+    {
+      "schema": "crsp_m_stock",
+      "schema_usage": false
+    },
+    {
+      "schema": "crsp_m_stock62",
+      "schema_usage": false
+    },
+    {
+      "schema": "crsp_m_stock62_new",
+      "schema_usage": false
+    },
+    {
+      "schema": "crsp_m_stock62_old",
+      "schema_usage": false
+    },
+    {
+      "schema": "crsp_m_stock_new",
+      "schema_usage": false
+    },
+    {
+      "schema": "crsp_m_stock_old",
+      "schema_usage": false
+    },
+    {
+      "schema": "crsp_q_stock",
+      "schema_usage": false
+    },
+    {
+      "schema": "crsp_q_stock62",
+      "schema_usage": false
+    },
+    {
+      "schema": "crsp_q_stock62_new",
+      "schema_usage": false
+    },
+    {
+      "schema": "crsp_q_stock62_old",
+      "schema_usage": false
+    },
+    {
+      "schema": "crsp_q_stock_new",
+      "schema_usage": false
+    },
+    {
+      "schema": "crsp_q_stock_old",
+      "schema_usage": false
+    }
+  ],
+  "requested_keys": 3904,
+  "returned_keys": 3270,
+  "returned_row_end_year_counts": {
+    "2023": 5984,
+    "2024": 856,
+    "2025": 3422
+  },
+  "review_runner_sha256": "eb5c3152844ddab5f50a6fa55545fdd773a6c4329d049fef32e2dc6bf8ff4b2e",
+  "snapshot_counts": {
+    "common_equity_lines": 64952,
+    "conflicting_cusip_and_isin": 1,
+    "foreign_isin_requires_bridge": 33733,
+    "matched_cusip_with_foreign_isin_unreconciled": 435,
+    "missing_dated_identity_at_decision": 3660,
+    "missing_dated_identity_at_report": 10108,
+    "missing_identifier": 6,
+    "non_common_equity_lines": 1584,
+    "report_and_decision_identity_match": 17444
+  },
+  "source_rows": 10262,
+  "source_start_year_counts": {
+    "2008": 183,
+    "2009": 47,
+    "2010": 19,
+    "2011": 22,
+    "2012": 56,
+    "2013": 29,
+    "2014": 89,
+    "2015": 44,
+    "2016": 39,
+    "2017": 95,
+    "2018": 74,
+    "2019": 438,
+    "2020": 372,
+    "2021": 628,
+    "2022": 441,
+    "2023": 6392,
+    "2024": 964,
+    "2025": 330
+  },
+  "status": "independent_aggregate_review_passed_no_return_admission"
+}

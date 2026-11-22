@@ -1,0 +1,20 @@
+{
+  "deletion_performed": false,
+  "dependency_preflight": "dependency-impact.json: pinned FR25 retained; no executable or asset retirement performed.",
+  "disposable_after_review": [
+    "var/research/fr25-stops-20261122-v1/grid*",
+    "var/research/fr25-stops-20261122-v1/selected*",
+    "var/research/fr25-stops-20261122-v1/native*",
+    "var/research/fr25-stops-20261122-v1/inputs.npz",
+    "var/research/fr25-stops-20261122-v1/targets.json.gz"
+  ],
+  "protected": "Original app publications, canonical histories, allocated FR25 models, broker/approval evidence; never delete through study cleanup.",
+  "retain": [
+    "protocol and source amendments",
+    "runner/report generator and tests",
+    "findings, summary, grid metrics, selections, attribution, controls, uncertainty",
+    "inspection charts and exact dated trades",
+    "native validation receipts and evidence dossier"
+  ],
+  "status": "completed exploratory research; compact evidence retained"
+}

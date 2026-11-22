@@ -1,0 +1,7 @@
+{
+  "archive": "D:\\systematic_trading_data\\source-archives\\wrds\\p424-global-metadata-20261122T140200441145Z",
+  "manifest_sha256": "72c03d70a246c919c1ba9454270c7c49f798f6c0f3844a066f59617940b42232",
+  "protocol_sha256": "336bb79e8ba66451cc1f9507d37ae339b586a7ad7b7f0ebc541cf61bfd657bd3",
+  "runner_sha256": "e6197b11e9510e46901da897534d758b3e5aa6019f37d92d8275e34c995e38b8",
+  "status": "captured_with_gaps"
+}

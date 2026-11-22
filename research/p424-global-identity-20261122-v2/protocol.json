@@ -1,0 +1,118 @@
+{
+  "capture_plan": {
+    "bounds": {
+      "identity_queries": 36,
+      "keys_per_chunk": 100,
+      "rows_per_chunk": 10000,
+      "statement_timeout_seconds": 90,
+      "total_query_receipts_including_connection": 37
+    },
+    "capture_rules": [
+      "Freeze the final runner/protocol before execution and pin both source metadata manifests and the public demand hash.",
+      "Retain item exactly as returned. Do not guess or impose item=isin before vendor taxonomy or source evidence is qualified.",
+      "Preserve NULL effdate/thrudate records as unresolved interval evidence; the query deliberately retains them and does not infer open-ended validity.",
+      "Retain every payload, exact SQL/parameters, column/OID schema, counts, source release if available, capture time and compressed/decoded hashes locally.",
+      "Use read-only verified TLS and 90-second timeout; preserve sentinel N+1 overflow and stop, with no silent truncation, retry or source substitution.",
+      "Keep gvkey and iid as strings with leading zeros. Do not collapse issue-level identities to company-level gvkey.",
+      "Source capture only: no price, action, FX or return rows and no runtime publication or strategy calculation."
+    ],
+    "demand_count": 3559,
+    "demand_field": "non_us_isin",
+    "demand_path": "research/p424-stock-sources-20261122-v1/public-identifier-demand.json",
+    "kind": "bounded_frozen_cohort_global_identifier_history_source_capture",
+    "parameters": [
+      "Sorted 100-key chunk of frozen checksum-valid foreign ISIN demand",
+      "2026-11-20",
+      "2023-08-31"
+    ],
+    "preparation_window": [
+      "2023-08-31",
+      "2026-11-20"
+    ],
+    "qualification_after_capture": [
+      "Check every itemvalue against its exact requested chunk; verify source hashes/schema/counts and typed dates.",
+      "Profile item codes and missing endpoints before choosing the supported ISIN taxonomy and date policy. Retain ambiguous/contradictory histories as exclusions.",
+      "Require separately supported report-date and conditional-decision-date issue mappings; do not infer historical availability from capture time.",
+      "Do not treat NULL endpoints as earliest/latest dates or use current g_security/g_secnamesd rows to fill interval gaps.",
+      "Keep all 29 fund reports in the aggregate audit, including unmatched global positions and separate VGK pooled-series diagnostics."
+    ],
+    "required_columns": [
+      "gvkey",
+      "iid",
+      "item",
+      "itemvalue",
+      "effdate",
+      "thrudate"
+    ],
+    "sql": "SELECT gvkey,iid,item,itemvalue,effdate,thrudate FROM comp_global_daily.g_sec_history WHERE itemvalue=ANY(%s) AND (effdate<=%s OR effdate IS NULL) AND (thrudate>=%s OR thrudate IS NULL) ORDER BY itemvalue,gvkey,iid,item,effdate NULLS FIRST,thrudate NULLS FIRST LIMIT 10001",
+    "status": "prepared_not_executed",
+    "table": "comp_global_daily.g_sec_history"
+  },
+  "capture_runner": "scripts/capture_p424_global_identity_v2.py",
+  "connection_sql": "SELECT current_setting('transaction_read_only') AS read_only, current_setting('statement_timeout') AS statement_timeout",
+  "frozen_at": "2026-11-22T14:27:08.249955+00:00",
+  "global_identity_policy": [
+    "Audit all 232 original snapshots and 29 funds, with VGK pooled-series scope preserved.",
+    "Validate SEC identifiers before provider matching; preserve missing, invalid, multiple and contradictory fields.",
+    "Profile each exact returned item code independently. No item taxonomy is qualified from its name alone.",
+    "Deduplicate identical records; retain gvkey+iid as an issue-level string pair with leading zeros.",
+    "Finite effective-from/through dates support inclusive-interval diagnostics only, not historical publication availability.",
+    "NULL endpoints remain unresolved. Potentially overlapping NULL-boundary rows prevent a definite match at that date.",
+    "Reversed intervals are invalid and excluded. Preserve ambiguous overlaps, multiple issues, date gaps and changed issues.",
+    "Foreign ISIN/CUSIP overlays do not certify listing, venue, currency or interchangeability; do not silently union with CRSP.",
+    "Export only aggregate findings, public SEC identifiers when needed, schema, queries and hashes; no licensed mappings."
+  ],
+  "historical_availability_certified": false,
+  "id": "p424-global-identity-20261122-v2",
+  "input_hashes": {
+    "research/p424-global-identity-20261122-v1/artifact-manifest.json": "e5c2ff74a52ce25410723207a0c180a9480255a3ad0abb2355812b8e869fac27",
+    "research/p424-global-identity-20261122-v1/capture.json": "0244e4170f9252cd818d64075a2d39d2827d26e0463b11852e84d45410d3651a",
+    "research/p424-global-identity-20261122-v1/connection-diagnostic.json": "fa041d0be8c25376f05d0094400c01c5b390c813465660b27bcf60bf57ff8b18",
+    "research/p424-global-identity-20261122-v1/protocol.json": "04bb9e3f225eccf4bb2e7f84976d3fb4f0e283b5e8c94f94e679e0885af25ebd",
+    "research/p424-global-identity-20261122-v1/source-semantics.json": "c61f6752dd05d1496b3e933296b78348d54d9d75986742f5764a6ee995325547",
+    "research/p424-global-metadata-20261122-v1/artifact-manifest.json": "3ec8b9ad811a50a5c8eb9e7353b5a871503b319e5ec94ae45cb00b7ed2e00d60",
+    "research/p424-global-metadata-20261122-v1/assessment.json": "1d9ffc60a983c7b963a2eebd126cff39be5ab0b8db0c1e741e31dfd89492faca",
+    "research/p424-global-metadata-20261122-v1/capture.json": "f9b69b1d524ab077ddcaea2798d1b168a4e6ce93c485fc5a58c39020904acc86",
+    "research/p424-global-metadata-20261122-v1/protocol.json": "336bb79e8ba66451cc1f9507d37ae339b586a7ad7b7f0ebc541cf61bfd657bd3",
+    "research/p424-holdings-20261122-v1/artifact-manifest.json": "2e416114ca8eaa3fc7ef11b9acbad199337c10e84c86a8a3bbb58fd763e59f93",
+    "research/p424-holdings-20261122-v1/capture.json": "dac76325acfb49d887fff803dff5260cc06adf78dee0d4f3e3bcd33017f2a324",
+    "research/p424-holdings-20261122-v1/protocol.json": "8cffacc6c376ea6f553949fcbc26cea51326d0e96abdb5f49fed6fcbfd734424",
+    "research/p424-identity-capture-20261122-v2/artifact-manifest.json": "a8ce79d2effa029c884bccc9899097e00e5caeb5a7b2925534125239d358bb89",
+    "research/p424-identity-capture-20261122-v2/assessment.json": "2857b4535f54760c564f8e77804ccdc3c167fe79930acc842dff85f471e1797c",
+    "research/p424-identity-capture-20261122-v2/capture.json": "2184851eb7be3eaf47c059298bf9ff351bdf37cdbb6b07c4ecfc1b717a894929",
+    "research/p424-identity-capture-20261122-v2/next-capture-plan.json": "c0e2f7fd1c9b8563f85574851abcab3ddabaa1ed225ba8222a8b1036cc51ccb7",
+    "research/p424-identity-capture-20261122-v2/protocol.json": "dab1de8d7e6caeee4c899a6c44d11cf0f50c0123e667ac4ed79cf739064beedd",
+    "research/p424-stock-sources-20261122-v1/artifact-manifest.json": "73f2f7041e39bc637ebceb05a6404073a25da2908f28d41fa19fe45706fb0d53",
+    "research/p424-stock-sources-20261122-v1/public-identifier-demand.json": "38576a10e54ccb5cee101ee8d00146b161c8b48dbe4595344e0642418358f3d4",
+    "scripts/audit_holdings_identity.py": "c218ac0032c4db550f4c3df5a29bb11fa5e830d5e0532d839c6f3316171ba2b9",
+    "scripts/audit_p424_filings.py": "7207b3de2d6757d8a114dfe356492a4b4b47fcddf4c8929a29cfbcea8768cc21",
+    "scripts/audit_p424_global_identity.py": "e0fdd8e2cae8ce85fe6d27045401f8fdeeb35cdc770204769a4ab63417a2e6d9",
+    "scripts/audit_p424_stock_sources.py": "01e4ba5c9676969efbbd1832040e0f559e116ef07af8302417dd382befd8cd8d",
+    "scripts/capture_p424_global_identity.py": "5c0deea13b822b449a2e1a6cae802189d4f2b278f261d1ceb6fa1e737a8005a6",
+    "scripts/capture_p424_global_identity_v2.py": "e922d4a3a8afa15f9eb7b3af96a26f0f156cdc8a27f318bfeac6f34372ca1b07",
+    "scripts/extend_p424_holdings.py": "312061c823c45bb991440feedc38973c94ab4f2e073595bb8b3159a16d9fca3e",
+    "scripts/setup_wrds_access.py": "b527ebce76d9b4d6ec275a7f9de3e02e155a09d9bf4f4b2cb8aad366b79630f8",
+    "src/systematic_trading/research/strategy_assets.json": "d6b842ccd78766d47766173063fd27cf511e510b42de7820a4fae6442afb9b7f"
+  },
+  "metadata_capture_manifest_sha256": "72c03d70a246c919c1ba9454270c7c49f798f6c0f3844a066f59617940b42232",
+  "parent_capture_manifest_sha256": "e9d2016f151a107498a29932c45166735baa4b5dfcc4d2904347b0c5d408d46e",
+  "predecessor": "research/p424-global-identity-20261122-v1",
+  "preparation_window": [
+    "2023-08-31",
+    "2026-11-20"
+  ],
+  "read_only": true,
+  "reuse_reviews": {
+    "asset_search": {
+      "global": [],
+      "identity": []
+    },
+    "decision": "Reuse frozen SEC/source readers, checksum validators and WRDS connection/archive contracts. No runtime asset or shared data service created.",
+    "prices_adjusted_v1": "Existing governed provider remains the future publication path; no prices requested or admitted."
+  },
+  "revision_reason": "One separately recorded attempt after credential presence and verified TLS route diagnostic; unchanged cohort, dates, SQL and bounds.",
+  "runtime_publication": false,
+  "source_release": null,
+  "strategy_authority": false,
+  "tls": "verify-full"
+}

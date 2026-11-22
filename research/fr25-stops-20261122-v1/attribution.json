@@ -1,0 +1,2006 @@
+{
+  "adaptive": {
+    "2021": [
+      {
+        "net_pnl": 49902.870000000024,
+        "opening_nav_pp": 4.3324198356777295,
+        "share_net": 0.49401186134448816,
+        "share_positive": 0.2892339855310181,
+        "symbol": "DBC"
+      },
+      {
+        "net_pnl": 43032.05000000006,
+        "opening_nav_pp": 3.735915529304748,
+        "share_net": 0.4259943990790329,
+        "share_positive": 0.24941113260760472,
+        "symbol": "XLE"
+      },
+      {
+        "net_pnl": 37033.87999999999,
+        "opening_nav_pp": 3.2151721194414,
+        "share_net": 0.36661570750556827,
+        "share_positive": 0.21464610576661128,
+        "symbol": "XLB"
+      },
+      {
+        "net_pnl": 30323.65,
+        "opening_nav_pp": 2.6326097627280545,
+        "share_net": 0.300188000795521,
+        "share_positive": 0.17575402267139453,
+        "symbol": "SPY"
+      },
+      {
+        "net_pnl": 9298.520000000008,
+        "opening_nav_pp": 0.8072700526131283,
+        "share_net": 0.09205040056712072,
+        "share_positive": 0.05389365379465917,
+        "symbol": "EWY"
+      },
+      {
+        "net_pnl": 2943.6300000000083,
+        "opening_nav_pp": 0.2555572655620021,
+        "share_net": 0.02914037079249107,
+        "share_positive": 0.017061099628712193,
+        "symbol": "EWH"
+      },
+      {
+        "net_pnl": -257.87999999999937,
+        "opening_nav_pp": -0.022388380211891015,
+        "share_net": -0.002552874790638619,
+        "share_positive": 0.0,
+        "symbol": "IEF"
+      },
+      {
+        "net_pnl": -3195.809999999996,
+        "opening_nav_pp": -0.2774507886030848,
+        "share_net": -0.031636818615909786,
+        "share_positive": 0.0,
+        "symbol": "MCHI"
+      },
+      {
+        "net_pnl": -3928.6000000000026,
+        "opening_nav_pp": -0.34106945284797313,
+        "share_net": -0.038891049722750544,
+        "share_positive": 0.0,
+        "symbol": "HYG"
+      },
+      {
+        "net_pnl": -5230.74,
+        "opening_nav_pp": -0.45411740309270626,
+        "share_net": -0.051781542897413844,
+        "share_positive": 0.0,
+        "symbol": "LQD"
+      },
+      {
+        "net_pnl": -6417.219999999998,
+        "opening_nav_pp": -0.5571240936224273,
+        "share_net": -0.06352706361091204,
+        "share_positive": 0.0,
+        "symbol": "TLT"
+      },
+      {
+        "net_pnl": -6764.439999999998,
+        "opening_nav_pp": -0.5872687088588661,
+        "share_net": -0.0669643568667114,
+        "share_positive": 0.0,
+        "symbol": "EWJ"
+      },
+      {
+        "net_pnl": -22128.839999999997,
+        "opening_nav_pp": -1.921160553622241,
+        "share_net": -0.21906374198105952,
+        "share_positive": 0.0,
+        "symbol": "VGK"
+      },
+      {
+        "net_pnl": -23595.54,
+        "opening_nav_pp": -2.048495117205228,
+        "share_net": -0.23358329159882624,
+        "share_positive": 0.0,
+        "symbol": "GLD"
+      }
+    ],
+    "2022": [
+      {
+        "net_pnl": 79373.51,
+        "opening_nav_pp": 6.335370065669747,
+        "share_net": 1.8419174680173291,
+        "share_positive": 0.5441345072280243,
+        "symbol": "XLE"
+      },
+      {
+        "net_pnl": 66497.61000000002,
+        "opening_nav_pp": 5.307651984050867,
+        "share_net": 1.5431232591377635,
+        "share_positive": 0.4558654927719758,
+        "symbol": "DBC"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": 0.0,
+        "share_positive": 0.0,
+        "symbol": "EWJ"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": 0.0,
+        "share_positive": 0.0,
+        "symbol": "EWH"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": 0.0,
+        "share_positive": 0.0,
+        "symbol": "HYG"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": 0.0,
+        "share_positive": 0.0,
+        "symbol": "TLT"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": 0.0,
+        "share_positive": 0.0,
+        "symbol": "MCHI"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": 0.0,
+        "share_positive": 0.0,
+        "symbol": "EWY"
+      },
+      {
+        "net_pnl": -1700.9500000000003,
+        "opening_nav_pp": -0.1357650394092558,
+        "share_net": -0.039471726993351774,
+        "share_positive": 0.0,
+        "symbol": "LQD"
+      },
+      {
+        "net_pnl": -1939.5600000000002,
+        "opening_nav_pp": -0.15481021772339937,
+        "share_net": -0.04500883788895932,
+        "share_positive": 0.0,
+        "symbol": "IEF"
+      },
+      {
+        "net_pnl": -7858.76,
+        "opening_nav_pp": -0.6272640942460878,
+        "share_net": -0.1823679880221483,
+        "share_positive": 0.0,
+        "symbol": "VGK"
+      },
+      {
+        "net_pnl": -17213.51,
+        "opening_nav_pp": -1.373933897834515,
+        "share_net": -0.3994514637804347,
+        "share_positive": 0.0,
+        "symbol": "GLD"
+      },
+      {
+        "net_pnl": -28200.67999999999,
+        "opening_nav_pp": -2.2508988692012166,
+        "share_net": -0.6544163802503747,
+        "share_positive": 0.0,
+        "symbol": "XLB"
+      },
+      {
+        "net_pnl": -45864.789999999986,
+        "opening_nav_pp": -3.660798390221487,
+        "share_net": -1.064324330219824,
+        "share_positive": 0.0,
+        "symbol": "SPY"
+      }
+    ],
+    "2023": [
+      {
+        "net_pnl": 49743.539999999986,
+        "opening_nav_pp": 3.8383666925829285,
+        "share_net": 0.4362165893622639,
+        "share_positive": 0.30125418563022893,
+        "symbol": "SPY"
+      },
+      {
+        "net_pnl": 40816.810000000005,
+        "opening_nav_pp": 3.149552364015224,
+        "share_net": 0.3579353147533841,
+        "share_positive": 0.24719259740207047,
+        "symbol": "EWJ"
+      },
+      {
+        "net_pnl": 21903.590000000015,
+        "opening_nav_pp": 1.6901493199718514,
+        "share_net": 0.1920794001510427,
+        "share_positive": 0.13265135870564163,
+        "symbol": "HYG"
+      },
+      {
+        "net_pnl": 19570.31000000001,
+        "opening_nav_pp": 1.5101061578553248,
+        "share_net": 0.17161814139006215,
+        "share_positive": 0.11852067226379806,
+        "symbol": "VGK"
+      },
+      {
+        "net_pnl": 14462.479999999998,
+        "opening_nav_pp": 1.115970064135901,
+        "share_net": 0.12682598985355595,
+        "share_positive": 0.08758690343697842,
+        "symbol": "LQD"
+      },
+      {
+        "net_pnl": 12845.420000000013,
+        "opening_nav_pp": 0.991192671053139,
+        "share_net": 0.11264548725976918,
+        "share_positive": 0.0777937505287774,
+        "symbol": "GLD"
+      },
+      {
+        "net_pnl": 5779.339999999998,
+        "opening_nav_pp": 0.4459518997062175,
+        "share_net": 0.05068083179373454,
+        "share_positive": 0.03500053203250527,
+        "symbol": "XLB"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": 0.0,
+        "share_positive": 0.0,
+        "symbol": "EWH"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": 0.0,
+        "share_positive": 0.0,
+        "symbol": "IEF"
+      },
+      {
+        "net_pnl": -3479.5599999999995,
+        "opening_nav_pp": -0.2684937020735528,
+        "share_net": -0.030513344962609396,
+        "share_positive": 0.0,
+        "symbol": "TLT"
+      },
+      {
+        "net_pnl": -7747.509999999995,
+        "opening_nav_pp": -0.5978220354734132,
+        "share_net": -0.06794032729174546,
+        "share_positive": 0.0,
+        "symbol": "XLE"
+      },
+      {
+        "net_pnl": -8877.840000000002,
+        "opening_nav_pp": -0.685041823683647,
+        "share_net": -0.07785254297751794,
+        "share_positive": 0.0,
+        "symbol": "EWY"
+      },
+      {
+        "net_pnl": -14692.729999999996,
+        "opening_nav_pp": -1.1337368722675139,
+        "share_net": -0.12884512378935264,
+        "share_positive": 0.0,
+        "symbol": "MCHI"
+      },
+      {
+        "net_pnl": -16289.809999999998,
+        "opening_nav_pp": -1.256972546234231,
+        "share_net": -0.14285041554258704,
+        "share_positive": 0.0,
+        "symbol": "DBC"
+      }
+    ],
+    "2024": [
+      {
+        "net_pnl": 64187.99000000001,
+        "opening_nav_pp": 4.552372164071099,
+        "share_net": 0.9585395873267513,
+        "share_positive": 0.39598403231834284,
+        "symbol": "SPY"
+      },
+      {
+        "net_pnl": 22539.2,
+        "opening_nav_pp": 1.5985362165170043,
+        "share_net": 0.33658501328169194,
+        "share_positive": 0.1390472470197243,
+        "symbol": "HYG"
+      },
+      {
+        "net_pnl": 20768.9,
+        "opening_nav_pp": 1.4729821301208568,
+        "share_net": 0.3101485626085279,
+        "share_positive": 0.12812603679935186,
+        "symbol": "EWJ"
+      },
+      {
+        "net_pnl": 16491.86999999999,
+        "opening_nav_pp": 1.1696445070406347,
+        "share_net": 0.24627831879525156,
+        "share_positive": 0.10174048421005089,
+        "symbol": "GLD"
+      },
+      {
+        "net_pnl": 15908.26,
+        "opening_nav_pp": 1.1282534318772983,
+        "share_net": 0.2375630857966835,
+        "share_positive": 0.09814011845469223,
+        "symbol": "VGK"
+      },
+      {
+        "net_pnl": 15830.990000000005,
+        "opening_nav_pp": 1.122773250972463,
+        "share_net": 0.23640918841007375,
+        "share_positive": 0.0976634298065941,
+        "symbol": "XLB"
+      },
+      {
+        "net_pnl": 6370.209999999999,
+        "opening_nav_pp": 0.4517911634760233,
+        "share_net": 0.09512836380426841,
+        "share_positive": 0.0392986513912436,
+        "symbol": "IEF"
+      },
+      {
+        "net_pnl": -2919.2900000000004,
+        "opening_nav_pp": -0.2070433197059313,
+        "share_net": -0.04359468230563243,
+        "share_positive": 0.0,
+        "symbol": "EWY"
+      },
+      {
+        "net_pnl": -3833.740000000008,
+        "opening_nav_pp": -0.27189839189988607,
+        "share_net": -0.05725045382349668,
+        "share_positive": 0.0,
+        "symbol": "MCHI"
+      },
+      {
+        "net_pnl": -6111.700000000002,
+        "opening_nav_pp": -0.4334569902430866,
+        "share_net": -0.09126795208675184,
+        "share_positive": 0.0,
+        "symbol": "DBC"
+      },
+      {
+        "net_pnl": -10421.13,
+        "opening_nav_pp": -0.7390925020423018,
+        "share_net": -0.15562203536328875,
+        "share_positive": 0.0,
+        "symbol": "EWH"
+      },
+      {
+        "net_pnl": -18382.35,
+        "opening_nav_pp": -1.303722058444459,
+        "share_net": -0.2745094554775107,
+        "share_positive": 0.0,
+        "symbol": "TLT"
+      },
+      {
+        "net_pnl": -24174.75,
+        "opening_nav_pp": -1.7145334972068418,
+        "share_net": -0.36100919952046134,
+        "share_positive": 0.0,
+        "symbol": "XLE"
+      },
+      {
+        "net_pnl": -29290.100000000002,
+        "opening_nav_pp": -2.0773268632162947,
+        "share_net": -0.43739834144610656,
+        "share_positive": 0.0,
+        "symbol": "LQD"
+      }
+    ],
+    "2025": [
+      {
+        "net_pnl": 126625.82000000004,
+        "opening_nav_pp": 8.573441923196665,
+        "share_net": 0.3519959815036865,
+        "share_positive": 0.31134734151662363,
+        "symbol": "GLD"
+      },
+      {
+        "net_pnl": 103556.26000000004,
+        "opening_nav_pp": 7.011473496427932,
+        "share_net": 0.2878669404040263,
+        "share_positive": 0.2546239483258965,
+        "symbol": "EWY"
+      },
+      {
+        "net_pnl": 43593.56,
+        "opening_nav_pp": 2.9515848733330143,
+        "share_net": 0.12118190381266508,
+        "share_positive": 0.10718776797058782,
+        "symbol": "EWH"
+      },
+      {
+        "net_pnl": 40728.04000000003,
+        "opening_nav_pp": 2.7575693929218454,
+        "share_net": 0.11321629675939245,
+        "share_positive": 0.1001420324794952,
+        "symbol": "MCHI"
+      },
+      {
+        "net_pnl": 32296.799999999977,
+        "opening_nav_pp": 2.186716256645744,
+        "share_net": 0.08977903412928147,
+        "share_positive": 0.07941131452885422,
+        "symbol": "EWJ"
+      },
+      {
+        "net_pnl": 30753.959999999995,
+        "opening_nav_pp": 2.0822553407220834,
+        "share_net": 0.08549022889111486,
+        "share_positive": 0.0756177822746465,
+        "symbol": "SPY"
+      },
+      {
+        "net_pnl": 22582.720000000005,
+        "opening_nav_pp": 1.5290059988382447,
+        "share_net": 0.06277571739652253,
+        "share_positive": 0.055526351862631856,
+        "symbol": "HYG"
+      },
+      {
+        "net_pnl": 6110.1,
+        "opening_nav_pp": 0.41369593890822526,
+        "share_net": 0.016984929665890214,
+        "share_positive": 0.015023503037537854,
+        "symbol": "LQD"
+      },
+      {
+        "net_pnl": 455.49,
+        "opening_nav_pp": 0.030839816568191604,
+        "share_net": 0.0012661765950665838,
+        "share_positive": 0.0011199580037263084,
+        "symbol": "TLT"
+      },
+      {
+        "net_pnl": -724.1200000000006,
+        "opening_nav_pp": -0.049027921520470086,
+        "share_net": -0.002012917508660158,
+        "share_positive": 0.0,
+        "symbol": "VGK"
+      },
+      {
+        "net_pnl": -5481.359999999999,
+        "opening_nav_pp": -0.3711259016536536,
+        "share_net": -0.015237150631482949,
+        "share_positive": 0.0,
+        "symbol": "XLB"
+      },
+      {
+        "net_pnl": -8163.909999999998,
+        "opening_nav_pp": -0.5527530502957805,
+        "share_net": -0.02269413547219485,
+        "share_positive": 0.0,
+        "symbol": "IEF"
+      },
+      {
+        "net_pnl": -13350.619999999999,
+        "opening_nav_pp": -0.9039291134198999,
+        "share_net": -0.037112214480291186,
+        "share_positive": 0.0,
+        "symbol": "XLE"
+      },
+      {
+        "net_pnl": -19246.190000000006,
+        "opening_nav_pp": -1.3030998907474671,
+        "share_net": -0.05350079106501689,
+        "share_positive": 0.0,
+        "symbol": "DBC"
+      }
+    ],
+    "2026": [
+      {
+        "net_pnl": 118274.63999999996,
+        "opening_nav_pp": 6.4395507472607525,
+        "share_net": 0.49942197351896384,
+        "share_positive": 0.4055166477819276,
+        "symbol": "EWY"
+      },
+      {
+        "net_pnl": 73070.4100000001,
+        "opening_nav_pp": 3.9783728220872243,
+        "share_net": 0.30854431996613896,
+        "share_positive": 0.25052934183736336,
+        "symbol": "XLE"
+      },
+      {
+        "net_pnl": 38957.78999999997,
+        "opening_nav_pp": 2.1210858532828962,
+        "share_net": 0.16450167479467576,
+        "share_positive": 0.1335707502960254,
+        "symbol": "DBC"
+      },
+      {
+        "net_pnl": 31471.90999999999,
+        "opening_nav_pp": 1.7135115486990549,
+        "share_net": 0.13289208407323172,
+        "share_positive": 0.10790464838865309,
+        "symbol": "EWH"
+      },
+      {
+        "net_pnl": 28084.019999999997,
+        "opening_nav_pp": 1.529055357742674,
+        "share_net": 0.11858650926983211,
+        "share_positive": 0.09628892251661568,
+        "symbol": "GLD"
+      },
+      {
+        "net_pnl": 1136.3399999999992,
+        "opening_nav_pp": 0.06186887650761213,
+        "share_net": 0.004798265844550778,
+        "share_positive": 0.0038960574096062813,
+        "symbol": "VGK"
+      },
+      {
+        "net_pnl": 668.9699999999989,
+        "opening_nav_pp": 0.036422569228661536,
+        "share_net": 0.002824767148942333,
+        "share_positive": 0.002293631769808606,
+        "symbol": "HYG"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": 0.0,
+        "share_positive": 0.0,
+        "symbol": "IEF"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": 0.0,
+        "share_positive": 0.0,
+        "symbol": "TLT"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": 0.0,
+        "share_positive": 0.0,
+        "symbol": "LQD"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": 0.0,
+        "share_positive": 0.0,
+        "symbol": "MCHI"
+      },
+      {
+        "net_pnl": -7731.5900000000165,
+        "opening_nav_pp": -0.4209521682924919,
+        "share_net": -0.032647116374562586,
+        "share_positive": 0.0,
+        "symbol": "SPY"
+      },
+      {
+        "net_pnl": -9870.709999999992,
+        "opening_nav_pp": -0.5374181477660313,
+        "share_net": -0.04167968271333034,
+        "share_positive": 0.0,
+        "symbol": "EWJ"
+      },
+      {
+        "net_pnl": -37238.720000000016,
+        "opening_nav_pp": -2.027489808491779,
+        "share_net": -0.1572427955284423,
+        "share_positive": 0.0,
+        "symbol": "XLB"
+      }
+    ],
+    "evaluation": [
+      {
+        "net_pnl": 219332.28999999986,
+        "opening_nav_pp": 19.04178184141752,
+        "share_net": 0.23797361780820453,
+        "share_positive": 0.22348760623714753,
+        "symbol": "EWY"
+      },
+      {
+        "net_pnl": 150203.0899999999,
+        "opening_nav_pp": 13.040188800685945,
+        "share_net": 0.16296903995882844,
+        "share_positive": 0.15304873274027656,
+        "symbol": "XLE"
+      },
+      {
+        "net_pnl": 143238.07999999993,
+        "opening_nav_pp": 12.43550719660799,
+        "share_net": 0.15541206497912838,
+        "share_positive": 0.14595176852986416,
+        "symbol": "GLD"
+      },
+      {
+        "net_pnl": 121412.76000000017,
+        "opening_nav_pp": 10.540697353246019,
+        "share_net": 0.13173178352024373,
+        "share_positive": 0.12371296127462741,
+        "symbol": "SPY"
+      },
+      {
+        "net_pnl": 113710.56999999989,
+        "opening_nav_pp": 9.87201595808458,
+        "share_net": 0.1233749746830851,
+        "share_positive": 0.11586485096727706,
+        "symbol": "DBC"
+      },
+      {
+        "net_pnl": 77247.35999999999,
+        "opening_nav_pp": 6.706387723145747,
+        "share_net": 0.08381271050118884,
+        "share_positive": 0.07871083448104786,
+        "symbol": "EWJ"
+      },
+      {
+        "net_pnl": 67587.96999999999,
+        "opening_nav_pp": 5.867788002597669,
+        "share_net": 0.0733323567688661,
+        "share_positive": 0.06886844443072265,
+        "symbol": "EWH"
+      },
+      {
+        "net_pnl": 63765.87999999996,
+        "opening_nav_pp": 5.535965433479989,
+        "share_net": 0.06918542252179938,
+        "share_positive": 0.06497394378550099,
+        "symbol": "HYG"
+      },
+      {
+        "net_pnl": 19005.76000000001,
+        "opening_nav_pp": 1.6500239688845626,
+        "share_net": 0.020621083500265584,
+        "share_positive": 0.019365829842554114,
+        "symbol": "MCHI"
+      },
+      {
+        "net_pnl": 5903.190000000031,
+        "opening_nav_pp": 0.5124975266908405,
+        "share_net": 0.006404909559414271,
+        "share_positive": 0.0060150277109817015,
+        "symbol": "VGK"
+      },
+      {
+        "net_pnl": -3991.1399999999985,
+        "opening_nav_pp": -0.34649899099925113,
+        "share_net": -0.004330352019664034,
+        "share_positive": 0.0,
+        "symbol": "IEF"
+      },
+      {
+        "net_pnl": -12276.549999999983,
+        "opening_nav_pp": -1.065813824609473,
+        "share_net": -0.01331994945980508,
+        "share_positive": 0.0,
+        "symbol": "XLB"
+      },
+      {
+        "net_pnl": -15649.210000000014,
+        "opening_nav_pp": -1.358618208064713,
+        "share_net": -0.016979256084639148,
+        "share_positive": 0.0,
+        "symbol": "LQD"
+      },
+      {
+        "net_pnl": -27823.64,
+        "opening_nav_pp": -2.41556627578246,
+        "share_net": -0.030188406236916033,
+        "share_positive": 0.0,
+        "symbol": "TLT"
+      }
+    ],
+    "pre2023": [
+      {
+        "net_pnl": 122405.55999999998,
+        "opening_nav_pp": 10.626889318013978,
+        "share_net": 0.8493992022671825,
+        "share_positive": 0.47100548446350854,
+        "symbol": "XLE"
+      },
+      {
+        "net_pnl": 116400.47999999995,
+        "opening_nav_pp": 10.105546002352337,
+        "share_net": 0.8077286265061578,
+        "share_positive": 0.4478984816881269,
+        "symbol": "DBC"
+      },
+      {
+        "net_pnl": 9298.520000000008,
+        "opening_nav_pp": 0.8072700526131283,
+        "share_net": 0.06452448295866176,
+        "share_positive": 0.03577986095887824,
+        "symbol": "EWY"
+      },
+      {
+        "net_pnl": 8833.200000000006,
+        "opening_nav_pp": 0.7668723440657528,
+        "share_net": 0.06129552475775187,
+        "share_positive": 0.03398935183469662,
+        "symbol": "XLB"
+      },
+      {
+        "net_pnl": 2943.6300000000083,
+        "opening_nav_pp": 0.2555572655620021,
+        "share_net": 0.020426498385937318,
+        "share_positive": 0.011326821054789682,
+        "symbol": "EWH"
+      },
+      {
+        "net_pnl": -2197.4399999999996,
+        "opening_nav_pp": -0.1907752528804789,
+        "share_net": -0.015248521252057484,
+        "share_positive": 0.0,
+        "symbol": "IEF"
+      },
+      {
+        "net_pnl": -3195.809999999996,
+        "opening_nav_pp": -0.2774507886030848,
+        "share_net": -0.02217643107549593,
+        "share_positive": 0.0,
+        "symbol": "MCHI"
+      },
+      {
+        "net_pnl": -3928.6000000000026,
+        "opening_nav_pp": -0.34106945284797313,
+        "share_net": -0.027261422651281984,
+        "share_positive": 0.0,
+        "symbol": "HYG"
+      },
+      {
+        "net_pnl": -6417.219999999998,
+        "opening_nav_pp": -0.5571240936224273,
+        "share_net": -0.04453050620227552,
+        "share_positive": 0.0,
+        "symbol": "TLT"
+      },
+      {
+        "net_pnl": -6764.439999999998,
+        "opening_nav_pp": -0.5872687088588661,
+        "share_net": -0.046939942432224636,
+        "share_positive": 0.0,
+        "symbol": "EWJ"
+      },
+      {
+        "net_pnl": -6931.6900000000005,
+        "opening_nav_pp": -0.6017888600549217,
+        "share_net": -0.048100527103208446,
+        "share_positive": 0.0,
+        "symbol": "LQD"
+      },
+      {
+        "net_pnl": -15541.14,
+        "opening_nav_pp": -1.3492358897403007,
+        "share_net": -0.10784340121741694,
+        "share_positive": 0.0,
+        "symbol": "SPY"
+      },
+      {
+        "net_pnl": -29987.599999999995,
+        "opening_nav_pp": -2.603434893912302,
+        "share_net": -0.20809057626064828,
+        "share_positive": 0.0,
+        "symbol": "VGK"
+      },
+      {
+        "net_pnl": -40809.05000000002,
+        "opening_nav_pp": -3.5429212326899084,
+        "share_net": -0.283183006681082,
+        "share_positive": 0.0,
+        "symbol": "GLD"
+      }
+    ],
+    "recent": [
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": -0.0,
+        "share_positive": null,
+        "symbol": "EWH"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": -0.0,
+        "share_positive": null,
+        "symbol": "IEF"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": -0.0,
+        "share_positive": null,
+        "symbol": "HYG"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": -0.0,
+        "share_positive": null,
+        "symbol": "GLD"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": -0.0,
+        "share_positive": null,
+        "symbol": "LQD"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": -0.0,
+        "share_positive": null,
+        "symbol": "MCHI"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": -0.0,
+        "share_positive": null,
+        "symbol": "TLT"
+      },
+      {
+        "net_pnl": -10044.550000000008,
+        "opening_nav_pp": -0.4415031268239059,
+        "share_net": 0.04983250418485283,
+        "share_positive": null,
+        "symbol": "XLE"
+      },
+      {
+        "net_pnl": -12298.05,
+        "opening_nav_pp": -0.5405545822198835,
+        "share_net": 0.06101245233390533,
+        "share_positive": null,
+        "symbol": "VGK"
+      },
+      {
+        "net_pnl": -17198.97,
+        "opening_nav_pp": -0.755972047841919,
+        "share_net": 0.08532664424988254,
+        "share_positive": null,
+        "symbol": "EWY"
+      },
+      {
+        "net_pnl": -25581.640000000003,
+        "opening_nav_pp": -1.1244280778415654,
+        "share_net": 0.12691431496238234,
+        "share_positive": null,
+        "symbol": "DBC"
+      },
+      {
+        "net_pnl": -41951.189999999995,
+        "opening_nav_pp": -1.8439433881043705,
+        "share_net": 0.20812608342181124,
+        "share_positive": null,
+        "symbol": "EWJ"
+      },
+      {
+        "net_pnl": -43717.950000000004,
+        "opening_nav_pp": -1.9216004324067442,
+        "share_net": 0.2168912421490445,
+        "share_positive": null,
+        "symbol": "SPY"
+      },
+      {
+        "net_pnl": -50773.880000000005,
+        "opening_nav_pp": -2.2317402751722835,
+        "share_net": 0.2518967586981212,
+        "share_positive": null,
+        "symbol": "XLB"
+      }
+    ],
+    "since2023": [
+      {
+        "net_pnl": 210033.7699999999,
+        "opening_nav_pp": 16.20686077198413,
+        "share_net": 0.27011974322018734,
+        "share_positive": 0.2520580742995972,
+        "symbol": "EWY"
+      },
+      {
+        "net_pnl": 184047.12999999998,
+        "opening_nav_pp": 14.201650579300956,
+        "share_net": 0.23669890559033652,
+        "share_positive": 0.22087193487108117,
+        "symbol": "GLD"
+      },
+      {
+        "net_pnl": 136953.9000000003,
+        "opening_nav_pp": 10.567790072426178,
+        "share_net": 0.17613335370308936,
+        "share_positive": 0.16435612378818748,
+        "symbol": "SPY"
+      },
+      {
+        "net_pnl": 84011.79999999999,
+        "opening_nav_pp": 6.482612514186535,
+        "share_net": 0.10804570066740098,
+        "share_positive": 0.10082117997711942,
+        "symbol": "EWJ"
+      },
+      {
+        "net_pnl": 67694.47999999998,
+        "opening_nav_pp": 5.2235172105507806,
+        "share_net": 0.08706035965085096,
+        "share_positive": 0.08123903251135567,
+        "symbol": "HYG"
+      },
+      {
+        "net_pnl": 64644.339999999975,
+        "opening_nav_pp": 4.988158895004382,
+        "share_net": 0.08313764268211958,
+        "share_positive": 0.07757860964343222,
+        "symbol": "EWH"
+      },
+      {
+        "net_pnl": 35890.79000000001,
+        "opening_nav_pp": 2.76944529694687,
+        "share_net": 0.04615834386427323,
+        "share_positive": 0.043071947013526665,
+        "symbol": "VGK"
+      },
+      {
+        "net_pnl": 27797.529999999984,
+        "opening_nav_pp": 2.1449441131064395,
+        "share_net": 0.035749782836138465,
+        "share_positive": 0.03335935874543071,
+        "symbol": "XLE"
+      },
+      {
+        "net_pnl": 22201.570000000003,
+        "opening_nav_pp": 1.7131423861479982,
+        "share_net": 0.028552943593237498,
+        "share_positive": 0.026643739150269557,
+        "symbol": "MCHI"
+      },
+      {
+        "net_pnl": -1793.7000000000003,
+        "opening_nav_pp": -0.1384074864090091,
+        "share_net": -0.0023068375310029924,
+        "share_positive": 0.0,
+        "symbol": "IEF"
+      },
+      {
+        "net_pnl": -2689.9099999999967,
+        "opening_nav_pp": -0.20756184521740378,
+        "share_net": -0.0034594332067905726,
+        "share_positive": 0.0,
+        "symbol": "DBC"
+      },
+      {
+        "net_pnl": -8717.519999999997,
+        "opening_nav_pp": -0.6726710324581952,
+        "share_net": -0.011211407879394099,
+        "share_positive": 0.0,
+        "symbol": "LQD"
+      },
+      {
+        "net_pnl": -21109.749999999993,
+        "opening_nav_pp": -1.6288941496474207,
+        "share_net": -0.027148778262859115,
+        "share_positive": 0.0,
+        "symbol": "XLB"
+      },
+      {
+        "net_pnl": -21406.419999999995,
+        "opening_nav_pp": -1.6517861321377822,
+        "share_net": -0.02753031892758714,
+        "share_positive": 0.0,
+        "symbol": "TLT"
+      }
+    ]
+  },
+  "monthly": {
+    "2021": [
+      {
+        "net_pnl": 72904.44000000008,
+        "opening_nav_pp": 6.3293482311734195,
+        "share_net": 0.5010702249420868,
+        "share_positive": 0.3682805955477134,
+        "symbol": "DBC"
+      },
+      {
+        "net_pnl": 42187.37000000001,
+        "opening_nav_pp": 3.6625829056139563,
+        "share_net": 0.28995264178169433,
+        "share_positive": 0.2131117082607277,
+        "symbol": "SPY"
+      },
+      {
+        "net_pnl": 37673.48000000001,
+        "opening_nav_pp": 3.2707003030288275,
+        "share_net": 0.2589287990957916,
+        "share_positive": 0.19030955660251778,
+        "symbol": "XLE"
+      },
+      {
+        "net_pnl": 19962.429999999997,
+        "opening_nav_pp": 1.7330792337259988,
+        "share_net": 0.13720123617286753,
+        "share_positive": 0.10084126027138446,
+        "symbol": "EWH"
+      },
+      {
+        "net_pnl": 19440.93000000001,
+        "opening_nav_pp": 1.6878041434495104,
+        "share_net": 0.13361698091616037,
+        "share_positive": 0.09820687571842546,
+        "symbol": "XLB"
+      },
+      {
+        "net_pnl": 2903.320000000003,
+        "opening_nav_pp": 0.25205767037687155,
+        "share_net": 0.01995443906405233,
+        "share_positive": 0.014666272982353165,
+        "symbol": "EWY"
+      },
+      {
+        "net_pnl": 2646.369999999999,
+        "opening_nav_pp": 0.2297500300191645,
+        "share_net": 0.018188428731912464,
+        "share_positive": 0.013368276604821339,
+        "symbol": "EWJ"
+      },
+      {
+        "net_pnl": 240.61000000000718,
+        "opening_nav_pp": 0.02088904980139317,
+        "share_net": 0.0016537059584206253,
+        "share_positive": 0.0012154540120565755,
+        "symbol": "VGK"
+      },
+      {
+        "net_pnl": -743.3800000000006,
+        "opening_nav_pp": -0.06453805677801921,
+        "share_net": -0.00510923043668463,
+        "share_positive": 0.0,
+        "symbol": "IEF"
+      },
+      {
+        "net_pnl": -6815.779999999998,
+        "opening_nav_pp": -0.5917258960780319,
+        "share_net": -0.046844669786308926,
+        "share_positive": 0.0,
+        "symbol": "TLT"
+      },
+      {
+        "net_pnl": -6850.87,
+        "opening_nav_pp": -0.5947723062751595,
+        "share_net": -0.047085842397925154,
+        "share_positive": 0.0,
+        "symbol": "HYG"
+      },
+      {
+        "net_pnl": -7442.220000000002,
+        "opening_nav_pp": -0.6461115673202265,
+        "share_net": -0.05115017479687786,
+        "share_positive": 0.0,
+        "symbol": "MCHI"
+      },
+      {
+        "net_pnl": -8267.009999999998,
+        "opening_nav_pp": -0.7177173999360383,
+        "share_net": -0.056818933940079315,
+        "share_positive": 0.0,
+        "symbol": "LQD"
+      },
+      {
+        "net_pnl": -22342.239999999998,
+        "opening_nav_pp": -1.939687311560885,
+        "share_net": -0.15355760530511003,
+        "share_positive": 0.0,
+        "symbol": "GLD"
+      }
+    ],
+    "2022": [
+      {
+        "net_pnl": 82097.52999999998,
+        "opening_nav_pp": 6.328118775749511,
+        "share_net": 1.9253402807141475,
+        "share_positive": 0.5441524027835194,
+        "symbol": "XLE"
+      },
+      {
+        "net_pnl": 68774.77999999998,
+        "opening_nav_pp": 5.301194525779788,
+        "share_net": 1.6128969316281956,
+        "share_positive": 0.4558475972164806,
+        "symbol": "DBC"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": 0.0,
+        "share_positive": 0.0,
+        "symbol": "EWJ"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": 0.0,
+        "share_positive": 0.0,
+        "symbol": "EWH"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": 0.0,
+        "share_positive": 0.0,
+        "symbol": "HYG"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": 0.0,
+        "share_positive": 0.0,
+        "symbol": "EWY"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": 0.0,
+        "share_positive": 0.0,
+        "symbol": "MCHI"
+      },
+      {
+        "net_pnl": -1750.7400000000002,
+        "opening_nav_pp": -0.13494791701352896,
+        "share_net": -0.04105812005620008,
+        "share_positive": 0.0,
+        "symbol": "LQD"
+      },
+      {
+        "net_pnl": -1996.0999999999997,
+        "opening_nav_pp": -0.15386038883598083,
+        "share_net": -0.04681226992253616,
+        "share_positive": 0.0,
+        "symbol": "IEF"
+      },
+      {
+        "net_pnl": -2322.54,
+        "opening_nav_pp": -0.17902254771159706,
+        "share_net": -0.05446789709227351,
+        "share_positive": 0.0,
+        "symbol": "TLT"
+      },
+      {
+        "net_pnl": -8139.129999999999,
+        "opening_nav_pp": -0.6273682213248818,
+        "share_net": -0.19087778693182292,
+        "share_positive": 0.0,
+        "symbol": "VGK"
+      },
+      {
+        "net_pnl": -17796.49,
+        "opening_nav_pp": -1.3717623722837757,
+        "share_net": -0.41736090053289704,
+        "share_positive": 0.0,
+        "symbol": "GLD"
+      },
+      {
+        "net_pnl": -29510.839999999997,
+        "opening_nav_pp": -2.274710343808635,
+        "share_net": -0.692084268183346,
+        "share_positive": 0.0,
+        "symbol": "XLB"
+      },
+      {
+        "net_pnl": -46715.939999999995,
+        "opening_nav_pp": -3.6008880783720008,
+        "share_net": -1.0955759696232674,
+        "share_positive": 0.0,
+        "symbol": "SPY"
+      }
+    ],
+    "2023": [
+      {
+        "net_pnl": 51420.76000000002,
+        "opening_nav_pp": 3.8374117021222385,
+        "share_net": 0.43613731896900443,
+        "share_positive": 0.30118880545435384,
+        "symbol": "SPY"
+      },
+      {
+        "net_pnl": 42205.73999999998,
+        "opening_nav_pp": 3.1497161958074624,
+        "share_net": 0.3579779507090688,
+        "share_positive": 0.24721331255930545,
+        "symbol": "EWJ"
+      },
+      {
+        "net_pnl": 22647.009999999995,
+        "opening_nav_pp": 1.6900936740740378,
+        "share_net": 0.19208596341369183,
+        "share_positive": 0.1326512071974977,
+        "symbol": "HYG"
+      },
+      {
+        "net_pnl": 20233.890000000014,
+        "opening_nav_pp": 1.5100081419538367,
+        "share_net": 0.17161851627462824,
+        "share_positive": 0.1185167461312279,
+        "symbol": "VGK"
+      },
+      {
+        "net_pnl": 14954.349999999999,
+        "opening_nav_pp": 1.116008353194929,
+        "share_net": 0.12683885099955988,
+        "share_positive": 0.08759269238428827,
+        "symbol": "LQD"
+      },
+      {
+        "net_pnl": 13285.310000000001,
+        "opening_nav_pp": 0.9914517805711464,
+        "share_net": 0.11268249409522736,
+        "share_positive": 0.07781655986785845,
+        "symbol": "GLD"
+      },
+      {
+        "net_pnl": 5978.940000000003,
+        "opening_nav_pp": 0.4461943837914247,
+        "share_net": 0.050711791538603085,
+        "share_positive": 0.03502067640546843,
+        "symbol": "XLB"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": 0.0,
+        "share_positive": 0.0,
+        "symbol": "EWH"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": 0.0,
+        "share_positive": 0.0,
+        "symbol": "IEF"
+      },
+      {
+        "net_pnl": -3598.900000000002,
+        "opening_nav_pp": -0.26857753511942895,
+        "share_net": -0.03052492023139196,
+        "share_positive": 0.0,
+        "symbol": "TLT"
+      },
+      {
+        "net_pnl": -8010.300000000003,
+        "opening_nav_pp": -0.5977900551744036,
+        "share_net": -0.0679412510849201,
+        "share_positive": 0.0,
+        "symbol": "XLE"
+      },
+      {
+        "net_pnl": -9179.019999999995,
+        "opening_nav_pp": -0.6850089100591675,
+        "share_net": -0.07785402575852375,
+        "share_positive": 0.0,
+        "symbol": "EWY"
+      },
+      {
+        "net_pnl": -15194.309999999998,
+        "opening_nav_pp": -1.1339160097920162,
+        "share_net": -0.12887412840619103,
+        "share_positive": 0.0,
+        "symbol": "MCHI"
+      },
+      {
+        "net_pnl": -16843.08,
+        "opening_nav_pp": -1.2569598794685457,
+        "share_net": -0.1428585605187566,
+        "share_positive": 0.0,
+        "symbol": "DBC"
+      }
+    ],
+    "2024": [
+      {
+        "net_pnl": 66381.17000000001,
+        "opening_nav_pp": 4.553248708328255,
+        "share_net": 0.9584896675393226,
+        "share_positive": 0.39602609907983133,
+        "symbol": "SPY"
+      },
+      {
+        "net_pnl": 23304.630000000012,
+        "opening_nav_pp": 1.5985222382426816,
+        "share_net": 0.336499749263638,
+        "share_positive": 0.1390340319310252,
+        "symbol": "HYG"
+      },
+      {
+        "net_pnl": 21468.999999999993,
+        "opening_nav_pp": 1.4726118343364432,
+        "share_net": 0.3099947571337129,
+        "share_positive": 0.1280827728879273,
+        "symbol": "EWJ"
+      },
+      {
+        "net_pnl": 17055.45,
+        "opening_nav_pp": 1.169875518651707,
+        "share_net": 0.24626671389241162,
+        "share_positive": 0.10175179695614145,
+        "symbol": "GLD"
+      },
+      {
+        "net_pnl": 16449.469999999987,
+        "opening_nav_pp": 1.1283098509740686,
+        "share_net": 0.23751685954764049,
+        "share_positive": 0.09813655643657239,
+        "symbol": "VGK"
+      },
+      {
+        "net_pnl": 16371.389999999998,
+        "opening_nav_pp": 1.12295415056767,
+        "share_net": 0.2363894483670081,
+        "share_positive": 0.09767073581581279,
+        "symbol": "XLB"
+      },
+      {
+        "net_pnl": 6587.0599999999995,
+        "opening_nav_pp": 0.4518227448639533,
+        "share_net": 0.09511174553659674,
+        "share_positive": 0.039298006892689495,
+        "symbol": "IEF"
+      },
+      {
+        "net_pnl": -3020.0899999999997,
+        "opening_nav_pp": -0.20715544621366386,
+        "share_net": -0.043607623367271656,
+        "share_positive": 0.0,
+        "symbol": "EWY"
+      },
+      {
+        "net_pnl": -3964.6099999999947,
+        "opening_nav_pp": -0.2719424101974288,
+        "share_net": -0.05724571773626569,
+        "share_positive": 0.0,
+        "symbol": "MCHI"
+      },
+      {
+        "net_pnl": -6319.120000000002,
+        "opening_nav_pp": -0.43344407725521034,
+        "share_net": -0.09124291162600907,
+        "share_positive": 0.0,
+        "symbol": "DBC"
+      },
+      {
+        "net_pnl": -10774.889999999996,
+        "opening_nav_pp": -0.7390763672119519,
+        "share_net": -0.15558057705028047,
+        "share_positive": 0.0,
+        "symbol": "EWH"
+      },
+      {
+        "net_pnl": -19004.899999999998,
+        "opening_nav_pp": -1.3035931180018012,
+        "share_net": -0.2744151734990219,
+        "share_positive": 0.0,
+        "symbol": "TLT"
+      },
+      {
+        "net_pnl": -24996.670000000006,
+        "opening_nav_pp": -1.714583448740172,
+        "share_net": -0.36093141952590113,
+        "share_positive": 0.0,
+        "symbol": "XLE"
+      },
+      {
+        "net_pnl": -30281.879999999997,
+        "opening_nav_pp": -2.077109080718993,
+        "share_net": -0.4372455184755806,
+        "share_positive": 0.0,
+        "symbol": "LQD"
+      }
+    ],
+    "2025": [
+      {
+        "net_pnl": 130967.8799999999,
+        "opening_nav_pp": 8.57601254065527,
+        "share_net": 0.3520378474901232,
+        "share_positive": 0.31139433546536205,
+        "symbol": "GLD"
+      },
+      {
+        "net_pnl": 107096.07999999999,
+        "opening_nav_pp": 7.0128441044859295,
+        "share_net": 0.2878711442670528,
+        "share_positive": 0.25463581347232067,
+        "symbol": "EWY"
+      },
+      {
+        "net_pnl": 45075.47999999999,
+        "opening_nav_pp": 2.9516235717952832,
+        "share_net": 0.12116157758516138,
+        "share_positive": 0.107173217894206,
+        "symbol": "EWH"
+      },
+      {
+        "net_pnl": 42114.13000000002,
+        "opening_nav_pp": 2.757709043001893,
+        "share_net": 0.1132015550234091,
+        "share_positive": 0.10013219672679961,
+        "symbol": "MCHI"
+      },
+      {
+        "net_pnl": 33391.999999999985,
+        "opening_nav_pp": 2.186568269697584,
+        "share_net": 0.08975672358283723,
+        "share_positive": 0.07939412052679919,
+        "symbol": "EWJ"
+      },
+      {
+        "net_pnl": 31799.97,
+        "opening_nav_pp": 2.0823192794482246,
+        "share_net": 0.08547739330475916,
+        "share_positive": 0.07560884795545639,
+        "symbol": "SPY"
+      },
+      {
+        "net_pnl": 23350.449999999997,
+        "opening_nav_pp": 1.5290294996753706,
+        "share_net": 0.0627653296054403,
+        "share_positive": 0.05551893991539886,
+        "symbol": "HYG"
+      },
+      {
+        "net_pnl": 6318.2300000000005,
+        "opening_nav_pp": 0.4137290739893201,
+        "share_net": 0.016983218245172196,
+        "share_positive": 0.01502246987709747,
+        "symbol": "LQD"
+      },
+      {
+        "net_pnl": 471.08,
+        "opening_nav_pp": 0.030847166401806975,
+        "share_net": 0.0012662493215561507,
+        "share_positive": 0.0011200581665597922,
+        "symbol": "TLT"
+      },
+      {
+        "net_pnl": -749.0299999999968,
+        "opening_nav_pp": -0.04904783274591445,
+        "share_net": -0.002013370827301519,
+        "share_positive": 0.0,
+        "symbol": "VGK"
+      },
+      {
+        "net_pnl": -5667.84,
+        "opening_nav_pp": -0.37114036600750966,
+        "share_net": -0.015234988865349438,
+        "share_positive": 0.0,
+        "symbol": "XLB"
+      },
+      {
+        "net_pnl": -8440.169999999998,
+        "opening_nav_pp": -0.5526775249417065,
+        "share_net": -0.022686931171602646,
+        "share_positive": 0.0,
+        "symbol": "IEF"
+      },
+      {
+        "net_pnl": -13800.549999999996,
+        "opening_nav_pp": -0.9036848566834871,
+        "share_net": -0.037095476510575126,
+        "share_positive": 0.0,
+        "symbol": "XLE"
+      },
+      {
+        "net_pnl": -19899.869999999995,
+        "opening_nav_pp": -1.3030793098079443,
+        "share_net": -0.053490271050682665,
+        "share_positive": 0.0,
+        "symbol": "DBC"
+      }
+    ],
+    "2026": [
+      {
+        "net_pnl": 122299.03,
+        "opening_nav_pp": 6.439605058364109,
+        "share_net": 0.49958092874914567,
+        "share_positive": 0.40561297860389484,
+        "symbol": "EWY"
+      },
+      {
+        "net_pnl": 75557.09000000003,
+        "opening_nav_pp": 3.978427457350009,
+        "share_net": 0.3086441584678374,
+        "share_positive": 0.2505901831726921,
+        "symbol": "XLE"
+      },
+      {
+        "net_pnl": 40282.24000000005,
+        "opening_nav_pp": 2.1210447578058256,
+        "share_net": 0.1645494561264796,
+        "share_positive": 0.13359876485722721,
+        "symbol": "DBC"
+      },
+      {
+        "net_pnl": 32541.2,
+        "opening_nav_pp": 1.7134434845905007,
+        "share_net": 0.13292797922119007,
+        "share_positive": 0.1079250837831262,
+        "symbol": "EWH"
+      },
+      {
+        "net_pnl": 28964.429999999982,
+        "opening_nav_pp": 1.5251101332580728,
+        "share_net": 0.11831718403727003,
+        "share_positive": 0.096062484926201,
+        "symbol": "GLD"
+      },
+      {
+        "net_pnl": 1180.8699999999963,
+        "opening_nav_pp": 0.06217822353350147,
+        "share_net": 0.0048237515157070485,
+        "share_positive": 0.003916434971266573,
+        "symbol": "VGK"
+      },
+      {
+        "net_pnl": 691.7000000000002,
+        "opening_nav_pp": 0.03642117863788826,
+        "share_net": 0.002825534498644708,
+        "share_positive": 0.0022940696855920616,
+        "symbol": "HYG"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": 0.0,
+        "share_positive": 0.0,
+        "symbol": "IEF"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": 0.0,
+        "share_positive": 0.0,
+        "symbol": "TLT"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": 0.0,
+        "share_positive": 0.0,
+        "symbol": "LQD"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": 0.0,
+        "share_positive": 0.0,
+        "symbol": "MCHI"
+      },
+      {
+        "net_pnl": -7996.0100000000075,
+        "opening_nav_pp": -0.4210266135612854,
+        "share_net": -0.03266300723797613,
+        "share_positive": 0.0,
+        "symbol": "SPY"
+      },
+      {
+        "net_pnl": -10210.520000000015,
+        "opening_nav_pp": -0.5376307256118712,
+        "share_net": -0.041709088490822326,
+        "share_positive": 0.0,
+        "symbol": "EWJ"
+      },
+      {
+        "net_pnl": -38506.79000000001,
+        "opening_nav_pp": -2.027559169237602,
+        "share_net": -0.15729689688747586,
+        "share_positive": 0.0,
+        "symbol": "XLB"
+      }
+    ],
+    "evaluation": [
+      {
+        "net_pnl": 220099.32000000007,
+        "opening_nav_pp": 19.10837312136917,
+        "share_net": 0.22184625722637946,
+        "share_positive": 0.20400149094871511,
+        "symbol": "EWY"
+      },
+      {
+        "net_pnl": 150134.34,
+        "opening_nav_pp": 13.034220128669634,
+        "share_net": 0.15132596234351248,
+        "share_positive": 0.1391536748164479,
+        "symbol": "GLD"
+      },
+      {
+        "net_pnl": 148520.5800000001,
+        "opening_nav_pp": 12.894118250079831,
+        "share_net": 0.14969939386496553,
+        "share_positive": 0.1376579434982713,
+        "symbol": "XLE"
+      },
+      {
+        "net_pnl": 138899.3899999997,
+        "opening_nav_pp": 12.0588349407466,
+        "share_net": 0.14000184008986089,
+        "share_positive": 0.1287404370529949,
+        "symbol": "DBC"
+      },
+      {
+        "net_pnl": 137077.32000000012,
+        "opening_nav_pp": 11.900648202990006,
+        "share_net": 0.13816530824639872,
+        "share_positive": 0.12705163130560396,
+        "symbol": "SPY"
+      },
+      {
+        "net_pnl": 89502.59000000003,
+        "opening_nav_pp": 7.77035060830231,
+        "share_net": 0.09021297568555495,
+        "share_positive": 0.08295646621612261,
+        "symbol": "EWJ"
+      },
+      {
+        "net_pnl": 86804.21999999997,
+        "opening_nav_pp": 7.536086091812619,
+        "share_net": 0.08749318861346424,
+        "share_positive": 0.0804554521142558,
+        "symbol": "EWH"
+      },
+      {
+        "net_pnl": 63142.91999999999,
+        "opening_nav_pp": 5.481881885563132,
+        "share_net": 0.06364408791605851,
+        "share_positive": 0.05852471431013706,
+        "symbol": "HYG"
+      },
+      {
+        "net_pnl": 29216.679999999997,
+        "opening_nav_pp": 2.5365058956458566,
+        "share_net": 0.029448573973698846,
+        "share_positive": 0.02707980324778606,
+        "symbol": "VGK"
+      },
+      {
+        "net_pnl": 15512.989999999996,
+        "opening_nav_pp": 1.3467919898528926,
+        "share_net": 0.01563611723057686,
+        "share_positive": 0.014378386489665239,
+        "symbol": "MCHI"
+      },
+      {
+        "net_pnl": -4592.590000000002,
+        "opening_nav_pp": -0.39871510422416956,
+        "share_net": -0.0046290415730284775,
+        "share_positive": 0.0,
+        "symbol": "IEF"
+      },
+      {
+        "net_pnl": -19027.050000000017,
+        "opening_nav_pp": -1.6518723038260523,
+        "share_net": -0.01917806846726826,
+        "share_positive": 0.0,
+        "symbol": "LQD"
+      },
+      {
+        "net_pnl": -31271.039999999994,
+        "opening_nav_pp": -2.7148593653685977,
+        "share_net": -0.03151923951230925,
+        "share_positive": 0.0,
+        "symbol": "TLT"
+      },
+      {
+        "net_pnl": -31894.209999999985,
+        "opening_nav_pp": -2.768961144865433,
+        "share_net": -0.03214735563786457,
+        "share_positive": 0.0,
+        "symbol": "XLB"
+      }
+    ],
+    "pre2023": [
+      {
+        "net_pnl": 141679.21999999997,
+        "opening_nav_pp": 12.30017157392648,
+        "share_net": 0.7530601742402037,
+        "share_positive": 0.49372058738716057,
+        "symbol": "DBC"
+      },
+      {
+        "net_pnl": 119771.01000000005,
+        "opening_nav_pp": 10.398165465496389,
+        "share_net": 0.6366126074065429,
+        "share_positive": 0.41737534558104933,
+        "symbol": "XLE"
+      },
+      {
+        "net_pnl": 19962.429999999997,
+        "opening_nav_pp": 1.7330792337259988,
+        "share_net": 0.10610526380691444,
+        "share_positive": 0.06956463103957712,
+        "symbol": "EWH"
+      },
+      {
+        "net_pnl": 2903.320000000003,
+        "opening_nav_pp": 0.25205767037687155,
+        "share_net": 0.015431865485108335,
+        "share_positive": 0.010117424812000607,
+        "symbol": "EWY"
+      },
+      {
+        "net_pnl": 2646.369999999999,
+        "opening_nav_pp": 0.2297500300191645,
+        "share_net": 0.014066112541444308,
+        "share_positive": 0.009222011180212313,
+        "symbol": "EWJ"
+      },
+      {
+        "net_pnl": -2739.4800000000005,
+        "opening_nav_pp": -0.23783356531282518,
+        "share_net": -0.014561015271876523,
+        "share_positive": 0.0,
+        "symbol": "IEF"
+      },
+      {
+        "net_pnl": -4528.5699999999815,
+        "opening_nav_pp": -0.39315707684257456,
+        "share_net": -0.024070472107758256,
+        "share_positive": 0.0,
+        "symbol": "SPY"
+      },
+      {
+        "net_pnl": -6850.87,
+        "opening_nav_pp": -0.5947723062751595,
+        "share_net": -0.036414072267598484,
+        "share_positive": 0.0,
+        "symbol": "HYG"
+      },
+      {
+        "net_pnl": -7442.220000000002,
+        "opening_nav_pp": -0.6461115673202265,
+        "share_net": -0.039557244103503184,
+        "share_positive": 0.0,
+        "symbol": "MCHI"
+      },
+      {
+        "net_pnl": -7898.519999999991,
+        "opening_nav_pp": -0.6857261860990602,
+        "share_net": -0.04198259171274184,
+        "share_positive": 0.0,
+        "symbol": "VGK"
+      },
+      {
+        "net_pnl": -9138.319999999998,
+        "opening_nav_pp": -0.7933619616020177,
+        "share_net": -0.04857243603869881,
+        "share_positive": 0.0,
+        "symbol": "TLT"
+      },
+      {
+        "net_pnl": -10017.749999999998,
+        "opening_nav_pp": -0.8697114776937789,
+        "share_net": -0.0532468244848807,
+        "share_positive": 0.0,
+        "symbol": "LQD"
+      },
+      {
+        "net_pnl": -10069.909999999989,
+        "opening_nav_pp": -0.8742398548919021,
+        "share_net": -0.053524067814483746,
+        "share_positive": 0.0,
+        "symbol": "XLB"
+      },
+      {
+        "net_pnl": -40138.73000000001,
+        "opening_nav_pp": -3.4847260294029727,
+        "share_net": -0.21334729967867203,
+        "share_positive": 0.0,
+        "symbol": "GLD"
+      }
+    ],
+    "recent": [
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": -0.0,
+        "share_positive": null,
+        "symbol": "EWH"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": -0.0,
+        "share_positive": null,
+        "symbol": "IEF"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": -0.0,
+        "share_positive": null,
+        "symbol": "HYG"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": -0.0,
+        "share_positive": null,
+        "symbol": "GLD"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": -0.0,
+        "share_positive": null,
+        "symbol": "LQD"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": -0.0,
+        "share_positive": null,
+        "symbol": "MCHI"
+      },
+      {
+        "net_pnl": 0.0,
+        "opening_nav_pp": 0.0,
+        "share_net": -0.0,
+        "share_positive": null,
+        "symbol": "TLT"
+      },
+      {
+        "net_pnl": -10383.859999999993,
+        "opening_nav_pp": -0.4414162360929903,
+        "share_net": 0.049820963095765905,
+        "share_positive": null,
+        "symbol": "XLE"
+      },
+      {
+        "net_pnl": -12711.300000000003,
+        "opening_nav_pp": -0.5403553400998119,
+        "share_net": 0.060987841534767384,
+        "share_positive": null,
+        "symbol": "VGK"
+      },
+      {
+        "net_pnl": -17773.439999999995,
+        "opening_nav_pp": -0.7555461059013315,
+        "share_net": 0.08527560062681988,
+        "share_positive": null,
+        "symbol": "EWY"
+      },
+      {
+        "net_pnl": -26450.500000000004,
+        "opening_nav_pp": -1.1244065456176846,
+        "share_net": 0.12690746835613703,
+        "share_positive": null,
+        "symbol": "DBC"
+      },
+      {
+        "net_pnl": -43380.079999999994,
+        "opening_nav_pp": -1.844080297212483,
+        "share_net": 0.20813429348733262,
+        "share_positive": null,
+        "symbol": "EWJ"
+      },
+      {
+        "net_pnl": -45224.72,
+        "opening_nav_pp": -1.9224956500530046,
+        "share_net": 0.21698473459160156,
+        "share_positive": null,
+        "symbol": "SPY"
+      },
+      {
+        "net_pnl": -52499.61,
+        "opening_nav_pp": -2.231750066213328,
+        "share_net": 0.25188909830757583,
+        "share_positive": null,
+        "symbol": "XLB"
+      }
+    ],
+    "since2023": [
+      {
+        "net_pnl": 217196.00000000012,
+        "opening_nav_pp": 16.208832231459468,
+        "share_net": 0.2701484853968126,
+        "share_positive": 0.25208837359776465,
+        "symbol": "EWY"
+      },
+      {
+        "net_pnl": 190273.0699999999,
+        "opening_nav_pp": 14.19963659457237,
+        "share_net": 0.2366617325931492,
+        "share_positive": 0.220840295197672,
+        "symbol": "GLD"
+      },
+      {
+        "net_pnl": 141605.89000000013,
+        "opening_nav_pp": 10.567718162381007,
+        "share_net": 0.17612947156838826,
+        "share_positive": 0.1643547694338937,
+        "symbol": "SPY"
+      },
+      {
+        "net_pnl": 86856.21999999997,
+        "opening_nav_pp": 6.4818776507796345,
+        "share_net": 0.108031806664452,
+        "share_positive": 0.10080960623883321,
+        "symbol": "EWJ"
+      },
+      {
+        "net_pnl": 69993.78999999996,
+        "opening_nav_pp": 5.2234737258237,
+        "share_net": 0.08705830842042461,
+        "share_positive": 0.0812382395764354,
+        "symbol": "HYG"
+      },
+      {
+        "net_pnl": 66841.79000000005,
+        "opening_nav_pp": 4.9882472981106725,
+        "share_net": 0.08313784936053986,
+        "share_positive": 0.07757987315357251,
+        "symbol": "EWH"
+      },
+      {
+        "net_pnl": 37115.2,
+        "opening_nav_pp": 2.7698210373904866,
+        "share_net": 0.04616390295032952,
+        "share_positive": 0.04307772888891024,
+        "symbol": "VGK"
+      },
+      {
+        "net_pnl": 28749.56999999999,
+        "opening_nav_pp": 2.1455135308965168,
+        "share_net": 0.035758728481692266,
+        "share_positive": 0.03336816673849924,
+        "symbol": "XLE"
+      },
+      {
+        "net_pnl": 22955.209999999992,
+        "opening_nav_pp": 1.7130939231289728,
+        "share_net": 0.02855170082996814,
+        "share_positive": 0.026642947174419132,
+        "symbol": "MCHI"
+      },
+      {
+        "net_pnl": -1853.1100000000022,
+        "opening_nav_pp": -0.1382932885340424,
+        "share_net": -0.0023048990762891013,
+        "share_positive": 0.0,
+        "symbol": "IEF"
+      },
+      {
+        "net_pnl": -2779.830000000019,
+        "opening_nav_pp": -0.2074522463672363,
+        "share_net": -0.003457553841510093,
+        "share_positive": 0.0,
+        "symbol": "DBC"
+      },
+      {
+        "net_pnl": -9009.3,
+        "opening_nav_pp": -0.6723431012674622,
+        "share_net": -0.011205771512760372,
+        "share_positive": 0.0,
+        "symbol": "LQD"
+      },
+      {
+        "net_pnl": -21824.300000000003,
+        "opening_nav_pp": -1.628696740589333,
+        "share_net": -0.027145074448174246,
+        "share_positive": 0.0,
+        "symbol": "XLB"
+      },
+      {
+        "net_pnl": -22132.720000000005,
+        "opening_nav_pp": -1.6517134077324975,
+        "share_net": -0.0275286873870225,
+        "share_positive": 0.0,
+        "symbol": "TLT"
+      }
+    ]
+  }
+}

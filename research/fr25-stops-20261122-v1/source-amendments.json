@@ -1,0 +1,12 @@
+{
+  "scripts\\research_fr25_stops.py": {
+    "before_delay_correction_sha256": "f0e08dcaab69f2ca1276f96ab49c09ec8c102138650e6deaaeaf0a1dcef52233",
+    "corrected_sha256": "13d1bec6d04371624320198b51ac9601b4e0609f49c0d321dababac9bd4b70d8",
+    "delay_queue_correction": "Synthetic regression found that a monthly event during an already pending stop delay postponed the stop. Queue the monthly order behind the pending stop, preserving each original due date and merging exclusions into monthly weights. No grid/selection change. Rerun all scenarios; superseded delayed-event outputs retained.",
+    "native_precision_correction": "Native validation found raw adjusted-price fills versus the app/native cent-rounded convention. Round executable/reference/valuation prices to cents before all replays. Same frozen grid/objective; no tuning. Superseded raw-price outputs retained under explicit names; all grid and selected accounts rerun.",
+    "original_sha256": "5bf064e68648fbbe5393f6f2224e1cddbaac37ef0be01e8f0103e65ce11489d8",
+    "original_source": "var/research/fr25-stops-20261122-v1/runner-initial.py",
+    "previous_corrected_sha256": "692c78cbcd9659d084ace17816533d2f4b898a41861ea8eacdc60591f94af357",
+    "reason": "Attribution correction: use cent-rounded signed traded notional to match the unchanged app cash ledger. No threshold, execution, selection or performance-rule change. Original runner retained; failure occurred before the first stop grid result."
+  }
+}

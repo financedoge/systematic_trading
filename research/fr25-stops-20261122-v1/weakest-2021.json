@@ -1,0 +1,2359 @@
+{
+  "chart": "weakest-2021-GLD.png",
+  "contribution": {
+    "net_pnl": -23595.54,
+    "opening_nav_pp": -2.048495117205228,
+    "share_net": -0.23358329159882624,
+    "share_positive": 0.0,
+    "symbol": "GLD"
+  },
+  "criterion": "Lowest net contribution / opening NAV; risky ETFs only",
+  "daily": [
+    {
+      "close": 182.3300018310547,
+      "date": "2021-01-04",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 14331400
+    },
+    {
+      "close": 182.8699951171875,
+      "date": "2021-01-05",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 12718800
+    },
+    {
+      "close": 179.89999389648438,
+      "date": "2021-01-06",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 18453500
+    },
+    {
+      "close": 179.47999572753906,
+      "date": "2021-01-07",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7110200
+    },
+    {
+      "close": 173.33999633789062,
+      "date": "2021-01-08",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 24399900
+    },
+    {
+      "close": 173.0,
+      "date": "2021-01-11",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8571400
+    },
+    {
+      "close": 174.1199951171875,
+      "date": "2021-01-12",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 9798500
+    },
+    {
+      "close": 173.3699951171875,
+      "date": "2021-01-13",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 14110300
+    },
+    {
+      "close": 173.27999877929688,
+      "date": "2021-01-14",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 13522700
+    },
+    {
+      "close": 171.1300048828125,
+      "date": "2021-01-15",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 16172500
+    },
+    {
+      "close": 172.5800018310547,
+      "date": "2021-01-19",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7485700
+    },
+    {
+      "close": 175.38999938964844,
+      "date": "2021-01-20",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 9456000
+    },
+    {
+      "close": 175.27999877929688,
+      "date": "2021-01-21",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7246800
+    },
+    {
+      "close": 173.89999389648438,
+      "date": "2021-01-22",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7269600
+    },
+    {
+      "close": 174.0500030517578,
+      "date": "2021-01-25",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5936800
+    },
+    {
+      "close": 173.6199951171875,
+      "date": "2021-01-26",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4685600
+    },
+    {
+      "close": 172.52000427246094,
+      "date": "2021-01-27",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 9036500
+    },
+    {
+      "close": 172.67999267578125,
+      "date": "2021-01-28",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 9392400
+    },
+    {
+      "close": 172.61000061035156,
+      "date": "2021-01-29",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 11252800
+    },
+    {
+      "close": 174.22999572753906,
+      "date": "2021-02-01",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 9105500
+    },
+    {
+      "close": 172.11000061035156,
+      "date": "2021-02-02",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7221700
+    },
+    {
+      "close": 171.85000610351562,
+      "date": "2021-02-03",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4658100
+    },
+    {
+      "close": 168.14999389648438,
+      "date": "2021-02-04",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 13736600
+    },
+    {
+      "close": 169.80999755859375,
+      "date": "2021-02-05",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6538500
+    },
+    {
+      "close": 171.52000427246094,
+      "date": "2021-02-08",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6887500
+    },
+    {
+      "close": 172.0800018310547,
+      "date": "2021-02-09",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5131800
+    },
+    {
+      "close": 172.7100067138672,
+      "date": "2021-02-10",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6112800
+    },
+    {
+      "close": 171.2100067138672,
+      "date": "2021-02-11",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5994500
+    },
+    {
+      "close": 170.69000244140625,
+      "date": "2021-02-12",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6018900
+    },
+    {
+      "close": 168.24000549316406,
+      "date": "2021-02-16",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 14761100
+    },
+    {
+      "close": 166.3300018310547,
+      "date": "2021-02-17",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 11400700
+    },
+    {
+      "close": 166.32000732421875,
+      "date": "2021-02-18",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7498200
+    },
+    {
+      "close": 167.00999450683594,
+      "date": "2021-02-19",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8273500
+    },
+    {
+      "close": 169.50999450683594,
+      "date": "2021-02-22",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 10072000
+    },
+    {
+      "close": 169.1199951171875,
+      "date": "2021-02-23",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8616800
+    },
+    {
+      "close": 169.0,
+      "date": "2021-02-24",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8890600
+    },
+    {
+      "close": 165.82000732421875,
+      "date": "2021-02-25",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 16359400
+    },
+    {
+      "close": 161.80999755859375,
+      "date": "2021-02-26",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 23730400
+    },
+    {
+      "close": 161.52999877929688,
+      "date": "2021-03-01",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 13828300
+    },
+    {
+      "close": 162.41000366210938,
+      "date": "2021-03-02",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 11424600
+    },
+    {
+      "close": 160.6199951171875,
+      "date": "2021-03-03",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 13059900
+    },
+    {
+      "close": 159.0399932861328,
+      "date": "2021-03-04",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 13870100
+    },
+    {
+      "close": 159.13999938964844,
+      "date": "2021-03-05",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 12821600
+    },
+    {
+      "close": 157.49000549316406,
+      "date": "2021-03-08",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 12134900
+    },
+    {
+      "close": 160.83999633789062,
+      "date": "2021-03-09",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 10382600
+    },
+    {
+      "close": 161.66000366210938,
+      "date": "2021-03-10",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7962000
+    },
+    {
+      "close": 161.52000427246094,
+      "date": "2021-03-11",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6749200
+    },
+    {
+      "close": 161.49000549316406,
+      "date": "2021-03-12",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8608500
+    },
+    {
+      "close": 162.1999969482422,
+      "date": "2021-03-15",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8104500
+    },
+    {
+      "close": 162.35000610351562,
+      "date": "2021-03-16",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7547400
+    },
+    {
+      "close": 163.50999450683594,
+      "date": "2021-03-17",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 12626700
+    },
+    {
+      "close": 162.55999755859375,
+      "date": "2021-03-18",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8711100
+    },
+    {
+      "close": 163.24000549316406,
+      "date": "2021-03-19",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6868900
+    },
+    {
+      "close": 163.0,
+      "date": "2021-03-22",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5240000
+    },
+    {
+      "close": 161.80999755859375,
+      "date": "2021-03-23",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6048300
+    },
+    {
+      "close": 162.3699951171875,
+      "date": "2021-03-24",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6183700
+    },
+    {
+      "close": 161.77999877929688,
+      "date": "2021-03-25",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8398600
+    },
+    {
+      "close": 162.24000549316406,
+      "date": "2021-03-26",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6153900
+    },
+    {
+      "close": 160.30999755859375,
+      "date": "2021-03-29",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8409300
+    },
+    {
+      "close": 157.57000732421875,
+      "date": "2021-03-30",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8353200
+    },
+    {
+      "close": 159.9600067138672,
+      "date": "2021-03-31",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 10623800
+    },
+    {
+      "close": 161.97999572753906,
+      "date": "2021-04-01",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7105200
+    },
+    {
+      "close": 161.9199981689453,
+      "date": "2021-04-05",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6163800
+    },
+    {
+      "close": 163.22000122070312,
+      "date": "2021-04-06",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6761200
+    },
+    {
+      "close": 162.75999450683594,
+      "date": "2021-04-07",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5436000
+    },
+    {
+      "close": 164.50999450683594,
+      "date": "2021-04-08",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6574500
+    },
+    {
+      "close": 163.27000427246094,
+      "date": "2021-04-09",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6657900
+    },
+    {
+      "close": 162.27999877929688,
+      "date": "2021-04-12",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4896700
+    },
+    {
+      "close": 163.42999267578125,
+      "date": "2021-04-13",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6995900
+    },
+    {
+      "close": 162.72000122070312,
+      "date": "2021-04-14",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6312300
+    },
+    {
+      "close": 165.35000610351562,
+      "date": "2021-04-15",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8250600
+    },
+    {
+      "close": 166.35000610351562,
+      "date": "2021-04-16",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 10057600
+    },
+    {
+      "close": 165.88999938964844,
+      "date": "2021-04-19",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5721700
+    },
+    {
+      "close": 166.47999572753906,
+      "date": "2021-04-20",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6532000
+    },
+    {
+      "close": 168.1300048828125,
+      "date": "2021-04-21",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8380200
+    },
+    {
+      "close": 167.0399932861328,
+      "date": "2021-04-22",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7680100
+    },
+    {
+      "close": 166.39999389648438,
+      "date": "2021-04-23",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7106400
+    },
+    {
+      "close": 166.83999633789062,
+      "date": "2021-04-26",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4786600
+    },
+    {
+      "close": 166.4199981689453,
+      "date": "2021-04-27",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5363500
+    },
+    {
+      "close": 166.91000366210938,
+      "date": "2021-04-28",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6932200
+    },
+    {
+      "close": 166.22000122070312,
+      "date": "2021-04-29",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 9067600
+    },
+    {
+      "close": 165.66000366210938,
+      "date": "2021-04-30",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6248700
+    },
+    {
+      "close": 167.80999755859375,
+      "date": "2021-05-03",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 9014700
+    },
+    {
+      "close": 166.5800018310547,
+      "date": "2021-05-04",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 10267400
+    },
+    {
+      "close": 167.27000427246094,
+      "date": "2021-05-05",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5950000
+    },
+    {
+      "close": 170.05999755859375,
+      "date": "2021-05-06",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 13574100
+    },
+    {
+      "close": 171.58999633789062,
+      "date": "2021-05-07",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 14748600
+    },
+    {
+      "close": 172.11000061035156,
+      "date": "2021-05-10",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8276600
+    },
+    {
+      "close": 172.13999938964844,
+      "date": "2021-05-11",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8348200
+    },
+    {
+      "close": 170.42999267578125,
+      "date": "2021-05-12",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 12666300
+    },
+    {
+      "close": 171.1300048828125,
+      "date": "2021-05-13",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8078300
+    },
+    {
+      "close": 172.69000244140625,
+      "date": "2021-05-14",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 9686800
+    },
+    {
+      "close": 174.6999969482422,
+      "date": "2021-05-17",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 11956800
+    },
+    {
+      "close": 175.0399932861328,
+      "date": "2021-05-18",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7294000
+    },
+    {
+      "close": 175.16000366210938,
+      "date": "2021-05-19",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 20741100
+    },
+    {
+      "close": 175.9600067138672,
+      "date": "2021-05-20",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 9802800
+    },
+    {
+      "close": 176.0399932861328,
+      "date": "2021-05-21",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7677200
+    },
+    {
+      "close": 176.35000610351562,
+      "date": "2021-05-24",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5557300
+    },
+    {
+      "close": 177.9499969482422,
+      "date": "2021-05-25",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8986900
+    },
+    {
+      "close": 177.63999938964844,
+      "date": "2021-05-26",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 738,
+      "stop": 173.0189,
+      "volume": 8495400
+    },
+    {
+      "close": 177.7100067138672,
+      "date": "2021-05-27",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 738,
+      "stop": 173.0189,
+      "volume": 7993000
+    },
+    {
+      "close": 178.3800048828125,
+      "date": "2021-05-28",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 738,
+      "stop": 173.02859999999998,
+      "volume": 9967000
+    },
+    {
+      "close": 177.89999389648438,
+      "date": "2021-06-01",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 1782,
+      "stop": 173.02859999999998,
+      "volume": 9143300
+    },
+    {
+      "close": 178.77000427246094,
+      "date": "2021-06-02",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 1782,
+      "stop": 173.4069,
+      "volume": 6613100
+    },
+    {
+      "close": 175.27000427246094,
+      "date": "2021-06-03",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 1782,
+      "stop": 173.4069,
+      "volume": 10153900
+    },
+    {
+      "close": 177.16000366210938,
+      "date": "2021-06-04",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 1782,
+      "stop": 173.4069,
+      "volume": 8375300
+    },
+    {
+      "close": 177.8699951171875,
+      "date": "2021-06-07",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 1782,
+      "stop": 173.4069,
+      "volume": 7709100
+    },
+    {
+      "close": 177.32000732421875,
+      "date": "2021-06-08",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 1782,
+      "stop": 173.4069,
+      "volume": 5905800
+    },
+    {
+      "close": 176.97999572753906,
+      "date": "2021-06-09",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 1782,
+      "stop": 173.4069,
+      "volume": 6346100
+    },
+    {
+      "close": 177.74000549316406,
+      "date": "2021-06-10",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 1782,
+      "stop": 173.4069,
+      "volume": 9896600
+    },
+    {
+      "close": 175.74000549316406,
+      "date": "2021-06-11",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 1782,
+      "stop": 173.4069,
+      "volume": 7836900
+    },
+    {
+      "close": 174.7100067138672,
+      "date": "2021-06-14",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 1782,
+      "stop": 173.4069,
+      "volume": 7733600
+    },
+    {
+      "close": 174.0500030517578,
+      "date": "2021-06-15",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 1782,
+      "stop": 173.4069,
+      "volume": 7550200
+    },
+    {
+      "close": 171.11000061035156,
+      "date": "2021-06-16",
+      "excluded": true,
+      "policy": "adaptive-21-1",
+      "quantity": 1782,
+      "stop": 173.4069,
+      "volume": 16919700
+    },
+    {
+      "close": 165.85000610351562,
+      "date": "2021-06-17",
+      "excluded": true,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 27232200
+    },
+    {
+      "close": 164.92999267578125,
+      "date": "2021-06-18",
+      "excluded": true,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 15744300
+    },
+    {
+      "close": 166.9499969482422,
+      "date": "2021-06-21",
+      "excluded": true,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8371000
+    },
+    {
+      "close": 166.25,
+      "date": "2021-06-22",
+      "excluded": true,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7223900
+    },
+    {
+      "close": 166.13999938964844,
+      "date": "2021-06-23",
+      "excluded": true,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8474300
+    },
+    {
+      "close": 166.0399932861328,
+      "date": "2021-06-24",
+      "excluded": true,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6903400
+    },
+    {
+      "close": 166.58999633789062,
+      "date": "2021-06-25",
+      "excluded": true,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7473700
+    },
+    {
+      "close": 166.5800018310547,
+      "date": "2021-06-28",
+      "excluded": true,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6508900
+    },
+    {
+      "close": 164.8300018310547,
+      "date": "2021-06-29",
+      "excluded": true,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7451400
+    },
+    {
+      "close": 165.6300048828125,
+      "date": "2021-06-30",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7955800
+    },
+    {
+      "close": 166.1999969482422,
+      "date": "2021-07-01",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7430500
+    },
+    {
+      "close": 167.2899932861328,
+      "date": "2021-07-02",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7873600
+    },
+    {
+      "close": 168.1199951171875,
+      "date": "2021-07-06",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7932100
+    },
+    {
+      "close": 168.75999450683594,
+      "date": "2021-07-07",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7108900
+    },
+    {
+      "close": 168.64999389648438,
+      "date": "2021-07-08",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7244300
+    },
+    {
+      "close": 169.2100067138672,
+      "date": "2021-07-09",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4997400
+    },
+    {
+      "close": 169.0,
+      "date": "2021-07-12",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7315400
+    },
+    {
+      "close": 169.22000122070312,
+      "date": "2021-07-13",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7040300
+    },
+    {
+      "close": 171.0399932861328,
+      "date": "2021-07-14",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8830300
+    },
+    {
+      "close": 171.07000732421875,
+      "date": "2021-07-15",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6520100
+    },
+    {
+      "close": 169.41000366210938,
+      "date": "2021-07-16",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 9460300
+    },
+    {
+      "close": 169.61000061035156,
+      "date": "2021-07-19",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6707400
+    },
+    {
+      "close": 169.38999938964844,
+      "date": "2021-07-20",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6540100
+    },
+    {
+      "close": 168.75999450683594,
+      "date": "2021-07-21",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4622600
+    },
+    {
+      "close": 169.08999633789062,
+      "date": "2021-07-22",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4793600
+    },
+    {
+      "close": 168.55999755859375,
+      "date": "2021-07-23",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5831500
+    },
+    {
+      "close": 168.16000366210938,
+      "date": "2021-07-26",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5229800
+    },
+    {
+      "close": 168.44000244140625,
+      "date": "2021-07-27",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6300200
+    },
+    {
+      "close": 169.2899932861328,
+      "date": "2021-07-28",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7905800
+    },
+    {
+      "close": 171.1699981689453,
+      "date": "2021-07-29",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8119600
+    },
+    {
+      "close": 169.82000732421875,
+      "date": "2021-07-30",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7391700
+    },
+    {
+      "close": 169.61000061035156,
+      "date": "2021-08-02",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 10783200
+    },
+    {
+      "close": 169.49000549316406,
+      "date": "2021-08-03",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5402300
+    },
+    {
+      "close": 169.52999877929688,
+      "date": "2021-08-04",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 9796300
+    },
+    {
+      "close": 168.86000061035156,
+      "date": "2021-08-05",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8015000
+    },
+    {
+      "close": 164.63999938964844,
+      "date": "2021-08-06",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 13547600
+    },
+    {
+      "close": 161.72000122070312,
+      "date": "2021-08-09",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 11547000
+    },
+    {
+      "close": 161.77000427246094,
+      "date": "2021-08-10",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6870800
+    },
+    {
+      "close": 164.0,
+      "date": "2021-08-11",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7382400
+    },
+    {
+      "close": 164.0399932861328,
+      "date": "2021-08-12",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5211700
+    },
+    {
+      "close": 166.38999938964844,
+      "date": "2021-08-13",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7466900
+    },
+    {
+      "close": 167.22000122070312,
+      "date": "2021-08-16",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7776500
+    },
+    {
+      "close": 166.97000122070312,
+      "date": "2021-08-17",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7107000
+    },
+    {
+      "close": 167.10000610351562,
+      "date": "2021-08-18",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7697900
+    },
+    {
+      "close": 166.61000061035156,
+      "date": "2021-08-19",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6934300
+    },
+    {
+      "close": 166.6999969482422,
+      "date": "2021-08-20",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7154000
+    },
+    {
+      "close": 168.72999572753906,
+      "date": "2021-08-23",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8190500
+    },
+    {
+      "close": 168.64999389648438,
+      "date": "2021-08-24",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4519200
+    },
+    {
+      "close": 167.47999572753906,
+      "date": "2021-08-25",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5588800
+    },
+    {
+      "close": 167.6699981689453,
+      "date": "2021-08-26",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4371900
+    },
+    {
+      "close": 170.19000244140625,
+      "date": "2021-08-27",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 10036400
+    },
+    {
+      "close": 169.35000610351562,
+      "date": "2021-08-30",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 3768600
+    },
+    {
+      "close": 169.69000244140625,
+      "date": "2021-08-31",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6336000
+    },
+    {
+      "close": 169.6999969482422,
+      "date": "2021-09-01",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4764900
+    },
+    {
+      "close": 169.25,
+      "date": "2021-09-02",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4599800
+    },
+    {
+      "close": 171.05999755859375,
+      "date": "2021-09-03",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8353300
+    },
+    {
+      "close": 167.7100067138672,
+      "date": "2021-09-07",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 10004600
+    },
+    {
+      "close": 167.2899932861328,
+      "date": "2021-09-08",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6576000
+    },
+    {
+      "close": 168.02999877929688,
+      "date": "2021-09-09",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6641400
+    },
+    {
+      "close": 167.17999267578125,
+      "date": "2021-09-10",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7426300
+    },
+    {
+      "close": 167.74000549316406,
+      "date": "2021-09-13",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5474300
+    },
+    {
+      "close": 168.82000732421875,
+      "date": "2021-09-14",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7922900
+    },
+    {
+      "close": 167.8300018310547,
+      "date": "2021-09-15",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5624900
+    },
+    {
+      "close": 164.02999877929688,
+      "date": "2021-09-16",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 11780400
+    },
+    {
+      "close": 163.77000427246094,
+      "date": "2021-09-17",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8369700
+    },
+    {
+      "close": 164.94000244140625,
+      "date": "2021-09-20",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7566600
+    },
+    {
+      "close": 166.0399932861328,
+      "date": "2021-09-21",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 1557,
+      "stop": 160.0996047950384,
+      "volume": 7181500
+    },
+    {
+      "close": 165.4199981689453,
+      "date": "2021-09-22",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 1557,
+      "stop": 160.0996047950384,
+      "volume": 9777800
+    },
+    {
+      "close": 163.50999450683594,
+      "date": "2021-09-23",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 1557,
+      "stop": 160.0996047950384,
+      "volume": 8451900
+    },
+    {
+      "close": 163.3000030517578,
+      "date": "2021-09-24",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 1557,
+      "stop": 160.0996047950384,
+      "volume": 6937500
+    },
+    {
+      "close": 163.63999938964844,
+      "date": "2021-09-27",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 1557,
+      "stop": 160.0996047950384,
+      "volume": 4943000
+    },
+    {
+      "close": 162.0500030517578,
+      "date": "2021-09-28",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 1557,
+      "stop": 160.0996047950384,
+      "volume": 9282800
+    },
+    {
+      "close": 161.32000732421875,
+      "date": "2021-09-29",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 1557,
+      "stop": 160.0996047950384,
+      "volume": 8360700
+    },
+    {
+      "close": 164.22000122070312,
+      "date": "2021-09-30",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 1557,
+      "stop": 160.0996047950384,
+      "volume": 10572900
+    },
+    {
+      "close": 164.58999633789062,
+      "date": "2021-10-01",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6654700
+    },
+    {
+      "close": 165.36000061035156,
+      "date": "2021-10-04",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7651700
+    },
+    {
+      "close": 164.58999633789062,
+      "date": "2021-10-05",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5617300
+    },
+    {
+      "close": 165.02999877929688,
+      "date": "2021-10-06",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6067200
+    },
+    {
+      "close": 164.16000366210938,
+      "date": "2021-10-07",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4791500
+    },
+    {
+      "close": 164.22999572753906,
+      "date": "2021-10-08",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8536100
+    },
+    {
+      "close": 163.9199981689453,
+      "date": "2021-10-11",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 3820100
+    },
+    {
+      "close": 164.66000366210938,
+      "date": "2021-10-12",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5453000
+    },
+    {
+      "close": 167.58999633789062,
+      "date": "2021-10-13",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 11113800
+    },
+    {
+      "close": 168.0,
+      "date": "2021-10-14",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5081400
+    },
+    {
+      "close": 165.3300018310547,
+      "date": "2021-10-15",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8699200
+    },
+    {
+      "close": 164.9199981689453,
+      "date": "2021-10-18",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4029600
+    },
+    {
+      "close": 165.4499969482422,
+      "date": "2021-10-19",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6588500
+    },
+    {
+      "close": 166.89999389648438,
+      "date": "2021-10-20",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5022000
+    },
+    {
+      "close": 166.75,
+      "date": "2021-10-21",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4412400
+    },
+    {
+      "close": 167.77000427246094,
+      "date": "2021-10-22",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 10703900
+    },
+    {
+      "close": 168.92999267578125,
+      "date": "2021-10-25",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4881300
+    },
+    {
+      "close": 167.67999267578125,
+      "date": "2021-10-26",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6658900
+    },
+    {
+      "close": 168.1199951171875,
+      "date": "2021-10-27",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5823100
+    },
+    {
+      "close": 168.0800018310547,
+      "date": "2021-10-28",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7000700
+    },
+    {
+      "close": 166.64999389648438,
+      "date": "2021-10-29",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7531900
+    },
+    {
+      "close": 167.52000427246094,
+      "date": "2021-11-01",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4975600
+    },
+    {
+      "close": 167.16000366210938,
+      "date": "2021-11-02",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 3760700
+    },
+    {
+      "close": 165.77000427246094,
+      "date": "2021-11-03",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 9055200
+    },
+    {
+      "close": 167.64999389648438,
+      "date": "2021-11-04",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6656100
+    },
+    {
+      "close": 169.83999633789062,
+      "date": "2021-11-05",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 9368900
+    },
+    {
+      "close": 170.4499969482422,
+      "date": "2021-11-08",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4966100
+    },
+    {
+      "close": 171.2899932861328,
+      "date": "2021-11-09",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5781200
+    },
+    {
+      "close": 173.14999389648438,
+      "date": "2021-11-10",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 11461800
+    },
+    {
+      "close": 174.1199951171875,
+      "date": "2021-11-11",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5959600
+    },
+    {
+      "close": 174.4499969482422,
+      "date": "2021-11-12",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7894800
+    },
+    {
+      "close": 174.17999267578125,
+      "date": "2021-11-15",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5630800
+    },
+    {
+      "close": 172.9199981689453,
+      "date": "2021-11-16",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8667300
+    },
+    {
+      "close": 174.5,
+      "date": "2021-11-17",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6523100
+    },
+    {
+      "close": 173.94000244140625,
+      "date": "2021-11-18",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6252000
+    },
+    {
+      "close": 172.61000061035156,
+      "date": "2021-11-19",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8785600
+    },
+    {
+      "close": 168.74000549316406,
+      "date": "2021-11-22",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 13091900
+    },
+    {
+      "close": 167.27999877929688,
+      "date": "2021-11-23",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8047800
+    },
+    {
+      "close": 167.1199951171875,
+      "date": "2021-11-24",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5359500
+    },
+    {
+      "close": 166.85000610351562,
+      "date": "2021-11-26",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 9605200
+    },
+    {
+      "close": 166.6199951171875,
+      "date": "2021-11-29",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7394900
+    },
+    {
+      "close": 165.5,
+      "date": "2021-11-30",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 12925300
+    },
+    {
+      "close": 166.16000366210938,
+      "date": "2021-12-01",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7808600
+    },
+    {
+      "close": 165.24000549316406,
+      "date": "2021-12-02",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 9604100
+    },
+    {
+      "close": 166.6300048828125,
+      "date": "2021-12-03",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 9507900
+    },
+    {
+      "close": 166.22000122070312,
+      "date": "2021-12-06",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4813600
+    },
+    {
+      "close": 166.80999755859375,
+      "date": "2021-12-07",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4900700
+    },
+    {
+      "close": 166.89999389648438,
+      "date": "2021-12-08",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4288900
+    },
+    {
+      "close": 165.8800048828125,
+      "date": "2021-12-09",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4913800
+    },
+    {
+      "close": 166.5800018310547,
+      "date": "2021-12-10",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6450600
+    },
+    {
+      "close": 167.0,
+      "date": "2021-12-13",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6610700
+    },
+    {
+      "close": 165.44000244140625,
+      "date": "2021-12-14",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 8637900
+    },
+    {
+      "close": 166.14999389648438,
+      "date": "2021-12-15",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 14231200
+    },
+    {
+      "close": 168.16000366210938,
+      "date": "2021-12-16",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 11186200
+    },
+    {
+      "close": 167.8000030517578,
+      "date": "2021-12-17",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 9856900
+    },
+    {
+      "close": 167.08999633789062,
+      "date": "2021-12-20",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 6973000
+    },
+    {
+      "close": 167.02000427246094,
+      "date": "2021-12-21",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4548500
+    },
+    {
+      "close": 168.58999633789062,
+      "date": "2021-12-22",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4672900
+    },
+    {
+      "close": 168.97000122070312,
+      "date": "2021-12-23",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4551100
+    },
+    {
+      "close": 169.3699951171875,
+      "date": "2021-12-27",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4760300
+    },
+    {
+      "close": 168.63999938964844,
+      "date": "2021-12-28",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 4541900
+    },
+    {
+      "close": 168.58999633789062,
+      "date": "2021-12-29",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5889700
+    },
+    {
+      "close": 169.8000030517578,
+      "date": "2021-12-30",
+      "excluded": false,
+      "policy": "adaptive-21-1",
+      "quantity": 0,
+      "stop": null,
+      "volume": 5426300
+    },
+    {
+      "close": 170.9600067138672,
+      "date": "2021-12-31",
+      "excluded": false,
+      "policy": "monthly",
+      "quantity": 0,
+      "stop": null,
+      "volume": 7039300
+    }
+  ],
+  "era": "2021",
+  "fills": [
+    {
+      "date": "2021-05-26",
+      "fee": "65.82",
+      "known_through": "2021-05-25",
+      "price": "178.37",
+      "quantity": 738,
+      "reason": "stop",
+      "symbol": "GLD"
+    },
+    {
+      "date": "2021-06-01",
+      "fee": "93.31",
+      "known_through": "2021-05-28",
+      "price": "178.76",
+      "quantity": 1044,
+      "reason": "monthly",
+      "symbol": "GLD"
+    },
+    {
+      "date": "2021-06-17",
+      "fee": "148.81",
+      "known_through": "2021-06-16",
+      "price": "167.02",
+      "quantity": -1782,
+      "reason": "stop",
+      "symbol": "GLD"
+    },
+    {
+      "date": "2021-09-21",
+      "fee": "129.08",
+      "known_through": "2021-09-20",
+      "price": "165.81",
+      "quantity": 1557,
+      "reason": "stop",
+      "symbol": "GLD"
+    },
+    {
+      "date": "2021-10-01",
+      "fee": "127.88",
+      "known_through": "2021-09-30",
+      "price": "164.27",
+      "quantity": -1557,
+      "reason": "monthly",
+      "symbol": "GLD"
+    }
+  ],
+  "outcomes": [
+    {
+      "entry": "2021-05-26",
+      "entry_price": 178.37,
+      "exit": "2021-06-17",
+      "exit_price": 167.02,
+      "net_pnl": -8503.748383838381,
+      "net_return": -0.06456767220153725,
+      "quantity": 738
+    },
+    {
+      "entry": "2021-06-01",
+      "entry_price": 178.76,
+      "exit": "2021-06-17",
+      "exit_price": 167.02,
+      "net_pnl": -12437.051616161596,
+      "net_return": -0.06660847727484043,
+      "quantity": 1044
+    },
+    {
+      "entry": "2021-09-21",
+      "entry_price": 165.81,
+      "exit": "2021-10-01",
+      "exit_price": 164.27,
+      "net_pnl": -2654.7399999999875,
+      "net_return": -0.010277928068750719,
+      "quantity": 1557
+    }
+  ],
+  "symbol": "GLD"
+}

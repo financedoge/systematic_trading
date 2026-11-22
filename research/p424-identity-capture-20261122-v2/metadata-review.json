@@ -1,0 +1,1081 @@
+{
+  "backtests": 0,
+  "blocking_source_questions": [
+    "Resolve the apparent annual CRSP freshness boundary using retained identity diagnostics and actual entitled alias metadata before specifying a long stock-price window.",
+    "Qualify g_sec_history item taxonomy, effective/through boundary and NULL semantics using the observed fields before admitting dated global mappings.",
+    "Certify global issue keys, dated ISIN validity, listing/currency/quotation units, action treatment and terminal-event support; static current security fields are insufficient."
+  ],
+  "canonical_tables": [
+    {
+      "catalog": {
+        "description": "Stock Security Information History (Updated 2026-02-06)",
+        "kind": "r",
+        "schema_usage": true,
+        "table_select": true
+      },
+      "column_metadata_receipt": {
+        "name": "metadata-columns-00",
+        "path": "metadata-columns-00.json.gz",
+        "response_sha256": "41cf11771f147abe0cfb7c75063d69e16b3da57cfab6dee0d53fbf139270a089",
+        "sha256": "d87c549fc2ddf8e3956ce4ad7e16f00d56bee5f851a556372b586bec5beb3a45"
+      },
+      "fields": [
+        "permno",
+        "secinfostartdt",
+        "secinfoenddt",
+        "securitybegdt",
+        "securityenddt",
+        "securityhdrflg",
+        "hdrcusip",
+        "hdrcusip9",
+        "cusip",
+        "cusip9",
+        "primaryexch",
+        "conditionaltype",
+        "exchangetier",
+        "tradingstatusflg",
+        "securitynm",
+        "shareclass",
+        "usincflg",
+        "issuertype",
+        "securitytype",
+        "securitysubtype",
+        "sharetype",
+        "securityactiveflg",
+        "delactiontype",
+        "delstatustype",
+        "delreasontype",
+        "delpaymenttype",
+        "ticker",
+        "tradingsymbol",
+        "permco",
+        "siccd",
+        "naics",
+        "icbindustry",
+        "uesindustry",
+        "nasdcompno",
+        "nasdissuno",
+        "issuernm"
+      ],
+      "read_probe": {
+        "name": "metadata-read-00",
+        "path": "metadata-read-00.json.gz",
+        "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+        "rows": 1,
+        "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+        "sqlstate": null,
+        "status": "captured"
+      },
+      "schema": "crsp_a_stock",
+      "table": "stksecurityinfohist"
+    },
+    {
+      "catalog": {
+        "description": "Daily Stock File created by WRDS (Updated 2026-02-06)",
+        "kind": "r",
+        "schema_usage": true,
+        "table_select": true
+      },
+      "column_metadata_receipt": {
+        "name": "metadata-columns-01",
+        "path": "metadata-columns-01.json.gz",
+        "response_sha256": "5f0dc1c0da36457b003e2f7942968821b909afe42f5429ddbb3fd1b0b6ac084f",
+        "sha256": "85b0ebd94cc963352e2b89b5f5746f941a044c0d19591d9e016dcb42ae47b829"
+      },
+      "fields": [
+        "permno",
+        "hdrcusip",
+        "permco",
+        "siccd",
+        "nasdissuno",
+        "yyyymmdd",
+        "sharetype",
+        "securitytype",
+        "securitysubtype",
+        "usincflg",
+        "issuertype",
+        "primaryexch",
+        "conditionaltype",
+        "tradingstatusflg",
+        "dlycaldt",
+        "dlydelflg",
+        "dlyprc",
+        "dlyprcflg",
+        "dlycap",
+        "dlycapflg",
+        "dlyprevprc",
+        "dlyprevprcflg",
+        "dlyprevdt",
+        "dlyprevcap",
+        "dlyprevcapflg",
+        "dlyret",
+        "dlyretx",
+        "dlyreti",
+        "dlyretmissflg",
+        "dlyretdurflg",
+        "dlyorddivamt",
+        "dlynonorddivamt",
+        "dlyfacprc",
+        "dlydistretflg",
+        "dlyvol",
+        "dlyclose",
+        "dlylow",
+        "dlyhigh",
+        "dlybid",
+        "dlyask",
+        "dlyopen",
+        "dlynumtrd",
+        "dlymmcnt",
+        "dlyprcvol",
+        "dlycumfacpr",
+        "dlycumfacshr",
+        "cusip",
+        "ticker",
+        "exchangetier",
+        "shrout"
+      ],
+      "read_probe": {
+        "name": "metadata-read-01",
+        "path": "metadata-read-01.json.gz",
+        "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+        "rows": 1,
+        "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+        "sqlstate": null,
+        "status": "captured"
+      },
+      "schema": "crsp_a_stock",
+      "table": "dsf_v2"
+    },
+    {
+      "catalog": {
+        "description": "Stock Delisting Information (Updated 2026-02-06)",
+        "kind": "r",
+        "schema_usage": true,
+        "table_select": true
+      },
+      "column_metadata_receipt": {
+        "name": "metadata-columns-10",
+        "path": "metadata-columns-10.json.gz",
+        "response_sha256": "d2d929c70681f8a22b05c33f831ae6341b5d9cb3226370afb9099c868f7222b5",
+        "sha256": "c5dbdbc9ab7ec4d1e92a355806187f450d0f47b66d741e6cf51f485708ce3c50"
+      },
+      "fields": [
+        "permno",
+        "delistingdt",
+        "deldtprc",
+        "deldtprcflg",
+        "delactiontype",
+        "delstatustype",
+        "delreasontype",
+        "delpaymenttype",
+        "delpermno",
+        "delpermco",
+        "delret",
+        "delretmisstype",
+        "delnextdt",
+        "delnextprc",
+        "delnextprcflg",
+        "delamtdt",
+        "deldivamt",
+        "deldistype",
+        "deldlydt"
+      ],
+      "read_probe": {
+        "name": "metadata-read-10",
+        "path": "metadata-read-10.json.gz",
+        "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+        "rows": 1,
+        "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+        "sqlstate": null,
+        "status": "captured"
+      },
+      "schema": "crsp_a_stock",
+      "table": "stkdelists"
+    },
+    {
+      "catalog": {
+        "description": "Stock Distribution Information (Updated 2026-02-06)",
+        "kind": "r",
+        "schema_usage": true,
+        "table_select": true
+      },
+      "column_metadata_receipt": {
+        "name": "metadata-columns-11",
+        "path": "metadata-columns-11.json.gz",
+        "response_sha256": "d0ae7e76823e2218407cdd2f3492b16b379230bca2acda8f1607cc2ea81f00cd",
+        "sha256": "cac67a094e4351045389c0bfa39c604444963dd2af5bb0d2e67b0cd65a4b8740"
+      },
+      "fields": [
+        "permno",
+        "disexdt",
+        "disseqnbr",
+        "disordinaryflg",
+        "distype",
+        "disfreqtype",
+        "dispaymenttype",
+        "disdetailtype",
+        "distaxtype",
+        "disorigcurtype",
+        "disdivamt",
+        "disfacpr",
+        "disfacshr",
+        "disdeclaredt",
+        "disrecorddt",
+        "dispaydt",
+        "dispermno",
+        "dispermco",
+        "disamountsourcetype"
+      ],
+      "read_probe": {
+        "name": "metadata-read-11",
+        "path": "metadata-read-11.json.gz",
+        "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+        "rows": 1,
+        "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+        "sqlstate": null,
+        "status": "captured"
+      },
+      "schema": "crsp_a_stock",
+      "table": "stkdistributions"
+    },
+    {
+      "catalog": {
+        "description": "Security (Updated 2026-11-21)",
+        "kind": "r",
+        "schema_usage": true,
+        "table_select": true
+      },
+      "column_metadata_receipt": {
+        "name": "metadata-columns-13",
+        "path": "metadata-columns-13.json.gz",
+        "response_sha256": "dfd47fb32b16d8d7ff7969079518bb8017c36026d07ad269a887cf9bdb1e8a70",
+        "sha256": "5c21e9a793ca0f17fa36434f6bfb1d18a4c2a11cf3a5189a3444fc7848c5945e"
+      },
+      "fields": [
+        "tic",
+        "gvkey",
+        "iid",
+        "cusip",
+        "dlrsni",
+        "dsci",
+        "epf",
+        "exchg",
+        "excntry",
+        "ibtic",
+        "isin",
+        "secstat",
+        "sedol",
+        "tpci",
+        "dldtei"
+      ],
+      "read_probe": {
+        "name": "metadata-read-13",
+        "path": "metadata-read-13.json.gz",
+        "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+        "rows": 1,
+        "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+        "sqlstate": null,
+        "status": "captured"
+      },
+      "schema": "comp_global_daily",
+      "table": "g_security"
+    },
+    {
+      "catalog": {
+        "description": "Merged Global Security Daily File (Updated 2026-11-21)",
+        "kind": "r",
+        "schema_usage": true,
+        "table_select": true
+      },
+      "column_metadata_receipt": {
+        "name": "metadata-columns-16",
+        "path": "metadata-columns-16.json.gz",
+        "response_sha256": "12aee1cff0f18bdeec83b3b88d9ae1c4b4287dd5df9625de5c721a1540182b43",
+        "sha256": "71a23299655785e4559db08e42160e4b70264111b62ccea9998b2fb978568d9a"
+      },
+      "fields": [
+        "gvkey",
+        "iid",
+        "datadate",
+        "conm",
+        "curcdd",
+        "ajexdi",
+        "cshoc",
+        "cshtrd",
+        "prccd",
+        "prchd",
+        "prcld",
+        "prcod",
+        "prcstd",
+        "qunit",
+        "curcddv",
+        "cheqv",
+        "cheqvgross",
+        "cheqvnet",
+        "cheqvtm",
+        "div",
+        "divd",
+        "divdgross",
+        "divdnet",
+        "divdtm",
+        "divgross",
+        "divnet",
+        "divrc",
+        "divrcgross",
+        "divrcnet",
+        "divsp",
+        "divspgross",
+        "divspnet",
+        "divsptm",
+        "anncdate",
+        "cheqvpaydate",
+        "divdpaydate",
+        "divrcpaydate",
+        "divsppaydate",
+        "paydate",
+        "recorddate",
+        "split",
+        "splitf",
+        "trfd",
+        "epf",
+        "exchg",
+        "isin",
+        "secstat",
+        "sedol",
+        "tpci",
+        "fic",
+        "gind",
+        "gsubind",
+        "loc",
+        "monthend"
+      ],
+      "read_probe": {
+        "name": "metadata-read-16",
+        "path": "metadata-read-16.json.gz",
+        "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+        "rows": 1,
+        "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+        "sqlstate": null,
+        "status": "captured"
+      },
+      "schema": "comp_global_daily",
+      "table": "g_secd"
+    },
+    {
+      "catalog": {
+        "description": "Global Name File (Updated 2026-11-21)",
+        "kind": "r",
+        "schema_usage": true,
+        "table_select": true
+      },
+      "column_metadata_receipt": {
+        "name": "metadata-columns-22",
+        "path": "metadata-columns-22.json.gz",
+        "response_sha256": "fa51da836988ec19e56f2efcf849cda28b7b42547fe06aa8e4dab10b95209102",
+        "sha256": "5fd5a1262eebb366c558b8ca3c837f6072162fbb76ce604a63643e503a508bfe"
+      },
+      "fields": [
+        "gvkey",
+        "conm",
+        "sedol",
+        "isin",
+        "fic",
+        "costat",
+        "sic",
+        "naics",
+        "gsubind",
+        "gind",
+        "year1",
+        "year2"
+      ],
+      "read_probe": {
+        "name": "metadata-read-22",
+        "path": "metadata-read-22.json.gz",
+        "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+        "rows": 1,
+        "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+        "sqlstate": null,
+        "status": "captured"
+      },
+      "schema": "comp_global_daily",
+      "table": "g_names"
+    },
+    {
+      "catalog": {
+        "description": "Exchange Rate Daily (Updated 2026-11-21)",
+        "kind": "r",
+        "schema_usage": true,
+        "table_select": true
+      },
+      "column_metadata_receipt": {
+        "name": "metadata-columns-28",
+        "path": "metadata-columns-28.json.gz",
+        "response_sha256": "6b92bf6d3ba73ede2dee358525334fdc0efa4fa084561a13b020a85ad013e2a5",
+        "sha256": "623a62da0d7675bd52425a5bff3c950b6c3aec1b9b926efaa0b1b143258bac75"
+      },
+      "fields": [
+        "tocurd",
+        "exratd",
+        "exrattpd",
+        "fromcurd",
+        "datadate"
+      ],
+      "read_probe": {
+        "name": "metadata-read-28",
+        "path": "metadata-read-28.json.gz",
+        "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+        "rows": 1,
+        "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+        "sqlstate": null,
+        "status": "captured"
+      },
+      "schema": "comp_global_daily",
+      "table": "g_exrt_dly"
+    }
+  ],
+  "capture_receipt": "D:\\projects\\systematic_trading\\research\\p424-identity-capture-20261122-v2\\capture.json",
+  "crsp_schema_access_snapshot": [
+    {
+      "schema": "crsp",
+      "schema_usage": true
+    },
+    {
+      "schema": "crsp_a_stock",
+      "schema_usage": true
+    },
+    {
+      "schema": "crsp_a_stock_new",
+      "schema_usage": true
+    },
+    {
+      "schema": "crsp_m_stock",
+      "schema_usage": false
+    },
+    {
+      "schema": "crsp_m_stock_new",
+      "schema_usage": false
+    },
+    {
+      "schema": "crsp_q_stock",
+      "schema_usage": false
+    },
+    {
+      "schema": "crsp_q_stock_new",
+      "schema_usage": false
+    },
+    {
+      "schema": "crspa",
+      "schema_usage": true
+    },
+    {
+      "schema": "crspm",
+      "schema_usage": true
+    },
+    {
+      "schema": "crspq",
+      "schema_usage": true
+    }
+  ],
+  "failed_read_probes": [
+    {
+      "error_type": "InsufficientPrivilege",
+      "name": "metadata-read-14",
+      "sqlstate": "42501",
+      "status": "failed",
+      "table": [
+        "comp_global_daily_old",
+        "g_security"
+      ]
+    },
+    {
+      "error_type": "InsufficientPrivilege",
+      "name": "metadata-read-17",
+      "sqlstate": "42501",
+      "status": "failed",
+      "table": [
+        "comp_global_daily_old",
+        "g_secd"
+      ]
+    },
+    {
+      "error_type": "InsufficientPrivilege",
+      "name": "metadata-read-20",
+      "sqlstate": "42501",
+      "status": "failed",
+      "table": [
+        "comp_global_daily_old",
+        "g_secm"
+      ]
+    },
+    {
+      "error_type": "InsufficientPrivilege",
+      "name": "metadata-read-23",
+      "sqlstate": "42501",
+      "status": "failed",
+      "table": [
+        "comp_global_daily_old",
+        "g_names"
+      ]
+    },
+    {
+      "error_type": "InsufficientPrivilege",
+      "name": "metadata-read-26",
+      "sqlstate": "42501",
+      "status": "failed",
+      "table": [
+        "comp_global_daily_old",
+        "g_company"
+      ]
+    },
+    {
+      "error_type": "InsufficientPrivilege",
+      "name": "metadata-read-29",
+      "sqlstate": "42501",
+      "status": "failed",
+      "table": [
+        "comp_global_daily_old",
+        "g_exrt_dly"
+      ]
+    }
+  ],
+  "findings": [
+    "CIZ daily returns, dated security identities, delistings and distributions are directly readable in crsp_a_stock.",
+    "Current comp_global_daily tables inspected here are readable. The comp aliases expose matching field lists; do not duplicate captures across aliases without evidence of different source versions.",
+    "Six read probes against comp_global_daily_old failed with SQLSTATE 42501. Keep these denied receipts; they do not invalidate successful current-schema evidence.",
+    "The 32-table selection omitted g_sec_history because its observed name differs from the earlier guessed priority g_sechist. The complete bounded table catalog retained the correct name and describes it as Security Historical Identifiers.",
+    "g_security has no effective-start/end columns. A date on the merged g_secd row does not certify that its merged ISIN is historically valid; current-country fields in the merged file reinforce the need to inspect the underlying identifier history.",
+    "crsp_m_stock and crsp_q_stock namespace USAGE are false, while crspm/crspq aliases report USAGE true. Alias namespace visibility alone does not establish monthly/quarterly stock access or a newer vintage.",
+    "CRSP canonical table comments report Updated 2026-02-06; comp_global_daily comments report Updated 2026-11-21. These are catalog-update descriptions, not certified source releases, maximum observation dates or historical availability.",
+    "Datastream ds2isinchg is visible as Historical ISIN Changes, but its tr_ds_equities schema reports USAGE false; table SELECT true alone is insufficient. It was outside the 32-table read/column cap.",
+    "The completed metadata addendum below resolves the omitted global history schema and read access. Historical global identity rows and their validity semantics remain unqualified, not unavailable."
+  ],
+  "global_tables_observed_but_not_column_inspected": [
+    {
+      "description": "Security Historical Identifiers (Updated 2026-11-21)",
+      "kind": "r",
+      "relation": "g_sec_history",
+      "schema": "comp_global_daily",
+      "schema_usage": true,
+      "table_select": true
+    },
+    {
+      "description": "Global Daily Security Name File (Updated 2026-11-21)",
+      "kind": "r",
+      "relation": "g_secnamesd",
+      "schema": "comp_global_daily",
+      "schema_usage": true,
+      "table_select": true
+    },
+    {
+      "description": "Security Daily Price (Updated 2026-11-21)",
+      "kind": "r",
+      "relation": "g_sec_dprc",
+      "schema": "comp_global_daily",
+      "schema_usage": true,
+      "table_select": true
+    },
+    {
+      "description": "Security Daily Total Return Factor (Updated 2026-11-21)",
+      "kind": "r",
+      "relation": "g_sec_dtrt",
+      "schema": "comp_global_daily",
+      "schema_usage": true,
+      "table_select": true
+    },
+    {
+      "description": "Security Level Cumulative Split Factor (Updated 2026-11-21)",
+      "kind": "r",
+      "relation": "g_sec_adjfact",
+      "schema": "comp_global_daily",
+      "schema_usage": true,
+      "table_select": true
+    },
+    {
+      "description": "Security Dividend (Updated 2026-11-21)",
+      "kind": "r",
+      "relation": "g_sec_divid",
+      "schema": "comp_global_daily",
+      "schema_usage": true,
+      "table_select": true
+    },
+    {
+      "description": "Security Stock Split (Updated 2026-11-21)",
+      "kind": "r",
+      "relation": "g_sec_split",
+      "schema": "comp_global_daily",
+      "schema_usage": true,
+      "table_select": true
+    },
+    {
+      "description": "Item (Updated 2026-11-21)",
+      "kind": "r",
+      "relation": "dd_item",
+      "schema": "comp_global_daily",
+      "schema_usage": true,
+      "table_select": true
+    },
+    {
+      "description": "Data Group to Item (Updated 2026-11-21)",
+      "kind": "r",
+      "relation": "dd_group_xref",
+      "schema": "comp_global_daily",
+      "schema_usage": true,
+      "table_select": true
+    },
+    {
+      "description": "Issue Types Reference Data (Updated 2026-11-21)",
+      "kind": "r",
+      "relation": "r_issuetyp",
+      "schema": "comp_global_daily",
+      "schema_usage": true,
+      "table_select": true
+    },
+    {
+      "description": "Security Status Codes (Updated 2026-11-21)",
+      "kind": "r",
+      "relation": "r_sec_stat",
+      "schema": "comp_global_daily",
+      "schema_usage": true,
+      "table_select": true
+    }
+  ],
+  "historical_availability_certified": false,
+  "licensed_rows_exported": 0,
+  "metadata_addendum": {
+    "alias_read_results": [
+      {
+        "name": "alias-00-read",
+        "query": "SELECT 1 AS row_present FROM \"crsp\".\"dsf_v2\" LIMIT 1",
+        "rows": 1,
+        "sqlstate": null,
+        "status": "captured"
+      },
+      {
+        "name": "alias-01-read",
+        "query": "SELECT 1 AS row_present FROM \"crsp\".\"stkdelists\" LIMIT 1",
+        "rows": 1,
+        "sqlstate": null,
+        "status": "captured"
+      },
+      {
+        "name": "alias-02-read",
+        "query": "SELECT 1 AS row_present FROM \"crsp\".\"stkdistributions\" LIMIT 1",
+        "rows": 1,
+        "sqlstate": null,
+        "status": "captured"
+      },
+      {
+        "name": "alias-03-read",
+        "query": "SELECT 1 AS row_present FROM \"crsp\".\"stksecurityinfohist\" LIMIT 1",
+        "rows": 1,
+        "sqlstate": null,
+        "status": "captured"
+      },
+      {
+        "name": "alias-04-read",
+        "query": "SELECT 1 AS row_present FROM \"crspm\".\"dsf_v2\" LIMIT 1",
+        "rows": null,
+        "sqlstate": "42501",
+        "status": "failed"
+      },
+      {
+        "name": "alias-05-read",
+        "query": "SELECT 1 AS row_present FROM \"crspm\".\"stkdelists\" LIMIT 1",
+        "rows": null,
+        "sqlstate": "42501",
+        "status": "failed"
+      },
+      {
+        "name": "alias-06-read",
+        "query": "SELECT 1 AS row_present FROM \"crspm\".\"stkdistributions\" LIMIT 1",
+        "rows": null,
+        "sqlstate": "42501",
+        "status": "failed"
+      },
+      {
+        "name": "alias-07-read",
+        "query": "SELECT 1 AS row_present FROM \"crspm\".\"stksecurityinfohist\" LIMIT 1",
+        "rows": null,
+        "sqlstate": "42501",
+        "status": "failed"
+      },
+      {
+        "name": "alias-08-read",
+        "query": "SELECT 1 AS row_present FROM \"crspq\".\"dsf_v2\" LIMIT 1",
+        "rows": null,
+        "sqlstate": "42501",
+        "status": "failed"
+      },
+      {
+        "name": "alias-09-read",
+        "query": "SELECT 1 AS row_present FROM \"crspq\".\"stkdelists\" LIMIT 1",
+        "rows": null,
+        "sqlstate": "42501",
+        "status": "failed"
+      },
+      {
+        "name": "alias-10-read",
+        "query": "SELECT 1 AS row_present FROM \"crspq\".\"stkdistributions\" LIMIT 1",
+        "rows": null,
+        "sqlstate": "42501",
+        "status": "failed"
+      },
+      {
+        "name": "alias-11-read",
+        "query": "SELECT 1 AS row_present FROM \"crspq\".\"stksecurityinfohist\" LIMIT 1",
+        "rows": null,
+        "sqlstate": "42501",
+        "status": "failed"
+      }
+    ],
+    "capture_receipt": "D:\\projects\\systematic_trading\\research\\p424-global-metadata-20261122-v1\\capture.json",
+    "conclusions": [
+      "All seven specifically observed global tables now pass constant-only read checks.",
+      "g_sec_history supplies gvkey, iid, item, itemvalue, effdate and thrudate. Its item taxonomy and NULL interval semantics still require qualification; no historical identifier rows have yet been captured.",
+      "g_secnamesd has no effective dates despite its daily-name label. It is not a substitute for g_sec_history.",
+      "The crsp alias passes four CIZ table read checks. crspm and crspq fail all eight checks with 42501; their schema USAGE flags did not prove usable stock-table access.",
+      "The bounded alias catalog returned no eligible table objects for crsp_a_stock_new. crspa exposes legacy table names but not the four requested CIZ names. Neither name establishes a fresher CIZ source.",
+      "These alias read checks do not establish a newer source vintage than crsp_a_stock; freshness remains a separate source qualification.",
+      "g_sec_dtrt has carryfwd, datadate and thrudate as well as trfd. Never forward-fill a factor or choose a return formula from the field label alone."
+    ],
+    "global_tables": [
+      {
+        "columns_receipt": {
+          "name": "global-00-columns",
+          "path": "global-00-columns.json.gz",
+          "response_sha256": "f45624a1374c4a4f6ae8621755f773a67abd9c6a6f50421668ed13919e5f5621",
+          "sha256": "46a42a782cbd3f11588befbd0660ad081d04f7851203317898adade0e60ef2ec"
+        },
+        "field_descriptions": {
+          "effdate": "Effective From Date",
+          "gvkey": "Global Company Key",
+          "iid": "Global Issue ID",
+          "item": "Standardized Item Mnemonic",
+          "itemvalue": "Security Historical Identifiers",
+          "thrudate": "Effective Thru Date"
+        },
+        "fields": [
+          "gvkey",
+          "iid",
+          "item",
+          "itemvalue",
+          "effdate",
+          "thrudate"
+        ],
+        "read_receipt": {
+          "name": "global-00-read",
+          "path": "global-00-read.json.gz",
+          "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+          "rows": 1,
+          "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+          "status": "captured"
+        },
+        "schema": "comp_global_daily",
+        "table": "g_sec_history"
+      },
+      {
+        "columns_receipt": {
+          "name": "global-01-columns",
+          "path": "global-01-columns.json.gz",
+          "response_sha256": "72f5f4097629b6c42e6bb5ef89732e6c77b92f773db99baefe85d4501d1c7357",
+          "sha256": "8286ccbb053bf45213d07b8a53c566f53c0c79b44c25c1e51399d1ae6e59bfbf"
+        },
+        "field_descriptions": {
+          "conm": "Company Name",
+          "fic": "Current ISO Country Code - Incorporation",
+          "gind": "GIC Industries",
+          "gsubind": "GIC Sub-Industries",
+          "gvkey": "Global Company Key - Daily Prices",
+          "iid": "Issue ID - Daily Price",
+          "isin": "International Security Identification Number",
+          "sedol": "SEDOL"
+        },
+        "fields": [
+          "gvkey",
+          "iid",
+          "conm",
+          "sedol",
+          "isin",
+          "fic",
+          "gsubind",
+          "gind"
+        ],
+        "read_receipt": {
+          "name": "global-01-read",
+          "path": "global-01-read.json.gz",
+          "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+          "rows": 1,
+          "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+          "status": "captured"
+        },
+        "schema": "comp_global_daily",
+        "table": "g_secnamesd"
+      },
+      {
+        "columns_receipt": {
+          "name": "global-02-columns",
+          "path": "global-02-columns.json.gz",
+          "response_sha256": "ab3ed1643e4c1a0fe57a2ce1dc48a90b978d8d22ff31da4c75fc766b70ce4757",
+          "sha256": "322f74d6b8cdff21ad4f309199f03d87c7c5b826bdaebbe8fb3e477eea9dd2c1"
+        },
+        "field_descriptions": {
+          "adrrc": "ADR Ratio - Daily",
+          "ajexdi": "Adjustment Factor (Issue)-Cumulative by Ex-Date",
+          "cshoc": "Shares Outstanding",
+          "cshtrd": "Trading Volume - Daily",
+          "curcdd": "ISO Currency Code - Daily",
+          "datadate": "Data Date - Daily Prices",
+          "dvi": "Indicated Annual Dividend - Current",
+          "eps": "Current EPS",
+          "epsmo": "Current EPS Month",
+          "gvkey": "Global Company Key - Daily Prices",
+          "iid": "Issue ID - Daily Price",
+          "prccd": "Price - Close - Daily",
+          "prchd": "Price - High - Daily",
+          "prcld": "Price - Low - Daily",
+          "prcod": "Price - Open - Daily",
+          "prcstd": "Price Status Code - Daily",
+          "qunit": "Price Quotation Unit"
+        },
+        "fields": [
+          "gvkey",
+          "iid",
+          "curcdd",
+          "adrrc",
+          "ajexdi",
+          "cshoc",
+          "cshtrd",
+          "dvi",
+          "eps",
+          "epsmo",
+          "prccd",
+          "prchd",
+          "prcld",
+          "prcod",
+          "prcstd",
+          "qunit",
+          "datadate"
+        ],
+        "read_receipt": {
+          "name": "global-02-read",
+          "path": "global-02-read.json.gz",
+          "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+          "rows": 1,
+          "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+          "status": "captured"
+        },
+        "schema": "comp_global_daily",
+        "table": "g_sec_dprc"
+      },
+      {
+        "columns_receipt": {
+          "name": "global-03-columns",
+          "path": "global-03-columns.json.gz",
+          "response_sha256": "9ecce3789b063b9a4b1b12d8bae65316487bf0ccd1cc4c34c3b0d500f832baf4",
+          "sha256": "5495422c178d7646845495de6c094559b4e82a93e887f1f1d4cee974f253cdba"
+        },
+        "field_descriptions": {
+          "carryfwd": "Carry Forward Indicator - Daily Total Return Factor",
+          "datadate": "Data Date",
+          "gvkey": "Global Company Key - Security Daily Total Return Factor",
+          "iid": "Issue ID",
+          "thrudate": "Thru Date - Daily Total Return Factor",
+          "trfd": "Daily Total Return Factor"
+        },
+        "fields": [
+          "gvkey",
+          "iid",
+          "carryfwd",
+          "trfd",
+          "datadate",
+          "thrudate"
+        ],
+        "read_receipt": {
+          "name": "global-03-read",
+          "path": "global-03-read.json.gz",
+          "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+          "rows": 1,
+          "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+          "status": "captured"
+        },
+        "schema": "comp_global_daily",
+        "table": "g_sec_dtrt"
+      },
+      {
+        "columns_receipt": {
+          "name": "global-04-columns",
+          "path": "global-04-columns.json.gz",
+          "response_sha256": "a8f72d987bd7e714e178f84f61b8833788d13957be133b6e3219a02c1e6f52d9",
+          "sha256": "5699057e5d99bead7ffb8eadee21e434dd20a7529de5d50a5ce4e28991d6229a"
+        },
+        "field_descriptions": {
+          "effdate": "Effective Date",
+          "gvkey": "Global Company Key",
+          "iid": "Global Issue ID",
+          "split": "Data Item - Ex or Pay",
+          "splitvalue": "Split Factor",
+          "thrudate": "ToDate"
+        },
+        "fields": [
+          "gvkey",
+          "iid",
+          "split",
+          "splitvalue",
+          "effdate",
+          "thrudate"
+        ],
+        "read_receipt": {
+          "name": "global-04-read",
+          "path": "global-04-read.json.gz",
+          "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+          "rows": 1,
+          "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+          "status": "captured"
+        },
+        "schema": "comp_global_daily",
+        "table": "g_sec_adjfact"
+      },
+      {
+        "columns_receipt": {
+          "name": "global-05-columns",
+          "path": "global-05-columns.json.gz",
+          "response_sha256": "31e8b8d3ae76f420d9f4449ccfc88a46673a990f38b913f73f81320d43ccfc1f",
+          "sha256": "f10f73565fa30e29777a7aa4506c3984cb4da4587b74f961f1e38f6b74b18223"
+        },
+        "field_descriptions": {
+          "anncdate": "Dividend Declaration Date",
+          "capgn": "Capital Gains - Daily",
+          "capgnpaydate": "Capital Gains Payment Date",
+          "cheqv": "Cash Equivalent Distributions",
+          "cheqvgross": "Cash Equivalent Distributions, Gross",
+          "cheqvnet": "Cash Equivalent Distributions, Net of Tax",
+          "cheqvpaydate": "Cash Equivalent Distributions per Share Payment Date",
+          "cheqvtm": "Cash Equivalent Distributions Tax Code",
+          "curcddv": "ISO Currency Code - Dividend",
+          "datadate": "Data Date - Dividends",
+          "div": "Dividends per Share - Ex Date - Daily (Issue)",
+          "divd": "Cash Dividends - Daily",
+          "divdgross": "Cash Dividends, Gross",
+          "divdnet": "Cash Dividends, Net of Tax",
+          "divdpaydate": "Cash Dividends - Daily Payment Date",
+          "divdpaydateind": "Cash Dividends - Daily Payment Date Indicator",
+          "divdtm": "Cash Dividend Tax Code",
+          "divgross": "Cash Dividend including Special, Gross",
+          "divnet": "Cash Dividend including Special, Net of Tax",
+          "divop": "Optional Dividend per Share - Ex Date - Daily (Issue)",
+          "divrc": "Return of Capital - Daily",
+          "divrcgross": "Return of Capital, Gross",
+          "divrcnet": "Return of Capital, Net of Tax",
+          "divrcpaydate": "Return of Capital - Daily Payment Date",
+          "divsp": "Special Cash Dividends - Daily",
+          "divspgross": "Special Cash Dividends, Gross",
+          "divspnet": "Special Cash Dividends, Net of Tax",
+          "divsppaydate": "Special Cash Dividends - Daily Payment Date",
+          "divsptm": "Special Cash Dividend Tax Code",
+          "dvrated": "Indicated Annual Dividend Rate - Daily",
+          "gvkey": "Global Company Key - Dividends",
+          "iid": "Issue ID - Dividends",
+          "paydate": "Dividend Payment Date",
+          "paydateind": "Dividend Payment Date Indicator",
+          "recorddate": "Dividend Record Date"
+        },
+        "fields": [
+          "gvkey",
+          "iid",
+          "curcddv",
+          "capgn",
+          "cheqv",
+          "cheqvgross",
+          "cheqvnet",
+          "cheqvtm",
+          "div",
+          "divd",
+          "divdgross",
+          "divdnet",
+          "divdpaydateind",
+          "divdtm",
+          "divgross",
+          "divnet",
+          "divop",
+          "divrc",
+          "divrcgross",
+          "divrcnet",
+          "divsp",
+          "divspgross",
+          "divspnet",
+          "divsptm",
+          "dvrated",
+          "paydateind",
+          "anncdate",
+          "capgnpaydate",
+          "cheqvpaydate",
+          "datadate",
+          "divdpaydate",
+          "divrcpaydate",
+          "divsppaydate",
+          "paydate",
+          "recorddate"
+        ],
+        "read_receipt": {
+          "name": "global-05-read",
+          "path": "global-05-read.json.gz",
+          "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+          "rows": 1,
+          "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+          "status": "captured"
+        },
+        "schema": "comp_global_daily",
+        "table": "g_sec_divid"
+      },
+      {
+        "columns_receipt": {
+          "name": "global-06-columns",
+          "path": "global-06-columns.json.gz",
+          "response_sha256": "3bf0b2c4e2861b865a72b5411d46d0d13e82266f294831f2157b812238c067e5",
+          "sha256": "cda91a8755fbcb03c239b725a97d1ee008bd0ada29c7c38c8a348443ab981e3a"
+        },
+        "field_descriptions": {
+          "datadate": "Data Date - Stock Split",
+          "gvkey": "Global Company Key - Stock Split",
+          "iid": "Issue ID - Stock Split",
+          "split": "Stock Split Rate",
+          "splitf": "Stock Split Footnote"
+        },
+        "fields": [
+          "gvkey",
+          "iid",
+          "split",
+          "splitf",
+          "datadate"
+        ],
+        "read_receipt": {
+          "name": "global-06-read",
+          "path": "global-06-read.json.gz",
+          "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+          "rows": 1,
+          "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+          "status": "captured"
+        },
+        "schema": "comp_global_daily",
+        "table": "g_sec_split"
+      }
+    ],
+    "source_archive": "D:\\systematic_trading_data\\source-archives\\wrds\\p424-global-metadata-20261122T140200441145Z",
+    "source_manifest_sha256": "72c03d70a246c919c1ba9454270c7c49f798f6c0f3844a066f59617940b42232"
+  },
+  "prices_downloaded_by_review": 0,
+  "publications": 0,
+  "query_count": 107,
+  "return_contract": [
+    "DlyRet is the CIZ total-return stream; DlyDelFlg identifies delisting-return rows. Distribution and delisting tables reconcile events; do not append their payments or legacy DLRET again.",
+    "Retain DlyRetMissFlg, DlyRetDurFlg, price/status flags and vendor dates. Do not copy trade-close-only filters into total-return qualification.",
+    "Global ajexdi, trfd, currency, quotation unit and gross/net dividend fields are distinct inputs. Their formulas and tax/currency conventions require vendor documentation and a bounded reconciliation before use."
+  ],
+  "scope": "All 29 frozen equity funds retained; VGK pooled-series diagnostics remain separate.",
+  "selected_column_tables": 32,
+  "selection_candidates": 43,
+  "source_archive": "D:\\systematic_trading_data\\source-archives\\wrds\\p424-identities-20261122T135558275953Z",
+  "source_manifest_sha256": "e9d2016f151a107498a29932c45166735baa4b5dfcc4d2904347b0c5d408d46e",
+  "source_release": null,
+  "status": "completed_metadata_review_no_price_or_return_admission"
+}

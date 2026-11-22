@@ -1,0 +1,98 @@
+{
+  "backtests": 0,
+  "historical_availability_certified": false,
+  "licensed_rows_exported": 0,
+  "local_metadata_evidence": {
+    "capture_receipt": "research/p424-global-metadata-20261122-v1/capture.json",
+    "fields": {
+      "effdate": "Effective From Date",
+      "gvkey": "Global Company Key",
+      "iid": "Global Issue ID",
+      "item": "Standardized Item Mnemonic",
+      "itemvalue": "Security Historical Identifiers",
+      "thrudate": "Effective Thru Date"
+    },
+    "limit": "Field labels identify date roles but do not define NULL treatment, inclusive/exclusive boundaries or historical publication availability.",
+    "source_manifest_sha256": "72c03d70a246c919c1ba9454270c7c49f798f6c0f3844a066f59617940b42232",
+    "table": "comp_global_daily.g_sec_history"
+  },
+  "next_bounded_actions": [
+    "Complete and verify every frozen capture chunk before interpreting aggregate results.",
+    "Profile exact item codes, NULL-start/end/both cases, nonnull interval bounds, duplicate rows and overlapping distinct GVKEY/IID candidates without exporting licensed mappings.",
+    "Separate source presence, strict bounded-interval candidates and unqualified mappings in all 29 funds report/decision coverage; NULL cases are unknown rather than zero coverage or automatically valid.",
+    "Use authenticated primary documentation or an existing vendor clarification to resolve the Global interval convention; no message to a third party was sent or authorized by this review.",
+    "If necessary, freeze a small source-reconciliation sample spanning NULL and conflicting cases. Additional rows can expose contradictions but do not alone prove the intended NULL convention."
+  ],
+  "primary_sources": [
+    {
+      "access": "Public PDF read using web tool; no local original PDF retained",
+      "id": "sp_identifier_migration_2025",
+      "publisher": "S&P Global Market Intelligence",
+      "relevant_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "supported_claims": [
+        "The vendor uses ISIN as an identifier item mnemonic and recommends its SEC_IDHIST feed for identifier changes.",
+        "Current and historical identifier deliveries are distinct, with package and regional differences.",
+        "Examples retain separate issue identifiers for different listings; an ISIN alone is not proof of a unique listing.",
+        "The 2024-2025 delivery migration affects identifier availability. Its NULL transactions concern identifier values in named tables, not NULL validity endpoints."
+      ],
+      "unresolved_claims": [
+        "This notice does not establish the transformation from vendor SEC_IDHIST to WRDS comp_global_daily.g_sec_history.",
+        "It does not define NULL effdate/thrudate or establish that either endpoint can be imputed as unbounded."
+      ],
+      "url": "https://www.support.marketplace.spglobal.com/content/dam/spglobal/mi/en/documents/marketplace/datasets/compustat/naandglobal/cusip-migration-notice.pdf"
+    },
+    {
+      "access": "Public page read using web tool",
+      "id": "wrds_historical_identifier_guidance",
+      "publisher": "Wharton Research Data Services",
+      "supported_claims": [
+        "Historical identifiers and primary-share information matter for matching securities; current-header identifiers can fail to match historical securities.",
+        "The page documents sec_history and sec_idhist with different item coverage and nominal start dates."
+      ],
+      "unresolved_claims": [
+        "The linked detailed article is explicitly North America; these table names, start dates and conventions cannot be silently transferred to Global g_sec_history."
+      ],
+      "url": "https://wrds-www.wharton.upenn.edu/pages/wrds-research/database-linking-matrix/using-compustat-historical-identifier-notebook/"
+    },
+    {
+      "access": "Redirected to login in web tool; article content unavailable in this review",
+      "id": "wrds_detailed_historical_tables",
+      "publisher": "Wharton Research Data Services",
+      "supported_claims": [],
+      "unresolved_claims": [
+        "No detailed item or interval rule was extracted from the login page."
+      ],
+      "url": "https://wrds-www.wharton.upenn.edu/pages/support/support-articles/compustat/north-america/historical-tables-sec_history-and-sec_idhist/"
+    },
+    {
+      "access": "Redirected to login in web tool; detailed dictionary unavailable in this review",
+      "id": "wrds_global_data_dictionary",
+      "publisher": "Wharton Research Data Services",
+      "supported_claims": [],
+      "unresolved_claims": [
+        "A primary Global table-specific dictionary or provider statement is still needed for item values, date boundaries and NULL semantics."
+      ],
+      "url": "https://wrds-www.wharton.upenn.edu/data-dictionary/comp_global_daily/"
+    }
+  ],
+  "provider_data_queries": 0,
+  "publications": 0,
+  "qualified_interpretation": {
+    "availability": "Effective dates describe source identity history; capture time and current warehouse freshness do not prove when mappings were historically knowable.",
+    "both_null": "Unresolved interval; presence does not establish validity at a historical decision date.",
+    "closed_nonnull_intervals": "May support explicitly labelled bounded-interval diagnostics after overlap/uniqueness checks. Boundary-day inclusivity and historical publication availability remain separate unresolved claims.",
+    "item_taxonomy": "ISIN is a supported vendor mnemonic. A returned lowercase item=isin is consistent source evidence, but retain its exact value and independently check itemvalue against the frozen checksum-valid ISIN demand.",
+    "listing_identity": "Keep the full string pair GVKEY/IID, including leading zeros and issue suffixes. Multiple valid issue mappings cannot be resolved by company key, current primary issue, ticker or an arbitrary first row.",
+    "null_effdate": "Unresolved. Preserve the row; do not impute earliest history or listing inception.",
+    "null_thrudate": "Unresolved. Preserve the row; do not impute current, infinity or the study end."
+  },
+  "reviewed_at": "2026-11-22T14:25:51.776432+00:00",
+  "scope": "Interpretation support for the frozen global identifier source capture; no provider data queries, no interval imputation and no price/return admission.",
+  "status": "primary_document_review_complete_with_unresolved_global_interval_semantics"
+}

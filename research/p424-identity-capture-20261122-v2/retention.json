@@ -1,0 +1,10 @@
+{
+  "archive": "D:\\systematic_trading_data\\source-archives\\wrds\\p424-identities-20261122T135558275953Z",
+  "bytes": 847070,
+  "files": 107,
+  "licensed_rows_exported": 0,
+  "manifest_sha256": "e9d2016f151a107498a29932c45166735baa4b5dfcc4d2904347b0c5d408d46e",
+  "policy": "Retain all WRDS source extracts, support files and denied receipts locally; no generated bulk price outputs or model fits were created.",
+  "query_count": 107,
+  "retained_payloads": 101
+}

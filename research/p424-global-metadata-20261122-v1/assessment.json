@@ -1,0 +1,3809 @@
+{
+  "alias_constant_reads_failed": 8,
+  "alias_constant_reads_succeeded": 4,
+  "alias_schemas_without_selected_tables": [
+    "crsp_a_stock_new",
+    "crspa"
+  ],
+  "alias_targets": 12,
+  "audit_runner_sha256": "c86fa80abeb9823ac6cee066cbe2705c32db7915d59ee381ed4f885be9a8ffaa",
+  "backtests": 0,
+  "capture_manifest_sha256": "72c03d70a246c919c1ba9454270c7c49f798f6c0f3844a066f59617940b42232",
+  "capture_runner_sha256": "e6197b11e9510e46901da897534d758b3e5aa6019f37d92d8275e34c995e38b8",
+  "connection_policy": {
+    "read_only": "on",
+    "statement_timeout": "90s",
+    "tls": "verify-full"
+  },
+  "global_constant_reads_succeeded": 7,
+  "global_targets": 7,
+  "historical_availability_certified": false,
+  "licensed_observation_rows_exported": 0,
+  "limits": [
+    "Exported values are PostgreSQL catalog metadata; constant probes return only the literal 1.",
+    "A successful constant read proves access at capture time, not cohort coverage, historical availability or return qualification.",
+    "Column descriptions are exact provider catalog labels, not independently established financial formulas.",
+    "Historical identifier item meanings, interval joins, listing/currency/quotation units and return-factor formulas need a separately declared audit.",
+    "Current descriptive name tables cannot silently substitute for dated identifier intervals.",
+    "Absent selected alias tables and denied probes are distinct; no claim about unqueried tables or alternative access is made."
+  ],
+  "market_or_identity_rows_downloaded": 0,
+  "parent_capture_manifest_sha256": "e9d2016f151a107498a29932c45166735baa4b5dfcc4d2904347b0c5d408d46e",
+  "protocol_sha256": "336bb79e8ba66451cc1f9507d37ae339b586a7ad7b7f0ebc541cf61bfd657bd3",
+  "publications": 0,
+  "query_count": 40,
+  "query_receipts": [
+    {
+      "max_rows": 1,
+      "name": "connection",
+      "response_sha256": "7cc6e7688f3bf57ffb797702f794e3e4e725acb758748a0d86eeee67f56cc062",
+      "rows": 1,
+      "sha256": "864febc623d7838f5efb07bb5bb38d2a3b3b7d5bf4a39869479aaddfe7bd62d5",
+      "status": "captured"
+    },
+    {
+      "max_rows": 500,
+      "name": "global-00-columns",
+      "response_sha256": "f45624a1374c4a4f6ae8621755f773a67abd9c6a6f50421668ed13919e5f5621",
+      "rows": 6,
+      "sha256": "46a42a782cbd3f11588befbd0660ad081d04f7851203317898adade0e60ef2ec",
+      "status": "captured"
+    },
+    {
+      "max_rows": 1,
+      "name": "global-00-read",
+      "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+      "rows": 1,
+      "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+      "status": "captured"
+    },
+    {
+      "max_rows": 500,
+      "name": "global-01-columns",
+      "response_sha256": "72f5f4097629b6c42e6bb5ef89732e6c77b92f773db99baefe85d4501d1c7357",
+      "rows": 8,
+      "sha256": "8286ccbb053bf45213d07b8a53c566f53c0c79b44c25c1e51399d1ae6e59bfbf",
+      "status": "captured"
+    },
+    {
+      "max_rows": 1,
+      "name": "global-01-read",
+      "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+      "rows": 1,
+      "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+      "status": "captured"
+    },
+    {
+      "max_rows": 500,
+      "name": "global-02-columns",
+      "response_sha256": "ab3ed1643e4c1a0fe57a2ce1dc48a90b978d8d22ff31da4c75fc766b70ce4757",
+      "rows": 17,
+      "sha256": "322f74d6b8cdff21ad4f309199f03d87c7c5b826bdaebbe8fb3e477eea9dd2c1",
+      "status": "captured"
+    },
+    {
+      "max_rows": 1,
+      "name": "global-02-read",
+      "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+      "rows": 1,
+      "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+      "status": "captured"
+    },
+    {
+      "max_rows": 500,
+      "name": "global-03-columns",
+      "response_sha256": "9ecce3789b063b9a4b1b12d8bae65316487bf0ccd1cc4c34c3b0d500f832baf4",
+      "rows": 6,
+      "sha256": "5495422c178d7646845495de6c094559b4e82a93e887f1f1d4cee974f253cdba",
+      "status": "captured"
+    },
+    {
+      "max_rows": 1,
+      "name": "global-03-read",
+      "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+      "rows": 1,
+      "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+      "status": "captured"
+    },
+    {
+      "max_rows": 500,
+      "name": "global-04-columns",
+      "response_sha256": "a8f72d987bd7e714e178f84f61b8833788d13957be133b6e3219a02c1e6f52d9",
+      "rows": 6,
+      "sha256": "5699057e5d99bead7ffb8eadee21e434dd20a7529de5d50a5ce4e28991d6229a",
+      "status": "captured"
+    },
+    {
+      "max_rows": 1,
+      "name": "global-04-read",
+      "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+      "rows": 1,
+      "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+      "status": "captured"
+    },
+    {
+      "max_rows": 500,
+      "name": "global-05-columns",
+      "response_sha256": "31e8b8d3ae76f420d9f4449ccfc88a46673a990f38b913f73f81320d43ccfc1f",
+      "rows": 35,
+      "sha256": "f10f73565fa30e29777a7aa4506c3984cb4da4587b74f961f1e38f6b74b18223",
+      "status": "captured"
+    },
+    {
+      "max_rows": 1,
+      "name": "global-05-read",
+      "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+      "rows": 1,
+      "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+      "status": "captured"
+    },
+    {
+      "max_rows": 500,
+      "name": "global-06-columns",
+      "response_sha256": "3bf0b2c4e2861b865a72b5411d46d0d13e82266f294831f2157b812238c067e5",
+      "rows": 5,
+      "sha256": "cda91a8755fbcb03c239b725a97d1ee008bd0ada29c7c38c8a348443ab981e3a",
+      "status": "captured"
+    },
+    {
+      "max_rows": 1,
+      "name": "global-06-read",
+      "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+      "rows": 1,
+      "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+      "status": "captured"
+    },
+    {
+      "max_rows": 10000,
+      "name": "alias-tables",
+      "response_sha256": "42befd7e2a9d93b431bc0105a8ebdfcad32129e247da415ec6aa9f5835699a8a",
+      "rows": 1433,
+      "sha256": "265b8da25c7d5096e802ba8df5810ff35bf599764deec3cfbed990aa7e06d4e5",
+      "status": "captured"
+    },
+    {
+      "max_rows": 500,
+      "name": "alias-00-columns",
+      "response_sha256": "5f0dc1c0da36457b003e2f7942968821b909afe42f5429ddbb3fd1b0b6ac084f",
+      "rows": 50,
+      "sha256": "85b0ebd94cc963352e2b89b5f5746f941a044c0d19591d9e016dcb42ae47b829",
+      "status": "captured"
+    },
+    {
+      "max_rows": 1,
+      "name": "alias-00-read",
+      "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+      "rows": 1,
+      "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+      "status": "captured"
+    },
+    {
+      "max_rows": 500,
+      "name": "alias-01-columns",
+      "response_sha256": "d2d929c70681f8a22b05c33f831ae6341b5d9cb3226370afb9099c868f7222b5",
+      "rows": 19,
+      "sha256": "c5dbdbc9ab7ec4d1e92a355806187f450d0f47b66d741e6cf51f485708ce3c50",
+      "status": "captured"
+    },
+    {
+      "max_rows": 1,
+      "name": "alias-01-read",
+      "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+      "rows": 1,
+      "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+      "status": "captured"
+    },
+    {
+      "max_rows": 500,
+      "name": "alias-02-columns",
+      "response_sha256": "d0ae7e76823e2218407cdd2f3492b16b379230bca2acda8f1607cc2ea81f00cd",
+      "rows": 19,
+      "sha256": "cac67a094e4351045389c0bfa39c604444963dd2af5bb0d2e67b0cd65a4b8740",
+      "status": "captured"
+    },
+    {
+      "max_rows": 1,
+      "name": "alias-02-read",
+      "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+      "rows": 1,
+      "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+      "status": "captured"
+    },
+    {
+      "max_rows": 500,
+      "name": "alias-03-columns",
+      "response_sha256": "41cf11771f147abe0cfb7c75063d69e16b3da57cfab6dee0d53fbf139270a089",
+      "rows": 36,
+      "sha256": "d87c549fc2ddf8e3956ce4ad7e16f00d56bee5f851a556372b586bec5beb3a45",
+      "status": "captured"
+    },
+    {
+      "max_rows": 1,
+      "name": "alias-03-read",
+      "response_sha256": "885a28b94b3367b2412295f0e447ed0063a82a3ee8ff1ab98418a6b133c93813",
+      "rows": 1,
+      "sha256": "d0d33784dfddd8b6940247645562475fabad759d07c2c9c33ecc6ab4ceb0bedd",
+      "status": "captured"
+    },
+    {
+      "max_rows": 500,
+      "name": "alias-04-columns",
+      "response_sha256": "5f0dc1c0da36457b003e2f7942968821b909afe42f5429ddbb3fd1b0b6ac084f",
+      "rows": 50,
+      "sha256": "85b0ebd94cc963352e2b89b5f5746f941a044c0d19591d9e016dcb42ae47b829",
+      "status": "captured"
+    },
+    {
+      "error_type": "InsufficientPrivilege",
+      "max_rows": 1,
+      "name": "alias-04-read",
+      "sqlstate": "42501",
+      "status": "failed"
+    },
+    {
+      "max_rows": 500,
+      "name": "alias-05-columns",
+      "response_sha256": "d2d929c70681f8a22b05c33f831ae6341b5d9cb3226370afb9099c868f7222b5",
+      "rows": 19,
+      "sha256": "c5dbdbc9ab7ec4d1e92a355806187f450d0f47b66d741e6cf51f485708ce3c50",
+      "status": "captured"
+    },
+    {
+      "error_type": "InsufficientPrivilege",
+      "max_rows": 1,
+      "name": "alias-05-read",
+      "sqlstate": "42501",
+      "status": "failed"
+    },
+    {
+      "max_rows": 500,
+      "name": "alias-06-columns",
+      "response_sha256": "d0ae7e76823e2218407cdd2f3492b16b379230bca2acda8f1607cc2ea81f00cd",
+      "rows": 19,
+      "sha256": "cac67a094e4351045389c0bfa39c604444963dd2af5bb0d2e67b0cd65a4b8740",
+      "status": "captured"
+    },
+    {
+      "error_type": "InsufficientPrivilege",
+      "max_rows": 1,
+      "name": "alias-06-read",
+      "sqlstate": "42501",
+      "status": "failed"
+    },
+    {
+      "max_rows": 500,
+      "name": "alias-07-columns",
+      "response_sha256": "41cf11771f147abe0cfb7c75063d69e16b3da57cfab6dee0d53fbf139270a089",
+      "rows": 36,
+      "sha256": "d87c549fc2ddf8e3956ce4ad7e16f00d56bee5f851a556372b586bec5beb3a45",
+      "status": "captured"
+    },
+    {
+      "error_type": "InsufficientPrivilege",
+      "max_rows": 1,
+      "name": "alias-07-read",
+      "sqlstate": "42501",
+      "status": "failed"
+    },
+    {
+      "max_rows": 500,
+      "name": "alias-08-columns",
+      "response_sha256": "5f0dc1c0da36457b003e2f7942968821b909afe42f5429ddbb3fd1b0b6ac084f",
+      "rows": 50,
+      "sha256": "85b0ebd94cc963352e2b89b5f5746f941a044c0d19591d9e016dcb42ae47b829",
+      "status": "captured"
+    },
+    {
+      "error_type": "InsufficientPrivilege",
+      "max_rows": 1,
+      "name": "alias-08-read",
+      "sqlstate": "42501",
+      "status": "failed"
+    },
+    {
+      "max_rows": 500,
+      "name": "alias-09-columns",
+      "response_sha256": "d2d929c70681f8a22b05c33f831ae6341b5d9cb3226370afb9099c868f7222b5",
+      "rows": 19,
+      "sha256": "c5dbdbc9ab7ec4d1e92a355806187f450d0f47b66d741e6cf51f485708ce3c50",
+      "status": "captured"
+    },
+    {
+      "error_type": "InsufficientPrivilege",
+      "max_rows": 1,
+      "name": "alias-09-read",
+      "sqlstate": "42501",
+      "status": "failed"
+    },
+    {
+      "max_rows": 500,
+      "name": "alias-10-columns",
+      "response_sha256": "d0ae7e76823e2218407cdd2f3492b16b379230bca2acda8f1607cc2ea81f00cd",
+      "rows": 19,
+      "sha256": "cac67a094e4351045389c0bfa39c604444963dd2af5bb0d2e67b0cd65a4b8740",
+      "status": "captured"
+    },
+    {
+      "error_type": "InsufficientPrivilege",
+      "max_rows": 1,
+      "name": "alias-10-read",
+      "sqlstate": "42501",
+      "status": "failed"
+    },
+    {
+      "max_rows": 500,
+      "name": "alias-11-columns",
+      "response_sha256": "41cf11771f147abe0cfb7c75063d69e16b3da57cfab6dee0d53fbf139270a089",
+      "rows": 36,
+      "sha256": "d87c549fc2ddf8e3956ce4ad7e16f00d56bee5f851a556372b586bec5beb3a45",
+      "status": "captured"
+    },
+    {
+      "error_type": "InsufficientPrivilege",
+      "max_rows": 1,
+      "name": "alias-11-read",
+      "sqlstate": "42501",
+      "status": "failed"
+    }
+  ],
+  "query_status_counts": {
+    "captured": 32,
+    "failed": 8
+  },
+  "source_archive": "D:\\systematic_trading_data\\source-archives\\wrds\\p424-global-metadata-20261122T140200441145Z",
+  "source_capture_status": "captured_with_gaps",
+  "status": "catalog_metadata_review_complete_no_source_admission",
+  "tables": [
+    {
+      "column_count": 6,
+      "column_query_status": "captured",
+      "columns": [
+        {
+          "description": "Global Company Key",
+          "name": "gvkey",
+          "not_null": false,
+          "ordinal": 1,
+          "type": "character varying(7)"
+        },
+        {
+          "description": "Global Issue ID",
+          "name": "iid",
+          "not_null": false,
+          "ordinal": 2,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Standardized Item Mnemonic",
+          "name": "item",
+          "not_null": false,
+          "ordinal": 3,
+          "type": "character varying(21)"
+        },
+        {
+          "description": "Security Historical Identifiers",
+          "name": "itemvalue",
+          "not_null": false,
+          "ordinal": 4,
+          "type": "character varying(21)"
+        },
+        {
+          "description": "Effective From Date",
+          "name": "effdate",
+          "not_null": false,
+          "ordinal": 5,
+          "type": "date"
+        },
+        {
+          "description": "Effective Thru Date",
+          "name": "thrudate",
+          "not_null": false,
+          "ordinal": 6,
+          "type": "date"
+        }
+      ],
+      "constant_read_status": "captured",
+      "constant_read_succeeded": true,
+      "constant_rows_returned": 1,
+      "error_type": null,
+      "group": "global",
+      "schema": "comp_global_daily",
+      "sqlstate": null,
+      "table": "g_sec_history"
+    },
+    {
+      "column_count": 8,
+      "column_query_status": "captured",
+      "columns": [
+        {
+          "description": "Global Company Key - Daily Prices",
+          "name": "gvkey",
+          "not_null": false,
+          "ordinal": 1,
+          "type": "character varying(7)"
+        },
+        {
+          "description": "Issue ID - Daily Price",
+          "name": "iid",
+          "not_null": false,
+          "ordinal": 2,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Company Name",
+          "name": "conm",
+          "not_null": false,
+          "ordinal": 3,
+          "type": "character varying(87)"
+        },
+        {
+          "description": "SEDOL",
+          "name": "sedol",
+          "not_null": false,
+          "ordinal": 4,
+          "type": "character varying(21)"
+        },
+        {
+          "description": "International Security Identification Number",
+          "name": "isin",
+          "not_null": false,
+          "ordinal": 5,
+          "type": "character varying(21)"
+        },
+        {
+          "description": "Current ISO Country Code - Incorporation",
+          "name": "fic",
+          "not_null": false,
+          "ordinal": 6,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "GIC Sub-Industries",
+          "name": "gsubind",
+          "not_null": false,
+          "ordinal": 7,
+          "type": "character varying(9)"
+        },
+        {
+          "description": "GIC Industries",
+          "name": "gind",
+          "not_null": false,
+          "ordinal": 8,
+          "type": "character varying(7)"
+        }
+      ],
+      "constant_read_status": "captured",
+      "constant_read_succeeded": true,
+      "constant_rows_returned": 1,
+      "error_type": null,
+      "group": "global",
+      "schema": "comp_global_daily",
+      "sqlstate": null,
+      "table": "g_secnamesd"
+    },
+    {
+      "column_count": 17,
+      "column_query_status": "captured",
+      "columns": [
+        {
+          "description": "Global Company Key - Daily Prices",
+          "name": "gvkey",
+          "not_null": false,
+          "ordinal": 1,
+          "type": "character varying(7)"
+        },
+        {
+          "description": "Issue ID - Daily Price",
+          "name": "iid",
+          "not_null": false,
+          "ordinal": 2,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "ISO Currency Code - Daily",
+          "name": "curcdd",
+          "not_null": false,
+          "ordinal": 3,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "ADR Ratio - Daily",
+          "name": "adrrc",
+          "not_null": false,
+          "ordinal": 4,
+          "type": "numeric(18,4)"
+        },
+        {
+          "description": "Adjustment Factor (Issue)-Cumulative by Ex-Date",
+          "name": "ajexdi",
+          "not_null": false,
+          "ordinal": 5,
+          "type": "numeric(18,8)"
+        },
+        {
+          "description": "Shares Outstanding",
+          "name": "cshoc",
+          "not_null": false,
+          "ordinal": 6,
+          "type": "numeric(19,0)"
+        },
+        {
+          "description": "Trading Volume - Daily",
+          "name": "cshtrd",
+          "not_null": false,
+          "ordinal": 7,
+          "type": "numeric(28,8)"
+        },
+        {
+          "description": "Indicated Annual Dividend - Current",
+          "name": "dvi",
+          "not_null": false,
+          "ordinal": 8,
+          "type": "numeric(18,8)"
+        },
+        {
+          "description": "Current EPS",
+          "name": "eps",
+          "not_null": false,
+          "ordinal": 9,
+          "type": "numeric(18,6)"
+        },
+        {
+          "description": "Current EPS Month",
+          "name": "epsmo",
+          "not_null": false,
+          "ordinal": 10,
+          "type": "smallint"
+        },
+        {
+          "description": "Price - Close - Daily",
+          "name": "prccd",
+          "not_null": false,
+          "ordinal": 11,
+          "type": "numeric(28,8)"
+        },
+        {
+          "description": "Price - High - Daily",
+          "name": "prchd",
+          "not_null": false,
+          "ordinal": 12,
+          "type": "numeric(28,8)"
+        },
+        {
+          "description": "Price - Low - Daily",
+          "name": "prcld",
+          "not_null": false,
+          "ordinal": 13,
+          "type": "numeric(28,8)"
+        },
+        {
+          "description": "Price - Open - Daily",
+          "name": "prcod",
+          "not_null": false,
+          "ordinal": 14,
+          "type": "numeric(28,8)"
+        },
+        {
+          "description": "Price Status Code - Daily",
+          "name": "prcstd",
+          "not_null": false,
+          "ordinal": 15,
+          "type": "integer"
+        },
+        {
+          "description": "Price Quotation Unit",
+          "name": "qunit",
+          "not_null": false,
+          "ordinal": 16,
+          "type": "numeric(16,4)"
+        },
+        {
+          "description": "Data Date - Daily Prices",
+          "name": "datadate",
+          "not_null": false,
+          "ordinal": 17,
+          "type": "date"
+        }
+      ],
+      "constant_read_status": "captured",
+      "constant_read_succeeded": true,
+      "constant_rows_returned": 1,
+      "error_type": null,
+      "group": "global",
+      "schema": "comp_global_daily",
+      "sqlstate": null,
+      "table": "g_sec_dprc"
+    },
+    {
+      "column_count": 6,
+      "column_query_status": "captured",
+      "columns": [
+        {
+          "description": "Global Company Key - Security Daily Total Return Factor",
+          "name": "gvkey",
+          "not_null": false,
+          "ordinal": 1,
+          "type": "character varying(7)"
+        },
+        {
+          "description": "Issue ID",
+          "name": "iid",
+          "not_null": false,
+          "ordinal": 2,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Carry Forward Indicator - Daily Total Return Factor",
+          "name": "carryfwd",
+          "not_null": false,
+          "ordinal": 3,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Daily Total Return Factor",
+          "name": "trfd",
+          "not_null": false,
+          "ordinal": 4,
+          "type": "numeric(29,6)"
+        },
+        {
+          "description": "Data Date",
+          "name": "datadate",
+          "not_null": false,
+          "ordinal": 5,
+          "type": "date"
+        },
+        {
+          "description": "Thru Date - Daily Total Return Factor",
+          "name": "thrudate",
+          "not_null": false,
+          "ordinal": 6,
+          "type": "date"
+        }
+      ],
+      "constant_read_status": "captured",
+      "constant_read_succeeded": true,
+      "constant_rows_returned": 1,
+      "error_type": null,
+      "group": "global",
+      "schema": "comp_global_daily",
+      "sqlstate": null,
+      "table": "g_sec_dtrt"
+    },
+    {
+      "column_count": 6,
+      "column_query_status": "captured",
+      "columns": [
+        {
+          "description": "Global Company Key",
+          "name": "gvkey",
+          "not_null": false,
+          "ordinal": 1,
+          "type": "character varying(7)"
+        },
+        {
+          "description": "Global Issue ID",
+          "name": "iid",
+          "not_null": false,
+          "ordinal": 2,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Data Item - Ex or Pay",
+          "name": "split",
+          "not_null": false,
+          "ordinal": 3,
+          "type": "character varying(21)"
+        },
+        {
+          "description": "Split Factor",
+          "name": "splitvalue",
+          "not_null": false,
+          "ordinal": 4,
+          "type": "numeric(24,12)"
+        },
+        {
+          "description": "Effective Date",
+          "name": "effdate",
+          "not_null": false,
+          "ordinal": 5,
+          "type": "date"
+        },
+        {
+          "description": "ToDate",
+          "name": "thrudate",
+          "not_null": false,
+          "ordinal": 6,
+          "type": "date"
+        }
+      ],
+      "constant_read_status": "captured",
+      "constant_read_succeeded": true,
+      "constant_rows_returned": 1,
+      "error_type": null,
+      "group": "global",
+      "schema": "comp_global_daily",
+      "sqlstate": null,
+      "table": "g_sec_adjfact"
+    },
+    {
+      "column_count": 35,
+      "column_query_status": "captured",
+      "columns": [
+        {
+          "description": "Global Company Key - Dividends",
+          "name": "gvkey",
+          "not_null": false,
+          "ordinal": 1,
+          "type": "character varying(7)"
+        },
+        {
+          "description": "Issue ID - Dividends",
+          "name": "iid",
+          "not_null": false,
+          "ordinal": 2,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "ISO Currency Code - Dividend",
+          "name": "curcddv",
+          "not_null": false,
+          "ordinal": 3,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Capital Gains - Daily",
+          "name": "capgn",
+          "not_null": false,
+          "ordinal": 4,
+          "type": "numeric(16,4)"
+        },
+        {
+          "description": "Cash Equivalent Distributions",
+          "name": "cheqv",
+          "not_null": false,
+          "ordinal": 5,
+          "type": "numeric(16,4)"
+        },
+        {
+          "description": "Cash Equivalent Distributions, Gross",
+          "name": "cheqvgross",
+          "not_null": false,
+          "ordinal": 6,
+          "type": "numeric(16,4)"
+        },
+        {
+          "description": "Cash Equivalent Distributions, Net of Tax",
+          "name": "cheqvnet",
+          "not_null": false,
+          "ordinal": 7,
+          "type": "numeric(16,4)"
+        },
+        {
+          "description": "Cash Equivalent Distributions Tax Code",
+          "name": "cheqvtm",
+          "not_null": false,
+          "ordinal": 8,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Dividends per Share - Ex Date - Daily (Issue)",
+          "name": "div",
+          "not_null": false,
+          "ordinal": 9,
+          "type": "numeric(16,4)"
+        },
+        {
+          "description": "Cash Dividends - Daily",
+          "name": "divd",
+          "not_null": false,
+          "ordinal": 10,
+          "type": "numeric(16,4)"
+        },
+        {
+          "description": "Cash Dividends, Gross",
+          "name": "divdgross",
+          "not_null": false,
+          "ordinal": 11,
+          "type": "numeric(16,4)"
+        },
+        {
+          "description": "Cash Dividends, Net of Tax",
+          "name": "divdnet",
+          "not_null": false,
+          "ordinal": 12,
+          "type": "numeric(16,4)"
+        },
+        {
+          "description": "Cash Dividends - Daily Payment Date Indicator",
+          "name": "divdpaydateind",
+          "not_null": false,
+          "ordinal": 13,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Cash Dividend Tax Code",
+          "name": "divdtm",
+          "not_null": false,
+          "ordinal": 14,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Cash Dividend including Special, Gross",
+          "name": "divgross",
+          "not_null": false,
+          "ordinal": 15,
+          "type": "numeric(16,4)"
+        },
+        {
+          "description": "Cash Dividend including Special, Net of Tax",
+          "name": "divnet",
+          "not_null": false,
+          "ordinal": 16,
+          "type": "numeric(16,4)"
+        },
+        {
+          "description": "Optional Dividend per Share - Ex Date - Daily (Issue)",
+          "name": "divop",
+          "not_null": false,
+          "ordinal": 17,
+          "type": "numeric(16,4)"
+        },
+        {
+          "description": "Return of Capital - Daily",
+          "name": "divrc",
+          "not_null": false,
+          "ordinal": 18,
+          "type": "numeric(16,4)"
+        },
+        {
+          "description": "Return of Capital, Gross",
+          "name": "divrcgross",
+          "not_null": false,
+          "ordinal": 19,
+          "type": "numeric(16,4)"
+        },
+        {
+          "description": "Return of Capital, Net of Tax",
+          "name": "divrcnet",
+          "not_null": false,
+          "ordinal": 20,
+          "type": "numeric(16,4)"
+        },
+        {
+          "description": "Special Cash Dividends - Daily",
+          "name": "divsp",
+          "not_null": false,
+          "ordinal": 21,
+          "type": "numeric(16,4)"
+        },
+        {
+          "description": "Special Cash Dividends, Gross",
+          "name": "divspgross",
+          "not_null": false,
+          "ordinal": 22,
+          "type": "numeric(16,4)"
+        },
+        {
+          "description": "Special Cash Dividends, Net of Tax",
+          "name": "divspnet",
+          "not_null": false,
+          "ordinal": 23,
+          "type": "numeric(16,4)"
+        },
+        {
+          "description": "Special Cash Dividend Tax Code",
+          "name": "divsptm",
+          "not_null": false,
+          "ordinal": 24,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Indicated Annual Dividend Rate - Daily",
+          "name": "dvrated",
+          "not_null": false,
+          "ordinal": 25,
+          "type": "numeric(16,4)"
+        },
+        {
+          "description": "Dividend Payment Date Indicator",
+          "name": "paydateind",
+          "not_null": false,
+          "ordinal": 26,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Dividend Declaration Date",
+          "name": "anncdate",
+          "not_null": false,
+          "ordinal": 27,
+          "type": "date"
+        },
+        {
+          "description": "Capital Gains Payment Date",
+          "name": "capgnpaydate",
+          "not_null": false,
+          "ordinal": 28,
+          "type": "date"
+        },
+        {
+          "description": "Cash Equivalent Distributions per Share Payment Date",
+          "name": "cheqvpaydate",
+          "not_null": false,
+          "ordinal": 29,
+          "type": "date"
+        },
+        {
+          "description": "Data Date - Dividends",
+          "name": "datadate",
+          "not_null": false,
+          "ordinal": 30,
+          "type": "date"
+        },
+        {
+          "description": "Cash Dividends - Daily Payment Date",
+          "name": "divdpaydate",
+          "not_null": false,
+          "ordinal": 31,
+          "type": "date"
+        },
+        {
+          "description": "Return of Capital - Daily Payment Date",
+          "name": "divrcpaydate",
+          "not_null": false,
+          "ordinal": 32,
+          "type": "date"
+        },
+        {
+          "description": "Special Cash Dividends - Daily Payment Date",
+          "name": "divsppaydate",
+          "not_null": false,
+          "ordinal": 33,
+          "type": "date"
+        },
+        {
+          "description": "Dividend Payment Date",
+          "name": "paydate",
+          "not_null": false,
+          "ordinal": 34,
+          "type": "date"
+        },
+        {
+          "description": "Dividend Record Date",
+          "name": "recorddate",
+          "not_null": false,
+          "ordinal": 35,
+          "type": "date"
+        }
+      ],
+      "constant_read_status": "captured",
+      "constant_read_succeeded": true,
+      "constant_rows_returned": 1,
+      "error_type": null,
+      "group": "global",
+      "schema": "comp_global_daily",
+      "sqlstate": null,
+      "table": "g_sec_divid"
+    },
+    {
+      "column_count": 5,
+      "column_query_status": "captured",
+      "columns": [
+        {
+          "description": "Global Company Key - Stock Split",
+          "name": "gvkey",
+          "not_null": false,
+          "ordinal": 1,
+          "type": "character varying(7)"
+        },
+        {
+          "description": "Issue ID - Stock Split",
+          "name": "iid",
+          "not_null": false,
+          "ordinal": 2,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Stock Split Rate",
+          "name": "split",
+          "not_null": false,
+          "ordinal": 3,
+          "type": "numeric(18,8)"
+        },
+        {
+          "description": "Stock Split Footnote",
+          "name": "splitf",
+          "not_null": false,
+          "ordinal": 4,
+          "type": "character varying(9)"
+        },
+        {
+          "description": "Data Date - Stock Split",
+          "name": "datadate",
+          "not_null": false,
+          "ordinal": 5,
+          "type": "date"
+        }
+      ],
+      "constant_read_status": "captured",
+      "constant_read_succeeded": true,
+      "constant_rows_returned": 1,
+      "error_type": null,
+      "group": "global",
+      "schema": "comp_global_daily",
+      "sqlstate": null,
+      "table": "g_sec_split"
+    },
+    {
+      "column_count": 50,
+      "column_query_status": "captured",
+      "columns": [
+        {
+          "description": "PERMNO",
+          "name": "permno",
+          "not_null": false,
+          "ordinal": 1,
+          "type": "integer"
+        },
+        {
+          "description": "Header CUSIP -8 Characters",
+          "name": "hdrcusip",
+          "not_null": false,
+          "ordinal": 2,
+          "type": "character varying(8)"
+        },
+        {
+          "description": "PERMCO",
+          "name": "permco",
+          "not_null": false,
+          "ordinal": 3,
+          "type": "integer"
+        },
+        {
+          "description": "Sic Code",
+          "name": "siccd",
+          "not_null": false,
+          "ordinal": 4,
+          "type": "integer"
+        },
+        {
+          "description": "Nasdaq Issue Number",
+          "name": "nasdissuno",
+          "not_null": false,
+          "ordinal": 5,
+          "type": "integer"
+        },
+        {
+          "description": "YYYYMMDD - Daily Calendar Period Key",
+          "name": "yyyymmdd",
+          "not_null": false,
+          "ordinal": 6,
+          "type": "integer"
+        },
+        {
+          "description": "Share Type",
+          "name": "sharetype",
+          "not_null": false,
+          "ordinal": 7,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Security Type",
+          "name": "securitytype",
+          "not_null": false,
+          "ordinal": 8,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Security Sub-Type",
+          "name": "securitysubtype",
+          "not_null": false,
+          "ordinal": 9,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "US Incorporation Flag",
+          "name": "usincflg",
+          "not_null": false,
+          "ordinal": 10,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Issuer Type",
+          "name": "issuertype",
+          "not_null": false,
+          "ordinal": 11,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Primary Exchange",
+          "name": "primaryexch",
+          "not_null": false,
+          "ordinal": 12,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Conditional Type",
+          "name": "conditionaltype",
+          "not_null": false,
+          "ordinal": 13,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Trading Status Flag",
+          "name": "tradingstatusflg",
+          "not_null": false,
+          "ordinal": 14,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Daily Calendar Date",
+          "name": "dlycaldt",
+          "not_null": false,
+          "ordinal": 15,
+          "type": "date"
+        },
+        {
+          "description": "Daily Delisting Flag",
+          "name": "dlydelflg",
+          "not_null": false,
+          "ordinal": 16,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Daily Price",
+          "name": "dlyprc",
+          "not_null": false,
+          "ordinal": 17,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Price Flag",
+          "name": "dlyprcflg",
+          "not_null": false,
+          "ordinal": 18,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Daily Capitalization",
+          "name": "dlycap",
+          "not_null": false,
+          "ordinal": 19,
+          "type": "numeric(13,2)"
+        },
+        {
+          "description": "Daily Capitalization Flag",
+          "name": "dlycapflg",
+          "not_null": false,
+          "ordinal": 20,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Daily Previous Price",
+          "name": "dlyprevprc",
+          "not_null": false,
+          "ordinal": 21,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Previous Price Flag",
+          "name": "dlyprevprcflg",
+          "not_null": false,
+          "ordinal": 22,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Daily Previous Price Date",
+          "name": "dlyprevdt",
+          "not_null": false,
+          "ordinal": 23,
+          "type": "date"
+        },
+        {
+          "description": "Daily Previous Capitalization",
+          "name": "dlyprevcap",
+          "not_null": false,
+          "ordinal": 24,
+          "type": "numeric(13,2)"
+        },
+        {
+          "description": "Daily Previous Capitalization Flag",
+          "name": "dlyprevcapflg",
+          "not_null": false,
+          "ordinal": 25,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Daily Total Return",
+          "name": "dlyret",
+          "not_null": false,
+          "ordinal": 26,
+          "type": "numeric(10,6)"
+        },
+        {
+          "description": "Daily Price Return",
+          "name": "dlyretx",
+          "not_null": false,
+          "ordinal": 27,
+          "type": "numeric(10,6)"
+        },
+        {
+          "description": "Daily Income Return",
+          "name": "dlyreti",
+          "not_null": false,
+          "ordinal": 28,
+          "type": "numeric(10,6)"
+        },
+        {
+          "description": "Daily Return Missing Flag",
+          "name": "dlyretmissflg",
+          "not_null": false,
+          "ordinal": 29,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Daily Return Duration Flag",
+          "name": "dlyretdurflg",
+          "not_null": false,
+          "ordinal": 30,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Daily Ordinary Dividend Amount",
+          "name": "dlyorddivamt",
+          "not_null": false,
+          "ordinal": 31,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Non-Ordinary Dividend Amount",
+          "name": "dlynonorddivamt",
+          "not_null": false,
+          "ordinal": 32,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Factor To Adjust Price",
+          "name": "dlyfacprc",
+          "not_null": false,
+          "ordinal": 33,
+          "type": "numeric(10,6)"
+        },
+        {
+          "description": "Daily Distribution Return Impact Flag",
+          "name": "dlydistretflg",
+          "not_null": false,
+          "ordinal": 34,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Daily Volume",
+          "name": "dlyvol",
+          "not_null": false,
+          "ordinal": 35,
+          "type": "numeric(14,0)"
+        },
+        {
+          "description": "Daily Close",
+          "name": "dlyclose",
+          "not_null": false,
+          "ordinal": 36,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Low",
+          "name": "dlylow",
+          "not_null": false,
+          "ordinal": 37,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily High",
+          "name": "dlyhigh",
+          "not_null": false,
+          "ordinal": 38,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Bid",
+          "name": "dlybid",
+          "not_null": false,
+          "ordinal": 39,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Ask",
+          "name": "dlyask",
+          "not_null": false,
+          "ordinal": 40,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Open",
+          "name": "dlyopen",
+          "not_null": false,
+          "ordinal": 41,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Number Of Trades",
+          "name": "dlynumtrd",
+          "not_null": false,
+          "ordinal": 42,
+          "type": "integer"
+        },
+        {
+          "description": "Daily Market Maker Count",
+          "name": "dlymmcnt",
+          "not_null": false,
+          "ordinal": 43,
+          "type": "smallint"
+        },
+        {
+          "description": "Daily Price Volume",
+          "name": "dlyprcvol",
+          "not_null": false,
+          "ordinal": 44,
+          "type": "numeric(14,1)"
+        },
+        {
+          "description": "Daily Cumulative Factor to Adjust Price",
+          "name": "dlycumfacpr",
+          "not_null": false,
+          "ordinal": 45,
+          "type": "numeric(17,12)"
+        },
+        {
+          "description": "Daily Cumulative Factor to Adjust Shares",
+          "name": "dlycumfacshr",
+          "not_null": false,
+          "ordinal": 46,
+          "type": "numeric(17,12)"
+        },
+        {
+          "description": "CUSIP",
+          "name": "cusip",
+          "not_null": false,
+          "ordinal": 47,
+          "type": "character varying(8)"
+        },
+        {
+          "description": "Ticker",
+          "name": "ticker",
+          "not_null": false,
+          "ordinal": 48,
+          "type": "character varying(5)"
+        },
+        {
+          "description": "Exchange Tier",
+          "name": "exchangetier",
+          "not_null": false,
+          "ordinal": 49,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Shares Outstanding",
+          "name": "shrout",
+          "not_null": false,
+          "ordinal": 50,
+          "type": "integer"
+        }
+      ],
+      "constant_read_status": "captured",
+      "constant_read_succeeded": true,
+      "constant_rows_returned": 1,
+      "error_type": null,
+      "group": "alias",
+      "schema": "crsp",
+      "sqlstate": null,
+      "table": "dsf_v2"
+    },
+    {
+      "column_count": 19,
+      "column_query_status": "captured",
+      "columns": [
+        {
+          "description": "PERMNO",
+          "name": "permno",
+          "not_null": false,
+          "ordinal": 1,
+          "type": "integer"
+        },
+        {
+          "description": "Delisting Date",
+          "name": "delistingdt",
+          "not_null": false,
+          "ordinal": 2,
+          "type": "date"
+        },
+        {
+          "description": "Delisting Date Price",
+          "name": "deldtprc",
+          "not_null": false,
+          "ordinal": 3,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Delisting Date Price Flag",
+          "name": "deldtprcflg",
+          "not_null": false,
+          "ordinal": 4,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Delisting Corporate Action Type",
+          "name": "delactiontype",
+          "not_null": false,
+          "ordinal": 5,
+          "type": "character varying(5)"
+        },
+        {
+          "description": "Delisting Completion Status Type",
+          "name": "delstatustype",
+          "not_null": false,
+          "ordinal": 6,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Delisting Reason Type",
+          "name": "delreasontype",
+          "not_null": false,
+          "ordinal": 7,
+          "type": "character varying(5)"
+        },
+        {
+          "description": "Delisting Payment Summary Type",
+          "name": "delpaymenttype",
+          "not_null": false,
+          "ordinal": 8,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Delisting PERMNO",
+          "name": "delpermno",
+          "not_null": false,
+          "ordinal": 9,
+          "type": "integer"
+        },
+        {
+          "description": "Delisting PERMCO",
+          "name": "delpermco",
+          "not_null": false,
+          "ordinal": 10,
+          "type": "integer"
+        },
+        {
+          "description": "Delisting Total Return",
+          "name": "delret",
+          "not_null": false,
+          "ordinal": 11,
+          "type": "numeric(10,6)"
+        },
+        {
+          "description": "Delisting Return Missing Type",
+          "name": "delretmisstype",
+          "not_null": false,
+          "ordinal": 12,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Delisting Next Price Date",
+          "name": "delnextdt",
+          "not_null": false,
+          "ordinal": 13,
+          "type": "date"
+        },
+        {
+          "description": "Delisting Next Price",
+          "name": "delnextprc",
+          "not_null": false,
+          "ordinal": 14,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Delisting Next Price Flag",
+          "name": "delnextprcflg",
+          "not_null": false,
+          "ordinal": 15,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Delisting Amount Date",
+          "name": "delamtdt",
+          "not_null": false,
+          "ordinal": 16,
+          "type": "date"
+        },
+        {
+          "description": "Delisting Dividend Amount",
+          "name": "deldivamt",
+          "not_null": false,
+          "ordinal": 17,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Delisting Distributions Type",
+          "name": "deldistype",
+          "not_null": false,
+          "ordinal": 18,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Delisting Daily Date",
+          "name": "deldlydt",
+          "not_null": false,
+          "ordinal": 19,
+          "type": "date"
+        }
+      ],
+      "constant_read_status": "captured",
+      "constant_read_succeeded": true,
+      "constant_rows_returned": 1,
+      "error_type": null,
+      "group": "alias",
+      "schema": "crsp",
+      "sqlstate": null,
+      "table": "stkdelists"
+    },
+    {
+      "column_count": 19,
+      "column_query_status": "captured",
+      "columns": [
+        {
+          "description": "PERMNO",
+          "name": "permno",
+          "not_null": false,
+          "ordinal": 1,
+          "type": "integer"
+        },
+        {
+          "description": "Ex-Distribution Date",
+          "name": "disexdt",
+          "not_null": false,
+          "ordinal": 2,
+          "type": "date"
+        },
+        {
+          "description": "Distribution Sequence Number",
+          "name": "disseqnbr",
+          "not_null": false,
+          "ordinal": 3,
+          "type": "smallint"
+        },
+        {
+          "description": "Distribution Ordinary Dividend Flag",
+          "name": "disordinaryflg",
+          "not_null": false,
+          "ordinal": 4,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Distribution Type",
+          "name": "distype",
+          "not_null": false,
+          "ordinal": 5,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Distribution Frequency Type",
+          "name": "disfreqtype",
+          "not_null": false,
+          "ordinal": 6,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Distribution Payment Method Type",
+          "name": "dispaymenttype",
+          "not_null": false,
+          "ordinal": 7,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Distribution Detail Type",
+          "name": "disdetailtype",
+          "not_null": false,
+          "ordinal": 8,
+          "type": "character varying(8)"
+        },
+        {
+          "description": "Distribution Tax Status Type",
+          "name": "distaxtype",
+          "not_null": false,
+          "ordinal": 9,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Distribution Original Currency Type",
+          "name": "disorigcurtype",
+          "not_null": false,
+          "ordinal": 10,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Dividend Amount",
+          "name": "disdivamt",
+          "not_null": false,
+          "ordinal": 11,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Factor To Adjust Price",
+          "name": "disfacpr",
+          "not_null": false,
+          "ordinal": 12,
+          "type": "numeric(10,6)"
+        },
+        {
+          "description": "Factor To Adjust Shares",
+          "name": "disfacshr",
+          "not_null": false,
+          "ordinal": 13,
+          "type": "numeric(10,6)"
+        },
+        {
+          "description": "Declaration Date",
+          "name": "disdeclaredt",
+          "not_null": false,
+          "ordinal": 14,
+          "type": "date"
+        },
+        {
+          "description": "Record Date",
+          "name": "disrecorddt",
+          "not_null": false,
+          "ordinal": 15,
+          "type": "date"
+        },
+        {
+          "description": "Payment Date",
+          "name": "dispaydt",
+          "not_null": false,
+          "ordinal": 16,
+          "type": "date"
+        },
+        {
+          "description": "PERMNO of the Security Received",
+          "name": "dispermno",
+          "not_null": false,
+          "ordinal": 17,
+          "type": "integer"
+        },
+        {
+          "description": "PERMCO of the Issuer Providing Payment",
+          "name": "dispermco",
+          "not_null": false,
+          "ordinal": 18,
+          "type": "integer"
+        },
+        {
+          "description": "Amount Source Type",
+          "name": "disamountsourcetype",
+          "not_null": false,
+          "ordinal": 19,
+          "type": "character varying(3)"
+        }
+      ],
+      "constant_read_status": "captured",
+      "constant_read_succeeded": true,
+      "constant_rows_returned": 1,
+      "error_type": null,
+      "group": "alias",
+      "schema": "crsp",
+      "sqlstate": null,
+      "table": "stkdistributions"
+    },
+    {
+      "column_count": 36,
+      "column_query_status": "captured",
+      "columns": [
+        {
+          "description": "PERMNO",
+          "name": "permno",
+          "not_null": false,
+          "ordinal": 1,
+          "type": "integer"
+        },
+        {
+          "description": "Security Information Start Date",
+          "name": "secinfostartdt",
+          "not_null": false,
+          "ordinal": 2,
+          "type": "date"
+        },
+        {
+          "description": "Security Information End Date",
+          "name": "secinfoenddt",
+          "not_null": false,
+          "ordinal": 3,
+          "type": "date"
+        },
+        {
+          "description": "Begin Date of Stock Data",
+          "name": "securitybegdt",
+          "not_null": false,
+          "ordinal": 4,
+          "type": "date"
+        },
+        {
+          "description": "End Date of Stock Data",
+          "name": "securityenddt",
+          "not_null": false,
+          "ordinal": 5,
+          "type": "date"
+        },
+        {
+          "description": "Security Header Flag",
+          "name": "securityhdrflg",
+          "not_null": false,
+          "ordinal": 6,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Header CUSIP -8 Characters",
+          "name": "hdrcusip",
+          "not_null": false,
+          "ordinal": 7,
+          "type": "character varying(8)"
+        },
+        {
+          "description": "Header CUSIP -9 Characters",
+          "name": "hdrcusip9",
+          "not_null": false,
+          "ordinal": 8,
+          "type": "character varying(9)"
+        },
+        {
+          "description": "CUSIP",
+          "name": "cusip",
+          "not_null": false,
+          "ordinal": 9,
+          "type": "character varying(8)"
+        },
+        {
+          "description": "CUSIP9",
+          "name": "cusip9",
+          "not_null": false,
+          "ordinal": 10,
+          "type": "character varying(9)"
+        },
+        {
+          "description": "Primary Exchange",
+          "name": "primaryexch",
+          "not_null": false,
+          "ordinal": 11,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Conditional Type",
+          "name": "conditionaltype",
+          "not_null": false,
+          "ordinal": 12,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Exchange Tier",
+          "name": "exchangetier",
+          "not_null": false,
+          "ordinal": 13,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Trading Status Flag",
+          "name": "tradingstatusflg",
+          "not_null": false,
+          "ordinal": 14,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Security Name",
+          "name": "securitynm",
+          "not_null": false,
+          "ordinal": 15,
+          "type": "character varying(60)"
+        },
+        {
+          "description": "Share Class",
+          "name": "shareclass",
+          "not_null": false,
+          "ordinal": 16,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "US Incorporation Flag",
+          "name": "usincflg",
+          "not_null": false,
+          "ordinal": 17,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Issuer Type",
+          "name": "issuertype",
+          "not_null": false,
+          "ordinal": 18,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Security Type",
+          "name": "securitytype",
+          "not_null": false,
+          "ordinal": 19,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Security Sub-Type",
+          "name": "securitysubtype",
+          "not_null": false,
+          "ordinal": 20,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Share Type",
+          "name": "sharetype",
+          "not_null": false,
+          "ordinal": 21,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Security Active Flag",
+          "name": "securityactiveflg",
+          "not_null": false,
+          "ordinal": 22,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Delisting Corporate Action Type",
+          "name": "delactiontype",
+          "not_null": false,
+          "ordinal": 23,
+          "type": "character varying(5)"
+        },
+        {
+          "description": "Delisting Completion Status Type",
+          "name": "delstatustype",
+          "not_null": false,
+          "ordinal": 24,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Delisting Reason Type",
+          "name": "delreasontype",
+          "not_null": false,
+          "ordinal": 25,
+          "type": "character varying(5)"
+        },
+        {
+          "description": "Delisting Payment Summary Type",
+          "name": "delpaymenttype",
+          "not_null": false,
+          "ordinal": 26,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Ticker",
+          "name": "ticker",
+          "not_null": false,
+          "ordinal": 27,
+          "type": "character varying(5)"
+        },
+        {
+          "description": "Trading Symbol",
+          "name": "tradingsymbol",
+          "not_null": false,
+          "ordinal": 28,
+          "type": "character varying(7)"
+        },
+        {
+          "description": "PERMCO",
+          "name": "permco",
+          "not_null": false,
+          "ordinal": 29,
+          "type": "integer"
+        },
+        {
+          "description": "Sic Code",
+          "name": "siccd",
+          "not_null": false,
+          "ordinal": 30,
+          "type": "integer"
+        },
+        {
+          "description": "NAICS Code",
+          "name": "naics",
+          "not_null": false,
+          "ordinal": 31,
+          "type": "character varying(6)"
+        },
+        {
+          "description": "ICB Industry Code",
+          "name": "icbindustry",
+          "not_null": false,
+          "ordinal": 32,
+          "type": "character varying(7)"
+        },
+        {
+          "description": "UES Industry Code",
+          "name": "uesindustry",
+          "not_null": false,
+          "ordinal": 33,
+          "type": "character varying(10)"
+        },
+        {
+          "description": "Nasdaq Company Number",
+          "name": "nasdcompno",
+          "not_null": false,
+          "ordinal": 34,
+          "type": "integer"
+        },
+        {
+          "description": "Nasdaq Issue Number",
+          "name": "nasdissuno",
+          "not_null": false,
+          "ordinal": 35,
+          "type": "integer"
+        },
+        {
+          "description": "Issuer Name",
+          "name": "issuernm",
+          "not_null": false,
+          "ordinal": 36,
+          "type": "character varying(50)"
+        }
+      ],
+      "constant_read_status": "captured",
+      "constant_read_succeeded": true,
+      "constant_rows_returned": 1,
+      "error_type": null,
+      "group": "alias",
+      "schema": "crsp",
+      "sqlstate": null,
+      "table": "stksecurityinfohist"
+    },
+    {
+      "column_count": 50,
+      "column_query_status": "captured",
+      "columns": [
+        {
+          "description": "PERMNO",
+          "name": "permno",
+          "not_null": false,
+          "ordinal": 1,
+          "type": "integer"
+        },
+        {
+          "description": "Header CUSIP -8 Characters",
+          "name": "hdrcusip",
+          "not_null": false,
+          "ordinal": 2,
+          "type": "character varying(8)"
+        },
+        {
+          "description": "PERMCO",
+          "name": "permco",
+          "not_null": false,
+          "ordinal": 3,
+          "type": "integer"
+        },
+        {
+          "description": "Sic Code",
+          "name": "siccd",
+          "not_null": false,
+          "ordinal": 4,
+          "type": "integer"
+        },
+        {
+          "description": "Nasdaq Issue Number",
+          "name": "nasdissuno",
+          "not_null": false,
+          "ordinal": 5,
+          "type": "integer"
+        },
+        {
+          "description": "YYYYMMDD - Daily Calendar Period Key",
+          "name": "yyyymmdd",
+          "not_null": false,
+          "ordinal": 6,
+          "type": "integer"
+        },
+        {
+          "description": "Share Type",
+          "name": "sharetype",
+          "not_null": false,
+          "ordinal": 7,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Security Type",
+          "name": "securitytype",
+          "not_null": false,
+          "ordinal": 8,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Security Sub-Type",
+          "name": "securitysubtype",
+          "not_null": false,
+          "ordinal": 9,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "US Incorporation Flag",
+          "name": "usincflg",
+          "not_null": false,
+          "ordinal": 10,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Issuer Type",
+          "name": "issuertype",
+          "not_null": false,
+          "ordinal": 11,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Primary Exchange",
+          "name": "primaryexch",
+          "not_null": false,
+          "ordinal": 12,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Conditional Type",
+          "name": "conditionaltype",
+          "not_null": false,
+          "ordinal": 13,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Trading Status Flag",
+          "name": "tradingstatusflg",
+          "not_null": false,
+          "ordinal": 14,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Daily Calendar Date",
+          "name": "dlycaldt",
+          "not_null": false,
+          "ordinal": 15,
+          "type": "date"
+        },
+        {
+          "description": "Daily Delisting Flag",
+          "name": "dlydelflg",
+          "not_null": false,
+          "ordinal": 16,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Daily Price",
+          "name": "dlyprc",
+          "not_null": false,
+          "ordinal": 17,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Price Flag",
+          "name": "dlyprcflg",
+          "not_null": false,
+          "ordinal": 18,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Daily Capitalization",
+          "name": "dlycap",
+          "not_null": false,
+          "ordinal": 19,
+          "type": "numeric(13,2)"
+        },
+        {
+          "description": "Daily Capitalization Flag",
+          "name": "dlycapflg",
+          "not_null": false,
+          "ordinal": 20,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Daily Previous Price",
+          "name": "dlyprevprc",
+          "not_null": false,
+          "ordinal": 21,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Previous Price Flag",
+          "name": "dlyprevprcflg",
+          "not_null": false,
+          "ordinal": 22,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Daily Previous Price Date",
+          "name": "dlyprevdt",
+          "not_null": false,
+          "ordinal": 23,
+          "type": "date"
+        },
+        {
+          "description": "Daily Previous Capitalization",
+          "name": "dlyprevcap",
+          "not_null": false,
+          "ordinal": 24,
+          "type": "numeric(13,2)"
+        },
+        {
+          "description": "Daily Previous Capitalization Flag",
+          "name": "dlyprevcapflg",
+          "not_null": false,
+          "ordinal": 25,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Daily Total Return",
+          "name": "dlyret",
+          "not_null": false,
+          "ordinal": 26,
+          "type": "numeric(10,6)"
+        },
+        {
+          "description": "Daily Price Return",
+          "name": "dlyretx",
+          "not_null": false,
+          "ordinal": 27,
+          "type": "numeric(10,6)"
+        },
+        {
+          "description": "Daily Income Return",
+          "name": "dlyreti",
+          "not_null": false,
+          "ordinal": 28,
+          "type": "numeric(10,6)"
+        },
+        {
+          "description": "Daily Return Missing Flag",
+          "name": "dlyretmissflg",
+          "not_null": false,
+          "ordinal": 29,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Daily Return Duration Flag",
+          "name": "dlyretdurflg",
+          "not_null": false,
+          "ordinal": 30,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Daily Ordinary Dividend Amount",
+          "name": "dlyorddivamt",
+          "not_null": false,
+          "ordinal": 31,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Non-Ordinary Dividend Amount",
+          "name": "dlynonorddivamt",
+          "not_null": false,
+          "ordinal": 32,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Factor To Adjust Price",
+          "name": "dlyfacprc",
+          "not_null": false,
+          "ordinal": 33,
+          "type": "numeric(10,6)"
+        },
+        {
+          "description": "Daily Distribution Return Impact Flag",
+          "name": "dlydistretflg",
+          "not_null": false,
+          "ordinal": 34,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Daily Volume",
+          "name": "dlyvol",
+          "not_null": false,
+          "ordinal": 35,
+          "type": "numeric(14,0)"
+        },
+        {
+          "description": "Daily Close",
+          "name": "dlyclose",
+          "not_null": false,
+          "ordinal": 36,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Low",
+          "name": "dlylow",
+          "not_null": false,
+          "ordinal": 37,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily High",
+          "name": "dlyhigh",
+          "not_null": false,
+          "ordinal": 38,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Bid",
+          "name": "dlybid",
+          "not_null": false,
+          "ordinal": 39,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Ask",
+          "name": "dlyask",
+          "not_null": false,
+          "ordinal": 40,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Open",
+          "name": "dlyopen",
+          "not_null": false,
+          "ordinal": 41,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Number Of Trades",
+          "name": "dlynumtrd",
+          "not_null": false,
+          "ordinal": 42,
+          "type": "integer"
+        },
+        {
+          "description": "Daily Market Maker Count",
+          "name": "dlymmcnt",
+          "not_null": false,
+          "ordinal": 43,
+          "type": "smallint"
+        },
+        {
+          "description": "Daily Price Volume",
+          "name": "dlyprcvol",
+          "not_null": false,
+          "ordinal": 44,
+          "type": "numeric(14,1)"
+        },
+        {
+          "description": "Daily Cumulative Factor to Adjust Price",
+          "name": "dlycumfacpr",
+          "not_null": false,
+          "ordinal": 45,
+          "type": "numeric(17,12)"
+        },
+        {
+          "description": "Daily Cumulative Factor to Adjust Shares",
+          "name": "dlycumfacshr",
+          "not_null": false,
+          "ordinal": 46,
+          "type": "numeric(17,12)"
+        },
+        {
+          "description": "CUSIP",
+          "name": "cusip",
+          "not_null": false,
+          "ordinal": 47,
+          "type": "character varying(8)"
+        },
+        {
+          "description": "Ticker",
+          "name": "ticker",
+          "not_null": false,
+          "ordinal": 48,
+          "type": "character varying(5)"
+        },
+        {
+          "description": "Exchange Tier",
+          "name": "exchangetier",
+          "not_null": false,
+          "ordinal": 49,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Shares Outstanding",
+          "name": "shrout",
+          "not_null": false,
+          "ordinal": 50,
+          "type": "integer"
+        }
+      ],
+      "constant_read_status": "failed",
+      "constant_read_succeeded": false,
+      "constant_rows_returned": null,
+      "error_type": "InsufficientPrivilege",
+      "group": "alias",
+      "schema": "crspm",
+      "sqlstate": "42501",
+      "table": "dsf_v2"
+    },
+    {
+      "column_count": 19,
+      "column_query_status": "captured",
+      "columns": [
+        {
+          "description": "PERMNO",
+          "name": "permno",
+          "not_null": false,
+          "ordinal": 1,
+          "type": "integer"
+        },
+        {
+          "description": "Delisting Date",
+          "name": "delistingdt",
+          "not_null": false,
+          "ordinal": 2,
+          "type": "date"
+        },
+        {
+          "description": "Delisting Date Price",
+          "name": "deldtprc",
+          "not_null": false,
+          "ordinal": 3,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Delisting Date Price Flag",
+          "name": "deldtprcflg",
+          "not_null": false,
+          "ordinal": 4,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Delisting Corporate Action Type",
+          "name": "delactiontype",
+          "not_null": false,
+          "ordinal": 5,
+          "type": "character varying(5)"
+        },
+        {
+          "description": "Delisting Completion Status Type",
+          "name": "delstatustype",
+          "not_null": false,
+          "ordinal": 6,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Delisting Reason Type",
+          "name": "delreasontype",
+          "not_null": false,
+          "ordinal": 7,
+          "type": "character varying(5)"
+        },
+        {
+          "description": "Delisting Payment Summary Type",
+          "name": "delpaymenttype",
+          "not_null": false,
+          "ordinal": 8,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Delisting PERMNO",
+          "name": "delpermno",
+          "not_null": false,
+          "ordinal": 9,
+          "type": "integer"
+        },
+        {
+          "description": "Delisting PERMCO",
+          "name": "delpermco",
+          "not_null": false,
+          "ordinal": 10,
+          "type": "integer"
+        },
+        {
+          "description": "Delisting Total Return",
+          "name": "delret",
+          "not_null": false,
+          "ordinal": 11,
+          "type": "numeric(10,6)"
+        },
+        {
+          "description": "Delisting Return Missing Type",
+          "name": "delretmisstype",
+          "not_null": false,
+          "ordinal": 12,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Delisting Next Price Date",
+          "name": "delnextdt",
+          "not_null": false,
+          "ordinal": 13,
+          "type": "date"
+        },
+        {
+          "description": "Delisting Next Price",
+          "name": "delnextprc",
+          "not_null": false,
+          "ordinal": 14,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Delisting Next Price Flag",
+          "name": "delnextprcflg",
+          "not_null": false,
+          "ordinal": 15,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Delisting Amount Date",
+          "name": "delamtdt",
+          "not_null": false,
+          "ordinal": 16,
+          "type": "date"
+        },
+        {
+          "description": "Delisting Dividend Amount",
+          "name": "deldivamt",
+          "not_null": false,
+          "ordinal": 17,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Delisting Distributions Type",
+          "name": "deldistype",
+          "not_null": false,
+          "ordinal": 18,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Delisting Daily Date",
+          "name": "deldlydt",
+          "not_null": false,
+          "ordinal": 19,
+          "type": "date"
+        }
+      ],
+      "constant_read_status": "failed",
+      "constant_read_succeeded": false,
+      "constant_rows_returned": null,
+      "error_type": "InsufficientPrivilege",
+      "group": "alias",
+      "schema": "crspm",
+      "sqlstate": "42501",
+      "table": "stkdelists"
+    },
+    {
+      "column_count": 19,
+      "column_query_status": "captured",
+      "columns": [
+        {
+          "description": "PERMNO",
+          "name": "permno",
+          "not_null": false,
+          "ordinal": 1,
+          "type": "integer"
+        },
+        {
+          "description": "Ex-Distribution Date",
+          "name": "disexdt",
+          "not_null": false,
+          "ordinal": 2,
+          "type": "date"
+        },
+        {
+          "description": "Distribution Sequence Number",
+          "name": "disseqnbr",
+          "not_null": false,
+          "ordinal": 3,
+          "type": "smallint"
+        },
+        {
+          "description": "Distribution Ordinary Dividend Flag",
+          "name": "disordinaryflg",
+          "not_null": false,
+          "ordinal": 4,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Distribution Type",
+          "name": "distype",
+          "not_null": false,
+          "ordinal": 5,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Distribution Frequency Type",
+          "name": "disfreqtype",
+          "not_null": false,
+          "ordinal": 6,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Distribution Payment Method Type",
+          "name": "dispaymenttype",
+          "not_null": false,
+          "ordinal": 7,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Distribution Detail Type",
+          "name": "disdetailtype",
+          "not_null": false,
+          "ordinal": 8,
+          "type": "character varying(8)"
+        },
+        {
+          "description": "Distribution Tax Status Type",
+          "name": "distaxtype",
+          "not_null": false,
+          "ordinal": 9,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Distribution Original Currency Type",
+          "name": "disorigcurtype",
+          "not_null": false,
+          "ordinal": 10,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Dividend Amount",
+          "name": "disdivamt",
+          "not_null": false,
+          "ordinal": 11,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Factor To Adjust Price",
+          "name": "disfacpr",
+          "not_null": false,
+          "ordinal": 12,
+          "type": "numeric(10,6)"
+        },
+        {
+          "description": "Factor To Adjust Shares",
+          "name": "disfacshr",
+          "not_null": false,
+          "ordinal": 13,
+          "type": "numeric(10,6)"
+        },
+        {
+          "description": "Declaration Date",
+          "name": "disdeclaredt",
+          "not_null": false,
+          "ordinal": 14,
+          "type": "date"
+        },
+        {
+          "description": "Record Date",
+          "name": "disrecorddt",
+          "not_null": false,
+          "ordinal": 15,
+          "type": "date"
+        },
+        {
+          "description": "Payment Date",
+          "name": "dispaydt",
+          "not_null": false,
+          "ordinal": 16,
+          "type": "date"
+        },
+        {
+          "description": "PERMNO of the Security Received",
+          "name": "dispermno",
+          "not_null": false,
+          "ordinal": 17,
+          "type": "integer"
+        },
+        {
+          "description": "PERMCO of the Issuer Providing Payment",
+          "name": "dispermco",
+          "not_null": false,
+          "ordinal": 18,
+          "type": "integer"
+        },
+        {
+          "description": "Amount Source Type",
+          "name": "disamountsourcetype",
+          "not_null": false,
+          "ordinal": 19,
+          "type": "character varying(3)"
+        }
+      ],
+      "constant_read_status": "failed",
+      "constant_read_succeeded": false,
+      "constant_rows_returned": null,
+      "error_type": "InsufficientPrivilege",
+      "group": "alias",
+      "schema": "crspm",
+      "sqlstate": "42501",
+      "table": "stkdistributions"
+    },
+    {
+      "column_count": 36,
+      "column_query_status": "captured",
+      "columns": [
+        {
+          "description": "PERMNO",
+          "name": "permno",
+          "not_null": false,
+          "ordinal": 1,
+          "type": "integer"
+        },
+        {
+          "description": "Security Information Start Date",
+          "name": "secinfostartdt",
+          "not_null": false,
+          "ordinal": 2,
+          "type": "date"
+        },
+        {
+          "description": "Security Information End Date",
+          "name": "secinfoenddt",
+          "not_null": false,
+          "ordinal": 3,
+          "type": "date"
+        },
+        {
+          "description": "Begin Date of Stock Data",
+          "name": "securitybegdt",
+          "not_null": false,
+          "ordinal": 4,
+          "type": "date"
+        },
+        {
+          "description": "End Date of Stock Data",
+          "name": "securityenddt",
+          "not_null": false,
+          "ordinal": 5,
+          "type": "date"
+        },
+        {
+          "description": "Security Header Flag",
+          "name": "securityhdrflg",
+          "not_null": false,
+          "ordinal": 6,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Header CUSIP -8 Characters",
+          "name": "hdrcusip",
+          "not_null": false,
+          "ordinal": 7,
+          "type": "character varying(8)"
+        },
+        {
+          "description": "Header CUSIP -9 Characters",
+          "name": "hdrcusip9",
+          "not_null": false,
+          "ordinal": 8,
+          "type": "character varying(9)"
+        },
+        {
+          "description": "CUSIP",
+          "name": "cusip",
+          "not_null": false,
+          "ordinal": 9,
+          "type": "character varying(8)"
+        },
+        {
+          "description": "CUSIP9",
+          "name": "cusip9",
+          "not_null": false,
+          "ordinal": 10,
+          "type": "character varying(9)"
+        },
+        {
+          "description": "Primary Exchange",
+          "name": "primaryexch",
+          "not_null": false,
+          "ordinal": 11,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Conditional Type",
+          "name": "conditionaltype",
+          "not_null": false,
+          "ordinal": 12,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Exchange Tier",
+          "name": "exchangetier",
+          "not_null": false,
+          "ordinal": 13,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Trading Status Flag",
+          "name": "tradingstatusflg",
+          "not_null": false,
+          "ordinal": 14,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Security Name",
+          "name": "securitynm",
+          "not_null": false,
+          "ordinal": 15,
+          "type": "character varying(60)"
+        },
+        {
+          "description": "Share Class",
+          "name": "shareclass",
+          "not_null": false,
+          "ordinal": 16,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "US Incorporation Flag",
+          "name": "usincflg",
+          "not_null": false,
+          "ordinal": 17,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Issuer Type",
+          "name": "issuertype",
+          "not_null": false,
+          "ordinal": 18,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Security Type",
+          "name": "securitytype",
+          "not_null": false,
+          "ordinal": 19,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Security Sub-Type",
+          "name": "securitysubtype",
+          "not_null": false,
+          "ordinal": 20,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Share Type",
+          "name": "sharetype",
+          "not_null": false,
+          "ordinal": 21,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Security Active Flag",
+          "name": "securityactiveflg",
+          "not_null": false,
+          "ordinal": 22,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Delisting Corporate Action Type",
+          "name": "delactiontype",
+          "not_null": false,
+          "ordinal": 23,
+          "type": "character varying(5)"
+        },
+        {
+          "description": "Delisting Completion Status Type",
+          "name": "delstatustype",
+          "not_null": false,
+          "ordinal": 24,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Delisting Reason Type",
+          "name": "delreasontype",
+          "not_null": false,
+          "ordinal": 25,
+          "type": "character varying(5)"
+        },
+        {
+          "description": "Delisting Payment Summary Type",
+          "name": "delpaymenttype",
+          "not_null": false,
+          "ordinal": 26,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Ticker",
+          "name": "ticker",
+          "not_null": false,
+          "ordinal": 27,
+          "type": "character varying(5)"
+        },
+        {
+          "description": "Trading Symbol",
+          "name": "tradingsymbol",
+          "not_null": false,
+          "ordinal": 28,
+          "type": "character varying(7)"
+        },
+        {
+          "description": "PERMCO",
+          "name": "permco",
+          "not_null": false,
+          "ordinal": 29,
+          "type": "integer"
+        },
+        {
+          "description": "Sic Code",
+          "name": "siccd",
+          "not_null": false,
+          "ordinal": 30,
+          "type": "integer"
+        },
+        {
+          "description": "NAICS Code",
+          "name": "naics",
+          "not_null": false,
+          "ordinal": 31,
+          "type": "character varying(6)"
+        },
+        {
+          "description": "ICB Industry Code",
+          "name": "icbindustry",
+          "not_null": false,
+          "ordinal": 32,
+          "type": "character varying(7)"
+        },
+        {
+          "description": "UES Industry Code",
+          "name": "uesindustry",
+          "not_null": false,
+          "ordinal": 33,
+          "type": "character varying(10)"
+        },
+        {
+          "description": "Nasdaq Company Number",
+          "name": "nasdcompno",
+          "not_null": false,
+          "ordinal": 34,
+          "type": "integer"
+        },
+        {
+          "description": "Nasdaq Issue Number",
+          "name": "nasdissuno",
+          "not_null": false,
+          "ordinal": 35,
+          "type": "integer"
+        },
+        {
+          "description": "Issuer Name",
+          "name": "issuernm",
+          "not_null": false,
+          "ordinal": 36,
+          "type": "character varying(50)"
+        }
+      ],
+      "constant_read_status": "failed",
+      "constant_read_succeeded": false,
+      "constant_rows_returned": null,
+      "error_type": "InsufficientPrivilege",
+      "group": "alias",
+      "schema": "crspm",
+      "sqlstate": "42501",
+      "table": "stksecurityinfohist"
+    },
+    {
+      "column_count": 50,
+      "column_query_status": "captured",
+      "columns": [
+        {
+          "description": "PERMNO",
+          "name": "permno",
+          "not_null": false,
+          "ordinal": 1,
+          "type": "integer"
+        },
+        {
+          "description": "Header CUSIP -8 Characters",
+          "name": "hdrcusip",
+          "not_null": false,
+          "ordinal": 2,
+          "type": "character varying(8)"
+        },
+        {
+          "description": "PERMCO",
+          "name": "permco",
+          "not_null": false,
+          "ordinal": 3,
+          "type": "integer"
+        },
+        {
+          "description": "Sic Code",
+          "name": "siccd",
+          "not_null": false,
+          "ordinal": 4,
+          "type": "integer"
+        },
+        {
+          "description": "Nasdaq Issue Number",
+          "name": "nasdissuno",
+          "not_null": false,
+          "ordinal": 5,
+          "type": "integer"
+        },
+        {
+          "description": "YYYYMMDD - Daily Calendar Period Key",
+          "name": "yyyymmdd",
+          "not_null": false,
+          "ordinal": 6,
+          "type": "integer"
+        },
+        {
+          "description": "Share Type",
+          "name": "sharetype",
+          "not_null": false,
+          "ordinal": 7,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Security Type",
+          "name": "securitytype",
+          "not_null": false,
+          "ordinal": 8,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Security Sub-Type",
+          "name": "securitysubtype",
+          "not_null": false,
+          "ordinal": 9,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "US Incorporation Flag",
+          "name": "usincflg",
+          "not_null": false,
+          "ordinal": 10,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Issuer Type",
+          "name": "issuertype",
+          "not_null": false,
+          "ordinal": 11,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Primary Exchange",
+          "name": "primaryexch",
+          "not_null": false,
+          "ordinal": 12,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Conditional Type",
+          "name": "conditionaltype",
+          "not_null": false,
+          "ordinal": 13,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Trading Status Flag",
+          "name": "tradingstatusflg",
+          "not_null": false,
+          "ordinal": 14,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Daily Calendar Date",
+          "name": "dlycaldt",
+          "not_null": false,
+          "ordinal": 15,
+          "type": "date"
+        },
+        {
+          "description": "Daily Delisting Flag",
+          "name": "dlydelflg",
+          "not_null": false,
+          "ordinal": 16,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Daily Price",
+          "name": "dlyprc",
+          "not_null": false,
+          "ordinal": 17,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Price Flag",
+          "name": "dlyprcflg",
+          "not_null": false,
+          "ordinal": 18,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Daily Capitalization",
+          "name": "dlycap",
+          "not_null": false,
+          "ordinal": 19,
+          "type": "numeric(13,2)"
+        },
+        {
+          "description": "Daily Capitalization Flag",
+          "name": "dlycapflg",
+          "not_null": false,
+          "ordinal": 20,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Daily Previous Price",
+          "name": "dlyprevprc",
+          "not_null": false,
+          "ordinal": 21,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Previous Price Flag",
+          "name": "dlyprevprcflg",
+          "not_null": false,
+          "ordinal": 22,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Daily Previous Price Date",
+          "name": "dlyprevdt",
+          "not_null": false,
+          "ordinal": 23,
+          "type": "date"
+        },
+        {
+          "description": "Daily Previous Capitalization",
+          "name": "dlyprevcap",
+          "not_null": false,
+          "ordinal": 24,
+          "type": "numeric(13,2)"
+        },
+        {
+          "description": "Daily Previous Capitalization Flag",
+          "name": "dlyprevcapflg",
+          "not_null": false,
+          "ordinal": 25,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Daily Total Return",
+          "name": "dlyret",
+          "not_null": false,
+          "ordinal": 26,
+          "type": "numeric(10,6)"
+        },
+        {
+          "description": "Daily Price Return",
+          "name": "dlyretx",
+          "not_null": false,
+          "ordinal": 27,
+          "type": "numeric(10,6)"
+        },
+        {
+          "description": "Daily Income Return",
+          "name": "dlyreti",
+          "not_null": false,
+          "ordinal": 28,
+          "type": "numeric(10,6)"
+        },
+        {
+          "description": "Daily Return Missing Flag",
+          "name": "dlyretmissflg",
+          "not_null": false,
+          "ordinal": 29,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Daily Return Duration Flag",
+          "name": "dlyretdurflg",
+          "not_null": false,
+          "ordinal": 30,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Daily Ordinary Dividend Amount",
+          "name": "dlyorddivamt",
+          "not_null": false,
+          "ordinal": 31,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Non-Ordinary Dividend Amount",
+          "name": "dlynonorddivamt",
+          "not_null": false,
+          "ordinal": 32,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Factor To Adjust Price",
+          "name": "dlyfacprc",
+          "not_null": false,
+          "ordinal": 33,
+          "type": "numeric(10,6)"
+        },
+        {
+          "description": "Daily Distribution Return Impact Flag",
+          "name": "dlydistretflg",
+          "not_null": false,
+          "ordinal": 34,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Daily Volume",
+          "name": "dlyvol",
+          "not_null": false,
+          "ordinal": 35,
+          "type": "numeric(14,0)"
+        },
+        {
+          "description": "Daily Close",
+          "name": "dlyclose",
+          "not_null": false,
+          "ordinal": 36,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Low",
+          "name": "dlylow",
+          "not_null": false,
+          "ordinal": 37,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily High",
+          "name": "dlyhigh",
+          "not_null": false,
+          "ordinal": 38,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Bid",
+          "name": "dlybid",
+          "not_null": false,
+          "ordinal": 39,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Ask",
+          "name": "dlyask",
+          "not_null": false,
+          "ordinal": 40,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Open",
+          "name": "dlyopen",
+          "not_null": false,
+          "ordinal": 41,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Daily Number Of Trades",
+          "name": "dlynumtrd",
+          "not_null": false,
+          "ordinal": 42,
+          "type": "integer"
+        },
+        {
+          "description": "Daily Market Maker Count",
+          "name": "dlymmcnt",
+          "not_null": false,
+          "ordinal": 43,
+          "type": "smallint"
+        },
+        {
+          "description": "Daily Price Volume",
+          "name": "dlyprcvol",
+          "not_null": false,
+          "ordinal": 44,
+          "type": "numeric(14,1)"
+        },
+        {
+          "description": "Daily Cumulative Factor to Adjust Price",
+          "name": "dlycumfacpr",
+          "not_null": false,
+          "ordinal": 45,
+          "type": "numeric(17,12)"
+        },
+        {
+          "description": "Daily Cumulative Factor to Adjust Shares",
+          "name": "dlycumfacshr",
+          "not_null": false,
+          "ordinal": 46,
+          "type": "numeric(17,12)"
+        },
+        {
+          "description": "CUSIP",
+          "name": "cusip",
+          "not_null": false,
+          "ordinal": 47,
+          "type": "character varying(8)"
+        },
+        {
+          "description": "Ticker",
+          "name": "ticker",
+          "not_null": false,
+          "ordinal": 48,
+          "type": "character varying(5)"
+        },
+        {
+          "description": "Exchange Tier",
+          "name": "exchangetier",
+          "not_null": false,
+          "ordinal": 49,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Shares Outstanding",
+          "name": "shrout",
+          "not_null": false,
+          "ordinal": 50,
+          "type": "integer"
+        }
+      ],
+      "constant_read_status": "failed",
+      "constant_read_succeeded": false,
+      "constant_rows_returned": null,
+      "error_type": "InsufficientPrivilege",
+      "group": "alias",
+      "schema": "crspq",
+      "sqlstate": "42501",
+      "table": "dsf_v2"
+    },
+    {
+      "column_count": 19,
+      "column_query_status": "captured",
+      "columns": [
+        {
+          "description": "PERMNO",
+          "name": "permno",
+          "not_null": false,
+          "ordinal": 1,
+          "type": "integer"
+        },
+        {
+          "description": "Delisting Date",
+          "name": "delistingdt",
+          "not_null": false,
+          "ordinal": 2,
+          "type": "date"
+        },
+        {
+          "description": "Delisting Date Price",
+          "name": "deldtprc",
+          "not_null": false,
+          "ordinal": 3,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Delisting Date Price Flag",
+          "name": "deldtprcflg",
+          "not_null": false,
+          "ordinal": 4,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Delisting Corporate Action Type",
+          "name": "delactiontype",
+          "not_null": false,
+          "ordinal": 5,
+          "type": "character varying(5)"
+        },
+        {
+          "description": "Delisting Completion Status Type",
+          "name": "delstatustype",
+          "not_null": false,
+          "ordinal": 6,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Delisting Reason Type",
+          "name": "delreasontype",
+          "not_null": false,
+          "ordinal": 7,
+          "type": "character varying(5)"
+        },
+        {
+          "description": "Delisting Payment Summary Type",
+          "name": "delpaymenttype",
+          "not_null": false,
+          "ordinal": 8,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Delisting PERMNO",
+          "name": "delpermno",
+          "not_null": false,
+          "ordinal": 9,
+          "type": "integer"
+        },
+        {
+          "description": "Delisting PERMCO",
+          "name": "delpermco",
+          "not_null": false,
+          "ordinal": 10,
+          "type": "integer"
+        },
+        {
+          "description": "Delisting Total Return",
+          "name": "delret",
+          "not_null": false,
+          "ordinal": 11,
+          "type": "numeric(10,6)"
+        },
+        {
+          "description": "Delisting Return Missing Type",
+          "name": "delretmisstype",
+          "not_null": false,
+          "ordinal": 12,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Delisting Next Price Date",
+          "name": "delnextdt",
+          "not_null": false,
+          "ordinal": 13,
+          "type": "date"
+        },
+        {
+          "description": "Delisting Next Price",
+          "name": "delnextprc",
+          "not_null": false,
+          "ordinal": 14,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Delisting Next Price Flag",
+          "name": "delnextprcflg",
+          "not_null": false,
+          "ordinal": 15,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Delisting Amount Date",
+          "name": "delamtdt",
+          "not_null": false,
+          "ordinal": 16,
+          "type": "date"
+        },
+        {
+          "description": "Delisting Dividend Amount",
+          "name": "deldivamt",
+          "not_null": false,
+          "ordinal": 17,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Delisting Distributions Type",
+          "name": "deldistype",
+          "not_null": false,
+          "ordinal": 18,
+          "type": "character varying(2)"
+        },
+        {
+          "description": "Delisting Daily Date",
+          "name": "deldlydt",
+          "not_null": false,
+          "ordinal": 19,
+          "type": "date"
+        }
+      ],
+      "constant_read_status": "failed",
+      "constant_read_succeeded": false,
+      "constant_rows_returned": null,
+      "error_type": "InsufficientPrivilege",
+      "group": "alias",
+      "schema": "crspq",
+      "sqlstate": "42501",
+      "table": "stkdelists"
+    },
+    {
+      "column_count": 19,
+      "column_query_status": "captured",
+      "columns": [
+        {
+          "description": "PERMNO",
+          "name": "permno",
+          "not_null": false,
+          "ordinal": 1,
+          "type": "integer"
+        },
+        {
+          "description": "Ex-Distribution Date",
+          "name": "disexdt",
+          "not_null": false,
+          "ordinal": 2,
+          "type": "date"
+        },
+        {
+          "description": "Distribution Sequence Number",
+          "name": "disseqnbr",
+          "not_null": false,
+          "ordinal": 3,
+          "type": "smallint"
+        },
+        {
+          "description": "Distribution Ordinary Dividend Flag",
+          "name": "disordinaryflg",
+          "not_null": false,
+          "ordinal": 4,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Distribution Type",
+          "name": "distype",
+          "not_null": false,
+          "ordinal": 5,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Distribution Frequency Type",
+          "name": "disfreqtype",
+          "not_null": false,
+          "ordinal": 6,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Distribution Payment Method Type",
+          "name": "dispaymenttype",
+          "not_null": false,
+          "ordinal": 7,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Distribution Detail Type",
+          "name": "disdetailtype",
+          "not_null": false,
+          "ordinal": 8,
+          "type": "character varying(8)"
+        },
+        {
+          "description": "Distribution Tax Status Type",
+          "name": "distaxtype",
+          "not_null": false,
+          "ordinal": 9,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Distribution Original Currency Type",
+          "name": "disorigcurtype",
+          "not_null": false,
+          "ordinal": 10,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Dividend Amount",
+          "name": "disdivamt",
+          "not_null": false,
+          "ordinal": 11,
+          "type": "numeric(13,6)"
+        },
+        {
+          "description": "Factor To Adjust Price",
+          "name": "disfacpr",
+          "not_null": false,
+          "ordinal": 12,
+          "type": "numeric(10,6)"
+        },
+        {
+          "description": "Factor To Adjust Shares",
+          "name": "disfacshr",
+          "not_null": false,
+          "ordinal": 13,
+          "type": "numeric(10,6)"
+        },
+        {
+          "description": "Declaration Date",
+          "name": "disdeclaredt",
+          "not_null": false,
+          "ordinal": 14,
+          "type": "date"
+        },
+        {
+          "description": "Record Date",
+          "name": "disrecorddt",
+          "not_null": false,
+          "ordinal": 15,
+          "type": "date"
+        },
+        {
+          "description": "Payment Date",
+          "name": "dispaydt",
+          "not_null": false,
+          "ordinal": 16,
+          "type": "date"
+        },
+        {
+          "description": "PERMNO of the Security Received",
+          "name": "dispermno",
+          "not_null": false,
+          "ordinal": 17,
+          "type": "integer"
+        },
+        {
+          "description": "PERMCO of the Issuer Providing Payment",
+          "name": "dispermco",
+          "not_null": false,
+          "ordinal": 18,
+          "type": "integer"
+        },
+        {
+          "description": "Amount Source Type",
+          "name": "disamountsourcetype",
+          "not_null": false,
+          "ordinal": 19,
+          "type": "character varying(3)"
+        }
+      ],
+      "constant_read_status": "failed",
+      "constant_read_succeeded": false,
+      "constant_rows_returned": null,
+      "error_type": "InsufficientPrivilege",
+      "group": "alias",
+      "schema": "crspq",
+      "sqlstate": "42501",
+      "table": "stkdistributions"
+    },
+    {
+      "column_count": 36,
+      "column_query_status": "captured",
+      "columns": [
+        {
+          "description": "PERMNO",
+          "name": "permno",
+          "not_null": false,
+          "ordinal": 1,
+          "type": "integer"
+        },
+        {
+          "description": "Security Information Start Date",
+          "name": "secinfostartdt",
+          "not_null": false,
+          "ordinal": 2,
+          "type": "date"
+        },
+        {
+          "description": "Security Information End Date",
+          "name": "secinfoenddt",
+          "not_null": false,
+          "ordinal": 3,
+          "type": "date"
+        },
+        {
+          "description": "Begin Date of Stock Data",
+          "name": "securitybegdt",
+          "not_null": false,
+          "ordinal": 4,
+          "type": "date"
+        },
+        {
+          "description": "End Date of Stock Data",
+          "name": "securityenddt",
+          "not_null": false,
+          "ordinal": 5,
+          "type": "date"
+        },
+        {
+          "description": "Security Header Flag",
+          "name": "securityhdrflg",
+          "not_null": false,
+          "ordinal": 6,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Header CUSIP -8 Characters",
+          "name": "hdrcusip",
+          "not_null": false,
+          "ordinal": 7,
+          "type": "character varying(8)"
+        },
+        {
+          "description": "Header CUSIP -9 Characters",
+          "name": "hdrcusip9",
+          "not_null": false,
+          "ordinal": 8,
+          "type": "character varying(9)"
+        },
+        {
+          "description": "CUSIP",
+          "name": "cusip",
+          "not_null": false,
+          "ordinal": 9,
+          "type": "character varying(8)"
+        },
+        {
+          "description": "CUSIP9",
+          "name": "cusip9",
+          "not_null": false,
+          "ordinal": 10,
+          "type": "character varying(9)"
+        },
+        {
+          "description": "Primary Exchange",
+          "name": "primaryexch",
+          "not_null": false,
+          "ordinal": 11,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Conditional Type",
+          "name": "conditionaltype",
+          "not_null": false,
+          "ordinal": 12,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Exchange Tier",
+          "name": "exchangetier",
+          "not_null": false,
+          "ordinal": 13,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Trading Status Flag",
+          "name": "tradingstatusflg",
+          "not_null": false,
+          "ordinal": 14,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Security Name",
+          "name": "securitynm",
+          "not_null": false,
+          "ordinal": 15,
+          "type": "character varying(60)"
+        },
+        {
+          "description": "Share Class",
+          "name": "shareclass",
+          "not_null": false,
+          "ordinal": 16,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "US Incorporation Flag",
+          "name": "usincflg",
+          "not_null": false,
+          "ordinal": 17,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Issuer Type",
+          "name": "issuertype",
+          "not_null": false,
+          "ordinal": 18,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Security Type",
+          "name": "securitytype",
+          "not_null": false,
+          "ordinal": 19,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Security Sub-Type",
+          "name": "securitysubtype",
+          "not_null": false,
+          "ordinal": 20,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Share Type",
+          "name": "sharetype",
+          "not_null": false,
+          "ordinal": 21,
+          "type": "character varying(3)"
+        },
+        {
+          "description": "Security Active Flag",
+          "name": "securityactiveflg",
+          "not_null": false,
+          "ordinal": 22,
+          "type": "character varying(1)"
+        },
+        {
+          "description": "Delisting Corporate Action Type",
+          "name": "delactiontype",
+          "not_null": false,
+          "ordinal": 23,
+          "type": "character varying(5)"
+        },
+        {
+          "description": "Delisting Completion Status Type",
+          "name": "delstatustype",
+          "not_null": false,
+          "ordinal": 24,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Delisting Reason Type",
+          "name": "delreasontype",
+          "not_null": false,
+          "ordinal": 25,
+          "type": "character varying(5)"
+        },
+        {
+          "description": "Delisting Payment Summary Type",
+          "name": "delpaymenttype",
+          "not_null": false,
+          "ordinal": 26,
+          "type": "character varying(4)"
+        },
+        {
+          "description": "Ticker",
+          "name": "ticker",
+          "not_null": false,
+          "ordinal": 27,
+          "type": "character varying(5)"
+        },
+        {
+          "description": "Trading Symbol",
+          "name": "tradingsymbol",
+          "not_null": false,
+          "ordinal": 28,
+          "type": "character varying(7)"
+        },
+        {
+          "description": "PERMCO",
+          "name": "permco",
+          "not_null": false,
+          "ordinal": 29,
+          "type": "integer"
+        },
+        {
+          "description": "Sic Code",
+          "name": "siccd",
+          "not_null": false,
+          "ordinal": 30,
+          "type": "integer"
+        },
+        {
+          "description": "NAICS Code",
+          "name": "naics",
+          "not_null": false,
+          "ordinal": 31,
+          "type": "character varying(6)"
+        },
+        {
+          "description": "ICB Industry Code",
+          "name": "icbindustry",
+          "not_null": false,
+          "ordinal": 32,
+          "type": "character varying(7)"
+        },
+        {
+          "description": "UES Industry Code",
+          "name": "uesindustry",
+          "not_null": false,
+          "ordinal": 33,
+          "type": "character varying(10)"
+        },
+        {
+          "description": "Nasdaq Company Number",
+          "name": "nasdcompno",
+          "not_null": false,
+          "ordinal": 34,
+          "type": "integer"
+        },
+        {
+          "description": "Nasdaq Issue Number",
+          "name": "nasdissuno",
+          "not_null": false,
+          "ordinal": 35,
+          "type": "integer"
+        },
+        {
+          "description": "Issuer Name",
+          "name": "issuernm",
+          "not_null": false,
+          "ordinal": 36,
+          "type": "character varying(50)"
+        }
+      ],
+      "constant_read_status": "failed",
+      "constant_read_succeeded": false,
+      "constant_rows_returned": null,
+      "error_type": "InsufficientPrivilege",
+      "group": "alias",
+      "schema": "crspq",
+      "sqlstate": "42501",
+      "table": "stksecurityinfohist"
+    }
+  ]
+}

@@ -1,5 +1,52 @@
 # Project Log
 
+## 2026-11-22 — Global identifier route repaired and full cohort captured
+
+Captured 4,339 distinct source records for 3,527/3,559 frozen foreign ISINs
+from the verified sec_idhist route; all 36 batches and 232 holdings snapshots /
+29 funds audited. There are 27,888 consistent report/decision issue candidates;
+9,438 holdings observations have competing issues, 63 have date gaps and 119
+have no returned history. NULL/reversed/duplicate source intervals: zero.
+Explicit year-2900 endpoints remain intact; no historical-availability claim.
+
+The failed connection and successful empty old-table capture remain preserved.
+A bounded diagnosis showed g_sec_history contains flags rather than ISIN items;
+new routing uses observed sec_idhist fields, the same cohort and query limits.
+All licensed extracts remain locally reusable. No prices, FX, publication or
+performance calculation. Next: dated listing/primary-issue, currency and quote-
+unit qualification for ambiguous mappings, then bounded return/action diagnostics;
+U.S. 2026 source coverage remains unresolved.
+[Findings](research/p424-global-identity-20261122-v3/report.md).
+
+## 2026-11-22 — WRDS identity refresh and global history source found
+
+The restored WRDS login passed. All 40 frozen identity batches completed:
+10,262 intervals for 3,270/3,904 requested CUSIPs; all 232 snapshots / 29 funds
+replayed. Paired report/decision matches rose from 16,401 to 17,444 observations.
+Returned intervals stop by 2025-12-31; 2026 identity coverage remains missing.
+Foreign identities, six missing identifiers, the Marqeta conflict and VGK pooled
+scope remain explicit. Identity matches confer no price/return admission.
+
+Two retained captures contain 147 query receipts / 133 payloads and 14 explicit
+permission denials. The second metadata pass found readable global historical
+identifier intervals (g_sec_history), price/return-factor and action component
+tables. Monthly/quarterly CRSP alias checks were denied; no fresher source was
+established. Next: the prepared bounded history capture for all 3,559 foreign
+ISINs, then qualified U.S. coverage and return/event diagnostics. No licensed
+rows entered Git, no price rows downloaded, no publication or performance run.
+[Findings](research/p424-identity-capture-20261122-v2/report.md).
+
+## 2026-11-22 — P4.24 identity capture stopped before queries
+
+Froze the next 3,904-CUSIP / 40-batch identity capture and bounded global/CRSP
+metadata discovery. The connection failed before any query; the saved WRDS
+login file is absent, and the existing proxy route to WRDS was separately
+verified. Retained the incomplete attempt and source hashes unchanged. No new
+coverage, entitlement or return evidence was obtained. Offline capture/audit
+guards are prepared; no publication or strategy change. Next: restore the local
+WRDS login, then make an explicitly versioned capture with the same scope.
+[Attempt and resume instructions](research/p424-identity-capture-20261122-v1/report.md).
+
 ## 2026-11-22 — P4.24 stock-source gaps and VGK pooled-series review
 
 Continued the next prerequisite with frozen offline source rules. Verified eight
@@ -221,6 +268,57 @@ every extra-session-delay case; two random-condition controls beat its Sharpe.
 The historical do-not-promote verdict stands. Current signal extension and
 dynamic execution remain unimplemented; no further fitting or strategy
 implementation was undertaken after the operator directed archival.
+
+## 2026-11-22 — Operator closed the FR25 stop-loss research round
+
+After reviewing the results, the operator asked to record them and call it a day.
+Retain the [findings](research/fr25-stops-20261122-v1/findings.md), protocol,
+runner and compact evidence; close this round with no further tests or deployment
+scheduled. Tight stops helped the recent correction mainly by moving to cash,
+but no robust return-preserving improvement was established across the historical
+evaluation. Winner dependence warrants scrutiny without establishing an
+AI-specific overfit explanation. The allocated FR25 recipe remains unchanged.
+Any future downside-budget or stop-policy study requires a new declared question;
+do not continue tuning this round automatically.
+
+## 2026-11-22 — FR25 trailing-stop rotation research
+
+Operator revisited per-asset protection after the correction and confirmed daily
+close trailing stops, next-open replacements using refreshed ranks, and exclusion
+until the next monthly selection. Implemented a finite research harness reusing
+the app's pinned FR25 targets, financial/rolling providers and accounting. All 14
+FR25 candidates were included; no expansion or change to allocated FR25. Dependency
+preflight found five protected consumers, so the registered recipe was preserved.
+Audited batch `8d7b8b6d3a00385dac50bb1d05f11472925acdffaf3c83edb719133e6e33e213`
+through November 20 is pinned and worker bars/raw activity verified. 107 monthly
+decisions reproduce exactly. Macro forecasts retain monthly availability rather
+than pretending daily refits. New thresholds use adverse price performance over
+21/63/252/1260 sessions; 18 candidates and selection guards froze before returns.
+
+No fixed candidate qualified in any annual fold. Adaptive selected the 21-session
+1x rule only in 2021; later years and the current trailing-three-year selector keep
+monthly. Evaluation 2021–November 2026: monthly CAGR/Sharpe 11.17%/1.023; selected
+adaptive rotation 10.54%/1.006, both about 11% max drawdown. Fixed 3% protects the
+recent October–November correction (-0.17% versus -8.86%) but sacrifices longer-run
+CAGR (5.59%). Every recent 3% exit had no admissible replacement and went to cash.
+7.5% yields 8.96% drawdown with 9.10% CAGR: an explicit risk/return trade-off, not
+a selected improvement. Winner withholding confirms concentration sensitivity;
+varying era leaders do not establish the operator's AI-specific overfit hypothesis.
+
+Validation caught and corrected unrounded-notional attribution, raw versus app
+cent-rounded fill prices, and postponement of a pending stop at a monthly boundary.
+Original source seal/amendments and superseded attempt evidence are retained;
+same frozen grid and selection were rerun, with no post-result parameter tuning.
+Final native accounting checks cover monthly and selected adaptive primary/stress
+paths. Dated weakest charts and FIFO outcomes cover each evaluation year. Evidence
+remains retrospective, daily-resolution and limited to the allocated pool.
+[Findings](research/fr25-stops-20261122-v1/findings.md). No monitored recipe,
+allocation, broker order, approval policy or live authority changed. Next: review
+charts; separately declare a downside-budget objective if accepting reduced return.
+Final acceptance: 39 focused tests and Ruff pass, and all three native cases
+match fills, fees, cash and NAV exactly. The evidence validator preserves the
+broader supported-pool gap; the scoped allocated-recipe study is complete, but
+its generalization/promotion dossier remains `incomplete_evidence`.
 
 ## 2026-11-22 — Structured startup progress and CLI logs
 
