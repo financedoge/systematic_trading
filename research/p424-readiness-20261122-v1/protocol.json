@@ -1,0 +1,42 @@
+{
+  "alpha33_coverage": "research/p421-alpha33-pilot-20261108-v2/coverage.json",
+  "alpha33_protocol": "research/p421-alpha33-pilot-20261108-v2/protocol.json",
+  "alpha33_publication": "research/p421-alpha33-pilot-20261108-v2/publication.json",
+  "frozen_at": "2026-11-22T08:55:15.421443+00:00",
+  "id": "p424-readiness-20261122-v1",
+  "input_hashes": {
+    "research/p421-alpha33-pilot-20261108-v2/coverage.json": "9ca98ab3fdd9cb73639e77d4a85f933b54615465500cda53a2074be000e8c7d6",
+    "research/p421-alpha33-pilot-20261108-v2/protocol.json": "6d172def097c01cec0c3db8b7492d3e41c5325355c900a0bad7b28ab5a754777",
+    "research/p421-alpha33-pilot-20261108-v2/publication.json": "8f4b2d43c7787cad2ef6bc927141d84600c5c6cefc8a7955c7ea221b14786c05",
+    "research/p421-quarter-20261104-v1/artifact-manifest.json": "c9e50839fc84fac01194d40a71dce0a96f96513dd29c00269bf8201d1e7bdd0e",
+    "research/p421-wrds-holdings-coverage-20261107-v1/assessment.json": "26216077f8ef62195ac06f57cbc67284e5410cd68eb46b2695ae7b2dab2543aa",
+    "research/p421-wrds-holdings-coverage-20261107-v1/capture.json": "c4c9866a9c845d913e7383c52bcae989d1869251533688712c725bb6a23f81a9",
+    "research/p424-readiness-20261122-v1/reuse-review.json": "5c4675ffdfd26948564264fcdaaf5b9cd00b7413dfb181abb177d753f603266f",
+    "scripts/acquire_p421_quarter.py": "bb68c3aed2cd72c4fbe1635d9523f0a08ced225a61e2fb649a15cdf336087489",
+    "src/systematic_trading/backtest/accounting.py": "20bce9758fd544896cd927d691cb30e7f9f647969879f59ebd36a69719bf190e",
+    "src/systematic_trading/backtest/engine.py": "64a8d0ec5201c7e0070fda65fe7da06d9b6f9030d6423f8a5c5df7da0648392f",
+    "src/systematic_trading/research/strategy_assets.json": "d6b842ccd78766d47766173063fd27cf511e510b42de7820a4fae6442afb9b7f",
+    "src/systematic_trading/research/strategy_dependencies.json": "a7916c13650e957b15b1fd6f285578c136ead6b7e85a206c32dbc5cbfda3beb5"
+  },
+  "limitations": [
+    "Scope is the prior full 52-candidate pool and its 29 equity funds, not historical membership of all ETFs.",
+    "SEC CIK/series matches to the 2024 registry are candidates; effective-dated identity, original XMLs, complete positions, amendments and public dissemination still require qualification at each decision.",
+    "Release ZIP metadata and filing dates alone do not establish a tradable historical holdings series. No available_at is inferred.",
+    "WRDS receipt dates do not certify historical dissemination or revision availability. Licensed source rows remain local and retained.",
+    "The existing 64-session raw stock panel is not long adjusted/total-return history; existing publication readback is not rerun.",
+    "No P4.24 horizon, tilt, stock-cost model or performance protocol is selected. No weakest-performance chart applies to a data-only inventory."
+  ],
+  "quarters": [
+    "2024q4",
+    "2025q1",
+    "2025q2",
+    "2025q3",
+    "2025q4",
+    "2026q1",
+    "2026q2",
+    "2026q3"
+  ],
+  "scope": "Retained source metadata inventory and readiness only. No returns, price-source admission or strategy tuning.",
+  "wrds_holdings_assessment": "research/p421-wrds-holdings-coverage-20261107-v1/assessment.json",
+  "wrds_holdings_capture": "research/p421-wrds-holdings-coverage-20261107-v1/capture.json"
+}

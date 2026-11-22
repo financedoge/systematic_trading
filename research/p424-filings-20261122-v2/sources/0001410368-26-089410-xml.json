@@ -1,0 +1,11 @@
+{
+  "byte_basis": "decoded HTTP entity body",
+  "bytes": 454892,
+  "content_encoding": "gzip",
+  "content_type": "text/xml",
+  "requested_at": "2026-11-22T10:58:18.765903+00:00",
+  "retrieved_at": "2026-11-22T10:58:19.812514+00:00",
+  "sha256": "5a8faea251c09850a2d0baacd89f98fbb892209b7c88d186edba8cab6293e62f",
+  "status": 200,
+  "url": "https://www.sec.gov/Archives/edgar/data/884394/000141036826089410/primary_doc.xml"
+}

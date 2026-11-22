@@ -1,6 +1,57 @@
 # Signal decay, alpha overlays and portfolio robustness — research plan
 
-## Current checkpoint — November 8, 2026
+## Current checkpoint — November 22, 2026
+
+**Latest continuation:** the [full-cohort source check](../research/p424-holdings-20261122-v1/report.md)
+captured or reused all 235 filings across 29 equity funds, with eight quarterly
+observations each and three amendments. All 520 XML/index/daily-feed sources
+verify. 227 filings for 28 funds pass the existing identity/accounting contract;
+VGK's eight pooled-series filings require a distinct multi-class contract. Three
+original snapshots retain small security-identifier gaps. No missing lines or
+non-equity positions are normalized away. 52 focused tests and all existing
+strategy/asset contracts pass; no runtime publication or performance run.
+
+The [prior nine-file check](../research/p424-filings-20261122-v2/report.md) remains
+sealed: IBB/IWM/SOXX amendments change lending disclosures but not other holdings,
+and three SPY controls corroborate the dated name change. Conditional timelines
+retain original/amended dates and prioritize the latest eligible report date,
+so a late amendment cannot replace a newer holdings observation. Historical
+application availability remains null.
+
+Operator requested a recap and continuation. The withheld net-performance queue
+is complete: cash-relative momentum, six Alpha101 signals, expanded FR25,
+breadth/stability and class/volatility construction have retained findings.
+P4.20 governance and P4.22/P4.23 timing/width studies are also complete. Alpha33
+was set aside on November 8; the separate FR25 stop study closed on November 22.
+The historical conditional FR25 sleeve is archived. None is an automatic retest.
+
+**Continuation: P4.24 prerequisite qualification, with strategy design/backtest
+still deferred.** The [retained-source inventory](../research/p424-readiness-20261122-v1/report.md)
+checks all 52 prior candidates, including all 29 equity funds. Eight retained
+SEC release prefixes contain 235 filing candidates at 232 fund/report dates,
+including three amendments. That inventory initially found only 16 full XML
+snapshots; the completed extension now retains all 235 candidates by reference
+or new capture. Two SPY trust-name exceptions are
+now corroborated within the frozen dated controls, without rewriting the original
+inventory. Metadata and source checks are not published historical holdings.
+
+Both referenced WRDS archives verify, but the broad stock panel remains 64 raw
+open/close sessions, not long adjusted/total-return histories. No P4.24-ready
+fund is established by this check. All 15 executable contracts still validate;
+existing price/activity services are reuse candidates and holdings/corporate-action
+assets remain missing. No returns or new strategy parameters were calculated.
+
+**Next bounded data step:** qualify the existing longer stock-return,
+corporate-action, delisting and dated-identifier sources against the full cohort,
+starting with archive inventory and return/coverage conventions. A separate
+VGK pooled-series contract and holdings availability across older eras remain
+required. The eight quarterly source observations do not establish continuous
+holdings. Audit and publish qualified inputs before freezing the ETF / untilted
+stock clone / momentum-tilted clone experiment.
+Monthly and dynamic adoption, stock costs, chronological robustness and winner
+dependence remain required. This is data preparation, not investment selection.
+
+## Previous checkpoint — November 8, 2026
 
 **Operator decision after review:** set Alpha33 aside and retain its findings.
 The next proposed idea is **direct-stock constituent momentum relative to ETF
@@ -693,6 +744,10 @@ evidence for future research. [Decision and reuse receipt](../research/constitue
 No new stock allocation, model, backtest, monitoring registration or execution
 authority is created by this plan. Re-enter when the research prerequisites qualify
 and discuss the concrete strategy specification before its first performance test.
+
+**November 22 continuation:** retained-source prerequisite inventory completed;
+see the current checkpoint above. Data qualification resumed, while this strategy
+design/backtest remains deferred. The inventory does not establish a ready fund.
 
 ### Platform item — intraday activation and stops *(not research)*
 

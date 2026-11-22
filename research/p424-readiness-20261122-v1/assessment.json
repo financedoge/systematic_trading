@@ -1,0 +1,1579 @@
+{
+  "backtests": 0,
+  "fund_matrix": {
+    "AGG": {
+      "amendment_candidates": 0,
+      "first_report": null,
+      "group": "aggregate_us",
+      "identity_review_filings": 0,
+      "last_report": null,
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "outside_stock_constituent_scope",
+      "sec_index_filings": 0,
+      "sec_index_report_dates": 0,
+      "wrds_candidate_dates": 0
+    },
+    "BIL": {
+      "amendment_candidates": 0,
+      "first_report": null,
+      "group": "bills_us",
+      "identity_review_filings": 0,
+      "last_report": null,
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "outside_stock_constituent_scope",
+      "sec_index_filings": 0,
+      "sec_index_report_dates": 0,
+      "wrds_candidate_dates": 0
+    },
+    "CORN": {
+      "amendment_candidates": 0,
+      "first_report": null,
+      "group": "commodity_agriculture",
+      "identity_review_filings": 0,
+      "last_report": null,
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "outside_stock_constituent_scope",
+      "sec_index_filings": 0,
+      "sec_index_report_dates": 0,
+      "wrds_candidate_dates": 0
+    },
+    "CPER": {
+      "amendment_candidates": 0,
+      "first_report": null,
+      "group": "commodity_base_metals",
+      "identity_review_filings": 0,
+      "last_report": null,
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "outside_stock_constituent_scope",
+      "sec_index_filings": 0,
+      "sec_index_report_dates": 0,
+      "wrds_candidate_dates": 0
+    },
+    "DBA": {
+      "amendment_candidates": 0,
+      "first_report": null,
+      "group": "commodity_agriculture",
+      "identity_review_filings": 0,
+      "last_report": null,
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "outside_stock_constituent_scope",
+      "sec_index_filings": 0,
+      "sec_index_report_dates": 0,
+      "wrds_candidate_dates": 0
+    },
+    "DBB": {
+      "amendment_candidates": 0,
+      "first_report": null,
+      "group": "commodity_base_metals",
+      "identity_review_filings": 0,
+      "last_report": null,
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "outside_stock_constituent_scope",
+      "sec_index_filings": 0,
+      "sec_index_report_dates": 0,
+      "wrds_candidate_dates": 0
+    },
+    "DBC": {
+      "amendment_candidates": 0,
+      "first_report": null,
+      "group": "commodity_broad_parent",
+      "identity_review_filings": 0,
+      "last_report": null,
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "outside_stock_constituent_scope",
+      "sec_index_filings": 0,
+      "sec_index_report_dates": 0,
+      "wrds_candidate_dates": 0
+    },
+    "EEM": {
+      "amendment_candidates": 0,
+      "first_report": "2024-08-31",
+      "group": "equity_emerging_parent",
+      "identity_review_filings": 0,
+      "last_report": "2026-05-31",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 70
+    },
+    "EFA": {
+      "amendment_candidates": 0,
+      "first_report": "2024-10-31",
+      "group": "equity_developed_ex_us_parent",
+      "identity_review_filings": 0,
+      "last_report": "2026-07-31",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 70
+    },
+    "EMB": {
+      "amendment_candidates": 0,
+      "first_report": null,
+      "group": "credit_emerging_usd",
+      "identity_review_filings": 0,
+      "last_report": null,
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "outside_stock_constituent_scope",
+      "sec_index_filings": 0,
+      "sec_index_report_dates": 0,
+      "wrds_candidate_dates": 0
+    },
+    "EWA": {
+      "amendment_candidates": 0,
+      "first_report": "2024-08-31",
+      "group": "equity_australia",
+      "identity_review_filings": 0,
+      "last_report": "2026-05-31",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 70
+    },
+    "EWC": {
+      "amendment_candidates": 0,
+      "first_report": "2024-08-31",
+      "group": "equity_canada",
+      "identity_review_filings": 0,
+      "last_report": "2026-05-31",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 70
+    },
+    "EWG": {
+      "amendment_candidates": 0,
+      "first_report": "2024-08-31",
+      "group": "equity_europe",
+      "identity_review_filings": 0,
+      "last_report": "2026-05-31",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 69
+    },
+    "EWH": {
+      "amendment_candidates": 0,
+      "first_report": "2024-08-31",
+      "group": "equity_hong_kong",
+      "identity_review_filings": 0,
+      "last_report": "2026-05-31",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 69
+    },
+    "EWJ": {
+      "amendment_candidates": 0,
+      "first_report": "2024-08-31",
+      "group": "equity_asia_ex_china",
+      "identity_review_filings": 0,
+      "last_report": "2026-05-31",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 69
+    },
+    "EWT": {
+      "amendment_candidates": 0,
+      "first_report": "2024-08-31",
+      "group": "equity_asia_ex_china",
+      "identity_review_filings": 0,
+      "last_report": "2026-05-31",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 70
+    },
+    "EWU": {
+      "amendment_candidates": 0,
+      "first_report": "2024-08-31",
+      "group": "equity_europe",
+      "identity_review_filings": 0,
+      "last_report": "2026-05-31",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 69
+    },
+    "EWY": {
+      "amendment_candidates": 0,
+      "first_report": "2024-08-31",
+      "group": "equity_asia_ex_china",
+      "identity_review_filings": 0,
+      "last_report": "2026-05-31",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 69
+    },
+    "GLD": {
+      "amendment_candidates": 0,
+      "first_report": null,
+      "group": "commodity_precious",
+      "identity_review_filings": 0,
+      "last_report": null,
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "outside_stock_constituent_scope",
+      "sec_index_filings": 0,
+      "sec_index_report_dates": 0,
+      "wrds_candidate_dates": 0
+    },
+    "HYG": {
+      "amendment_candidates": 0,
+      "first_report": null,
+      "group": "credit_usd_high_yield",
+      "identity_review_filings": 0,
+      "last_report": null,
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "outside_stock_constituent_scope",
+      "sec_index_filings": 0,
+      "sec_index_report_dates": 0,
+      "wrds_candidate_dates": 0
+    },
+    "IAT": {
+      "amendment_candidates": 0,
+      "first_report": "2024-09-30",
+      "group": "equity_us",
+      "identity_review_filings": 0,
+      "last_report": "2026-06-30",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 64,
+      "retained_xml_snapshots": 1,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 69
+    },
+    "IBB": {
+      "amendment_candidates": 1,
+      "first_report": "2024-09-30",
+      "group": "equity_us",
+      "identity_review_filings": 0,
+      "last_report": "2026-06-30",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 64,
+      "retained_xml_snapshots": 1,
+      "scope": "equity_candidate",
+      "sec_index_filings": 9,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 70
+    },
+    "IBND": {
+      "amendment_candidates": 0,
+      "first_report": null,
+      "group": "credit_ex_us_unhedged",
+      "identity_review_filings": 0,
+      "last_report": null,
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "outside_stock_constituent_scope",
+      "sec_index_filings": 0,
+      "sec_index_report_dates": 0,
+      "wrds_candidate_dates": 0
+    },
+    "IEF": {
+      "amendment_candidates": 0,
+      "first_report": null,
+      "group": "sovereign_us",
+      "identity_review_filings": 0,
+      "last_report": null,
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "outside_stock_constituent_scope",
+      "sec_index_filings": 0,
+      "sec_index_report_dates": 0,
+      "wrds_candidate_dates": 0
+    },
+    "IGOV": {
+      "amendment_candidates": 0,
+      "first_report": null,
+      "group": "sovereign_developed_ex_us",
+      "identity_review_filings": 0,
+      "last_report": null,
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "outside_stock_constituent_scope",
+      "sec_index_filings": 0,
+      "sec_index_report_dates": 0,
+      "wrds_candidate_dates": 0
+    },
+    "INDA": {
+      "amendment_candidates": 0,
+      "first_report": "2024-08-31",
+      "group": "equity_asia_ex_china",
+      "identity_review_filings": 0,
+      "last_report": "2026-05-31",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 70
+    },
+    "ITA": {
+      "amendment_candidates": 0,
+      "first_report": "2024-09-30",
+      "group": "equity_us",
+      "identity_review_filings": 0,
+      "last_report": "2026-06-30",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 64,
+      "retained_xml_snapshots": 1,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 69
+    },
+    "IWM": {
+      "amendment_candidates": 1,
+      "first_report": "2024-09-30",
+      "group": "equity_us",
+      "identity_review_filings": 0,
+      "last_report": "2026-06-30",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 64,
+      "retained_xml_snapshots": 1,
+      "scope": "equity_candidate",
+      "sec_index_filings": 9,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 70
+    },
+    "LEMB": {
+      "amendment_candidates": 0,
+      "first_report": null,
+      "group": "credit_emerging_local",
+      "identity_review_filings": 0,
+      "last_report": null,
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "outside_stock_constituent_scope",
+      "sec_index_filings": 0,
+      "sec_index_report_dates": 0,
+      "wrds_candidate_dates": 0
+    },
+    "LQD": {
+      "amendment_candidates": 0,
+      "first_report": null,
+      "group": "credit_usd_investment_grade",
+      "identity_review_filings": 0,
+      "last_report": null,
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "outside_stock_constituent_scope",
+      "sec_index_filings": 0,
+      "sec_index_report_dates": 0,
+      "wrds_candidate_dates": 0
+    },
+    "MBB": {
+      "amendment_candidates": 0,
+      "first_report": null,
+      "group": "securitized_us",
+      "identity_review_filings": 0,
+      "last_report": null,
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "outside_stock_constituent_scope",
+      "sec_index_filings": 0,
+      "sec_index_report_dates": 0,
+      "wrds_candidate_dates": 0
+    },
+    "MCHI": {
+      "amendment_candidates": 0,
+      "first_report": "2024-08-31",
+      "group": "equity_china",
+      "identity_review_filings": 0,
+      "last_report": "2026-05-31",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 70
+    },
+    "MDY": {
+      "amendment_candidates": 0,
+      "first_report": "2024-09-30",
+      "group": "equity_us",
+      "identity_review_filings": 0,
+      "last_report": "2026-06-30",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 64,
+      "retained_xml_snapshots": 1,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 67
+    },
+    "PPLT": {
+      "amendment_candidates": 0,
+      "first_report": null,
+      "group": "commodity_precious",
+      "identity_review_filings": 0,
+      "last_report": null,
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "outside_stock_constituent_scope",
+      "sec_index_filings": 0,
+      "sec_index_report_dates": 0,
+      "wrds_candidate_dates": 0
+    },
+    "SHY": {
+      "amendment_candidates": 0,
+      "first_report": null,
+      "group": "sovereign_us",
+      "identity_review_filings": 0,
+      "last_report": null,
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "outside_stock_constituent_scope",
+      "sec_index_filings": 0,
+      "sec_index_report_dates": 0,
+      "wrds_candidate_dates": 0
+    },
+    "SLV": {
+      "amendment_candidates": 0,
+      "first_report": null,
+      "group": "commodity_precious",
+      "identity_review_filings": 0,
+      "last_report": null,
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "outside_stock_constituent_scope",
+      "sec_index_filings": 0,
+      "sec_index_report_dates": 0,
+      "wrds_candidate_dates": 0
+    },
+    "SOXX": {
+      "amendment_candidates": 1,
+      "first_report": "2024-09-30",
+      "group": "equity_us",
+      "identity_review_filings": 0,
+      "last_report": "2026-06-30",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 64,
+      "retained_xml_snapshots": 1,
+      "scope": "equity_candidate",
+      "sec_index_filings": 9,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 70
+    },
+    "SPY": {
+      "amendment_candidates": 0,
+      "first_report": "2024-09-30",
+      "group": "equity_us",
+      "identity_review_filings": 2,
+      "last_report": "2026-06-30",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 64,
+      "retained_xml_snapshots": 1,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 68
+    },
+    "TIP": {
+      "amendment_candidates": 0,
+      "first_report": null,
+      "group": "inflation_linked_us",
+      "identity_review_filings": 0,
+      "last_report": null,
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "outside_stock_constituent_scope",
+      "sec_index_filings": 0,
+      "sec_index_report_dates": 0,
+      "wrds_candidate_dates": 0
+    },
+    "TLT": {
+      "amendment_candidates": 0,
+      "first_report": null,
+      "group": "sovereign_us",
+      "identity_review_filings": 0,
+      "last_report": null,
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "outside_stock_constituent_scope",
+      "sec_index_filings": 0,
+      "sec_index_report_dates": 0,
+      "wrds_candidate_dates": 0
+    },
+    "USO": {
+      "amendment_candidates": 0,
+      "first_report": null,
+      "group": "commodity_energy",
+      "identity_review_filings": 0,
+      "last_report": null,
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "outside_stock_constituent_scope",
+      "sec_index_filings": 0,
+      "sec_index_report_dates": 0,
+      "wrds_candidate_dates": 0
+    },
+    "VGK": {
+      "amendment_candidates": 0,
+      "first_report": "2024-10-31",
+      "group": "equity_europe",
+      "identity_review_filings": 0,
+      "last_report": "2026-07-31",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 66
+    },
+    "WEAT": {
+      "amendment_candidates": 0,
+      "first_report": null,
+      "group": "commodity_agriculture",
+      "identity_review_filings": 0,
+      "last_report": null,
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 0,
+      "scope": "outside_stock_constituent_scope",
+      "sec_index_filings": 0,
+      "sec_index_report_dates": 0,
+      "wrds_candidate_dates": 0
+    },
+    "XLB": {
+      "amendment_candidates": 0,
+      "first_report": "2024-09-30",
+      "group": "equity_us",
+      "identity_review_filings": 0,
+      "last_report": "2026-06-30",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 1,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 70
+    },
+    "XLC": {
+      "amendment_candidates": 0,
+      "first_report": "2024-09-30",
+      "group": "equity_us",
+      "identity_review_filings": 0,
+      "last_report": "2026-06-30",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 64,
+      "retained_xml_snapshots": 1,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 70
+    },
+    "XLE": {
+      "amendment_candidates": 0,
+      "first_report": "2024-09-30",
+      "group": "equity_us",
+      "identity_review_filings": 0,
+      "last_report": "2026-06-30",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 64,
+      "retained_xml_snapshots": 1,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 70
+    },
+    "XLI": {
+      "amendment_candidates": 0,
+      "first_report": "2024-09-30",
+      "group": "equity_us",
+      "identity_review_filings": 0,
+      "last_report": "2026-06-30",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 0,
+      "retained_xml_snapshots": 1,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 70
+    },
+    "XLK": {
+      "amendment_candidates": 0,
+      "first_report": "2024-09-30",
+      "group": "equity_us",
+      "identity_review_filings": 0,
+      "last_report": "2026-06-30",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 64,
+      "retained_xml_snapshots": 1,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 70
+    },
+    "XLP": {
+      "amendment_candidates": 0,
+      "first_report": "2024-09-30",
+      "group": "equity_us",
+      "identity_review_filings": 0,
+      "last_report": "2026-06-30",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 64,
+      "retained_xml_snapshots": 1,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 70
+    },
+    "XLU": {
+      "amendment_candidates": 0,
+      "first_report": "2024-09-30",
+      "group": "equity_us",
+      "identity_review_filings": 0,
+      "last_report": "2026-06-30",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 64,
+      "retained_xml_snapshots": 1,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 69
+    },
+    "XLV": {
+      "amendment_candidates": 0,
+      "first_report": "2024-09-30",
+      "group": "equity_us",
+      "identity_review_filings": 0,
+      "last_report": "2026-06-30",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 64,
+      "retained_xml_snapshots": 1,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 69
+    },
+    "XLY": {
+      "amendment_candidates": 0,
+      "first_report": "2024-09-30",
+      "group": "equity_us",
+      "identity_review_filings": 0,
+      "last_report": "2026-06-30",
+      "p424_ready": false,
+      "prior_alpha33_eligible_sessions": 64,
+      "retained_xml_snapshots": 1,
+      "scope": "equity_candidate",
+      "sec_index_filings": 8,
+      "sec_index_report_dates": 8,
+      "wrds_candidate_dates": 70
+    }
+  },
+  "limitations": [
+    "Scope is the prior full 52-candidate pool and its 29 equity funds, not historical membership of all ETFs.",
+    "SEC CIK/series matches to the 2024 registry are candidates; effective-dated identity, original XMLs, complete positions, amendments and public dissemination still require qualification at each decision.",
+    "Release ZIP metadata and filing dates alone do not establish a tradable historical holdings series. No available_at is inferred.",
+    "WRDS receipt dates do not certify historical dissemination or revision availability. Licensed source rows remain local and retained.",
+    "The existing 64-session raw stock panel is not long adjusted/total-return history; existing publication readback is not rerun.",
+    "No P4.24 horizon, tilt, stock-cost model or performance protocol is selected. No weakest-performance chart applies to a data-only inventory."
+  ],
+  "protocol_sha256": "5715dfa15bc7d47206373da8e947ca0b6e4c96635a4e2b4131e7c89581b56f2c",
+  "publications": 0,
+  "runner_sha256": "6c5929bad79a5761f38920b0424d5f215400ce99760b1b92202666ded0bbdcea",
+  "status": "retained_source_inventory_complete_strategy_deferred",
+  "stock_publication": {
+    "basis": "raw_open_close_not_total_return",
+    "native_readback_rerun": false,
+    "source_id": "governance/research/p421-alpha33-pilot-20261108-v2",
+    "version": "5b39b062720d3bb163a6a2e2ec57dd3b193d2f102a19f175ac445d18a796dfb2"
+  },
+  "summary": {
+    "candidate_pool": 52,
+    "equity_funds": 29,
+    "first_sec_report": "2024-08-31",
+    "identity_review_filings": 2,
+    "last_sec_report": "2026-07-31",
+    "other_candidates": 23,
+    "p424_ready_funds": 0,
+    "retained_xml_snapshots": 16,
+    "sec_form_counts": {
+      "NPORT-P": 232,
+      "NPORT-P/A": 3
+    },
+    "sec_fund_report_dates": 232,
+    "sec_unique_filings": 235,
+    "stock_rows": 173702,
+    "stock_sessions": 64,
+    "wrds_candidate_snapshots": 2012
+  },
+  "verified_sources": [
+    {
+      "compressed_sha256": "365c6793d1a088b54c7e524f60e7c827d03ad795a536928ec9105d50762f8433",
+      "funds": 29,
+      "matched_records": 29,
+      "member_sha256": {
+        "FUND_REPORTED_INFO.tsv": "1ed470b2ad51e8982473b4145d26bb63fbb36b54d72eff464a35b0f5d39b966d",
+        "REGISTRANT.tsv": "84ccf62772ab5664dd54bd9302ebc43facb8c06eb45339cd38cb7402c66c8ca1",
+        "SUBMISSION.tsv": "64abf2845d58fa7040377a82046b0872c064b9446b1455cca5e521336da41c9e"
+      },
+      "path": "D:\\projects\\systematic_trading\\var\\research\\p421-quarter-20261104-v1\\zip-2024q4-2300001.gz",
+      "quarter": "2024q4",
+      "receipt": {
+        "bytes": 2300001,
+        "content_range": "bytes 0-2300000/406008057",
+        "prefix": 2300001,
+        "retrieved_at": "2026-11-04T14:40:38.745433+00:00",
+        "sha256": "e017391dce99a0cd848c2071010a5828ed99a6d8f8aba15267adb32398e618ba",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2024q4_nport.zip"
+      }
+    },
+    {
+      "compressed_sha256": "fb9c5ca535a6e8fea3e030746207987863e9deb650170206e8adc06fb93d29bc",
+      "funds": 29,
+      "matched_records": 29,
+      "member_sha256": {
+        "FUND_REPORTED_INFO.tsv": "11f827dac45c9be209af3db159c075609740bfba885492441e8a0809a18f82f0",
+        "REGISTRANT.tsv": "eb78d93714029620530c7bc52186e849a478b30d628347d788a29a45e41c7ff5",
+        "SUBMISSION.tsv": "3bfefb2a75d0c39bb7e95d1e36f9d7b2268b288dbd853a805c0f2d38a2a6be69"
+      },
+      "path": "D:\\projects\\systematic_trading\\var\\research\\p421-quarter-20261104-v1\\zip-2025q1-2300001.gz",
+      "quarter": "2025q1",
+      "receipt": {
+        "bytes": 2300001,
+        "content_range": "bytes 0-2300000/462120659",
+        "prefix": 2300001,
+        "retrieved_at": "2026-11-04T14:39:53.233434+00:00",
+        "sha256": "7141500aaf2785d45d8ffc8e3439fe729e7dfeb1fe5c461ce82bb133b67671aa",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2025q1_nport.zip"
+      }
+    },
+    {
+      "compressed_sha256": "7208fc039563ad5381058644dc2558168eb9370d1f0bafe986e3182b65373037",
+      "funds": 29,
+      "matched_records": 29,
+      "member_sha256": {
+        "FUND_REPORTED_INFO.tsv": "56800efb17e6bf935722efaa6be799b9b4a8cf771a7e83c40f17ad21ef47aa8e",
+        "REGISTRANT.tsv": "59f04847e959a66300a741df9ae57b8bb0db434ceeffd7dd9878bc1df2526e76",
+        "SUBMISSION.tsv": "185d475140f6418f280590ed1bd05f48cae6f3c73ab1ecebbc54f553d7973abb"
+      },
+      "path": "D:\\projects\\systematic_trading\\var\\research\\p421-quarter-20261104-v1\\zip-2025q2-4500000.gz",
+      "quarter": "2025q2",
+      "receipt": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/435156377",
+        "prefix": 4500000,
+        "retrieved_at": "2026-11-04T14:42:15.650912+00:00",
+        "sha256": "6f24ee052ae5b86cce4862aa1979ab34cbf0b52c13e85e0eabd204a63346ec33",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2025q2_nport.zip"
+      }
+    },
+    {
+      "compressed_sha256": "ec44ac511ca13c5bed9b4d2e764d6b57b7ad4cfafbcf2c740556b395fdf2a2d8",
+      "funds": 29,
+      "matched_records": 29,
+      "member_sha256": {
+        "FUND_REPORTED_INFO.tsv": "bc2c94091e338fd61879c3c049b0c7932798661c2d1e3fa24861bf79c051839a",
+        "REGISTRANT.tsv": "5db1a0542eb09646ff7e99cbba0b8d71a1fc4ddef7c5195d441bdd7e7ba010d9",
+        "SUBMISSION.tsv": "c9cb13bc469d00fe7b0a36947b278e52c15000a00a8d6beb24b683525ee817bb"
+      },
+      "path": "D:\\projects\\systematic_trading\\var\\research\\p421-quarter-20261104-v1\\zip-2025q3-4500000.gz",
+      "quarter": "2025q3",
+      "receipt": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/468940747",
+        "prefix": 4500000,
+        "retrieved_at": "2026-11-04T14:44:26.547777+00:00",
+        "sha256": "58a8370e0c6b9e2652333cbf2ad4f50e25d81f36c0af1ad74d505c6107a3fcd6",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2025q3_nport.zip"
+      }
+    },
+    {
+      "compressed_sha256": "7782b69eb190b64a3e44012a7b935b9705a03c533b51304a176eb812afa6bb7d",
+      "funds": 29,
+      "matched_records": 29,
+      "member_sha256": {
+        "FUND_REPORTED_INFO.tsv": "3e44a2e58cf606c04e1646a7c76ed6c0148a32a501cd2794dedaecd592f26fa0",
+        "REGISTRANT.tsv": "a1bad37550c39aa681d34a87c011639f02978ae9d3982802d458500dc11a4770",
+        "SUBMISSION.tsv": "07ba04f7f143f9630f891de667d549462672d0fc359c5a7258f044492855f727"
+      },
+      "path": "D:\\projects\\systematic_trading\\var\\research\\p421-quarter-20261104-v1\\zip-2025q4-4500000.gz",
+      "quarter": "2025q4",
+      "receipt": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/417802295",
+        "prefix": 4500000,
+        "retrieved_at": "2026-11-04T14:45:34.550515+00:00",
+        "sha256": "a5498ab25a09fcf96475249386a1fb04b34393cf90b538165ea48bf58a8e395b",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2025q4_nport.zip"
+      }
+    },
+    {
+      "compressed_sha256": "24e4545a8624e5ea26fc3511f64ca0d89967f727bf34633032b1758ec3016f5b",
+      "funds": 29,
+      "matched_records": 29,
+      "member_sha256": {
+        "FUND_REPORTED_INFO.tsv": "eecd067221f06e4ba84389475fafb4a0f7accf84bea501f03e5e6628aed4c803",
+        "REGISTRANT.tsv": "0a0ef1ffe09fa3e0974b0e3cc146565a117de84435937b9e3b5237bf37b2636c",
+        "SUBMISSION.tsv": "880e0534ea420e44c4ff5ffe88667b6ce5dc3f2d932f32df2a32239b8d05fa30"
+      },
+      "path": "D:\\projects\\systematic_trading\\var\\research\\p421-quarter-20261104-v1\\zip-2026q1-4500000.gz",
+      "quarter": "2026q1",
+      "receipt": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/463076167",
+        "prefix": 4500000,
+        "retrieved_at": "2026-11-04T14:46:18.140104+00:00",
+        "sha256": "fe86086c1b1b5f13916de9371edd92c3c8312253387f518cbbe3c031040887db",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2026q1_nport.zip"
+      }
+    },
+    {
+      "compressed_sha256": "1cce18413ca0b186eb7d6923e3145c0fa49d2c3ef553af6bde67b9f0fef77aad",
+      "funds": 29,
+      "matched_records": 29,
+      "member_sha256": {
+        "FUND_REPORTED_INFO.tsv": "ccb6dfda58ba7119b7d01af5eb1e13f9084a64b48d589ebb8d77fbeca00c7052",
+        "REGISTRANT.tsv": "d9116c1b858ed4431978ed4767a182f57667248084094419dd29c832e0773c38",
+        "SUBMISSION.tsv": "2bb0f3a07ab20278d628181218ea084f7a684b441a2504d31807908ed7212e14"
+      },
+      "path": "D:\\projects\\systematic_trading\\var\\research\\p421-quarter-20261104-v1\\zip-2026q2-4500000.gz",
+      "quarter": "2026q2",
+      "receipt": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/440699889",
+        "prefix": 4500000,
+        "retrieved_at": "2026-11-04T14:46:45.156136+00:00",
+        "sha256": "b0745ae44023d69076543130739fb2ab25f052e98cee2d2724d91efa88f8aba3",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2026q2_nport.zip"
+      }
+    },
+    {
+      "compressed_sha256": "dae4c7d7a70507a5556379eb8028dade02f9624b127fe7eaf6474bbe14c49e59",
+      "funds": 29,
+      "matched_records": 32,
+      "member_sha256": {
+        "FUND_REPORTED_INFO.tsv": "610e73b607206156107f635bcdcde1e49df27de4962bb6dd5143fd766e36ef55",
+        "REGISTRANT.tsv": "0f004354a310c7f4ad7494ea584f8a5e51212243a7830391d0a28f95d3d858ac",
+        "SUBMISSION.tsv": "de57ec9567b3dcd930d89c0edb8b4d509420ec0c4f58bf8432375c4a6268506d"
+      },
+      "path": "D:\\projects\\systematic_trading\\var\\research\\p421-quarter-20261104-v1\\zip-2026q3-4500000.gz",
+      "quarter": "2026q3",
+      "receipt": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/462371568",
+        "prefix": 4500000,
+        "retrieved_at": "2026-11-04T14:48:16.235032+00:00",
+        "sha256": "8f11b22a7c9a6bef75506eda5ab538c506db4000a0b660d2a0818451ac58958f",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2026q3_nport.zip"
+      }
+    }
+  ],
+  "wrds_holdings": {
+    "archive": "D:\\systematic_trading_data\\source-archives\\wrds\\holdings-coverage-20261107T144818212103Z",
+    "manifest_sha256": "1569fe24f09296d9d87dc1cddafc08a39dd1be8ccaf03165f8fa1fd7070b4fd9",
+    "queries": [
+      {
+        "fields": [
+          "read_only"
+        ],
+        "name": "connection",
+        "rows": 1,
+        "sha256": "c48b60175207bf5b6dc371b471ba6a6ed768d67fcfb6d8941ce51b0791c8da41"
+      },
+      {
+        "fields": [
+          "cusip8",
+          "crsp_fundno",
+          "chgdt",
+          "chgenddt",
+          "crsp_portno",
+          "crsp_cl_grp",
+          "fund_name",
+          "ticker",
+          "ncusip",
+          "mgmt_name",
+          "mgmt_cd",
+          "mgr_name",
+          "mgr_dt",
+          "adv_name",
+          "open_to_inv",
+          "retail_fund",
+          "inst_fund",
+          "m_fund",
+          "index_fund_flag",
+          "vau_fund",
+          "et_flag",
+          "delist_cd",
+          "header",
+          "first_offer_dt",
+          "end_dt",
+          "dead_flag",
+          "merge_fundno"
+        ],
+        "name": "fund-names",
+        "rows": 238,
+        "sha256": "bff28fbbc4c54f9236988f42aaf2565317f724cee65416d4d4b8b0f4ec896750"
+      },
+      {
+        "fields": [
+          "crsp_fundno",
+          "crsp_portno",
+          "begdt",
+          "enddt"
+        ],
+        "name": "portfolio-map",
+        "rows": 29,
+        "sha256": "ccadb877951d5903a28d49257afb329ae239dd8e6aed722a9be84ef713050206"
+      },
+      {
+        "fields": [
+          "crsp_portno",
+          "report_dt",
+          "eff_dt",
+          "rows",
+          "distinct_ranks",
+          "percent_tna_sum",
+          "missing_weights",
+          "missing_permno",
+          "missing_cusip"
+        ],
+        "name": "holdings-coverage",
+        "rows": 2518,
+        "sha256": "1bad6b58237854eab4004fa912bf7a76f68fe71008efc341b5a1a2deec452856"
+      },
+      {
+        "fields": [
+          "crsp_portno",
+          "report_dt",
+          "security_rank",
+          "eff_dt",
+          "percent_tna",
+          "nbr_shares",
+          "market_val",
+          "crsp_company_key",
+          "security_name",
+          "cusip",
+          "permno",
+          "permco",
+          "ticker",
+          "coupon",
+          "maturity_dt"
+        ],
+        "name": "mdy-december-holdings",
+        "rows": 402,
+        "sha256": "d8c29ed1f5f004368f8b508f586b37db47145fa5ecad4ede7ed5f85b59120e2c"
+      }
+    ],
+    "status": "source_bytes_verified_not_new_qualification"
+  },
+  "wrds_stock": {
+    "archive": "D:\\systematic_trading_data\\source-archives\\wrds\\alpha33-20261107T154857395500Z",
+    "manifest_sha256": "370be4b4e68b7494417a1542939559b76d5f29f54790f84e5069aac966a5a0c5",
+    "queries": [
+      {
+        "fields": [
+          "read_only"
+        ],
+        "name": "connection",
+        "rows": 1,
+        "sha256": "c48b60175207bf5b6dc371b471ba6a6ed768d67fcfb6d8941ce51b0791c8da41"
+      },
+      {
+        "fields": [
+          "permno",
+          "secinfostartdt",
+          "secinfoenddt",
+          "securitybegdt",
+          "securityenddt",
+          "securityhdrflg",
+          "hdrcusip",
+          "hdrcusip9",
+          "cusip",
+          "cusip9",
+          "primaryexch",
+          "conditionaltype",
+          "exchangetier",
+          "tradingstatusflg",
+          "securitynm",
+          "shareclass",
+          "usincflg",
+          "issuertype",
+          "securitytype",
+          "securitysubtype",
+          "sharetype",
+          "securityactiveflg",
+          "delactiontype",
+          "delstatustype",
+          "delreasontype",
+          "delpaymenttype",
+          "ticker",
+          "tradingsymbol",
+          "permco",
+          "siccd",
+          "naics",
+          "icbindustry",
+          "uesindustry",
+          "nasdcompno",
+          "nasdissuno",
+          "issuernm"
+        ],
+        "name": "holdings-identities",
+        "rows": 2755,
+        "sha256": "05aaa292e2d915428ffc83aed88a50f2751f2e555c01dcbe13b369ba0c4752cc"
+      },
+      {
+        "fields": [
+          "permno",
+          "secinfostartdt",
+          "secinfoenddt",
+          "securitybegdt",
+          "securityenddt",
+          "securityhdrflg",
+          "hdrcusip",
+          "hdrcusip9",
+          "cusip",
+          "cusip9",
+          "primaryexch",
+          "conditionaltype",
+          "exchangetier",
+          "tradingstatusflg",
+          "securitynm",
+          "shareclass",
+          "usincflg",
+          "issuertype",
+          "securitytype",
+          "securitysubtype",
+          "sharetype",
+          "securityactiveflg",
+          "delactiontype",
+          "delstatustype",
+          "delreasontype",
+          "delpaymenttype",
+          "ticker",
+          "tradingsymbol",
+          "permco",
+          "siccd",
+          "naics",
+          "icbindustry",
+          "uesindustry",
+          "nasdcompno",
+          "nasdissuno",
+          "issuernm"
+        ],
+        "name": "signal-identities",
+        "rows": 2816,
+        "sha256": "417c9a22b2e4b01634e8bbfe0d8fefd79f712bcbfda03a4991cdef8f330bc76e"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-0000",
+        "rows": 6336,
+        "sha256": "501cf1cb652e26937e307fd2a9627219f5d2bf8546bf01a4f3c709e35bb1eb95"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-0100",
+        "rows": 6379,
+        "sha256": "ea036cbeaf8aad6cdc10371cfc6d0a7a01a204c1294baa75d59a37f655414346"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-0200",
+        "rows": 6195,
+        "sha256": "e44bcfbebe06752da056c2044cccc42961c9154b49a72288294b5d3d41e41965"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-0300",
+        "rows": 6361,
+        "sha256": "6987c3a8aa8df2d811bb74fa1fb70b679ecbe089178201c1632c4628581fc338"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-0400",
+        "rows": 6336,
+        "sha256": "62030d4dfc520c5bc85b0ff06364e0cc8673fced5d5b178f2bba10037e531021"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-0500",
+        "rows": 6320,
+        "sha256": "216f84b23cae0d69f55c70d0f6561c2577d926842bda789e402ff4ba819f2f13"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-0600",
+        "rows": 6240,
+        "sha256": "785dc7ef75192141976c9d24a9c49efac76d09371844ab8e1320b14ff6ca9488"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-0700",
+        "rows": 6242,
+        "sha256": "69fe7c82d68483cde08c585ad1f6c1c38d5841fe5edd1523fde1bb7d704c3a54"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-0800",
+        "rows": 6174,
+        "sha256": "1575c5efac8e4ad55a9c964f5a466a6ce4ffc565a15bd117640d7a3e5b36b671"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-0900",
+        "rows": 6330,
+        "sha256": "f44b8d43bab43f8759b09c5e0eb561187d8d6b34decf89cab58a1b1c503ea015"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-1000",
+        "rows": 6243,
+        "sha256": "19e4cc3f8bcc1e7450c7acbc863843ad050dcc42f901f36482ea9b8ddd0e4849"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-1100",
+        "rows": 6400,
+        "sha256": "c4becacc8c799ddc4192f07d7f69d590ad8ab87261036545507538db3be2a4d5"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-1200",
+        "rows": 6257,
+        "sha256": "5ab9ced2418cced5fe3801f238a9bd31f1c35323c4e9fc2410960dcaeb17e52f"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-1300",
+        "rows": 6394,
+        "sha256": "a9118d4ded61b1b28e99ec9aac9349a2095da28f35946994b1a1e185b0e68d45"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-1400",
+        "rows": 6336,
+        "sha256": "dd6ae0b7f33d5bfb0e778e24328a7e6852cd389831677abecf5cb73fb44acfa6"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-1500",
+        "rows": 6336,
+        "sha256": "b4fdf9027974dc60309e2a14f442e4b81b50e9f27c57da802a3e7ea27c2d0481"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-1600",
+        "rows": 6394,
+        "sha256": "6f4241fcfbdc91e149886bacc87a1202509597b66c428a6a644ba741e0b2a367"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-1700",
+        "rows": 6400,
+        "sha256": "b9cb10f73c464c1b19e4f75c8bbaca530f31ec60a7715d2c40e859aa7ced6163"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-1800",
+        "rows": 6371,
+        "sha256": "454b1fcdc89ac53cfb7a632338a76890ac3a2ef8d242183d2e080d4082df7748"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-1900",
+        "rows": 6338,
+        "sha256": "dfd6f9ebf5196c878291d1d717faedd3af685d53fea8576c564569115749c254"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-2000",
+        "rows": 6336,
+        "sha256": "81f9d443ffe43df289efb882a34cb2dd640d00395206e320406f9c0d00b776ad"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-2100",
+        "rows": 6359,
+        "sha256": "80987fd8bffb2eaa8dec5cabf94e3a6f49dd76deb42379a7c4f75ac47a605e80"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-2200",
+        "rows": 6384,
+        "sha256": "3a5f484062daa54edc24cde3d19633b852d97c381f567ddf27b42192f31f6f6c"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-2300",
+        "rows": 6400,
+        "sha256": "24362b6d321826de14daae371c799739661256105d783feba60e281261cc5a98"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-2400",
+        "rows": 6336,
+        "sha256": "e79c201602897afb543a25fc49c8d9f5b04b85dfb033a94c05489b81557db61e"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-2500",
+        "rows": 6304,
+        "sha256": "d45b17deb6c28799c777d2207ee591cc190bbf94e95e98891fc8c2d10a66d94d"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-2600",
+        "rows": 6238,
+        "sha256": "eaafe1c03cc73020ccfabf5638d34b619759c4734e789b38070de1cd3fa6cbf1"
+      },
+      {
+        "fields": [
+          "permno",
+          "dlycaldt",
+          "cusip",
+          "ticker",
+          "dlyopen",
+          "dlyclose",
+          "dlyprc",
+          "dlyprcflg",
+          "dlyretmissflg"
+        ],
+        "name": "daily-prices-2700",
+        "rows": 3520,
+        "sha256": "23708b71db168c01a8f99c68a8ee4d5cabe184e53e5d5b2d0d85c77dee706edb"
+      }
+    ],
+    "status": "source_bytes_verified_not_new_qualification"
+  }
+}

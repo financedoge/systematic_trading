@@ -1,0 +1,55 @@
+{
+  "accepted_new_york": "2025-11-26 12:01:38",
+  "accession": "0002071691-25-007652",
+  "as_of": "2025-09-30",
+  "cik": 1100663,
+  "dissemination_row": "1100663|iSHARES TRUST|NPORT-P|20251126|edgar/data/1100663/0002071691-25-007652.txt",
+  "exact_intraday_dissemination": null,
+  "file_number": "811-09729",
+  "filed": "2025-11-26",
+  "filing": "NPORT-P",
+  "historical_available_at": null,
+  "identity_issues": [],
+  "registrant_name": "iShares Trust",
+  "releases": [
+    "2025q4"
+  ],
+  "series": "S000004344",
+  "sources": {
+    "daily": {
+      "byte_basis": "decoded HTTP entity body",
+      "bytes": 633624,
+      "content_encoding": "gzip",
+      "content_type": "application/octet-stream",
+      "requested_at": "2026-11-22T10:58:27.797820+00:00",
+      "retrieved_at": "2026-11-22T10:58:32.049019+00:00",
+      "sha256": "b0e36662ce092d765ca80e6024cebcce325f3cd9a1fa9d3083f34e54ba861351",
+      "status": 200,
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2025/QTR4/master.20251126.idx"
+    },
+    "index": {
+      "byte_basis": "decoded HTTP entity body",
+      "bytes": 8577,
+      "content_encoding": "gzip",
+      "content_type": "text/html",
+      "requested_at": "2026-11-22T10:58:33.815025+00:00",
+      "retrieved_at": "2026-11-22T10:58:35.275337+00:00",
+      "sha256": "ca51474b57e651987336c236e80d631f9906731a3516bcd0984203ecd0327965",
+      "status": 200,
+      "url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169125007652/0002071691-25-007652-index.htm"
+    },
+    "xml": {
+      "byte_basis": "decoded HTTP entity body",
+      "bytes": 1920339,
+      "content_encoding": "gzip",
+      "content_type": "text/xml",
+      "requested_at": "2026-11-22T10:58:32.083809+00:00",
+      "retrieved_at": "2026-11-22T10:58:33.783236+00:00",
+      "sha256": "14055813f2cde1b213c7920f7fecca1902c995cece706817476adc773d07ecd9",
+      "status": 200,
+      "url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169125007652/primary_doc.xml"
+    }
+  },
+  "status": "metadata_candidate_not_admitted",
+  "symbol": "IWM"
+}

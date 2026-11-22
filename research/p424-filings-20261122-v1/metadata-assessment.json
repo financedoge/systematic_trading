@@ -1,0 +1,121 @@
+{
+  "admitted_holdings": 0,
+  "filings": {
+    "0001410368-26-020131": {
+      "assets": "714279299480.88",
+      "balance_residual": "0.00",
+      "balance_within_two_cents": true,
+      "historical_available_at": null,
+      "liabilities": "2206759225.71",
+      "nav": "712072540255.17",
+      "status": "metadata_validated_not_holdings_admission"
+    },
+    "0001410368-26-055357": {
+      "assets": "653587391058.59",
+      "balance_residual": "0.00",
+      "balance_within_two_cents": true,
+      "historical_available_at": null,
+      "liabilities": "1999121111",
+      "nav": "651588269947.59",
+      "status": "metadata_validated_not_holdings_admission"
+    },
+    "0001410368-26-089410": {
+      "assets": "783339902049.69",
+      "balance_residual": "0.00",
+      "balance_within_two_cents": true,
+      "historical_available_at": null,
+      "liabilities": "2151029942.93",
+      "nav": "781188872106.76",
+      "status": "metadata_validated_not_holdings_admission"
+    },
+    "0002071691-25-007626": {
+      "assets": "6727860288.26",
+      "balance_residual": "0.00",
+      "balance_within_two_cents": true,
+      "historical_available_at": null,
+      "liabilities": "787078927.42",
+      "nav": "5940781360.84",
+      "status": "metadata_validated_not_holdings_admission"
+    },
+    "0002071691-25-007652": {
+      "assets": "82057762861.9",
+      "balance_residual": "0.00",
+      "balance_within_two_cents": true,
+      "historical_available_at": null,
+      "liabilities": "11111470609.61",
+      "nav": "70946292252.29",
+      "status": "metadata_validated_not_holdings_admission"
+    },
+    "0002071691-25-007653": {
+      "assets": "14987854641.17",
+      "balance_residual": "0.00",
+      "balance_within_two_cents": true,
+      "historical_available_at": null,
+      "liabilities": "260035390.16",
+      "nav": "14727819251.01",
+      "status": "metadata_validated_not_holdings_admission"
+    },
+    "0002071691-26-015779": {
+      "assets": "6727860288.26",
+      "balance_residual": "0.00",
+      "balance_within_two_cents": true,
+      "historical_available_at": null,
+      "liabilities": "787078927.42",
+      "nav": "5940781360.84",
+      "status": "metadata_validated_not_holdings_admission"
+    },
+    "0002071691-26-015796": {
+      "assets": "14987854641.17",
+      "balance_residual": "0.00",
+      "balance_within_two_cents": true,
+      "historical_available_at": null,
+      "liabilities": "260035390.16",
+      "nav": "14727819251.01",
+      "status": "metadata_validated_not_holdings_admission"
+    },
+    "0002071691-26-015814": {
+      "assets": "82057762861.9",
+      "balance_residual": "0.00",
+      "balance_within_two_cents": true,
+      "historical_available_at": null,
+      "liabilities": "11111470609.61",
+      "nav": "70946292252.29",
+      "status": "metadata_validated_not_holdings_admission"
+    }
+  },
+  "pairs": {
+    "IBB": {
+      "amended": "0002071691-26-015779",
+      "amended_filed": "2026-07-13",
+      "days_between_filings": 229,
+      "fund_field_differences": {},
+      "holdings_equality": "not_established",
+      "original": "0002071691-25-007626",
+      "original_filed": "2025-11-26",
+      "security_lending_equality": "not_established"
+    },
+    "IWM": {
+      "amended": "0002071691-26-015814",
+      "amended_filed": "2026-07-13",
+      "days_between_filings": 229,
+      "fund_field_differences": {},
+      "holdings_equality": "not_established",
+      "original": "0002071691-25-007652",
+      "original_filed": "2025-11-26",
+      "security_lending_equality": "not_established"
+    },
+    "SOXX": {
+      "amended": "0002071691-26-015796",
+      "amended_filed": "2026-07-13",
+      "days_between_filings": 229,
+      "fund_field_differences": {},
+      "holdings_equality": "not_established",
+      "original": "0002071691-25-007653",
+      "original_filed": "2025-11-26",
+      "security_lending_equality": "not_established"
+    }
+  },
+  "protocol_sha256": "05e8b707f81c61f0a7b43e24bf6d4b06dbce21e17d094b943b1a71163c3910e7",
+  "runner_sha256": "9a2b0d60b02137f974189aa1c30b56371a0736cd5b4d8fb64f9b50b40f1ee5c7",
+  "status": "metadata_complete_full_filing_qualification_access_blocked"
+}

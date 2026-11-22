@@ -1,0 +1,11 @@
+{
+  "byte_basis": "decoded HTTP entity body",
+  "bytes": 452867,
+  "content_type": "text/xml",
+  "finished_at": "2026-11-22T10:57:19.893735+00:00",
+  "reused_probe": "var\\maintenance\\sec-contact-probe-20261122\\20261122T105717388671Z.json",
+  "sha256": "2a2d0f79ff374b85b73997a4ff2af807a3fe559875d46af235eebf7e18b34601",
+  "started_at": "2026-11-22T10:57:17.388690+00:00",
+  "status": 200,
+  "url": "https://www.sec.gov/Archives/edgar/data/884394/000141036826020131/primary_doc.xml"
+}

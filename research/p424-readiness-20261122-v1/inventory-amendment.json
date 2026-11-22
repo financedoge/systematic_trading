@@ -1,0 +1,11 @@
+{
+  "reason": "Initial inventory stopped on a SPY trust-name mismatch in 2026 Q2/Q3 metadata. Retain mismatches as explicitly withheld records so the inventory can describe the gap; do not normalize names or admit identities.",
+  "initial_failure": "ValueError: Trust identity mismatch: SPY",
+  "observed_accessions": [
+    "0001410368-26-055357",
+    "0001410368-26-089410"
+  ],
+  "protocol_sha256": "5715dfa15bc7d47206373da8e947ca0b6e4c96635a4e2b4131e7c89581b56f2c",
+  "performance_examined": false,
+  "guard_change": "No admission guard changed. Inventory status is identity_review_required."
+}

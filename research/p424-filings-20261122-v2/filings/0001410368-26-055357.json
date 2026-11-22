@@ -1,0 +1,57 @@
+{
+  "accepted_new_york": "2026-05-28 15:11:03",
+  "accession": "0001410368-26-055357",
+  "as_of": "2026-03-31",
+  "cik": 884394,
+  "dissemination_row": "884394|SPDR S&P 500 ETF TRUST|NPORT-P|20260528|edgar/data/884394/0001410368-26-055357.txt",
+  "exact_intraday_dissemination": null,
+  "file_number": "811-06125",
+  "filed": "2026-05-28",
+  "filing": "NPORT-P",
+  "historical_available_at": null,
+  "identity_issues": [
+    "trust_name_mismatch"
+  ],
+  "registrant_name": "State Street(R) SPDR(R) S&P 500(R) ETF Trust",
+  "releases": [
+    "2026q2"
+  ],
+  "series": null,
+  "sources": {
+    "daily": {
+      "byte_basis": "decoded HTTP entity body",
+      "bytes": 741003,
+      "content_encoding": "gzip",
+      "content_type": "application/octet-stream",
+      "requested_at": "2026-11-22T10:58:17.334222+00:00",
+      "retrieved_at": "2026-11-22T10:58:18.723084+00:00",
+      "sha256": "5c8529f3d7b831f96d08dbaabb7f935c6366fbff48785014a5de7da57690582a",
+      "status": 200,
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR2/master.20260528.idx"
+    },
+    "index": {
+      "byte_basis": "decoded HTTP entity body",
+      "bytes": 7182,
+      "content_encoding": "gzip",
+      "content_type": "text/html",
+      "requested_at": "2026-11-22T10:58:14.014114+00:00",
+      "retrieved_at": "2026-11-22T10:58:17.328410+00:00",
+      "sha256": "b55bb1d5dd4636649752cddb3c4afd0e68c2d21aebb8dcfe8b5d18aa6668004b",
+      "status": 200,
+      "url": "https://www.sec.gov/Archives/edgar/data/884394/000141036826055357/0001410368-26-055357-index.htm"
+    },
+    "xml": {
+      "byte_basis": "decoded HTTP entity body",
+      "bytes": 452848,
+      "content_encoding": "gzip",
+      "content_type": "text/xml",
+      "requested_at": "2026-11-22T10:58:11.365040+00:00",
+      "retrieved_at": "2026-11-22T10:58:14.009980+00:00",
+      "sha256": "15293bbf92268cdc02e39cb8116eae2ad64dfc7afb16a751e48b9bf232f4fb00",
+      "status": 200,
+      "url": "https://www.sec.gov/Archives/edgar/data/884394/000141036826055357/primary_doc.xml"
+    }
+  },
+  "status": "identity_review_required",
+  "symbol": "SPY"
+}

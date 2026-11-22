@@ -1,0 +1,13 @@
+{
+  "disposable_performance_outputs": [],
+  "model_fits": [],
+  "prior_sources_reused_by_reference": [
+    "research/p424-filings-20261122-v2/sources",
+    "var/research/p421-quarter-20261104-v1"
+  ],
+  "purpose": "Sole raw source evidence for subsequent holdings identity, stock-history coverage and audit/publication qualification.",
+  "reference_manifest": "capture.json",
+  "retirement_rule": "Review after a verified replacement publication or operator closure; preserve compact findings, recipe and a retirement record. No deletion is authorized or performed by this source check.",
+  "source_archive": "var/research/p424-holdings-20261122-v1",
+  "status": "retain_active_prerequisite_sources"
+}

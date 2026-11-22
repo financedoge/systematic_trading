@@ -1,0 +1,4001 @@
+[
+  {
+    "accession": "0000857489-25-000075",
+    "as_of": "2025-07-31",
+    "cik": 857489,
+    "file_number": "811-05972",
+    "filed": "2025-09-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "VANGUARD INTERNATIONAL EQUITY INDEX FUNDS",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000005787",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "VGK"
+  },
+  {
+    "accession": "0000857489-25-000152",
+    "as_of": "2025-10-31",
+    "cik": 857489,
+    "file_number": "811-05972",
+    "filed": "2025-12-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "VANGUARD INTERNATIONAL EQUITY INDEX FUNDS",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000005787",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "VGK"
+  },
+  {
+    "accession": "0000857489-26-000090",
+    "as_of": "2026-01-31",
+    "cik": 857489,
+    "file_number": "811-05972",
+    "filed": "2026-03-31",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "VANGUARD INTERNATIONAL EQUITY INDEX FUNDS",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000005787",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "VGK"
+  },
+  {
+    "accession": "0000857489-26-000185",
+    "as_of": "2026-04-30",
+    "cik": 857489,
+    "file_number": "811-05972",
+    "filed": "2026-06-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "VANGUARD INTERNATIONAL EQUITY INDEX FUNDS",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000005787",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "VGK"
+  },
+  {
+    "accession": "0000857489-26-000269",
+    "as_of": "2026-07-31",
+    "cik": 857489,
+    "file_number": "811-05972",
+    "filed": "2026-09-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "VANGUARD INTERNATIONAL EQUITY INDEX FUNDS",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000005787",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "VGK"
+  },
+  {
+    "accession": "0000940400-25-011971",
+    "as_of": "2025-09-30",
+    "cik": 936958,
+    "file_number": "811-08972",
+    "filed": "2025-11-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SPDR S&P MIDCAP 400 ETF TRUST",
+    "releases": [
+      "2025q4"
+    ],
+    "series": null,
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "MDY"
+  },
+  {
+    "accession": "0000940400-26-009353",
+    "as_of": "2025-12-31",
+    "cik": 936958,
+    "file_number": "811-08972",
+    "filed": "2026-02-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SPDR S&P MIDCAP 400 ETF TRUST",
+    "releases": [
+      "2026q1"
+    ],
+    "series": null,
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "MDY"
+  },
+  {
+    "accession": "0000940400-26-022717",
+    "as_of": "2026-03-31",
+    "cik": 936958,
+    "file_number": "811-08972",
+    "filed": "2026-06-01",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SPDR S&P MIDCAP 400 ETF TRUST",
+    "releases": [
+      "2026q2"
+    ],
+    "series": null,
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "MDY"
+  },
+  {
+    "accession": "0000940400-26-035209",
+    "as_of": "2026-06-30",
+    "cik": 936958,
+    "file_number": "811-08972",
+    "filed": "2026-08-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SPDR S&P MIDCAP 400 ETF TRUST",
+    "releases": [
+      "2026q3"
+    ],
+    "series": null,
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "MDY"
+  },
+  {
+    "accession": "0001004726-25-001385",
+    "as_of": "2025-08-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-10-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000004246",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWA"
+  },
+  {
+    "accession": "0001004726-25-002048",
+    "as_of": "2025-09-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-11-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000009423",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "ITA"
+  },
+  {
+    "accession": "0001004726-25-002054",
+    "as_of": "2025-09-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-11-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000009422",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IAT"
+  },
+  {
+    "accession": "0001004726-26-000481",
+    "as_of": "2025-11-30",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2026-01-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000004246",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWA"
+  },
+  {
+    "accession": "0001004726-26-000495",
+    "as_of": "2025-11-30",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2026-01-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000004261",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWT"
+  },
+  {
+    "accession": "0001004726-26-000503",
+    "as_of": "2025-11-30",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2026-01-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000004249",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWJ"
+  },
+  {
+    "accession": "0001004726-26-000509",
+    "as_of": "2025-11-30",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2026-01-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000004266",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EEM"
+  },
+  {
+    "accession": "0001004726-26-000797",
+    "as_of": "2025-12-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-02-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000009423",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "ITA"
+  },
+  {
+    "accession": "0001004726-26-000806",
+    "as_of": "2025-12-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-02-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000009422",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IAT"
+  },
+  {
+    "accession": "0001004726-26-001878",
+    "as_of": "2026-01-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-03-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000004351",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EFA"
+  },
+  {
+    "accession": "0001004726-26-002854",
+    "as_of": "2026-02-28",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2026-04-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000004246",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWA"
+  },
+  {
+    "accession": "0001004726-26-002861",
+    "as_of": "2026-02-28",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2026-04-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000004249",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWJ"
+  },
+  {
+    "accession": "0001004726-26-002875",
+    "as_of": "2026-02-28",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2026-04-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000004261",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWT"
+  },
+  {
+    "accession": "0001004726-26-002885",
+    "as_of": "2026-02-28",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2026-04-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000004266",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EEM"
+  },
+  {
+    "accession": "0001004726-26-003740",
+    "as_of": "2026-03-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-05-22",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000009423",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "ITA"
+  },
+  {
+    "accession": "0001004726-26-003760",
+    "as_of": "2026-03-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-05-22",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000009422",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IAT"
+  },
+  {
+    "accession": "0001004726-26-005176",
+    "as_of": "2026-04-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-06-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000004351",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EFA"
+  },
+  {
+    "accession": "0001004726-26-006378",
+    "as_of": "2026-05-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2026-07-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000004266",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EEM"
+  },
+  {
+    "accession": "0001004726-26-006396",
+    "as_of": "2026-05-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-07-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000046586",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWU"
+  },
+  {
+    "accession": "0001004726-26-006403",
+    "as_of": "2026-05-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2026-07-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000004247",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWH"
+  },
+  {
+    "accession": "0001004726-26-006415",
+    "as_of": "2026-05-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2026-07-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000004261",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWT"
+  },
+  {
+    "accession": "0001004726-26-006418",
+    "as_of": "2026-05-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2026-07-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000004246",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWA"
+  },
+  {
+    "accession": "0001004726-26-006421",
+    "as_of": "2026-05-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-07-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000034702",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "INDA"
+  },
+  {
+    "accession": "0001004726-26-006427",
+    "as_of": "2026-05-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2026-07-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000004265",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWC"
+  },
+  {
+    "accession": "0001004726-26-006434",
+    "as_of": "2026-05-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2026-07-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000004258",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWY"
+  },
+  {
+    "accession": "0001004726-26-006437",
+    "as_of": "2026-05-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2026-07-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000004249",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWJ"
+  },
+  {
+    "accession": "0001004726-26-006446",
+    "as_of": "2026-05-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2026-07-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000004269",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWG"
+  },
+  {
+    "accession": "0001004726-26-006450",
+    "as_of": "2026-05-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-07-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000031717",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "MCHI"
+  },
+  {
+    "accession": "0001004726-26-007012",
+    "as_of": "2026-06-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-08-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000009423",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "ITA"
+  },
+  {
+    "accession": "0001004726-26-007013",
+    "as_of": "2026-06-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-08-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000009422",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IAT"
+  },
+  {
+    "accession": "0001004726-26-008797",
+    "as_of": "2026-07-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-09-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000004351",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EFA"
+  },
+  {
+    "accession": "0001410368-25-010148",
+    "as_of": "2025-07-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-09-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000004351",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EFA"
+  },
+  {
+    "accession": "0001410368-25-017826",
+    "as_of": "2025-08-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-10-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000004258",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWY"
+  },
+  {
+    "accession": "0001410368-25-017840",
+    "as_of": "2025-08-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-10-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000004249",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWJ"
+  },
+  {
+    "accession": "0001410368-25-017841",
+    "as_of": "2025-08-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-10-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000004265",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWC"
+  },
+  {
+    "accession": "0001410368-25-017856",
+    "as_of": "2025-08-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-10-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000046586",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWU"
+  },
+  {
+    "accession": "0001410368-25-017861",
+    "as_of": "2025-08-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-10-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000004269",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWG"
+  },
+  {
+    "accession": "0001410368-25-017868",
+    "as_of": "2025-08-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-10-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000031717",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "MCHI"
+  },
+  {
+    "accession": "0001410368-25-017877",
+    "as_of": "2025-08-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-10-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000004261",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWT"
+  },
+  {
+    "accession": "0001410368-25-017886",
+    "as_of": "2025-08-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-10-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000004247",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWH"
+  },
+  {
+    "accession": "0001410368-25-017903",
+    "as_of": "2025-08-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-10-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000004266",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EEM"
+  },
+  {
+    "accession": "0001410368-25-017914",
+    "as_of": "2025-08-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-10-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000034702",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "INDA"
+  },
+  {
+    "accession": "0001410368-25-031925",
+    "as_of": "2025-09-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-11-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000006410",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLE"
+  },
+  {
+    "accession": "0001410368-25-031933",
+    "as_of": "2025-09-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-11-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000006416",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLU"
+  },
+  {
+    "accession": "0001410368-25-031941",
+    "as_of": "2025-09-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-11-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000006408",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLY"
+  },
+  {
+    "accession": "0001410368-25-031962",
+    "as_of": "2025-09-30",
+    "cik": 884394,
+    "file_number": "811-06125",
+    "filed": "2025-11-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SPDR S&P 500 ETF TRUST",
+    "releases": [
+      "2025q4"
+    ],
+    "series": null,
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "SPY"
+  },
+  {
+    "accession": "0001410368-25-031966",
+    "as_of": "2025-09-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-11-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000006414",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLB"
+  },
+  {
+    "accession": "0001410368-25-031975",
+    "as_of": "2025-09-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-11-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000006409",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLP"
+  },
+  {
+    "accession": "0001410368-25-031986",
+    "as_of": "2025-09-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-11-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000006413",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLI"
+  },
+  {
+    "accession": "0001410368-25-031990",
+    "as_of": "2025-09-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-11-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000006412",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLV"
+  },
+  {
+    "accession": "0001410368-25-032006",
+    "as_of": "2025-09-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-11-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000062095",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLC"
+  },
+  {
+    "accession": "0001410368-25-032038",
+    "as_of": "2025-09-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-11-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000006415",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLK"
+  },
+  {
+    "accession": "0001410368-25-043382",
+    "as_of": "2025-10-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-12-29",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000004351",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EFA"
+  },
+  {
+    "accession": "0001410368-26-006890",
+    "as_of": "2025-11-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-01-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000046586",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWU"
+  },
+  {
+    "accession": "0001410368-26-006902",
+    "as_of": "2025-11-30",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2026-01-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000004265",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWC"
+  },
+  {
+    "accession": "0001410368-26-006925",
+    "as_of": "2025-11-30",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2026-01-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000004247",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWH"
+  },
+  {
+    "accession": "0001410368-26-006936",
+    "as_of": "2025-11-30",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2026-01-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000004258",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWY"
+  },
+  {
+    "accession": "0001410368-26-006951",
+    "as_of": "2025-11-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-01-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000034702",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "INDA"
+  },
+  {
+    "accession": "0001410368-26-006959",
+    "as_of": "2025-11-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-01-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000031717",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "MCHI"
+  },
+  {
+    "accession": "0001410368-26-006960",
+    "as_of": "2025-11-30",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2026-01-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000004269",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWG"
+  },
+  {
+    "accession": "0001410368-26-019987",
+    "as_of": "2025-12-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-02-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000006410",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLE"
+  },
+  {
+    "accession": "0001410368-26-019995",
+    "as_of": "2025-12-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-02-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000006412",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLV"
+  },
+  {
+    "accession": "0001410368-26-020021",
+    "as_of": "2025-12-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-02-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000006414",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLB"
+  },
+  {
+    "accession": "0001410368-26-020042",
+    "as_of": "2025-12-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-02-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000006408",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLY"
+  },
+  {
+    "accession": "0001410368-26-020063",
+    "as_of": "2025-12-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-02-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000006415",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLK"
+  },
+  {
+    "accession": "0001410368-26-020123",
+    "as_of": "2025-12-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-02-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000062095",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLC"
+  },
+  {
+    "accession": "0001410368-26-020130",
+    "as_of": "2025-12-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-02-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000006416",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLU"
+  },
+  {
+    "accession": "0001410368-26-020131",
+    "as_of": "2025-12-31",
+    "cik": 884394,
+    "file_number": "811-06125",
+    "filed": "2026-02-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SPDR S&P 500 ETF TRUST",
+    "releases": [
+      "2026q1"
+    ],
+    "series": null,
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "SPY"
+  },
+  {
+    "accession": "0001410368-26-020132",
+    "as_of": "2025-12-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-02-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000006409",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLP"
+  },
+  {
+    "accession": "0001410368-26-020174",
+    "as_of": "2025-12-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-02-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000006413",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLI"
+  },
+  {
+    "accession": "0001410368-26-039462",
+    "as_of": "2026-02-28",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2026-04-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000004265",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWC"
+  },
+  {
+    "accession": "0001410368-26-039464",
+    "as_of": "2026-02-28",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2026-04-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000004269",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWG"
+  },
+  {
+    "accession": "0001410368-26-039466",
+    "as_of": "2026-02-28",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-04-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000034702",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "INDA"
+  },
+  {
+    "accession": "0001410368-26-039497",
+    "as_of": "2026-02-28",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2026-04-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000004258",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWY"
+  },
+  {
+    "accession": "0001410368-26-039507",
+    "as_of": "2026-02-28",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2026-04-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000004247",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWH"
+  },
+  {
+    "accession": "0001410368-26-039509",
+    "as_of": "2026-02-28",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-04-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000046586",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWU"
+  },
+  {
+    "accession": "0001410368-26-039517",
+    "as_of": "2026-02-28",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-04-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000031717",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "MCHI"
+  },
+  {
+    "accession": "0001410368-26-055323",
+    "as_of": "2026-03-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-05-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000062095",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLC"
+  },
+  {
+    "accession": "0001410368-26-055324",
+    "as_of": "2026-03-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-05-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000006416",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLU"
+  },
+  {
+    "accession": "0001410368-26-055328",
+    "as_of": "2026-03-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-05-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000006408",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLY"
+  },
+  {
+    "accession": "0001410368-26-055330",
+    "as_of": "2026-03-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-05-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000006413",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLI"
+  },
+  {
+    "accession": "0001410368-26-055331",
+    "as_of": "2026-03-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-05-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000006415",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLK"
+  },
+  {
+    "accession": "0001410368-26-055332",
+    "as_of": "2026-03-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-05-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000006409",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLP"
+  },
+  {
+    "accession": "0001410368-26-055337",
+    "as_of": "2026-03-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-05-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000006412",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLV"
+  },
+  {
+    "accession": "0001410368-26-055348",
+    "as_of": "2026-03-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-05-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000006414",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLB"
+  },
+  {
+    "accession": "0001410368-26-055357",
+    "as_of": "2026-03-31",
+    "cik": 884394,
+    "file_number": "811-06125",
+    "filed": "2026-05-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [
+      "trust_name_mismatch"
+    ],
+    "registrant_name": "State Street(R) SPDR(R) S&P 500(R) ETF Trust",
+    "releases": [
+      "2026q2"
+    ],
+    "series": null,
+    "status": "identity_review_required",
+    "symbol": "SPY"
+  },
+  {
+    "accession": "0001410368-26-055358",
+    "as_of": "2026-03-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-05-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000006410",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLE"
+  },
+  {
+    "accession": "0001410368-26-089138",
+    "as_of": "2026-06-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-08-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000006413",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLI"
+  },
+  {
+    "accession": "0001410368-26-089214",
+    "as_of": "2026-06-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-08-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000006409",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLP"
+  },
+  {
+    "accession": "0001410368-26-089261",
+    "as_of": "2026-06-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-08-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000006414",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLB"
+  },
+  {
+    "accession": "0001410368-26-089348",
+    "as_of": "2026-06-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-08-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000006412",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLV"
+  },
+  {
+    "accession": "0001410368-26-089410",
+    "as_of": "2026-06-30",
+    "cik": 884394,
+    "file_number": "811-06125",
+    "filed": "2026-08-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [
+      "trust_name_mismatch"
+    ],
+    "registrant_name": "State Street(R) SPDR(R) S&P 500(R) ETF Trust",
+    "releases": [
+      "2026q3"
+    ],
+    "series": null,
+    "status": "identity_review_required",
+    "symbol": "SPY"
+  },
+  {
+    "accession": "0001410368-26-089424",
+    "as_of": "2026-06-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-08-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000062095",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLC"
+  },
+  {
+    "accession": "0001410368-26-089509",
+    "as_of": "2026-06-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-08-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000006410",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLE"
+  },
+  {
+    "accession": "0001410368-26-089590",
+    "as_of": "2026-06-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-08-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000006416",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLU"
+  },
+  {
+    "accession": "0001410368-26-089594",
+    "as_of": "2026-06-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-08-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000006408",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLY"
+  },
+  {
+    "accession": "0001410368-26-089672",
+    "as_of": "2026-06-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2026-08-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000006415",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLK"
+  },
+  {
+    "accession": "0001752724-24-239323",
+    "as_of": "2024-08-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2024-10-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000004258",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWY"
+  },
+  {
+    "accession": "0001752724-24-239326",
+    "as_of": "2024-08-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2024-10-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000046586",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWU"
+  },
+  {
+    "accession": "0001752724-24-239336",
+    "as_of": "2024-08-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2024-10-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000004261",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWT"
+  },
+  {
+    "accession": "0001752724-24-239340",
+    "as_of": "2024-08-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2024-10-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000004247",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWH"
+  },
+  {
+    "accession": "0001752724-24-239351",
+    "as_of": "2024-08-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2024-10-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000004269",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWG"
+  },
+  {
+    "accession": "0001752724-24-239354",
+    "as_of": "2024-08-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2024-10-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000004266",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EEM"
+  },
+  {
+    "accession": "0001752724-24-239359",
+    "as_of": "2024-08-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2024-10-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000031717",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "MCHI"
+  },
+  {
+    "accession": "0001752724-24-239362",
+    "as_of": "2024-08-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2024-10-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000004246",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWA"
+  },
+  {
+    "accession": "0001752724-24-239363",
+    "as_of": "2024-08-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2024-10-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000004249",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWJ"
+  },
+  {
+    "accession": "0001752724-24-239364",
+    "as_of": "2024-08-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2024-10-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000004265",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWC"
+  },
+  {
+    "accession": "0001752724-24-239370",
+    "as_of": "2024-08-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2024-10-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000034702",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "INDA"
+  },
+  {
+    "accession": "0001752724-24-264556",
+    "as_of": "2024-09-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2024-11-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000006413",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLI"
+  },
+  {
+    "accession": "0001752724-24-264578",
+    "as_of": "2024-09-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2024-11-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000062095",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLC"
+  },
+  {
+    "accession": "0001752724-24-264589",
+    "as_of": "2024-09-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2024-11-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000006414",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLB"
+  },
+  {
+    "accession": "0001752724-24-264596",
+    "as_of": "2024-09-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2024-11-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000006415",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLK"
+  },
+  {
+    "accession": "0001752724-24-264610",
+    "as_of": "2024-09-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2024-11-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000006410",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLE"
+  },
+  {
+    "accession": "0001752724-24-264628",
+    "as_of": "2024-09-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2024-11-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000006408",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLY"
+  },
+  {
+    "accession": "0001752724-24-264633",
+    "as_of": "2024-09-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2024-11-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000006416",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLU"
+  },
+  {
+    "accession": "0001752724-24-264666",
+    "as_of": "2024-09-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2024-11-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000006409",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLP"
+  },
+  {
+    "accession": "0001752724-24-264694",
+    "as_of": "2024-09-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2024-11-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000006412",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLV"
+  },
+  {
+    "accession": "0001752724-24-264697",
+    "as_of": "2024-09-30",
+    "cik": 884394,
+    "file_number": "811-06125",
+    "filed": "2024-11-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SPDR S&P 500 ETF TRUST",
+    "releases": [
+      "2024q4"
+    ],
+    "series": null,
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "SPY"
+  },
+  {
+    "accession": "0001752724-24-268851",
+    "as_of": "2024-09-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2024-11-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000009423",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "ITA"
+  },
+  {
+    "accession": "0001752724-24-268858",
+    "as_of": "2024-09-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2024-11-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000009422",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IAT"
+  },
+  {
+    "accession": "0001752724-24-269906",
+    "as_of": "2024-09-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2024-11-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000004354",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "SOXX"
+  },
+  {
+    "accession": "0001752724-24-269919",
+    "as_of": "2024-09-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2024-11-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000004350",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IBB"
+  },
+  {
+    "accession": "0001752724-24-269957",
+    "as_of": "2024-09-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2024-11-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000004344",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IWM"
+  },
+  {
+    "accession": "0001752724-24-274333",
+    "as_of": "2024-09-30",
+    "cik": 936958,
+    "file_number": "811-08972",
+    "filed": "2024-11-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SPDR S&P MIDCAP 400 ETF TRUST",
+    "releases": [
+      "2024q4"
+    ],
+    "series": null,
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "MDY"
+  },
+  {
+    "accession": "0001752724-24-294666",
+    "as_of": "2024-10-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2024-12-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000004351",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EFA"
+  },
+  {
+    "accession": "0001752724-24-297703",
+    "as_of": "2024-10-31",
+    "cik": 857489,
+    "file_number": "811-05972",
+    "filed": "2024-12-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "VANGUARD INTERNATIONAL EQUITY INDEX FUNDS",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000005787",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "VGK"
+  },
+  {
+    "accession": "0001752724-25-012473",
+    "as_of": "2024-11-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-01-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000046586",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWU"
+  },
+  {
+    "accession": "0001752724-25-012491",
+    "as_of": "2024-11-30",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-01-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000004247",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWH"
+  },
+  {
+    "accession": "0001752724-25-012496",
+    "as_of": "2024-11-30",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-01-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000004258",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWY"
+  },
+  {
+    "accession": "0001752724-25-012516",
+    "as_of": "2024-11-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-01-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000034702",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "INDA"
+  },
+  {
+    "accession": "0001752724-25-012526",
+    "as_of": "2024-11-30",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-01-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000004266",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EEM"
+  },
+  {
+    "accession": "0001752724-25-012545",
+    "as_of": "2024-11-30",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-01-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000004269",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWG"
+  },
+  {
+    "accession": "0001752724-25-012547",
+    "as_of": "2024-11-30",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-01-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000004265",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWC"
+  },
+  {
+    "accession": "0001752724-25-012550",
+    "as_of": "2024-11-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-01-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000031717",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "MCHI"
+  },
+  {
+    "accession": "0001752724-25-012558",
+    "as_of": "2024-11-30",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-01-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000004246",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWA"
+  },
+  {
+    "accession": "0001752724-25-012563",
+    "as_of": "2024-11-30",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-01-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000004249",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWJ"
+  },
+  {
+    "accession": "0001752724-25-012565",
+    "as_of": "2024-11-30",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-01-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000004261",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWT"
+  },
+  {
+    "accession": "0001752724-25-034048",
+    "as_of": "2024-12-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-02-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000009422",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IAT"
+  },
+  {
+    "accession": "0001752724-25-034054",
+    "as_of": "2024-12-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-02-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000009423",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "ITA"
+  },
+  {
+    "accession": "0001752724-25-043691",
+    "as_of": "2024-12-31",
+    "cik": 936958,
+    "file_number": "811-08972",
+    "filed": "2025-02-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SPDR S&P MIDCAP 400 ETF TRUST",
+    "releases": [
+      "2025q1"
+    ],
+    "series": null,
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "MDY"
+  },
+  {
+    "accession": "0001752724-25-043797",
+    "as_of": "2024-12-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-02-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000004350",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IBB"
+  },
+  {
+    "accession": "0001752724-25-043804",
+    "as_of": "2024-12-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-02-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000006416",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLU"
+  },
+  {
+    "accession": "0001752724-25-043813",
+    "as_of": "2024-12-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-02-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000006415",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLK"
+  },
+  {
+    "accession": "0001752724-25-043814",
+    "as_of": "2024-12-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-02-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000006412",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLV"
+  },
+  {
+    "accession": "0001752724-25-043816",
+    "as_of": "2024-12-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-02-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000006414",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLB"
+  },
+  {
+    "accession": "0001752724-25-043824",
+    "as_of": "2024-12-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-02-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000006409",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLP"
+  },
+  {
+    "accession": "0001752724-25-043825",
+    "as_of": "2024-12-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-02-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000062095",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLC"
+  },
+  {
+    "accession": "0001752724-25-043826",
+    "as_of": "2024-12-31",
+    "cik": 884394,
+    "file_number": "811-06125",
+    "filed": "2025-02-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SPDR S&P 500 ETF TRUST",
+    "releases": [
+      "2025q1"
+    ],
+    "series": null,
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "SPY"
+  },
+  {
+    "accession": "0001752724-25-043828",
+    "as_of": "2024-12-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-02-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000006413",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLI"
+  },
+  {
+    "accession": "0001752724-25-043833",
+    "as_of": "2024-12-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-02-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000006410",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLE"
+  },
+  {
+    "accession": "0001752724-25-043841",
+    "as_of": "2024-12-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-02-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000006408",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLY"
+  },
+  {
+    "accession": "0001752724-25-043848",
+    "as_of": "2024-12-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-02-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000004354",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "SOXX"
+  },
+  {
+    "accession": "0001752724-25-043851",
+    "as_of": "2024-12-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-02-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000004344",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IWM"
+  },
+  {
+    "accession": "0001752724-25-070896",
+    "as_of": "2025-01-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-03-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000004351",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EFA"
+  },
+  {
+    "accession": "0001752724-25-076353",
+    "as_of": "2025-01-31",
+    "cik": 857489,
+    "file_number": "811-05972",
+    "filed": "2025-03-31",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "VANGUARD INTERNATIONAL EQUITY INDEX FUNDS",
+    "releases": [
+      "2025q1"
+    ],
+    "series": "S000005787",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "VGK"
+  },
+  {
+    "accession": "0001752724-25-090455",
+    "as_of": "2025-02-28",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-04-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000004258",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWY"
+  },
+  {
+    "accession": "0001752724-25-090466",
+    "as_of": "2025-02-28",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-04-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000004261",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWT"
+  },
+  {
+    "accession": "0001752724-25-090472",
+    "as_of": "2025-02-28",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-04-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000004269",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWG"
+  },
+  {
+    "accession": "0001752724-25-090476",
+    "as_of": "2025-02-28",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-04-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000004266",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EEM"
+  },
+  {
+    "accession": "0001752724-25-090521",
+    "as_of": "2025-02-28",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-04-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000004249",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWJ"
+  },
+  {
+    "accession": "0001752724-25-090522",
+    "as_of": "2025-02-28",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-04-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000004247",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWH"
+  },
+  {
+    "accession": "0001752724-25-090532",
+    "as_of": "2025-02-28",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-04-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000034702",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "INDA"
+  },
+  {
+    "accession": "0001752724-25-090535",
+    "as_of": "2025-02-28",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-04-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000046586",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWU"
+  },
+  {
+    "accession": "0001752724-25-090538",
+    "as_of": "2025-02-28",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-04-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000031717",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "MCHI"
+  },
+  {
+    "accession": "0001752724-25-090547",
+    "as_of": "2025-02-28",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-04-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000004265",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWC"
+  },
+  {
+    "accession": "0001752724-25-090554",
+    "as_of": "2025-02-28",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-04-24",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000004246",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWA"
+  },
+  {
+    "accession": "0001752724-25-118236",
+    "as_of": "2025-03-31",
+    "cik": 936958,
+    "file_number": "811-08972",
+    "filed": "2025-05-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SPDR S&P MIDCAP 400 ETF TRUST",
+    "releases": [
+      "2025q2"
+    ],
+    "series": null,
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "MDY"
+  },
+  {
+    "accession": "0001752724-25-118603",
+    "as_of": "2025-03-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-05-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000009423",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "ITA"
+  },
+  {
+    "accession": "0001752724-25-118610",
+    "as_of": "2025-03-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-05-23",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000009422",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IAT"
+  },
+  {
+    "accession": "0001752724-25-119771",
+    "as_of": "2025-03-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-05-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000004350",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IBB"
+  },
+  {
+    "accession": "0001752724-25-119784",
+    "as_of": "2025-03-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-05-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000004344",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IWM"
+  },
+  {
+    "accession": "0001752724-25-119804",
+    "as_of": "2025-03-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-05-27",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000004354",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "SOXX"
+  },
+  {
+    "accession": "0001752724-25-125055",
+    "as_of": "2025-03-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-05-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000006409",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLP"
+  },
+  {
+    "accession": "0001752724-25-125091",
+    "as_of": "2025-03-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-05-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000006410",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLE"
+  },
+  {
+    "accession": "0001752724-25-125092",
+    "as_of": "2025-03-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-05-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000006413",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLI"
+  },
+  {
+    "accession": "0001752724-25-125095",
+    "as_of": "2025-03-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-05-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000006414",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLB"
+  },
+  {
+    "accession": "0001752724-25-125105",
+    "as_of": "2025-03-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-05-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000062095",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLC"
+  },
+  {
+    "accession": "0001752724-25-125108",
+    "as_of": "2025-03-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-05-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000006415",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLK"
+  },
+  {
+    "accession": "0001752724-25-125138",
+    "as_of": "2025-03-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-05-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000006408",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLY"
+  },
+  {
+    "accession": "0001752724-25-125144",
+    "as_of": "2025-03-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-05-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000006416",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLU"
+  },
+  {
+    "accession": "0001752724-25-125154",
+    "as_of": "2025-03-31",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-05-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000006412",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLV"
+  },
+  {
+    "accession": "0001752724-25-125179",
+    "as_of": "2025-03-31",
+    "cik": 884394,
+    "file_number": "811-06125",
+    "filed": "2025-05-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SPDR S&P 500 ETF TRUST",
+    "releases": [
+      "2025q2"
+    ],
+    "series": null,
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "SPY"
+  },
+  {
+    "accession": "0001752724-25-157867",
+    "as_of": "2025-04-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-06-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000004351",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EFA"
+  },
+  {
+    "accession": "0001752724-25-163055",
+    "as_of": "2025-04-30",
+    "cik": 857489,
+    "file_number": "811-05972",
+    "filed": "2025-06-30",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "VANGUARD INTERNATIONAL EQUITY INDEX FUNDS",
+    "releases": [
+      "2025q2"
+    ],
+    "series": "S000005787",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "VGK"
+  },
+  {
+    "accession": "0001752724-25-177715",
+    "as_of": "2025-05-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-07-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000046586",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWU"
+  },
+  {
+    "accession": "0001752724-25-177724",
+    "as_of": "2025-05-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-07-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000031717",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "MCHI"
+  },
+  {
+    "accession": "0001752724-25-177734",
+    "as_of": "2025-05-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-07-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000004258",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWY"
+  },
+  {
+    "accession": "0001752724-25-177779",
+    "as_of": "2025-05-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-07-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000004265",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWC"
+  },
+  {
+    "accession": "0001752724-25-177783",
+    "as_of": "2025-05-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-07-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000004266",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EEM"
+  },
+  {
+    "accession": "0001752724-25-177791",
+    "as_of": "2025-05-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-07-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000004269",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWG"
+  },
+  {
+    "accession": "0001752724-25-177805",
+    "as_of": "2025-05-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-07-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000004249",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWJ"
+  },
+  {
+    "accession": "0001752724-25-177808",
+    "as_of": "2025-05-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-07-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000004247",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWH"
+  },
+  {
+    "accession": "0001752724-25-177811",
+    "as_of": "2025-05-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-07-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000004246",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWA"
+  },
+  {
+    "accession": "0001752724-25-177821",
+    "as_of": "2025-05-31",
+    "cik": 930667,
+    "file_number": "811-09102",
+    "filed": "2025-07-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares, Inc.",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000004261",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "EWT"
+  },
+  {
+    "accession": "0001752724-25-177847",
+    "as_of": "2025-05-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-07-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000034702",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "INDA"
+  },
+  {
+    "accession": "0001752724-25-204355",
+    "as_of": "2025-06-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-08-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000009423",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "ITA"
+  },
+  {
+    "accession": "0001752724-25-204356",
+    "as_of": "2025-06-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-08-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000009422",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IAT"
+  },
+  {
+    "accession": "0001752724-25-204983",
+    "as_of": "2025-06-30",
+    "cik": 936958,
+    "file_number": "811-08972",
+    "filed": "2025-08-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SPDR S&P MIDCAP 400 ETF TRUST",
+    "releases": [
+      "2025q3"
+    ],
+    "series": null,
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "MDY"
+  },
+  {
+    "accession": "0001752724-25-210361",
+    "as_of": "2025-06-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-08-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000004350",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IBB"
+  },
+  {
+    "accession": "0001752724-25-210398",
+    "as_of": "2025-06-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-08-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000004354",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "SOXX"
+  },
+  {
+    "accession": "0001752724-25-210405",
+    "as_of": "2025-06-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-08-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000004344",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IWM"
+  },
+  {
+    "accession": "0001752724-25-211029",
+    "as_of": "2025-06-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-08-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000006412",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLV"
+  },
+  {
+    "accession": "0001752724-25-211030",
+    "as_of": "2025-06-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-08-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000006410",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLE"
+  },
+  {
+    "accession": "0001752724-25-211041",
+    "as_of": "2025-06-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-08-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000006414",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLB"
+  },
+  {
+    "accession": "0001752724-25-211044",
+    "as_of": "2025-06-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-08-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000006413",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLI"
+  },
+  {
+    "accession": "0001752724-25-211062",
+    "as_of": "2025-06-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-08-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000006416",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLU"
+  },
+  {
+    "accession": "0001752724-25-211156",
+    "as_of": "2025-06-30",
+    "cik": 884394,
+    "file_number": "811-06125",
+    "filed": "2025-08-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SPDR S&P 500 ETF TRUST",
+    "releases": [
+      "2025q3"
+    ],
+    "series": null,
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "SPY"
+  },
+  {
+    "accession": "0001752724-25-211158",
+    "as_of": "2025-06-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-08-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000006409",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLP"
+  },
+  {
+    "accession": "0001752724-25-211160",
+    "as_of": "2025-06-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-08-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000062095",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLC"
+  },
+  {
+    "accession": "0001752724-25-211209",
+    "as_of": "2025-06-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-08-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000006415",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLK"
+  },
+  {
+    "accession": "0001752724-25-211224",
+    "as_of": "2025-06-30",
+    "cik": 1064641,
+    "file_number": "811-08837",
+    "filed": "2025-08-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "SELECT SECTOR SPDR TRUST",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000006408",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "XLY"
+  },
+  {
+    "accession": "0002071691-25-007626",
+    "as_of": "2025-09-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-11-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000004350",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IBB"
+  },
+  {
+    "accession": "0002071691-25-007652",
+    "as_of": "2025-09-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-11-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000004344",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IWM"
+  },
+  {
+    "accession": "0002071691-25-007653",
+    "as_of": "2025-09-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2025-11-26",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2025q4"
+    ],
+    "series": "S000004354",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "SOXX"
+  },
+  {
+    "accession": "0002071691-26-004226",
+    "as_of": "2025-12-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-02-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000004344",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IWM"
+  },
+  {
+    "accession": "0002071691-26-004248",
+    "as_of": "2025-12-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-02-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000004350",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IBB"
+  },
+  {
+    "accession": "0002071691-26-004253",
+    "as_of": "2025-12-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-02-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q1"
+    ],
+    "series": "S000004354",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "SOXX"
+  },
+  {
+    "accession": "0002071691-26-012466",
+    "as_of": "2026-03-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-05-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000004350",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IBB"
+  },
+  {
+    "accession": "0002071691-26-012504",
+    "as_of": "2026-03-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-05-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000004354",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "SOXX"
+  },
+  {
+    "accession": "0002071691-26-012507",
+    "as_of": "2026-03-31",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-05-28",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q2"
+    ],
+    "series": "S000004344",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IWM"
+  },
+  {
+    "accession": "0002071691-26-015779",
+    "as_of": "2025-09-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-07-13",
+    "filing": "NPORT-P/A",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000004350",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IBB"
+  },
+  {
+    "accession": "0002071691-26-015796",
+    "as_of": "2025-09-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-07-13",
+    "filing": "NPORT-P/A",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000004354",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "SOXX"
+  },
+  {
+    "accession": "0002071691-26-015814",
+    "as_of": "2025-09-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-07-13",
+    "filing": "NPORT-P/A",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000004344",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IWM"
+  },
+  {
+    "accession": "0002071691-26-019749",
+    "as_of": "2026-06-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-08-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000004344",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IWM"
+  },
+  {
+    "accession": "0002071691-26-019768",
+    "as_of": "2026-06-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-08-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000004350",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "IBB"
+  },
+  {
+    "accession": "0002071691-26-019781",
+    "as_of": "2026-06-30",
+    "cik": 1100663,
+    "file_number": "811-09729",
+    "filed": "2026-08-25",
+    "filing": "NPORT-P",
+    "historical_available_at": null,
+    "identity_issues": [],
+    "registrant_name": "iShares Trust",
+    "releases": [
+      "2026q3"
+    ],
+    "series": "S000004354",
+    "status": "metadata_candidate_not_admitted",
+    "symbol": "SOXX"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "asset_contracts": 22,
+  "captured_daily_indexes": 50,
+  "captured_filing_indexes": 235,
+  "captured_xml": 235,
+  "docs": {
+    "documents": 141,
+    "errors": 0,
+    "local_links": 987
+  },
+  "new_sources": 463,
+  "price_captures": 0,
+  "qualified_filings_under_existing_contract": 227,
+  "qualified_funds": 28,
+  "recipe_sha256": {
+    "scripts/extend_p424_holdings.py": "312061c823c45bb991440feedc38973c94ab4f2e073595bb8b3159a16d9fca3e",
+    "scripts/report_p424_holdings.py": "aaffd49fc48e27a770181211f16e478f4a929d5d5702253e424ae46e433720e7",
+    "tests/test_p424_holdings_extension.py": "769d32b01ba700d484e697d950a1f1793d946ce627d0c929ec46f80d177d7166"
+  },
+  "reused_sources": 57,
+  "ruff": "passed",
+  "runtime_publications": 0,
+  "source_references_verified": 520,
+  "status": "full_cohort_source_check_complete_with_named_vgk_exclusion",
+  "strategy_contracts": 15,
+  "strategy_replays": 0,
+  "tests": {
+    "new": 11,
+    "prior": 41,
+    "result": "passed",
+    "total": 52
+  },
+  "transport_recoveries": 1,
+  "vgk_excluded_filings": 8
+}

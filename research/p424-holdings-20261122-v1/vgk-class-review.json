@@ -1,0 +1,224 @@
+{
+  "all_eight_controls": [
+    {
+      "accession": "0001752724-24-297703",
+      "as_of": "2024-10-31",
+      "registry_series_membership_corroborated": true,
+      "reported_classes": [
+        "C000015903",
+        "C000015904",
+        "C000015905",
+        "C000015906",
+        "C000096107"
+      ]
+    },
+    {
+      "accession": "0001752724-25-076353",
+      "as_of": "2025-01-31",
+      "registry_series_membership_corroborated": true,
+      "reported_classes": [
+        "C000015906",
+        "C000015905",
+        "C000015903",
+        "C000015904",
+        "C000096107"
+      ]
+    },
+    {
+      "accession": "0001752724-25-163055",
+      "as_of": "2025-04-30",
+      "registry_series_membership_corroborated": true,
+      "reported_classes": [
+        "C000015906",
+        "C000015905",
+        "C000015903",
+        "C000015904",
+        "C000096107"
+      ]
+    },
+    {
+      "accession": "0000857489-25-000075",
+      "as_of": "2025-07-31",
+      "registry_series_membership_corroborated": true,
+      "reported_classes": [
+        "C000015906",
+        "C000015905",
+        "C000015903",
+        "C000015904",
+        "C000096107"
+      ]
+    },
+    {
+      "accession": "0000857489-25-000152",
+      "as_of": "2025-10-31",
+      "registry_series_membership_corroborated": true,
+      "reported_classes": [
+        "C000015906",
+        "C000015905",
+        "C000015903",
+        "C000015904",
+        "C000096107"
+      ]
+    },
+    {
+      "accession": "0000857489-26-000090",
+      "as_of": "2026-01-31",
+      "registry_series_membership_corroborated": true,
+      "reported_classes": [
+        "C000015906",
+        "C000015905",
+        "C000015903",
+        "C000015904",
+        "C000096107"
+      ]
+    },
+    {
+      "accession": "0000857489-26-000185",
+      "as_of": "2026-04-30",
+      "registry_series_membership_corroborated": true,
+      "reported_classes": [
+        "C000015903",
+        "C000015904",
+        "C000015905",
+        "C000015906",
+        "C000096107"
+      ]
+    },
+    {
+      "accession": "0000857489-26-000269",
+      "as_of": "2026-07-31",
+      "registry_series_membership_corroborated": true,
+      "reported_classes": [
+        "C000015906",
+        "C000015905",
+        "C000015903",
+        "C000015904",
+        "C000096107"
+      ]
+    }
+  ],
+  "cik": 857489,
+  "classes_in_first_observed_xml": [
+    "C000015903",
+    "C000015904",
+    "C000015905",
+    "C000015906",
+    "C000096107"
+  ],
+  "finding": "All five observed classes belong to the same registry series; VGK ETF class is present. The frozen nine-file validator requires a single class. Keep this difference explicit; do not delete other classes or reinterpret pooled NAV as ETF-class NAV.",
+  "next_gate": "A separately versioned multi-class holdings/accounting contract before VGK admission; this source gate does not change the existing validator.",
+  "recorded_at": "2026-11-22T11:21:25.340059+00:00",
+  "registry_body_path": "var/research/p421-quarter-20261104-v1/registry.gz",
+  "registry_body_sha256": "bf97a3fa3b362c29ee4744a9b330ad1e54a99303f26d9bcd9d130e508f312c3a",
+  "registry_classes": [
+    {
+      "Address_1": "PO BOX 2600",
+      "Address_2": "V26",
+      "CIK Number": "0000857489",
+      "City": "VALLEY FORGE",
+      "Class ID": "C000096107",
+      "Class Name": "Institutional Plus Shares",
+      "Class Ticker": "VEUPX",
+      "Entity Name": "VANGUARD INTERNATIONAL EQUITY INDEX FUNDS",
+      "Entity Org Type": "30",
+      "Reporting File Number": "811-05972",
+      "Series ID": "S000005787",
+      "Series Name": "Vanguard European Stock Index Fund",
+      "State": "PA",
+      "Zip Code": "19482"
+    },
+    {
+      "Address_1": "PO BOX 2600",
+      "Address_2": "V26",
+      "CIK Number": "0000857489",
+      "City": "VALLEY FORGE",
+      "Class ID": "C000038995",
+      "Class Name": "Signal Shares",
+      "Class Ticker": "VESSX",
+      "Entity Name": "VANGUARD INTERNATIONAL EQUITY INDEX FUNDS",
+      "Entity Org Type": "30",
+      "Reporting File Number": "811-05972",
+      "Series ID": "S000005787",
+      "Series Name": "Vanguard European Stock Index Fund",
+      "State": "PA",
+      "Zip Code": "19482"
+    },
+    {
+      "Address_1": "PO BOX 2600",
+      "Address_2": "V26",
+      "CIK Number": "0000857489",
+      "City": "VALLEY FORGE",
+      "Class ID": "C000015906",
+      "Class Name": "ETF Shares",
+      "Class Ticker": "VGK",
+      "Entity Name": "VANGUARD INTERNATIONAL EQUITY INDEX FUNDS",
+      "Entity Org Type": "30",
+      "Reporting File Number": "811-05972",
+      "Series ID": "S000005787",
+      "Series Name": "Vanguard European Stock Index Fund",
+      "State": "PA",
+      "Zip Code": "19482"
+    },
+    {
+      "Address_1": "PO BOX 2600",
+      "Address_2": "V26",
+      "CIK Number": "0000857489",
+      "City": "VALLEY FORGE",
+      "Class ID": "C000015905",
+      "Class Name": "Institutional Shares",
+      "Class Ticker": "VESIX",
+      "Entity Name": "VANGUARD INTERNATIONAL EQUITY INDEX FUNDS",
+      "Entity Org Type": "30",
+      "Reporting File Number": "811-05972",
+      "Series ID": "S000005787",
+      "Series Name": "Vanguard European Stock Index Fund",
+      "State": "PA",
+      "Zip Code": "19482"
+    },
+    {
+      "Address_1": "PO BOX 2600",
+      "Address_2": "V26",
+      "CIK Number": "0000857489",
+      "City": "VALLEY FORGE",
+      "Class ID": "C000015904",
+      "Class Name": "Admiral Shares",
+      "Class Ticker": "VEUSX",
+      "Entity Name": "VANGUARD INTERNATIONAL EQUITY INDEX FUNDS",
+      "Entity Org Type": "30",
+      "Reporting File Number": "811-05972",
+      "Series ID": "S000005787",
+      "Series Name": "Vanguard European Stock Index Fund",
+      "State": "PA",
+      "Zip Code": "19482"
+    },
+    {
+      "Address_1": "PO BOX 2600",
+      "Address_2": "V26",
+      "CIK Number": "0000857489",
+      "City": "VALLEY FORGE",
+      "Class ID": "C000015903",
+      "Class Name": "Investor Shares",
+      "Class Ticker": "VEURX",
+      "Entity Name": "VANGUARD INTERNATIONAL EQUITY INDEX FUNDS",
+      "Entity Org Type": "30",
+      "Reporting File Number": "811-05972",
+      "Series ID": "S000005787",
+      "Series Name": "Vanguard European Stock Index Fund",
+      "State": "PA",
+      "Zip Code": "19482"
+    }
+  ],
+  "registry_receipt_sha256": "af29a4d6e95ec37e8ac3a04180b66474462833fdda19b8e8e8173a13c5279846",
+  "registry_source": {
+    "bytes": 7561794,
+    "content_range": null,
+    "prefix": null,
+    "retrieved_at": "2026-11-04T14:39:37.596400+00:00",
+    "sha256": "3fda2bbe552034e76a5a1c7b03017006159d8a01fb0d19b368f9db8eb08326c2",
+    "url": "https://www.sec.gov/files/investment/data/other/investment-company-series-and-class-information/investment-company-series-class-2024.csv"
+  },
+  "series": "S000005787",
+  "status": "pooled_series_exception_retained_not_admitted_under_single_class_contract",
+  "symbol": "VGK",
+  "target_class": "C000015906"
+}

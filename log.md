@@ -1,5 +1,162 @@
 # Project Log
 
+## 2026-11-22 — Full equity-cohort holdings source extension completed
+
+Operator requested the next research item. Froze all 235 candidates across the
+29 equity funds and eight quarterly dates per fund, reusing the existing SEC
+capture, metadata and XML audit helpers without changing their pinned contracts.
+Asset searches still find no registered holdings/corporate-action provider;
+recorded inspected versions and reuse decisions. No runtime asset was registered.
+
+Captured/reused all 235 XMLs, 235 filing indexes and 50 daily indexes (520 sources).
+57 prior sources are referenced without copying; 463 new compressed sources and
+receipts occupy about 8.97 MiB under the retained local prerequisite archive.
+The no-retry first pass had one TLS unexpected EOF on an EWY filing index.
+Recorded a separate recovery amendment and preserved the first-pass receipt;
+one additional request recovered it. No access-denial retry, certificate change,
+service restart, price acquisition or WRDS extract was performed.
+
+227 filings for 28 funds pass the existing identity/accounting checks. All balance
+residuals are zero and weight residuals remain below the frozen tolerance.
+VGK's eight filings list multiple classes of a pooled Vanguard fund, including
+its ETF class. The retained SEC registry corroborates the first observed class
+set. Kept this named exclusion under the single-class contract, preserving pooled
+NAV and all classes rather than forcing the earlier nine-file validator to pass.
+A separately versioned pooled-series/ETF-class contract remains necessary.
+
+Three passing original snapshots have common-equity identifier gaps; largest
+affected weight 0.014009661725% NAV, IBB December 31, 2025. Retained all original
+position values, non-equities, foreign currencies, missing IDs and duplicates.
+Conditional timelines select newest eligible report date before revision order;
+July amendments of September 2025 cannot roll a current March 2026 snapshot back.
+Historical runtime availability remains null, and no data is published.
+
+Eleven new regressions plus 41 earlier tests pass; all 15 strategy and 22 asset
+contracts and Ruff pass. This is an eight-observation source extension, not
+multi-era continuous holdings, stock-return coverage or performance evidence.
+Next: long stock total-return/action/delisting/identifier qualification, while
+retaining VGK and older holdings-availability requirements. P4.24 strategy remains
+deferred. Updated current plan/state/Kanban and retained source/archive policy.
+[Findings](research/p424-holdings-20261122-v1/report.md).
+
+## 2026-11-22 — Authorized SEC contact restored downloads; bounded XML check complete
+
+Operator supplied their real contact email for SEC requests. Set only the ignored
+local ST_SEC_USER_AGENT entry, verified effective settings, and made one frozen
+XML probe: HTTP 200, valid NPORT XML. The captured request receipts support the
+missing declaration as the observed cause of this session's rejection; no claim
+about all future network/IP filtering is needed. No service restart occurred.
+
+Resumed the already authorized nine-file scope in p424-filings-20261122-v2,
+with parent protocol/manifest pins and all v1 bytes preserved. Captured nine
+XMLs, nine acceptance indexes and five unique daily indexes. Fixed a newly
+reached capture bug caused by repeating historical_available_at as a keyword;
+retained null availability. Added sealed-revision protection and SEC-host-only
+contact headers for this runner; external identity-notice requests use a generic
+project header. The personal contact and local probe remain outside Git.
+
+The offline audit verifies original source hashes, CIK/file/series/class/form,
+report and fiscal dates, LEI, exact Decimal fund balances and weight diagnostics.
+All nine pass. The three SPY XMLs corroborate the previously scoped name review.
+IBB/IWM/SOXX holdings are identical outside securities lending: amendments change
+N to Y plus loan values on 184/975/10 lines respectively. The only other semantic
+differences are explanatory notes and amendment form/original-accession headers.
+No ticker joins, duplicate collapse, normalization or amended-vintage backfill.
+
+Public-day evidence places conditional first decision opens at December 1, 2025
+for originals and July 15, 2026 for amendments under the frozen later-close rule.
+Exact public intraday dissemination remains unknown; historical runtime
+available_at stays null. Twenty new regressions plus 21 prior tests pass; Ruff
+passes. This is source qualification, with no price research, strategy mutation,
+publication or execution authority. P4.24 still needs longer full-cohort holdings
+and stock total-return/action/delisting qualification. Updated plan/state/Kanban.
+[Findings](research/p424-filings-20261122-v2/report.md).
+
+## 2026-11-22 — Diagnosed SEC download rejection
+
+On the operator's question, inspected the saved 403 response bodies rather than
+only their HTTP status. SEC explicitly identifies an undeclared automated tool
+and requests an identifying User-Agent. The effective sec_user_agent is still
+the project default, systematic-trading/0.1, with no contact email. SEC's
+Accessing EDGAR Data guidance shows a declared organization/contact header.
+This is a concrete configuration deficiency and the leading explanation; a
+successful corrected request is still needed to separate it from IP filtering.
+The captured 27 requests span 35.02 seconds with a minimum 0.726-second gap,
+so this runner alone did not approach the published 10 requests/second limit.
+Other traffic on the same egress was not measured.
+
+Next repair: configure ST_SEC_USER_AGENT with an accurate operator/project
+identity and a real contact address authorized for SEC request headers, then
+test one source before resuming. Do not invent a contact, impersonate a browser
+or repeatedly retry the undeclared header. No configuration or source bytes
+were changed by this diagnosis. The earlier generic access-block account is
+refined by this finding; the frozen filing evidence remains unchanged.
+
+## 2026-11-22 — P4.24 filing metadata checked; SPY identity resolved within controls
+
+Operator authorized the next prerequisite step. Froze six September 2025
+IBB/IWM/SOXX original/amended filings and three SPY chronological controls.
+Retained exact sponsor/NYSE notice responses: the trust's name changes effective
+January 26, 2026, separate from the December 19 deed amendment. Existing units
+remain unaffected per the sponsor. All three SEC controls share CIK, investment-
+company file and LEI; March/June names are corroborated within this scoped review.
+No global alias, inventory rewrite, price identity or source admission follows.
+
+Reverified four retained SEC prefixes and their metadata-member hashes. All
+nine CIK/file/series/form/report/filing records match; assets minus liabilities
+equals NAV exactly. Fund-information rows for each amendment pair differ only
+in accession. Originals were filed November 26, 2025, amendments July 13, 2026
+(229 days). IBB's rendered explanation identifies securities-on-loan corrections.
+No full holdings/weight equality claim; other amendment reasons remain unverified.
+
+All 27 direct XML/index/daily-feed attempts returned HTTP 403. Preserved failed
+response bytes/metadata. Browser access timed out; web-rendered excerpts are
+labelled as such, not raw XML substitutes. One official bulk ZIP suffix succeeded,
+but following notes-range requests failed. Recorded a bounded fallback amendment;
+no 264 MB compressed holding table or complete ZIP was downloaded. The offline
+metadata check is reproducible; full qualification remains access-blocked, with
+historical available_at null and no new publication/backtest/strategy authority.
+
+Twelve new regressions plus nine prior inventory tests pass; Ruff passes.
+Updated plan/state/Kanban without reopening Alpha33 or stops. Next: restore
+original-file/dissemination acquisition and complete the exact position/lending
+comparison; broader holdings/stock-return/action work remains subsequent.
+[Findings and evidence](research/p424-filings-20261122-v1/report.md).
+
+## 2026-11-22 — Research plan resumed with constituent-source readiness inventory
+
+Operator asked where the research plan stopped and requested continuation.
+Reconciled stale Kanban priorities/work-order text with the completed net-retest
+queue, retained P4.20 governance, set-aside Alpha33 pilot, closed FR25 stop study
+and archived conditional sleeve. P4.24 remains a deferred direct-stock strategy;
+continued its data prerequisites without choosing a momentum horizon or tilt.
+
+Frozen source-only inventory reused eight hash-verified SEC release prefixes
+and the full prior 52-candidate taxonomy. All 29 equity funds have eight candidate
+report dates: 232 originals plus three amendments, covering August 2024–July 2026.
+IBB/IWM/SOXX September 2025 amendments were filed July 13, 2026. Two SPY filings
+have a new trust name against the pinned 2024 identity; kept them explicitly
+withheld. The initial inventory stopped at that mismatch; a recorded amendment
+permits reporting the excluded records without accepting an identity alias.
+Only 16 full XML snapshots are retained; index coverage is not a holdings series.
+
+Verified both referenced WRDS archives, their supporting files and 36 exact
+compressed/decoded query responses with row counts. Licensed rows remain local.
+The existing stock publication records 173,702 observations over 64 raw open/close
+sessions; neither long total returns nor direct-share action accounting follows
+from it. Native price-publication readback was not rerun for this metadata check.
+No P4.24-ready fund is established. Existing longer stock sources still need
+study-specific identity, coverage, action and availability qualification.
+
+Asset searches and all 15 executable pins pass. Reuse decisions retain the
+governed price/activity providers, distinguish ETF selection from stock-relative
+tilts, and record missing holdings/action assets. Nine new source-integrity,
+identity, amendment and licensed-row regression tests plus Ruff pass. No research
+returns, publication, registry/allocation change or broker activity occurred.
+Next bounded data check: original/amendment documents and dissemination for the
+three affected funds, plus dated SPY identity evidence, before broader acquisition.
+[Readiness report](research/p424-readiness-20261122-v1/report.md).
+
 ## 2026-11-22 — Archived the historical-only conditional FR25 candidate
 
 Operator asked why FR25 80/20 + conditional short life-cycle sleeve appeared to

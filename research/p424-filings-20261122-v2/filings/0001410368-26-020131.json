@@ -1,0 +1,55 @@
+{
+  "accepted_new_york": "2026-02-26 16:49:39",
+  "accession": "0001410368-26-020131",
+  "as_of": "2025-12-31",
+  "cik": 884394,
+  "dissemination_row": "884394|SPDR S&P 500 ETF TRUST|NPORT-P|20260226|edgar/data/884394/0001410368-26-020131.txt",
+  "exact_intraday_dissemination": null,
+  "file_number": "811-06125",
+  "filed": "2026-02-26",
+  "filing": "NPORT-P",
+  "historical_available_at": null,
+  "identity_issues": [],
+  "registrant_name": "SPDR S&P 500 ETF TRUST",
+  "releases": [
+    "2026q1"
+  ],
+  "series": null,
+  "sources": {
+    "daily": {
+      "byte_basis": "decoded HTTP entity body",
+      "bytes": 809460,
+      "content_encoding": "gzip",
+      "content_type": "application/octet-stream",
+      "requested_at": "2026-11-22T10:57:55.073909+00:00",
+      "retrieved_at": "2026-11-22T10:57:58.255009+00:00",
+      "sha256": "ae425a73083471ba0f369aef59568f75e5b3144c1c07569a2849026b6032c5bf",
+      "status": 200,
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR1/master.20260226.idx"
+    },
+    "index": {
+      "byte_basis": "decoded HTTP entity body",
+      "bytes": 7835,
+      "content_encoding": "gzip",
+      "content_type": "text/html",
+      "requested_at": "2026-11-22T10:57:53.908839+00:00",
+      "retrieved_at": "2026-11-22T10:57:55.072418+00:00",
+      "sha256": "d525adaec3af6e496e3187ff6c061db38f3f03e0247a06a1a629e89f41fa3250",
+      "status": 200,
+      "url": "https://www.sec.gov/Archives/edgar/data/884394/000141036826020131/0001410368-26-020131-index.htm"
+    },
+    "xml": {
+      "byte_basis": "decoded HTTP entity body",
+      "bytes": 452867,
+      "content_type": "text/xml",
+      "finished_at": "2026-11-22T10:57:19.893735+00:00",
+      "reused_probe": "var\\maintenance\\sec-contact-probe-20261122\\20261122T105717388671Z.json",
+      "sha256": "2a2d0f79ff374b85b73997a4ff2af807a3fe559875d46af235eebf7e18b34601",
+      "started_at": "2026-11-22T10:57:17.388690+00:00",
+      "status": 200,
+      "url": "https://www.sec.gov/Archives/edgar/data/884394/000141036826020131/primary_doc.xml"
+    }
+  },
+  "status": "metadata_candidate_not_admitted",
+  "symbol": "SPY"
+}

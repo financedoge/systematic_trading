@@ -1,0 +1,14 @@
+{
+  "daily_dissemination_feeds_captured": 0,
+  "metadata_records_verified": 9,
+  "new_tests": 12,
+  "original_xml_captured": 0,
+  "prior_tests": 9,
+  "publications": 0,
+  "ruff": "passed",
+  "source_identity_controls": 3,
+  "source_receipts_reverified": 30,
+  "status": "partial_raw_source_access_blocked",
+  "strategy_replays": 0,
+  "total_tests": 21
+}

@@ -1,5 +1,75 @@
 # Research State
 
+## P4.24 full-cohort holdings source check — November 22, 2026
+
+Captured or reused all 235 frozen filings for all 29 equity funds: eight quarterly
+report dates per fund plus three amendments. All 520 XML/index/daily-feed sources
+verify; 57 were reused without copying and 463 new sources occupy about 8.97 MiB.
+The one TLS EOF was recovered through a recorded single transport retry.
+
+227 filings for 28 funds pass the existing identity and Decimal accounting
+contract. VGK's eight filings cover a pooled series with multiple share classes;
+the VGK ETF class is corroborated but requires a separately versioned contract
+before admission. Keep all classes and pooled NAV explicit. Three passing
+originals have common-equity identifier gaps; the largest affected weight is
+0.014009661725% NAV for IBB at December 31, 2025. No weights are normalized or
+unmapped securities silently dropped.
+
+Conditional source timelines prioritize the latest eligible report date before
+its latest revision, preventing a July amendment of old holdings from replacing
+a newer report. Public-day evidence remains separate from application capture;
+historical runtime available_at remains null. This covers source observations
+from August 2024 through July 2026, not continuous/monthly holdings or multiple
+market eras. No P4.24-ready fund, publication or performance result is claimed.
+
+52 focused tests and all 15 strategy / 22 asset contracts pass. Next: qualify
+long stock total-return, corporate-action, delisting and dated identifier sources;
+retain the VGK contract and older holdings availability as explicit remaining
+requirements. [Full-cohort findings](../research/p424-holdings-20261122-v1/report.md).
+
+## P4.24 filing qualification — November 22, 2026
+
+Configured the operator-authorized SEC contact locally; the raw access block
+is resolved for this capture. The new v2 revision retains nine original XMLs,
+nine filing indexes and five public daily indexes; earlier failed receipts and
+findings remain sealed. Identity, fund balances and position-weight checks pass.
+The three SPY XML controls corroborate the dated January 26 name transition
+without changing the active asset catalog or admitting a universal alias.
+
+Exact comparison shows unchanged shares, valuations, weights and all other
+non-lending position fields for IBB/IWM/SOXX. The amendments correct lending
+flags/values on 184/975/10 lines respectively; explanatory notes and amendment
+headers are the only other semantic changes. Amendments filed 229 days after
+the originals retain their own public-day evidence. Conditional earliest opens
+are December 1, 2025 for originals and July 15, 2026 for amendments; historical
+runtime available_at stays null. Forty-one focused tests pass.
+
+The full-equity-cohort extension is completed above. Long stock-return,
+corporate-action and delisting histories remain prerequisites to a portfolio test.
+[Completed bounded check](../research/p424-filings-20261122-v2/report.md).
+No portfolio research, publication or execution change; P4.24 remains deferred.
+
+## Research plan resumed — November 22, 2026
+
+The completed ETF net-retest queue, set-aside Alpha33 pilot and closed FR25 stop
+study are preserved. P4.24 direct-stock momentum remains a deferred strategy;
+its prerequisite work resumed with a retained-source inventory across the prior
+52-candidate pool and all 29 equity funds. This supersedes older "next replay"
+and "P4.21 not started" statements in historical checkpoints below.
+
+Verified eight SEC metadata prefixes and both referenced WRDS source archives.
+The SEC inventory contains 235 filings at 232 fund/report dates, August 2024–July
+2026, including three September 2025 amendments filed in July 2026. Two SPY
+trust-name mismatches require dated identity evidence. Only 16 complete filing
+snapshots are retained. The stock panel still has only 64 raw open/close sessions;
+this is not a qualified long total-return panel. No P4.24-ready fund is established.
+
+The original/amendment and dated-identity follow-up is completed above; broader
+holdings and long stock-return/corporate-action publication remain. All 15 executable pins pass;
+nine inventory regressions pass. No performance run, publication or operational
+change. [Readiness report](../research/p424-readiness-20261122-v1/report.md) ·
+[Current plan](signal-decay-and-alpha-plan.md).
+
 ## Conditional FR25 80/20 sleeve — archived November 22, 2026
 
 Operator requested removal from active monitoring after the archive action

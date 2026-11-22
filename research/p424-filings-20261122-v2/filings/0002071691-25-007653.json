@@ -1,0 +1,55 @@
+{
+  "accepted_new_york": "2025-11-26 12:01:37",
+  "accession": "0002071691-25-007653",
+  "as_of": "2025-09-30",
+  "cik": 1100663,
+  "dissemination_row": "1100663|iSHARES TRUST|NPORT-P|20251126|edgar/data/1100663/0002071691-25-007653.txt",
+  "exact_intraday_dissemination": null,
+  "file_number": "811-09729",
+  "filed": "2025-11-26",
+  "filing": "NPORT-P",
+  "historical_available_at": null,
+  "identity_issues": [],
+  "registrant_name": "iShares Trust",
+  "releases": [
+    "2025q4"
+  ],
+  "series": "S000004354",
+  "sources": {
+    "daily": {
+      "byte_basis": "decoded HTTP entity body",
+      "bytes": 633624,
+      "content_encoding": "gzip",
+      "content_type": "application/octet-stream",
+      "requested_at": "2026-11-22T10:58:27.797820+00:00",
+      "retrieved_at": "2026-11-22T10:58:32.049019+00:00",
+      "sha256": "b0e36662ce092d765ca80e6024cebcce325f3cd9a1fa9d3083f34e54ba861351",
+      "status": 200,
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2025/QTR4/master.20251126.idx"
+    },
+    "index": {
+      "byte_basis": "decoded HTTP entity body",
+      "bytes": 8576,
+      "content_encoding": "gzip",
+      "content_type": "text/html",
+      "requested_at": "2026-11-22T10:58:36.673918+00:00",
+      "retrieved_at": "2026-11-22T10:58:38.230492+00:00",
+      "sha256": "80b5d3a25f0b3f4ee4dcc2522ce760af7ed8f1eb5312f526395dde9c45090081",
+      "status": 200,
+      "url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169125007653/0002071691-25-007653-index.htm"
+    },
+    "xml": {
+      "byte_basis": "decoded HTTP entity body",
+      "bytes": 53622,
+      "content_encoding": "gzip",
+      "content_type": "text/xml",
+      "requested_at": "2026-11-22T10:58:35.286861+00:00",
+      "retrieved_at": "2026-11-22T10:58:36.670265+00:00",
+      "sha256": "18b46f7f48d62ffe21d01cf8ac8df62c96f1aa97a44984fbb90c6afff29ae9ff",
+      "status": 200,
+      "url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169125007653/primary_doc.xml"
+    }
+  },
+  "status": "metadata_candidate_not_admitted",
+  "symbol": "SOXX"
+}

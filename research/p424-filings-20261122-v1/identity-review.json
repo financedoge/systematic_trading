@@ -1,0 +1,123 @@
+{
+  "cik": 884394,
+  "controls": [
+    {
+      "accession": "0001410368-26-020131",
+      "registrant": {
+        "ACCESSION_NUMBER": "0001410368-26-020131",
+        "ADDRESS1": "11 WALL STREET",
+        "ADDRESS2": "PDR SERVICES LLC C/O NYSE EURONEXT",
+        "CIK": "0000884394",
+        "CITY": "New York",
+        "COUNTRY": "US",
+        "FILE_NUM": "811-06125",
+        "LEI": "549300NZAMSJ8FXPQQ63",
+        "PHONE": "212-656-4440",
+        "REGISTRANT_NAME": "SPDR S&P 500 ETF TRUST",
+        "STATE": "US-NY",
+        "ZIP": "10005"
+      },
+      "submission": {
+        "ACCESSION_NUMBER": "0001410368-26-020131",
+        "FILE_NUM": "",
+        "FILING_DATE": "26-FEB-2026",
+        "IS_LAST_FILING": "N",
+        "REPORT_DATE": "31-DEC-2025",
+        "REPORT_ENDING_PERIOD": "30-SEP-2026",
+        "SUB_TYPE": "NPORT-P"
+      }
+    },
+    {
+      "accession": "0001410368-26-055357",
+      "registrant": {
+        "ACCESSION_NUMBER": "0001410368-26-055357",
+        "ADDRESS1": "11 WALL STREET",
+        "ADDRESS2": "PDR SERVICES LLC C/O NYSE EURONEXT",
+        "CIK": "0000884394",
+        "CITY": "New York",
+        "COUNTRY": "US",
+        "FILE_NUM": "811-06125",
+        "LEI": "549300NZAMSJ8FXPQQ63",
+        "PHONE": "212-656-4440",
+        "REGISTRANT_NAME": "State Street(R) SPDR(R) S&P 500(R) ETF Trust",
+        "STATE": "US-NY",
+        "ZIP": "10005"
+      },
+      "submission": {
+        "ACCESSION_NUMBER": "0001410368-26-055357",
+        "FILE_NUM": "",
+        "FILING_DATE": "28-MAY-2026",
+        "IS_LAST_FILING": "N",
+        "REPORT_DATE": "31-MAR-2026",
+        "REPORT_ENDING_PERIOD": "30-SEP-2026",
+        "SUB_TYPE": "NPORT-P"
+      }
+    },
+    {
+      "accession": "0001410368-26-089410",
+      "registrant": {
+        "ACCESSION_NUMBER": "0001410368-26-089410",
+        "ADDRESS1": "11 WALL STREET",
+        "ADDRESS2": "PDR SERVICES LLC C/O NYSE EURONEXT",
+        "CIK": "0000884394",
+        "CITY": "New York",
+        "COUNTRY": "US",
+        "FILE_NUM": "811-06125",
+        "LEI": "549300NZAMSJ8FXPQQ63",
+        "PHONE": "212-656-4440",
+        "REGISTRANT_NAME": "State Street(R) SPDR(R) S&P 500(R) ETF Trust",
+        "STATE": "US-NY",
+        "ZIP": "10005"
+      },
+      "submission": {
+        "ACCESSION_NUMBER": "0001410368-26-089410",
+        "FILE_NUM": "",
+        "FILING_DATE": "28-AUG-2026",
+        "IS_LAST_FILING": "N",
+        "REPORT_DATE": "30-JUN-2026",
+        "REPORT_ENDING_PERIOD": "30-SEP-2026",
+        "SUB_TYPE": "NPORT-P"
+      }
+    }
+  ],
+  "deed_amendment_date": "2025-12-19",
+  "effective_date": "2026-01-26",
+  "investment_company_file": "811-06125",
+  "lei": "549300NZAMSJ8FXPQQ63",
+  "limitations": [
+    "Use report-period names separately from filing acceptance and current EDGAR header labels. December report is filed after the effective name date but retains its report-period name.",
+    "Original XMLs and daily dissemination receipts remain uncaptured; the historical inventory and active asset catalog are unchanged."
+  ],
+  "new_name": "State Street(R) SPDR(R) S&P 500(R) ETF Trust",
+  "old_name": "SPDR S&P 500 ETF TRUST",
+  "registry_changes": 0,
+  "scope": "Dated name continuity for the three frozen SPY metadata controls only. Not a universal alias, price qualification or holdings admission.",
+  "sources": {
+    "spy-sgx-notice": {
+      "byte_basis": "decoded HTTP entity body",
+      "bytes": 8356,
+      "content_encoding": "gzip",
+      "content_type": "application/pdf",
+      "requested_at": "2026-11-22T10:29:00.849284+00:00",
+      "retrieved_at": "2026-11-22T10:29:01.917850+00:00",
+      "sha256": "33d2111393b148c7bc68e526ee01d7f9a7cf5e8b8e1fbec0dd4cf7dd9c145061",
+      "status": 200,
+      "url": "https://links.sgx.com/FileOpen/v4%20SP500%20-%20Change%20of%20Name%20Announcement.ashx?App=Announcement&FileID=870585"
+    },
+    "spy-sponsor-notice": {
+      "byte_basis": "decoded HTTP entity body",
+      "bytes": 64213,
+      "content_encoding": "gzip",
+      "content_type": "text/html; charset=utf-8",
+      "requested_at": "2026-11-22T10:28:59.258317+00:00",
+      "retrieved_at": "2026-11-22T10:29:00.844003+00:00",
+      "sha256": "2dc1350d97b3673e253c26d4d84ff3152311ee6411759dc971d87612c343e47a",
+      "status": 200,
+      "url": "https://ir.theice.com/press/news-details/2026/NYSE-and-PDR-Services-LLC-Announce-Name-Change-for-Three-Exchange-Traded-Funds/default.aspx"
+    }
+  },
+  "sponsor_nyse_notice_date": "2026-01-13",
+  "sponsor_sgx_notice_date": "2025-12-25",
+  "status": "name_transition_corroborated",
+  "unit_holdings_unchanged_per_sponsor": true
+}

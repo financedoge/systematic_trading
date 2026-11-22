@@ -84,3 +84,20 @@ tests/test_wrds_access_setup.py -text whitespace=blank-at-eol,blank-at-eof,space
 tests/test_wrds_holdings_audit.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 tests/test_wrds_holdings_coverage.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 tests/test_wrds_holdings_probe.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+
+# November 22 P4.24 artifacts and recipes preserve their frozen byte hashes.
+research/p424-readiness-20261122-v1/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+research/p424-filings-20261122-v1/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+research/p424-filings-20261122-v2/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+research/p424-holdings-20261122-v1/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/inventory_p424_readiness.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/qualify_p424_filings.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/inspect_p424_bulk_notes.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/audit_p424_filings.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/extend_p424_holdings.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/report_p424_holdings.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/test_p424_readiness.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/test_p424_filings.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/test_p424_xml_audit.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/test_p424_holdings_extension.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

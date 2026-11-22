@@ -1,0 +1,11 @@
+{
+  "reason": "All 27 direct SEC archive requests returned HTTP 403. Browser attempt timed out. SEC official bulk download channel accepts documented byte ranges.",
+  "scope": "Supplement with previously pinned submission/registrant/fund tables and bounded EXPLANATORY_NOTE members from 2025Q4/2026Q3, using hashes, ZIP CRCs and original accession keys. Compare fund fields and stated amendment reasons, not full holding equality.",
+  "limits": "Two 64 KiB ZIP tails and two note members, maximum 2 MB per response; do not download the 264 MB compressed holdings table or whole 418 MB ZIP.",
+  "original_requirements_still_open": [
+    "raw XML semantic/holding diff",
+    "retained daily dissemination feeds"
+  ],
+  "protocol_sha256": "05e8b707f81c61f0a7b43e24bf6d4b06dbce21e17d094b943b1a71163c3910e7",
+  "no_performance_selection": true
+}

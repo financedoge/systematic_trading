@@ -1,5 +1,101 @@
 # Execution Kanban
 
+## P4.24 full equity-cohort holdings extension — 2026-11-22 (complete with VGK exclusion)
+
+Operator authorized the next prerequisite. Freeze all 235 inventory filings
+across 29 equity funds and eight report dates per fund; reuse retained source
+bytes and the completed amendment/identity checks. Acquire missing original XML,
+filing-index and public-day evidence with bounded serial SEC requests. Audit
+identity, balances, unnormalized positions, vintage ordering and coverage;
+retain exceptions and non-equity instruments explicitly. No price download,
+portfolio backtest, publication or strategy change is part of this source gate.
+Next separate gate remains long stock-return/action/delisting qualification.
+
+Completed all 235 XMLs, 235 filing indexes and 50 public daily indexes (520
+unique sources): 57 reused by reference and 463 newly captured, about 8.97 MiB.
+One TLS EOF recovered on a separately recorded, single transport retry; no
+HTTP-denial retry or certificate bypass. All prior manifests remain unchanged.
+227 filings across 28 funds pass identity/accounting checks with zero balance
+residuals. VGK's eight pooled-series filings remain withheld under the unchanged
+single-class contract; the ETF class is present among corroborated sibling classes.
+Three original snapshots contain small common-equity identifier gaps, retained
+explicitly. Conditional vintage selection never lets a late old-report amendment
+replace a newer eligible report. Historical runtime availability remains null.
+52 focused tests, all 15 strategy / 22 asset contracts and Ruff pass. Next:
+long stock-return/action/delisting qualification, with a separate versioned VGK
+pooled-series contract and older holdings availability still required before
+performance research. [Findings](../research/p424-holdings-20261122-v1/report.md).
+
+## SEC contact declaration and P4.24 XML qualification — 2026-11-22 (complete)
+
+Operator supplied the contact address for SEC request headers. Set the ignored
+local ST_SEC_USER_AGENT, verify effective settings, and probe one frozen XML
+before resuming the outstanding filing qualification. Preserve previous failed
+receipts and frozen research manifests; no service restart or trading change.
+
+Completed: configured the operator-authorized contact in ignored local .env;
+one-file HTTP 200 probe allowed the nine-file frozen capture to resume in v2.
+All nine XMLs/indexes and five public daily indexes now verify. Exact comparisons
+show unchanged shares, values and weights in all three amendment pairs; only
+lending disclosures, explanatory notes and amendment headers change. Lending
+corrections affect 184 IBB, 975 IWM and 10 SOXX positions. All nine balance and
+weight checks pass; original XML corroborates the three dated SPY controls.
+Public-day evidence gives separate conservative original/amended decision dates;
+historical runtime availability remains null, with no source publication.
+41 focused tests and Ruff pass. Prior evidence is unchanged and v2 is sealed.
+Next: broader full-cohort holdings and long stock-return/action qualification;
+P4.24 strategy remains deferred. [Completed check](../research/p424-filings-20261122-v2/report.md).
+
+## P4.24 filing amendments and SPY identity — 2026-11-22 (earlier partial checkpoint; resolved above)
+
+Operator authorized the next prerequisite step. Freeze the three September 2025
+IBB/IWM/SOXX original/amended pairs and the two SPY trust-name exceptions from
+the retained inventory. Capture original XML, acceptance and public dissemination
+evidence, compare positions and fund balances without replacing old vintages,
+and qualify the dated SPY identity only to the extent primary documents support.
+Retain raw responses and hashes; no price ingestion, backtest or strategy change.
+
+SPY's January 26, 2026 name change is corroborated by retained sponsor/NYSE
+notices and all three dated CIK/file/LEI controls. All nine SEC metadata records
+verify; fund-information fields match for each amendment pair except accession,
+and all balance residuals are zero. IBB's rendered note identifies lending-value
+corrections; complete holdings equality and the other two amendment reasons are
+not established. Original filings precede amendments by 229 days.
+All 27 raw archive attempts returned HTTP 403; rendered pages and a bounded ZIP
+probe did not supply original XML/daily dissemination evidence. Keep that gate
+open, with all historical available_at values null. 21 focused tests and Ruff
+pass. [Findings and remaining gate](../research/p424-filings-20261122-v1/report.md).
+No backtest, publication, registered strategy or allocation change.
+
+Subsequent diagnosis: saved 403 bodies identify an undeclared automated tool.
+Effective ST_SEC_USER_AGENT is the project default without a contact address.
+Correct that declaration with a real authorized contact, then probe one file;
+IP-level filtering remains untested. This runner's recorded cadence was below
+the published 10 requests/second limit. See the November 22 diagnosis in log.md.
+
+## Research-plan resumption — 2026-11-22 (bounded inventory complete)
+
+Operator asked where the research plan stopped and requested continuation.
+Reconcile stale queue summaries against completed studies and closed operator
+decisions, then inspect retained inputs and reusable contracts for P4.24's
+direct-stock momentum prerequisites. Produce a bounded, hash-bound readiness
+inventory and the next data-qualification step. Preserve the Alpha33 and stop
+study dispositions; no performance search, registered strategy change or
+allocation action is part of this prerequisite check.
+
+Completed: verified eight retained SEC metadata prefixes, the prior filing
+artifact manifest and both referenced WRDS archives (36 query responses). Found
+235 SEC filings / 232 fund-report dates across all 29 equity funds, including
+three amendments; two SPY trust-name mismatches remain withheld. Only 16 complete
+XML snapshots are retained and the broad stock panel remains 64 raw open/close
+sessions. No P4.24-ready fund is established; the strategy remains deferred.
+All 15 executable pins, nine new inventory regressions and focused Ruff pass.
+Documentation verification passes: 141 documents, 977 local links, zero errors;
+all seven compact artifact hashes verify.
+Reconciled current priorities/work order with closed studies. Next data task:
+original/amendment and dated SPY identity evidence, then broader holdings and
+stock return/action qualification. [Inventory](../research/p424-readiness-20261122-v1/report.md).
+
 ## Conditional FR25 review and archival — 2026-11-22 (complete)
 
 Inspect the requested 80/20 conditional life-cycle strategy against the current
@@ -2425,14 +2521,17 @@ See [session evidence and acceptance](execution-readiness-2026-10-13.md).
 
 ## Current priorities
 
-**November 1 checkpoint:** cash-relative and Alpha54/six-signal studies retained as
-research evidence; P4.20 evidence/decay governance is complete. Stop for its
-discussion. Expanded-FR25 then class/volatility net replays are the next unblocked
-research items; P4.21 remains blocked.
-BroadTrend implementation/publication and width/blend tests are complete. Native
-cutover and resource changes supersede the old Docker worker proposal; whole-refresh
-latency measurement remains. See the [reconciled plan](research-plan-review-2026-10-31.md).
-The following October 17 paragraph and allocation receipt are historical context.
+**November 22 checkpoint:** the withheld ETF net-retest queue and P4.20 governance
+are complete. P4.21's Alpha33 pilot is complete and set aside; the FR25 stop study
+is closed and the historical conditional sleeve is archived. P4.24's strategy
+remains deferred while data prerequisites are qualified. The retained-source
+inventory is complete; next inspect original/amended filings and dated identity,
+then extend holdings and long stock return/action coverage. See the
+[current plan](signal-decay-and-alpha-plan.md) and
+[readiness inventory](../research/p424-readiness-20261122-v1/report.md).
+Platform profiling/shared-feature deployment is complete; the separately recorded
+intermittent HTTP timeout remains open. The following October 17 paragraph and
+allocation receipt are historical context, not current queue or cost gates.
 
 **2026-10-17 research session — Review:** P4.16d stage 1 accepted: 299
 symbol/regime records (298 provisional fund references), proposed taxonomy and
@@ -2568,15 +2667,15 @@ Revised after the 2026-10-11 second review. The research queue is now governed b
 [signal decay and alpha plan](signal-decay-and-alpha-plan.md); the items below
 are the cross-cutting platform work that runs alongside it.
 
-**Research, one item at a time with a review between items.** The second review and the
-fixed P4.18 experiment and the scoped P4.19 retrospective comparison are complete. Next
-review the **completed P4.20 evidence/decay governance**
-([policy and worked review](research-evidence-governance-v1.md)). Cash-relative and
-Alpha54/six-signal studies are retained as research evidence by operator decision.
-Stop for discussion, then expanded-pool FR25 net replay followed by class/volatility
-net replay. P4.21 remains blocked.
-Register horizon, peer-group, incremental payoff and actual fill-based exit
-contracts before any new budget/TP/SL grid. See the current priorities at the top of the plan.
+**Research, updated November 22.** All withheld net replays are complete;
+Alpha33 is set aside and the FR25 stop round is closed. Continue P4.24 data
+prerequisites from the [completed retained-source inventory](../research/p424-readiness-20261122-v1/report.md):
+original/amended holdings and dated identity, wider historical holdings, then
+long stock total returns/actions and independently validated basket accounting.
+The direct-stock strategy remains deferred. Freeze and discuss its concrete
+ETF / untilted clone / tilted clone protocol before any performance test.
+Continue bounded data checks autonomously under the November 7 cadence; discuss
+new investment choices/findings. Do not restart closed studies from older notes.
 
 **Platform, in parallel:** the new **P8** execution-generality phase
 ([plan](execution-generality-plan.md)) removes the 12-ETF assumption. Its critical
@@ -2593,6 +2692,9 @@ Platform and data work, in parallel:
 5. P4.1: define the versioned strategy spec schema, then P6.1 metrics and P5.1 the stronger rebalance blotter domain model.
 6. Register the remaining governed-data cleanups as small items: the two private-name couplings between `research_etfs` and `governed_refresh`, and the absence of a published-batch list route in `web/governed_data.py`.
 
-**Deferred / not started by this plan:** P4.21 (look-through constituent alpha)
-until the next look-through research design and required published inputs are accepted; P5.11 (intraday activation and stops) until audited intraday
-data is published and an intraday execution stack exists.
+**Deferred:** P4.24 direct-stock strategy design/backtest until its research
+inputs and accounting qualify; additional P4.21 signal families need a separately
+declared design (the Alpha33 pilot is complete and set aside). P5.11 intraday
+activation/stops still requires audited intraday data and an intraday execution
+stack. The preceding dated platform suggestions do not override the current
+native Windows runtime or the completed work recorded above.

@@ -1,0 +1,26 @@
+{
+  "amendment_pairs": 3,
+  "daily_indexes_captured": 5,
+  "documentation_check": {
+    "documents": 141,
+    "errors": 0,
+    "local_links": 983
+  },
+  "filing_indexes_captured": 9,
+  "new_tests": 20,
+  "original_xml_captured": 9,
+  "parent_manifest_files_verified": 75,
+  "prior_tests": 21,
+  "recipe_sha256": {
+    "scripts/audit_p424_filings.py": "7207b3de2d6757d8a114dfe356492a4b4b47fcddf4c8929a29cfbcea8768cc21",
+    "scripts/qualify_p424_filings.py": "61c68d6b973b1dda2227e2d0ee9a287cd4301bebbe2807d6f4c654471dca9c7f",
+    "tests/test_p424_xml_audit.py": "dc3b5938c2d4135722fca9e3862f5e8a1ba48ad9939e74d8760ef94715422c4d"
+  },
+  "ruff": "passed",
+  "runtime_publications": 0,
+  "source_receipts_verified": 25,
+  "spy_identity_controls": 3,
+  "status": "bounded_original_source_qualification_complete",
+  "strategy_replays": 0,
+  "total_tests": 41
+}

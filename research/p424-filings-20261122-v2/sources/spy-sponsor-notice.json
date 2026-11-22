@@ -1,0 +1,11 @@
+{
+  "byte_basis": "decoded HTTP entity body",
+  "bytes": 64213,
+  "content_encoding": "gzip",
+  "content_type": "text/html; charset=utf-8",
+  "requested_at": "2026-11-22T10:28:59.258317+00:00",
+  "retrieved_at": "2026-11-22T10:29:00.844003+00:00",
+  "sha256": "2dc1350d97b3673e253c26d4d84ff3152311ee6411759dc971d87612c343e47a",
+  "status": 200,
+  "url": "https://ir.theice.com/press/news-details/2026/NYSE-and-PDR-Services-LLC-Announce-Name-Change-for-Three-Exchange-Traded-Funds/default.aspx"
+}

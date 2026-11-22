@@ -1,0 +1,55 @@
+{
+  "accepted_new_york": "2026-07-13 10:48:06",
+  "accession": "0002071691-26-015779",
+  "as_of": "2025-09-30",
+  "cik": 1100663,
+  "dissemination_row": "1100663|iSHARES TRUST|NPORT-P/A|20260713|edgar/data/1100663/0002071691-26-015779.txt",
+  "exact_intraday_dissemination": null,
+  "file_number": "811-09729",
+  "filed": "2026-07-13",
+  "filing": "NPORT-P/A",
+  "historical_available_at": null,
+  "identity_issues": [],
+  "registrant_name": "iShares Trust",
+  "releases": [
+    "2026q3"
+  ],
+  "series": "S000004350",
+  "sources": {
+    "daily": {
+      "byte_basis": "decoded HTTP entity body",
+      "bytes": 267208,
+      "content_encoding": "gzip",
+      "content_type": "application/octet-stream",
+      "requested_at": "2026-11-22T10:58:42.081937+00:00",
+      "retrieved_at": "2026-11-22T10:58:43.607804+00:00",
+      "sha256": "357c1e6b0f0220824482a9a51a1e7cfc965873a69d011ea4b7bb8b7d1dd36a87",
+      "status": 200,
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR3/master.20260713.idx"
+    },
+    "index": {
+      "byte_basis": "decoded HTTP entity body",
+      "bytes": 8601,
+      "content_encoding": "gzip",
+      "content_type": "text/html",
+      "requested_at": "2026-11-22T10:58:39.695501+00:00",
+      "retrieved_at": "2026-11-22T10:58:42.078415+00:00",
+      "sha256": "86bdfa61cc9cb8d50b8b9d6bb9acfa5d3e20bbe1f64dfe111a3023a8dea57392",
+      "status": 200,
+      "url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169126015779/0002071691-26-015779-index.htm"
+    },
+    "xml": {
+      "byte_basis": "decoded HTTP entity body",
+      "bytes": 273295,
+      "content_encoding": "gzip",
+      "content_type": "text/xml",
+      "requested_at": "2026-11-22T10:58:38.241135+00:00",
+      "retrieved_at": "2026-11-22T10:58:39.688260+00:00",
+      "sha256": "4841b836af17a5ad059b0c1093ca8f0643e5dff68ae8094748f03e4bf7655a99",
+      "status": 200,
+      "url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169126015779/primary_doc.xml"
+    }
+  },
+  "status": "metadata_candidate_not_admitted",
+  "symbol": "IBB"
+}

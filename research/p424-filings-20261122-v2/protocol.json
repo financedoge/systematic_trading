@@ -1,0 +1,191 @@
+{
+  "audit_rules": [
+    "Require original XML fund CIK, investment-company file, series/class and report period, form and public-feed accession to match. Retain missing and contradictory evidence.",
+    "Compare exact semantic XML trees, order-independent position multisets, unnormalized shares/values/weights and fund totals. Do not silently match by ticker or overwrite originals.",
+    "Exact accounting checks use Decimal. Preserve non-equity instruments, derivatives, liabilities, cash and residual net assets. Existing two-cent balance and 0.02-percentage-point weight-sum diagnostics are retained, not widened.",
+    "Public index day establishes public presence by day end, not intraday dissemination. Require a later session close before the following session open. Current capture time remains separate.",
+    "Resolve SPY identity only within supported dated documents; distinguish legal/trust, exchange-label and filing-report dates. No universal name alias or price-history admission."
+  ],
+  "authority": {
+    "execution": false,
+    "publication": false,
+    "strategy": false
+  },
+  "continuation": "Same nine frozen filings and audit rules. Operator authorized real contact for SEC. Successful single-file test permits acquisition to resume; prior blocked evidence stays sealed.",
+  "filings": [
+    {
+      "accession": "0001410368-26-020131",
+      "as_of": "2025-12-31",
+      "cik": 884394,
+      "file_number": "811-06125",
+      "filed": "2026-02-26",
+      "filing": "NPORT-P",
+      "historical_available_at": null,
+      "identity_issues": [],
+      "registrant_name": "SPDR S&P 500 ETF TRUST",
+      "releases": [
+        "2026q1"
+      ],
+      "series": null,
+      "status": "metadata_candidate_not_admitted",
+      "symbol": "SPY"
+    },
+    {
+      "accession": "0001410368-26-055357",
+      "as_of": "2026-03-31",
+      "cik": 884394,
+      "file_number": "811-06125",
+      "filed": "2026-05-28",
+      "filing": "NPORT-P",
+      "historical_available_at": null,
+      "identity_issues": [
+        "trust_name_mismatch"
+      ],
+      "registrant_name": "State Street(R) SPDR(R) S&P 500(R) ETF Trust",
+      "releases": [
+        "2026q2"
+      ],
+      "series": null,
+      "status": "identity_review_required",
+      "symbol": "SPY"
+    },
+    {
+      "accession": "0001410368-26-089410",
+      "as_of": "2026-06-30",
+      "cik": 884394,
+      "file_number": "811-06125",
+      "filed": "2026-08-28",
+      "filing": "NPORT-P",
+      "historical_available_at": null,
+      "identity_issues": [
+        "trust_name_mismatch"
+      ],
+      "registrant_name": "State Street(R) SPDR(R) S&P 500(R) ETF Trust",
+      "releases": [
+        "2026q3"
+      ],
+      "series": null,
+      "status": "identity_review_required",
+      "symbol": "SPY"
+    },
+    {
+      "accession": "0002071691-25-007626",
+      "as_of": "2025-09-30",
+      "cik": 1100663,
+      "file_number": "811-09729",
+      "filed": "2025-11-26",
+      "filing": "NPORT-P",
+      "historical_available_at": null,
+      "identity_issues": [],
+      "registrant_name": "iShares Trust",
+      "releases": [
+        "2025q4"
+      ],
+      "series": "S000004350",
+      "status": "metadata_candidate_not_admitted",
+      "symbol": "IBB"
+    },
+    {
+      "accession": "0002071691-25-007652",
+      "as_of": "2025-09-30",
+      "cik": 1100663,
+      "file_number": "811-09729",
+      "filed": "2025-11-26",
+      "filing": "NPORT-P",
+      "historical_available_at": null,
+      "identity_issues": [],
+      "registrant_name": "iShares Trust",
+      "releases": [
+        "2025q4"
+      ],
+      "series": "S000004344",
+      "status": "metadata_candidate_not_admitted",
+      "symbol": "IWM"
+    },
+    {
+      "accession": "0002071691-25-007653",
+      "as_of": "2025-09-30",
+      "cik": 1100663,
+      "file_number": "811-09729",
+      "filed": "2025-11-26",
+      "filing": "NPORT-P",
+      "historical_available_at": null,
+      "identity_issues": [],
+      "registrant_name": "iShares Trust",
+      "releases": [
+        "2025q4"
+      ],
+      "series": "S000004354",
+      "status": "metadata_candidate_not_admitted",
+      "symbol": "SOXX"
+    },
+    {
+      "accession": "0002071691-26-015779",
+      "as_of": "2025-09-30",
+      "cik": 1100663,
+      "file_number": "811-09729",
+      "filed": "2026-07-13",
+      "filing": "NPORT-P/A",
+      "historical_available_at": null,
+      "identity_issues": [],
+      "registrant_name": "iShares Trust",
+      "releases": [
+        "2026q3"
+      ],
+      "series": "S000004350",
+      "status": "metadata_candidate_not_admitted",
+      "symbol": "IBB"
+    },
+    {
+      "accession": "0002071691-26-015796",
+      "as_of": "2025-09-30",
+      "cik": 1100663,
+      "file_number": "811-09729",
+      "filed": "2026-07-13",
+      "filing": "NPORT-P/A",
+      "historical_available_at": null,
+      "identity_issues": [],
+      "registrant_name": "iShares Trust",
+      "releases": [
+        "2026q3"
+      ],
+      "series": "S000004354",
+      "status": "metadata_candidate_not_admitted",
+      "symbol": "SOXX"
+    },
+    {
+      "accession": "0002071691-26-015814",
+      "as_of": "2025-09-30",
+      "cik": 1100663,
+      "file_number": "811-09729",
+      "filed": "2026-07-13",
+      "filing": "NPORT-P/A",
+      "historical_available_at": null,
+      "identity_issues": [],
+      "registrant_name": "iShares Trust",
+      "releases": [
+        "2026q3"
+      ],
+      "series": "S000004344",
+      "status": "metadata_candidate_not_admitted",
+      "symbol": "IWM"
+    }
+  ],
+  "frozen_at": "2026-11-22T10:57:53.643092+00:00",
+  "id": "p424-filings-20261122-v2",
+  "inputs": {
+    "research/p421-quarter-20261104-v1/funds.json": "928d2fdf87126370d27d34323a067c494c599b4f7cdadafcfe274cf5ff032ac1",
+    "research/p424-filings-20261122-v1/identity-review.json": "75b2f2f414cde2885b6d2d28b6311dd8814d09e9e4a69b25bd1d5da6c81dd958",
+    "research/p424-readiness-20261122-v1/reuse-review.json": "5c4675ffdfd26948564264fcdaaf5b9cd00b7413dfb181abb177d753f603266f",
+    "research\\p424-readiness-20261122-v1\\sec-filing-candidates.json": "e98defe58995f131dde2fb9c6eed4745204f1e8f31cf0519717d04098b356fac"
+  },
+  "next_gate": "Longer full-cohort holdings and stock return/corporate-action qualification remain separate.",
+  "parent_manifest_sha256": "f6f6cd243777a045e53acf8e5dfa14d0c2e3ae8ee29885e1320683a0182c2e3d",
+  "parent_protocol_sha256": "05e8b707f81c61f0a7b43e24bf6d4b06dbce21e17d094b943b1a71163c3910e7",
+  "scope": "Source qualification only: three original/amended pairs and three SPY chronological identity controls. No portfolio outcomes or price use.",
+  "source_limits": {
+    "max_bytes_per_response": 20000000,
+    "minimum_gap_seconds": 0.25,
+    "serial_requests": true
+  }
+}

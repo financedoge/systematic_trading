@@ -1,0 +1,8 @@
+{
+  "bytes_read": 1925,
+  "captured_at": "2026-11-22T10:34:17.225579+00:00",
+  "request_range": "bytes=417658879-417801023",
+  "sha256": "5c6e9a18de126bc4d58fd4d4820776b168ef5f39dfceccd2155a657477ff92a3",
+  "status": 403,
+  "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2025q4_nport.zip"
+}

@@ -1,0 +1,11 @@
+{
+  "byte_basis": "decoded HTTP entity body",
+  "bytes": 4819,
+  "content_encoding": "gzip",
+  "content_type": "text/html",
+  "requested_at": "2026-11-22T10:28:30.600019+00:00",
+  "retrieved_at": "2026-11-22T10:28:31.412225+00:00",
+  "sha256": "3ce92cded3326d1541320f25618a0564fd7e65da241f109bd3883b142632b805",
+  "status": 403,
+  "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR2/master.20260528.idx"
+}

@@ -1,0 +1,10 @@
+{
+  "tests": "9 passed: tests/test_p424_readiness.py",
+  "ruff": "passed",
+  "executable_contracts": 15,
+  "price_native_readback_rerun": false,
+  "portfolio_runs": 0,
+  "publications": 0,
+  "network_requests": 0,
+  "retention": "Retain compact recipe/findings and source references; no duplicated source archives or disposable model/output bundles created."
+}

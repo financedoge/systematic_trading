@@ -1,0 +1,11 @@
+{
+  "byte_basis": "decoded HTTP entity body",
+  "bytes": 7837,
+  "content_encoding": "gzip",
+  "content_type": "text/html",
+  "requested_at": "2026-11-22T10:58:19.822938+00:00",
+  "retrieved_at": "2026-11-22T10:58:21.082123+00:00",
+  "sha256": "38a6cc3a13646abd7e5907737e4c7703965e83c3b7ee3e89a5a6b0fe123e09e5",
+  "status": 200,
+  "url": "https://www.sec.gov/Archives/edgar/data/884394/000141036826089410/0001410368-26-089410-index.htm"
+}

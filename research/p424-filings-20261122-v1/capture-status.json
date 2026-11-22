@@ -1,0 +1,168 @@
+{
+  "complete": false,
+  "failures": [
+    {
+      "accession": "0001410368-26-020131",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/data/884394/000141036826020131/primary_doc.xml",
+      "kind": "xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/884394/000141036826020131/primary_doc.xml"
+    },
+    {
+      "accession": "0001410368-26-020131",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/data/884394/000141036826020131/0001410368-26-020131-index.htm",
+      "kind": "index",
+      "url": "https://www.sec.gov/Archives/edgar/data/884394/000141036826020131/0001410368-26-020131-index.htm"
+    },
+    {
+      "accession": "0001410368-26-020131",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/daily-index/2026/QTR1/master.20260226.idx",
+      "kind": "daily",
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR1/master.20260226.idx"
+    },
+    {
+      "accession": "0001410368-26-055357",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/data/884394/000141036826055357/primary_doc.xml",
+      "kind": "xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/884394/000141036826055357/primary_doc.xml"
+    },
+    {
+      "accession": "0001410368-26-055357",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/data/884394/000141036826055357/0001410368-26-055357-index.htm",
+      "kind": "index",
+      "url": "https://www.sec.gov/Archives/edgar/data/884394/000141036826055357/0001410368-26-055357-index.htm"
+    },
+    {
+      "accession": "0001410368-26-055357",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/daily-index/2026/QTR2/master.20260528.idx",
+      "kind": "daily",
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR2/master.20260528.idx"
+    },
+    {
+      "accession": "0001410368-26-089410",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/data/884394/000141036826089410/primary_doc.xml",
+      "kind": "xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/884394/000141036826089410/primary_doc.xml"
+    },
+    {
+      "accession": "0001410368-26-089410",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/data/884394/000141036826089410/0001410368-26-089410-index.htm",
+      "kind": "index",
+      "url": "https://www.sec.gov/Archives/edgar/data/884394/000141036826089410/0001410368-26-089410-index.htm"
+    },
+    {
+      "accession": "0001410368-26-089410",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/daily-index/2026/QTR3/master.20260828.idx",
+      "kind": "daily",
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR3/master.20260828.idx"
+    },
+    {
+      "accession": "0002071691-25-007626",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/data/1100663/000207169125007626/primary_doc.xml",
+      "kind": "xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169125007626/primary_doc.xml"
+    },
+    {
+      "accession": "0002071691-25-007626",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/data/1100663/000207169125007626/0002071691-25-007626-index.htm",
+      "kind": "index",
+      "url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169125007626/0002071691-25-007626-index.htm"
+    },
+    {
+      "accession": "0002071691-25-007626",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/daily-index/2025/QTR4/master.20251126.idx",
+      "kind": "daily",
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2025/QTR4/master.20251126.idx"
+    },
+    {
+      "accession": "0002071691-25-007652",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/data/1100663/000207169125007652/primary_doc.xml",
+      "kind": "xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169125007652/primary_doc.xml"
+    },
+    {
+      "accession": "0002071691-25-007652",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/data/1100663/000207169125007652/0002071691-25-007652-index.htm",
+      "kind": "index",
+      "url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169125007652/0002071691-25-007652-index.htm"
+    },
+    {
+      "accession": "0002071691-25-007652",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/daily-index/2025/QTR4/master.20251126.idx",
+      "kind": "daily",
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2025/QTR4/master.20251126.idx"
+    },
+    {
+      "accession": "0002071691-25-007653",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/data/1100663/000207169125007653/primary_doc.xml",
+      "kind": "xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169125007653/primary_doc.xml"
+    },
+    {
+      "accession": "0002071691-25-007653",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/data/1100663/000207169125007653/0002071691-25-007653-index.htm",
+      "kind": "index",
+      "url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169125007653/0002071691-25-007653-index.htm"
+    },
+    {
+      "accession": "0002071691-25-007653",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/daily-index/2025/QTR4/master.20251126.idx",
+      "kind": "daily",
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2025/QTR4/master.20251126.idx"
+    },
+    {
+      "accession": "0002071691-26-015779",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/data/1100663/000207169126015779/primary_doc.xml",
+      "kind": "xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169126015779/primary_doc.xml"
+    },
+    {
+      "accession": "0002071691-26-015779",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/data/1100663/000207169126015779/0002071691-26-015779-index.htm",
+      "kind": "index",
+      "url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169126015779/0002071691-26-015779-index.htm"
+    },
+    {
+      "accession": "0002071691-26-015779",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/daily-index/2026/QTR3/master.20260713.idx",
+      "kind": "daily",
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR3/master.20260713.idx"
+    },
+    {
+      "accession": "0002071691-26-015796",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/data/1100663/000207169126015796/primary_doc.xml",
+      "kind": "xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169126015796/primary_doc.xml"
+    },
+    {
+      "accession": "0002071691-26-015796",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/data/1100663/000207169126015796/0002071691-26-015796-index.htm",
+      "kind": "index",
+      "url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169126015796/0002071691-26-015796-index.htm"
+    },
+    {
+      "accession": "0002071691-26-015796",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/daily-index/2026/QTR3/master.20260713.idx",
+      "kind": "daily",
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR3/master.20260713.idx"
+    },
+    {
+      "accession": "0002071691-26-015814",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/data/1100663/000207169126015814/primary_doc.xml",
+      "kind": "xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169126015814/primary_doc.xml"
+    },
+    {
+      "accession": "0002071691-26-015814",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/data/1100663/000207169126015814/0002071691-26-015814-index.htm",
+      "kind": "index",
+      "url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169126015814/0002071691-26-015814-index.htm"
+    },
+    {
+      "accession": "0002071691-26-015814",
+      "error": "403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/daily-index/2026/QTR3/master.20260713.idx",
+      "kind": "daily",
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR3/master.20260713.idx"
+    }
+  ],
+  "protocol_sha256": "05e8b707f81c61f0a7b43e24bf6d4b06dbce21e17d094b943b1a71163c3910e7"
+}

@@ -1,0 +1,11 @@
+{
+  "byte_basis": "decoded HTTP entity body",
+  "bytes": 8356,
+  "content_encoding": "gzip",
+  "content_type": "application/pdf",
+  "requested_at": "2026-11-22T10:29:00.849284+00:00",
+  "retrieved_at": "2026-11-22T10:29:01.917850+00:00",
+  "sha256": "33d2111393b148c7bc68e526ee01d7f9a7cf5e8b8e1fbec0dd4cf7dd9c145061",
+  "status": 200,
+  "url": "https://links.sgx.com/FileOpen/v4%20SP500%20-%20Change%20of%20Name%20Announcement.ashx?App=Announcement&FileID=870585"
+}

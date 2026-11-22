@@ -1,0 +1,10 @@
+{
+  "declared_at": "2026-11-22T11:32:26.756549+00:00",
+  "first_pass_sha256": "7cd244c5f257eb57018f5bee565aba7efd592d27930c75802d01984e70a010e1",
+  "keys": [
+    "0001752724-24-239354-index"
+  ],
+  "max_additional_attempts_per_key": 1,
+  "protocol_sha256": "8cffacc6c376ea6f553949fcbc26cea51326d0e96abdb5f49fed6fcbfd734424",
+  "reason": "One bounded recovery after the no-retry first pass; preserve TLS verification and all initial failures. No HTTP access-denial retries or audit-gate changes."
+}

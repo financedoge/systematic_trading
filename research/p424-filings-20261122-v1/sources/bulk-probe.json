@@ -1,0 +1,9 @@
+{
+  "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2025q4_nport.zip",
+  "status": 206,
+  "content_range": "bytes 417736759-417802294/417802295",
+  "captured_at": "2026-11-22T10:31:03.387850+00:00",
+  "request_range": "bytes=-65536",
+  "bytes_read": 65536,
+  "complete_response": false
+}

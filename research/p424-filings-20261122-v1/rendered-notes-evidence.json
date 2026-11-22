@@ -1,0 +1,5 @@
+{
+  "retrieval_tool": "web.run",
+  "scope": "tool-rendered excerpts; not original HTTP bytes or full XML",
+  "result": "Internal Error ()\nciteturn7view0 [wordlim: 200] Source: open({\"ref_id\":\"https://www.sec.gov/Archives/edgar/data/1100663/000207169126015796/xslFormNPORT-P_X01/primary_doc.xml\",\"lineno\":3635}); \nURL https://www.sec.gov/Archives/edgar/data/1100663/000207169126015796/xslFormNPORT-P_X01/primary_doc.xml is not accessible via this tool.--------------------------------------------------------------------------------\nInternal Error ()\nciteturn7view1 [wordlim: 200] Source: open({\"ref_id\":\"https://www.sec.gov/Archives/edgar/data/1100663/000207169126015814/xslFormNPORT-P_X01/primary_doc.xml\",\"lineno\":null}); \nFailed to fetch https://www.sec.gov/Archives/edgar/data/1100663/000207169126015814/xslFormNPORT-P_X01/primary_doc.xml: (400) Content length is too large: 16777217+"
+}
