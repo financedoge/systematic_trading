@@ -58,8 +58,10 @@ def test_retry_and_stale_update_never_overwrite_membership(setup):
     assert KEY not in membership(*setup)['monitored']
 
 
+@pytest.mark.parametrize('replay_available',[True,False])
 @pytest.mark.parametrize('role',['sota','funded','pending'])
-def test_archive_guards_active_roles_and_pending_changes(setup,role):
+def test_archive_guards_active_roles_and_pending_changes(setup,role,replay_available,monkeypatch):
+    monkeypatch.setattr('systematic_trading.research.strategy_lifecycle.replay_supported',lambda key:replay_available)
     _,store=setup;state=deepcopy(control_state(store))
     if role=='sota':state['sota_key']=KEY
     if role=='funded':state['active']['allocations']=[dict(strategy_key=KEY,weight='0.1')]
@@ -104,6 +106,46 @@ def test_catalog_reads_control_once_per_scope_without_hiding_later_changes(setup
 def test_unknown_archive_cannot_pretend_to_have_a_replay(setup):
     with pytest.raises(ValueError,match='no supported replay'):
         change_membership(*setup,key='unknown',lifecycle='monitored',expected_revision=0,event_id='unknown',operator='Me',reason='Restore')
+
+
+def test_historical_only_member_can_archive_but_cannot_resume_monitoring(setup):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from systematic_trading.research.strategy_dependencies import inspection
+    from systematic_trading.research.strategy_lifecycle import replay_supported
+    from systematic_trading.web.strategy_control import router
+
+    historical='fr25_lifecycle_conditional_v1'
+    settings,store=setup
+    config=json.loads(settings.strategy_monitoring_config_path.read_text())
+    config['monitored_strategy_ids'].append(historical)
+    settings.strategy_monitoring_config_path.write_text(json.dumps(config))
+    assert not replay_supported(historical)
+    review=inspection(*setup,key=historical,action='archive')['impact']
+    assert review['allowed']
+    app=FastAPI();app.include_router(router)
+    app.state.settings,app.state.store=setup
+    body=dict(strategy_key=historical,lifecycle='archived',expected_revision=0,
+        event_id='archive-historical',operator='Tester',reason='Retain frozen research in archive',
+        retirement_review_sha256=review['review_sha256'])
+    with TestClient(app) as client:
+        stale=dict(body,retirement_review_sha256='0'*64)
+        rejected=client.post('/api/v1/portfolio/strategy-control/monitoring',json=stale)
+        assert rejected.status_code==409 and 'impact changed' in rejected.json()['detail']
+        response=client.post('/api/v1/portfolio/strategy-control/monitoring',json=body)
+        assert response.status_code==200 and historical not in response.json()['monitored']
+        assert client.post('/api/v1/portfolio/strategy-control/monitoring',json=body).json()==response.json()
+        restored=client.post('/api/v1/portfolio/strategy-control/monitoring',json=dict(body,
+            lifecycle='monitored',expected_revision=1,event_id='restore-historical'))
+        assert restored.status_code==409 and 'no supported replay' in restored.json()['detail']
+    assert historical not in effective_config(*setup)['monitored_strategy_ids']
+    row=decorate_catalog(dict(strategies=[dict(strategy_id=historical,current_signal_available=False,
+        report_available=True,app_tracking=True,end_date='2026-10-12')]),*setup)['strategies'][0]
+    assert row['lifecycle']=='archived' and row['calculation_status']=='Paused'
+    assert row['report_available'] and not row['can_restore'] and not row['allocation_ready']
+    events=store.strategy_control_events(SCOPE)
+    assert len(events)==1 and events[0]['retirement_review']==review
+    assert 'conditional-snapshot-v1' in events[0]['retirement_review']['assets_becoming_idle']
 
 
 def test_monitoring_endpoint_restarts_app_work_and_rejects_stale_transition(setup):

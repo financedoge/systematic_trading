@@ -1,5 +1,31 @@
 # Research State
 
+## Conditional FR25 80/20 sleeve — archived November 22, 2026
+
+Operator requested removal from active monitoring after the archive action
+incorrectly demanded a supported replay. The lifecycle service now applies that
+requirement only to monitoring/restore. Archived through the guarded app API at
+membership revision 8; report and pinned recipe retained, restore unavailable.
+No allocation or SOTA change. Dependency impact: 20 shared assets continue and
+only conditional-snapshot-v1 becomes idle; no dependent strategies are disrupted.
+
+The apparent advantage against the current SOTA was not a matched comparison:
+the frozen candidate covers 2023–October 12, 2026, while the current SOTA covers
+2016–November 20, 2026, including the recent correction. The authoritative
+[corrected matched study](conditional-lifecycle-review-2026-10-20.md) finds
+15.85% versus 16.51% CAGR, 1.459 versus 1.450 Sharpe, and -7.64% versus -8.65%
+maximum drawdown at 5 bp/next open. This is modest risk reduction with a return
+cost, not established return outperformance. The condition improves on the
+unconditional sleeve but two matched random conditions beat its Sharpe; monthly
+timing also slightly beats its Sharpe. Annual risk-adjusted benefit is strongest
+in 2024 and reverses in 2025/2026. Only 2/6 cost/delay gates pass.
+
+Allocation was independently blocked by the missing app-owned current FR25 and
+breadth calculations, the unsupported dynamic allocation/execution contract, and
+the failed promotion case. Archival resolves the misleading active entry; it
+does not implement current signals or approve the strategy. Here "short" means
+short-horizon life-cycle signals in a long-only sleeve, not short selling.
+
 Current conclusions and review queue, updated November 8, 2026. Detailed historical
 entries are preserved in the [verified history archive](archive/README.md).
 The [research plan](signal-decay-and-alpha-plan.md) controls sequencing; the

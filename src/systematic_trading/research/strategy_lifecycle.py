@@ -63,7 +63,9 @@ def archive_blocker(store, key, settings=None):
 def change_membership(settings, store, *, key, lifecycle, expected_revision, event_id, operator, reason, retirement_review_sha256=None):
     if lifecycle not in {'monitored','archived'} or not operator.strip() or not reason.strip():
         raise ValueError('A lifecycle, operator and reason are required.')
-    if not replay_supported(key):
+    # Replay is a prerequisite for starting monitoring, not for stopping it.
+    # Historical-only members must still pass all archive/dependency guards below.
+    if lifecycle == 'monitored' and not replay_supported(key):
         raise ValueError('This historical artifact has no supported replay definition. It cannot be monitored yet.')
     request_hash = digest(encode([key,lifecycle,expected_revision,operator,reason,retirement_review_sha256]))
     with ORDER_CONNECTION_LOCK:

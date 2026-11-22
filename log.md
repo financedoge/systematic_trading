@@ -1,5 +1,41 @@
 # Project Log
 
+## 2026-11-22 — Archived the historical-only conditional FR25 candidate
+
+Operator asked why FR25 80/20 + conditional short life-cycle sleeve appeared to
+outperform SOTA and was unavailable for allocation, then explicitly requested
+archival after the UI failed with "no supported replay definition". The error
+was an unconditional restore/monitoring check incorrectly applied to archive.
+Restricted that check to lifecycle=monitored; preserved archive role guards,
+dependency and asset impact review, idempotency, revision checks and audit commit.
+
+Preflight via scripts/check_strategy_dependencies.py --key
+fr25_lifecycle_conditional_v1 --action archive passed: no consumers, 20 assets
+continue for other strategies, conditional-snapshot-v1 alone becomes idle.
+No recipe or pinned input was removed. Regression tests cover archival of the
+actual historical candidate, stale impact rejection, idempotent retry, retained
+report, blocked restore and unsupported-replay strategies with protected roles.
+Lifecycle/dependency/asset suites: 53 passed; focused Ruff passed.
+
+Restarted through the standard guarded dashboard launchers. Normal monitoring
+API accepted event archive-fr25-conditional-20261122, revision 7 -> 8. Verified
+PostgreSQL event/effective membership and served catalog: archived/Paused,
+allocation_ready=false, can_restore=false, absent from Monitored. Report HTTP 200
+with calculations-paused banner; archived detail HTTP 200. SOTA/active/pending
+allocation control state unchanged. Receipt and preceding snapshot retained at
+var/audit/fr25-conditional-archive-20261122.json and corresponding -before.json.
+The launcher performed its normal paper-API health probe; no orders were placed.
+
+The performance comparison was mismatched: candidate stops October 12, 2026
+and starts in 2023; current SOTA spans 2016–November 20. Verified all six files
+against the corrected October 20 study manifest. Matched 5 bp/next-open results:
+candidate CAGR/Sharpe/maxDD 15.85%/1.459/-7.64% versus FR25 16.51%/1.450/-8.65%.
+The small risk benefit is strongest in 2024, reverses in 2025/2026, and fails
+every extra-session-delay case; two random-condition controls beat its Sharpe.
+The historical do-not-promote verdict stands. Current signal extension and
+dynamic execution remain unimplemented; no further fitting or strategy
+implementation was undertaken after the operator directed archival.
+
 ## 2026-11-22 — Structured startup progress and CLI logs
 
 The operator requested visible stages and more readable startup output.

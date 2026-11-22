@@ -1,5 +1,33 @@
 # Execution Kanban
 
+## Conditional FR25 review and archival — 2026-11-22 (complete)
+
+Inspect the requested 80/20 conditional life-cycle strategy against the current
+SOTA on matched dates, verify retained evidence, attribute gains/risk changes by
+ETF and period, and trace current allocation blockers. Operator subsequently
+requested removal from active monitoring because archiving incorrectly rejects
+this historical-only strategy. Fix the lifecycle gate, verify retirement impact,
+and archive through the guarded membership service; retain the frozen recipe and
+research evidence. No retuning or allocation change.
+
+Completed: the displayed comparison used different periods (conditional history
+ends October 12; current SOTA reaches November 20). The corrected matched study
+shows lower CAGR, a small Sharpe/drawdown improvement, and only 2/6 friction gates
+passed; see the October 20 review. Current signal extension and the dynamic
+allocation contract remain unsupported. Operator directed archival rather than
+continued investigation or implementation of that strategy.
+
+Fixed the shared lifecycle gate: replay support is required for monitoring or
+restore, not archive. All role, dependency, retirement-review and concurrency
+guards remain. Dependency preflight allowed archive with no downstream strategy
+consumers; 20 shared assets continue, only conditional-snapshot-v1 becomes idle.
+Guarded dashboard restart and the normal monitoring API archived the candidate
+at membership revision 8. It is absent from Monitored; frozen report remains
+HTTP 200 with the paused banner; allocation/SOTA control state is identical.
+Restore remains blocked. 53 lifecycle/dependency/asset tests and focused Ruff
+passed. Audit event: archive-fr25-conditional-20261122; local receipt:
+var/audit/fr25-conditional-archive-20261122.json.
+
 ## Startup CLI progress — 2026-11-22 (Windows complete; Linux path needed)
 
 Implemented ten numbered stages, native progress/activity indicators, elapsed
