@@ -1,6 +1,11 @@
 from __future__ import annotations
 
-from systematic_trading.execution.ib_compat import compatible_ib_errors
+from systematic_trading.execution.ib_compat import (
+    compatible_ib_errors,
+    ib_check_gate_and_connect,
+    ib_record_handshake,
+    safe_ib_run,
+)
 
 from collections import defaultdict
 from dataclasses import dataclass
@@ -121,12 +126,14 @@ class IbAccountSnapshotClient:
                 self.errors.append(f"{reqId}:{errorCode}:{errorString}")
 
         app = _App()
-        app.connect(profile.host, profile.port, profile.client_id)
-        thread = Thread(target=app.run, daemon=True)
+        ib_check_gate_and_connect(app, profile.host, profile.port, profile.client_id)
+        thread = Thread(target=safe_ib_run, args=(app,), daemon=True)
         thread.start()
         try:
             if not app.ready.wait(self.timeout_seconds):
+                ib_record_handshake(app, profile.host, profile.port, ok=False)
                 raise TimeoutError(f"Timed out waiting for IB nextValidId callback for client_id {profile.client_id}.")
+            ib_record_handshake(app, profile.host, profile.port, ok=True)
             app.reqAccountSummary(
                 9101,
                 "All",

@@ -21,8 +21,8 @@ from systematic_trading.storage.postgres import PostgresStore
 
 QUERY_SLOTS = BoundedSemaphore(2)
 # Small published reports must remain readable while historical scans occupy
-# both bulk slots. Bound this lane independently; do not raise bulk concurrency.
-DOCUMENT_QUERY_SLOTS = BoundedSemaphore(1)
+# both bulk slots. Allow 3 concurrent document reads so UI endpoints do not stall behind one slot.
+DOCUMENT_QUERY_SLOTS = BoundedSemaphore(3)
 INDEX_COLUMNS = ('point_key', 'entity', 'family', 'observed_at', 'available_at', 'source_id', 'version')
 
 
@@ -33,7 +33,8 @@ def native_pool(config):
     from psycopg.rows import dict_row
     pool=ConnectionPool(kwargs=dict(host=config.host,port=config.port,dbname=config.database,
         user=config.user,password=config.password,sslmode=config.sslmode,application_name='native-analytics',
-        options='-c timezone=UTC',row_factory=dict_row),min_size=1,max_size=4,timeout=30,open=True)
+        options='-c timezone=UTC',row_factory=dict_row),min_size=1,max_size=6,timeout=30,
+        check=ConnectionPool.check_connection,open=True)
     atexit.register(pool.close)
     return pool
 

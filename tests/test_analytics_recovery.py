@@ -296,3 +296,19 @@ def test_restart_does_not_claim_archive_recovery_before_its_first_refresh(tmp_pa
     worker._status['archives_completed_at'] = datetime.now(UTC).isoformat()
     assert not worker.status()['archives_initializing']
     assert calculation_readiness(worker.status())['severity'] == 'ok'
+
+
+def test_dashboard_serving_race_retains_verified_performance_payload(tmp_path, monkeypatch):
+    worker, _ = service(tmp_path)
+    worker.analytics = SimpleNamespace(initialize=lambda: None, latest=lambda *a: None)
+    worker._performance_payload = {'nav': '1000000'}
+
+    def fail_dashboard(*_args):
+        raise ValueError('Execution evidence changed during build')
+
+    monkeypatch.setattr(module, 'publish_dashboard', fail_dashboard)
+    for name in ('import_account_histories', 'import_json_group', 'import_transactional_histories'):
+        monkeypatch.setattr(module, name, lambda *a: False)
+    result = worker.refresh('operations')
+    assert 'dashboard-serving' in result['errors']
+    assert worker.performance_payload() == {'nav': '1000000'}

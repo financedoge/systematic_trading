@@ -66,7 +66,8 @@ def load_inputs(settings, analytics, config):
     bars={s:[etf_bar(r) for r in raw[s] if r['trade_date']<=end] for s in symbols}
     if any([r['trade_date'] for r in b]!=calendar for b in bars.values()):
         raise ValueError('Missing audited sessions; no gap filling is allowed')
-    model_path=Path(p['base_models_path'])
+    from systematic_trading.research.tracked_inputs import resolve_external_data_path
+    model_path=resolve_external_data_path(p['base_models_path'],settings)
     if sha256(model_path)!=p['base_models_sha256']:
         raise ValueError('Pinned base model changed')
     return dict(bars=bars,latest_bars=bars,models=read_json(model_path),

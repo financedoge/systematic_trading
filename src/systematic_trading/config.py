@@ -3,6 +3,7 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 from decimal import Decimal
+from typing import Literal
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -74,7 +75,9 @@ class AppSettings(BaseSettings):
     clickhouse_user: str = "st_app"
     clickhouse_password: str = "local-dev-change-me"
     analytics_enabled: bool = True
+    analytics_worker_mode: Literal["embedded", "external"] = "embedded"
     native_analytics_root: Path = Path("D:/systematic_trading_data/analytics")
+    external_data_root: Path = Path("D:/systematic_trading_data")
     analytics_workspace: str | None = None
     analytics_refresh_seconds: int = Field(default=60, ge=15)
 

@@ -13,6 +13,22 @@ from systematic_trading.research.governed_inputs import GovernedInputs, etf_bar
 from systematic_trading.research import current_sota_definition, instruments_for_definition
 
 
+def resolve_external_data_path(raw_path: str | Path, settings=None) -> Path:
+    """Resolve Windows-anchored D:/systematic_trading_data paths via ST_EXTERNAL_DATA_ROOT."""
+    candidate = Path(raw_path)
+    if candidate.exists():
+        return candidate
+    normalized = str(raw_path).replace("\\", "/")
+    prefix = "d:/systematic_trading_data/"
+    if normalized.lower().startswith(prefix):
+        relative = normalized[len(prefix):]
+        if settings is None:
+            from systematic_trading.config import AppSettings
+            settings = AppSettings()
+        return Path(settings.external_data_root) / relative
+    return candidate
+
+
 def validated_fx_observations(paths):
     """Audit direct USD/CNH midpoint observations against their stored raw leg."""
     selected, files = {}, {}
@@ -68,7 +84,8 @@ def load_tracked_inputs(settings, analytics, config):
     price_through = min(rows[-1]["trade_date"] for rows in raw.values())
     if not completed_session(date.fromisoformat(price_through)):
         raise ValueError("Audited price endpoint is not a completed session")
-    model_path, fx_path = Path(protocol["base_models_path"]), Path(protocol["legacy_fx_path"])
+    model_path = resolve_external_data_path(protocol["base_models_path"], settings)
+    fx_path = resolve_external_data_path(protocol["legacy_fx_path"], settings)
     if sha256(model_path) != protocol["base_models_sha256"] or sha256(fx_path) != protocol["legacy_fx_sha256"]:
         raise ValueError("Pinned model or historical FX snapshot changed")
     legacy_fx = json.loads(fx_path.read_text(encoding="utf8"))

@@ -67,11 +67,14 @@ def create_app(settings: AppSettings | None = None) -> FastAPI:
         app.state.analytics_service = None
         if resolved_settings.analytics_enabled and resolved_settings.market_data_store_backend in {"clickhouse", "parquet"}:
             from systematic_trading.market_data.analytics_store import AnalyticsStore
-            from systematic_trading.research.analytics_service import AnalyticsService
+            from systematic_trading.research.analytics_service import AnalyticsService, RemoteAnalyticsServiceProxy
             app.state.analytics = AnalyticsStore.from_settings(resolved_settings)
             store.analytics = app.state.analytics
-            app.state.analytics_service = AnalyticsService(resolved_settings, store, app.state.analytics)
-            app.state.analytics_service.start()
+            if resolved_settings.analytics_worker_mode == "external":
+                app.state.analytics_service = RemoteAnalyticsServiceProxy(resolved_settings, app.state.analytics)
+            else:
+                app.state.analytics_service = AnalyticsService(resolved_settings, store, app.state.analytics)
+                app.state.analytics_service.start()
         app.state.provider_registry = provider_registry
         app.state.broker_health = None
         if resolved_settings.health_monitor_enabled:

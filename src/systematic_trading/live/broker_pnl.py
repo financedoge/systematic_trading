@@ -10,7 +10,12 @@ from pydantic import BaseModel, Field
 from systematic_trading.config import AppSettings
 from systematic_trading.domain.enums import OrderEnvironment
 from systematic_trading.execution.broker import InteractiveBrokersAdapter
-from systematic_trading.execution.ib_compat import compatible_ib_errors
+from systematic_trading.execution.ib_compat import (
+    compatible_ib_errors,
+    ib_check_gate_and_connect,
+    ib_record_handshake,
+    safe_ib_run,
+)
 
 
 def broker_number(value: object) -> Decimal | None:
@@ -250,8 +255,8 @@ class BrokerPnlService:
             with self.lock:
                 self.data = BrokerPnlSnapshot()
                 self.error = None
-            app.connect(profile.host, profile.port, self.settings.ib_pnl_client_id or self.settings.ib_client_id + 100)
-            reader = Thread(target=app.run, daemon=True, name='ib-pnl-reader')
+            ib_check_gate_and_connect(app, profile.host, profile.port, self.settings.ib_pnl_client_id or self.settings.ib_client_id + 100)
+            reader = Thread(target=safe_ib_run, args=(app,), daemon=True, name='ib-pnl-reader')
             reader.start()
             for event in (app.ready, app.accounts_ready):
                 deadline = datetime.now(UTC).timestamp() + 15
@@ -259,7 +264,9 @@ class BrokerPnlService:
                     if self.stop_event.is_set() or not app.isConnected():
                         return
                     if datetime.now(UTC).timestamp() >= deadline:
+                        ib_record_handshake(app, profile.host, profile.port, ok=False)
                         raise TimeoutError('Timed out waiting for IB P&L account handshake.')
+            ib_record_handshake(app, profile.host, profile.port, ok=True)
             app.account = self.select_account(app.accounts)
             with self.lock:
                 self.data.account = app.account

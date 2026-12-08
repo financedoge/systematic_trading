@@ -4,8 +4,11 @@ from __future__ import annotations
 from datetime import UTC, datetime
 import json
 import logging
+import os
 from threading import Event, Lock, Thread
+import time
 from types import SimpleNamespace
+from uuid import uuid4
 
 from systematic_trading.market_data.analytics_store import digest, encode
 from systematic_trading.research.analytics_projection import (
@@ -16,6 +19,7 @@ from systematic_trading.research.signal_decay_job import refresh_signal_decay
 from systematic_trading.research.tracked_runtime import CalculationDeferred, refresh_tracked_strategies
 from systematic_trading.research.tracked_freshness import freshness, refresh_tracked_fx
 from systematic_trading.research.analytics_progress import JOB_LABELS, progress_snapshot
+from systematic_trading.runtime_io import atomic_json
 
 
 def import_raw_market_data(settings, analytics):
@@ -91,6 +95,7 @@ class AnalyticsService:
         self._deferred = {}
         self._market_data_checked_at = None
         self._progress = {}
+        self._last_external_request_id: str | None = None
 
     def _report_issue(self, name, message, *, severity='error'):
         with self._lock:
@@ -183,6 +188,7 @@ class AnalyticsService:
                 self._status['market_data_coverage'] = coverage
             if coverage['status'] != 'ok':
                 self._report_issue('market_data_coverage', coverage['message'], severity='warning')
+        self._persist_state_snapshot()
 
     def _run_watchdog(self):
         while not self._stop.wait(15):
@@ -278,6 +284,8 @@ class AnalyticsService:
         self._archive_thread.start()
         self._spot_thread.start()
         self._watchdog_thread.start()
+        self._seed_external_refresh_request_id()
+        self._persist_state_snapshot()
 
     def stop(self):
         self._stop.set()
@@ -294,6 +302,7 @@ class AnalyticsService:
             self._spot_thread.join(timeout=5)
         if self._watchdog_thread:
             self._watchdog_thread.join(timeout=5)
+        self._persist_state_snapshot(running_override=False)
 
     def _run_spot(self):
         from systematic_trading.research.spot_performance import refresh_spot_cash
@@ -310,7 +319,10 @@ class AnalyticsService:
                     self._lane_errors['spot'] = {'spot-cash': str(exc)}
             with self._lock:
                 self._status['errors'] = {k:v for values in self._lane_errors.values() for k,v in values.items()}
-            self._stop.wait(5)
+            for _ in range(5):
+                self._poll_external_refresh_request()
+                if self._stop.wait(1):
+                    break
 
     def request_refresh(self, *, reason="operator"):
         with self._lock:
@@ -347,6 +359,7 @@ class AnalyticsService:
             now = datetime.now(UTC).isoformat()
             progress.update(state=state, finished_at=now, updated_at=now,
                 message=error or ('Waiting work will retry automatically.' if state == 'waiting' else ''))
+        self._persist_state_snapshot()
 
     def _step_progress(self, lane, index, state, *, message=''):
         with self._lock:
@@ -465,8 +478,8 @@ class AnalyticsService:
                 self._step_progress(lane, index, 'failed', message=str(exc))
                 logging.getLogger(__name__).exception('Analytics job %s failed', name)
                 with self._lock:
-                    if name == 'dashboard-serving':
-                        self._performance_payload = None
+                    # Keep the last verified performance payload on transient
+                    # optimistic-concurrency races instead of blanking live PnL.
                     self._deferred.pop(name, None)
                     self._lane_errors[lane] = dict(errors)
                     self._status["errors"] = {k:v for values in self._lane_errors.values() for k,v in values.items()}
@@ -490,6 +503,7 @@ class AnalyticsService:
         if not self._stop.is_set():
             self._complete_interruption_refresh(lane, started, errors, deferred=deferred)
         self._check_readiness()
+        self._persist_state_snapshot()
         return self.status()
 
     def _load_strategy_freshness(self):
@@ -543,3 +557,147 @@ class AnalyticsService:
     def _refresh_issuer_etfs(self):
         from systematic_trading.recorders.issuer_etfs import refresh_issuer_etfs
         return refresh_issuer_etfs(self.settings, self.analytics)
+
+    def _state_snapshot_path(self):
+        return self.settings.data_dir / "run/analytics_worker.state.json"
+
+    def _refresh_request_path(self):
+        return self.settings.data_dir / "run/analytics_refresh_request.json"
+
+    def _persist_state_snapshot(self, *, running_override: bool | None = None) -> None:
+        try:
+            snapshot = self.status()
+            snapshot["worker_pid"] = os.getpid()
+            snapshot["updated_at"] = datetime.now(UTC).isoformat()
+            if running_override is False:
+                snapshot.update(
+                    running=False,
+                    research_running=False,
+                    operations_running=False,
+                    archives_running=False,
+                    watchdog_running=False,
+                )
+            atomic_json(self._state_snapshot_path(), snapshot)
+        except OSError:
+            pass
+
+    def _seed_external_refresh_request_id(self) -> None:
+        try:
+            path = self._refresh_request_path()
+            if path.exists():
+                payload = json.loads(path.read_text(encoding="utf8"))
+                req_id = payload.get("request_id")
+                if isinstance(req_id, str) and req_id:
+                    self._last_external_request_id = req_id
+        except (OSError, ValueError, TypeError):
+            pass
+
+    def _poll_external_refresh_request(self) -> None:
+        try:
+            path = self._refresh_request_path()
+            if not path.exists():
+                return
+            payload = json.loads(path.read_text(encoding="utf8"))
+            req_id = payload.get("request_id")
+            if isinstance(req_id, str) and req_id and req_id != self._last_external_request_id:
+                self._last_external_request_id = req_id
+                self.request_refresh(reason=str(payload.get("reason") or "external"))
+        except (OSError, ValueError, TypeError):
+            pass
+
+
+class RemoteAnalyticsServiceProxy:
+    """Read-only proxy used by the FastAPI process when analytics runs in a separate worker."""
+
+    def __init__(self, settings, analytics):
+        self.settings = settings
+        self.analytics = analytics
+        self.alert_notifier = None
+        self._lock = Lock()
+        self._cached_perf_version: str | None = None
+        self._cached_perf_base = None
+        self._cached_perf_marked = None
+        self._cached_perf_spot_at: float = 0.0
+
+    def start(self) -> None:
+        return None
+
+    def stop(self) -> None:
+        return None
+
+    def request_refresh(self, *, reason="operator"):
+        atomic_json(
+            self.settings.data_dir / "run/analytics_refresh_request.json",
+            {
+                "request_id": uuid4().hex,
+                "requested_at": datetime.now(UTC).isoformat(),
+                "reason": reason,
+            },
+        )
+        return {"queued": True, "owner": "application"}
+
+    def status(self):
+        from systematic_trading.services.health import _pid_is_running, _pid_matches_platform_python
+
+        state_path = self.settings.data_dir / "run/analytics_worker.state.json"
+        now = datetime.now(UTC)
+        payload = {}
+        try:
+            if state_path.exists():
+                payload = json.loads(state_path.read_text(encoding="utf8"))
+        except (OSError, ValueError, TypeError):
+            payload = {}
+
+        pid = payload.get("worker_pid")
+        updated_raw = payload.get("updated_at")
+        age_seconds = None
+        if isinstance(updated_raw, str):
+            try:
+                age_seconds = (now - datetime.fromisoformat(updated_raw)).total_seconds()
+            except ValueError:
+                age_seconds = None
+
+        pid_alive = isinstance(pid, int) and _pid_is_running(pid) and _pid_matches_platform_python(pid) is not False
+        fresh = age_seconds is not None and age_seconds <= 120
+        if not payload or not pid_alive or not fresh:
+            errors = dict(payload.get("errors") or {})
+            errors["analytics_worker"] = "External analytics worker is not running or heartbeat is stale."
+            return {
+                **payload,
+                "running": False,
+                "research_running": False,
+                "operations_running": False,
+                "archives_running": False,
+                "watchdog_running": False,
+                "errors": errors,
+                "worker_mode": "external",
+            }
+        return {**payload, "worker_mode": "external"}
+
+    def performance_payload(self):
+        if self.analytics is None:
+            return None
+        from systematic_trading.research.spot_performance import refresh_spot_cash
+
+        with self._lock:
+            now_mono = time.monotonic()
+            try:
+                publication = self.analytics.latest("dashboard-serving")
+                version = publication["version"] if publication else None
+                if version and (version != self._cached_perf_version or self._cached_perf_base is None):
+                    saved = self.analytics.document("dashboard-serving", "performance")
+                    self._cached_perf_base = json.loads(saved[0]["payload"]) if saved else None
+                    self._cached_perf_version = version
+                    self._cached_perf_spot_at = 0.0
+            except Exception:
+                return self._cached_perf_marked
+            base = self._cached_perf_base
+            if base is None:
+                return None
+            if self._cached_perf_marked is None or (now_mono - self._cached_perf_spot_at) >= 5.0:
+                try:
+                    self._cached_perf_marked = refresh_spot_cash(self.settings, base)
+                except (OSError, ValueError, KeyError):
+                    self._cached_perf_marked = base
+                self._cached_perf_spot_at = now_mono
+            return self._cached_perf_marked

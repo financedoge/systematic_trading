@@ -89,7 +89,7 @@ def protection(settings):
     return guard, publications
 
 
-def plan(settings, destination):
+def plan(settings, destination, *, max_candidates=0):
     guard, publications = protection(settings)
     allowed = (settings.data_dir / 'tracked_strategies').resolve()
     complete = {p['version'] for p in publications}
@@ -104,6 +104,8 @@ def plan(settings, destination):
         summary = inventory(allowed, directory)
         candidates.append(dict(path=str(directory), reason='Superseded complete calculation' if directory.name in complete
                                else 'Unused calculation attempt older than seven days', inventory=summary))
+        if max_candidates > 0 and len(candidates) >= max_candidates:
+            break
     manifest = dict(schema_version=1, created_at=datetime.now(UTC).isoformat(), allowed_root=str(allowed),
                     guard=guard, protected_paths=protected, candidates=candidates)
     manifest['manifest_sha256'] = fingerprint(manifest)
@@ -159,7 +161,7 @@ def closed_protection(settings):
     return guard,root,sorted(set(protected))
 
 
-def closed_plan(settings,destination):
+def closed_plan(settings,destination,*,max_candidates=0):
     guard,root,protected=closed_protection(settings)
     candidates=[]
     for study in sorted(CLOSED_STUDIES):
@@ -182,6 +184,8 @@ def closed_plan(settings,destination):
                 compact.append(dict(path=str(path.relative_to(directory)),payload=json.loads(raw)))
             summary['compact_findings']=compact
             candidates.append(dict(path=str(directory),reason='Completed exploratory study; findings and rerun recipe retained; exact replay waived',inventory=summary))
+            if max_candidates>0 and len(candidates)>=max_candidates:break
+        if max_candidates>0 and len(candidates)>=max_candidates:break
     manifest=dict(schema_version=1,scope='closed_studies',created_at=datetime.now(UTC).isoformat(),allowed_root=str(root),
         guard=guard,protected_paths=sorted(set(protected)),candidates=candidates)
     manifest['manifest_sha256']=fingerprint(manifest);atomic_json(destination,manifest)
@@ -259,7 +263,7 @@ def ancillary_protection(settings,scope):
     return guard,root,sorted(protected)
 
 
-def ancillary_plan(settings,destination,scope):
+def ancillary_plan(settings,destination,scope,*,max_candidates=0):
     from systematic_trading.lean.contracts import sha256
     guard,root,protected=ancillary_protection(settings,scope)
     known={p['version'] for p in AnalyticsStore.from_settings(settings).publications('governance/catalog')} if scope=='governance' else None
@@ -273,6 +277,7 @@ def ancillary_plan(settings,destination,scope):
         summary=inventory(root,directory,receipt_payload=scope!='governance')
         candidates.append(dict(path=str(directory),reason='Superseded unreferenced '+scope+' projection; canonical active dependencies retained',inventory=summary))
         print(canonical(dict(inventoried=directory.name,files=summary['file_count'])),flush=True)
+        if max_candidates>0 and len(candidates)>=max_candidates:break
     manifest=dict(schema_version=1,scope=scope,created_at=datetime.now(UTC).isoformat(),allowed_root=str(root),guard=guard,
         protected_paths=protected,candidates=candidates)
     manifest['manifest_sha256']=fingerprint(manifest);atomic_json(destination,manifest)
@@ -287,12 +292,13 @@ def main():
     parser.add_argument('--manifest', type=Path, required=True)
     parser.add_argument('--target')
     parser.add_argument('--scope',choices=['tracked','closed_studies','governance','models'],default='tracked')
+    parser.add_argument('--max-candidates',type=int,default=0,help='Bound planned candidates per invocation (0 = unlimited).')
     args = parser.parse_args()
     settings = AppSettings()
     if args.action == 'plan':
         with exclusive_lock(settings.data_dir / 'run/research-retention.lock'):
-            if args.scope in ('governance','models'):ancillary_plan(settings,args.manifest,args.scope)
-            else:(closed_plan if args.scope=='closed_studies' else plan)(settings, args.manifest)
+            if args.scope in ('governance','models'):ancillary_plan(settings,args.manifest,args.scope,max_candidates=args.max_candidates)
+            else:(closed_plan if args.scope=='closed_studies' else plan)(settings, args.manifest, max_candidates=args.max_candidates)
         return
     manifest = json.loads(args.manifest.read_text(encoding='utf8'))
     if manifest.get('manifest_sha256') != fingerprint({k:v for k,v in manifest.items() if k != 'manifest_sha256'}):

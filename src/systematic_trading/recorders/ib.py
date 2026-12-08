@@ -1,6 +1,11 @@
 from __future__ import annotations
 
-from systematic_trading.execution.ib_compat import compatible_ib_errors
+from systematic_trading.execution.ib_compat import (
+    compatible_ib_errors,
+    ib_check_gate_and_connect,
+    ib_record_handshake,
+    safe_ib_run,
+)
 
 import time
 from collections import deque
@@ -774,13 +779,15 @@ class IbApiMarketDataRecorderClient:
                     self.done_events.setdefault(reqId, Event()).set()
 
         app = _App()
-        app.connect(profile.host, profile.port, profile.client_id)
-        thread = Thread(target=app.run, daemon=True)
+        ib_check_gate_and_connect(app, profile.host, profile.port, profile.client_id)
+        thread = Thread(target=safe_ib_run, args=(app,), daemon=True)
         thread.start()
         app._thread = thread  # type: ignore[attr-defined]
         if not app.ready.wait(self.connection_timeout_seconds):
+            ib_record_handshake(app, profile.host, profile.port, ok=False)
             app.disconnect()
             raise TimeoutError(f"Timed out waiting for IB nextValidId callback for client_id {profile.client_id}.")
+        ib_record_handshake(app, profile.host, profile.port, ok=True)
         return app
 
     def _disconnect_app(self, app: object, recorder: MarketDataRecorder) -> None:

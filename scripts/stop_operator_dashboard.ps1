@@ -10,12 +10,24 @@ if ($LASTEXITCODE -ne 0) { throw "Could not pause operator recovery before stopp
 $PidPath = Join-Path $RepoRoot "var\run\operator_dashboard.pid"
 $DispatcherPidPath = Join-Path $RepoRoot "var\run\event_outbox_dispatcher.pid"
 $DispatcherStatePath = Join-Path $RepoRoot "var\run\event_outbox_dispatcher.state.json"
+$AnalyticsPidPath = Join-Path $RepoRoot "var\run\analytics_worker.pid"
+$AnalyticsStatePath = Join-Path $RepoRoot "var\run\analytics_worker.state.json"
 
 function Test-ExpectedServiceProcess {
     param([int]$ProcessId, [string]$ExpectedService)
 
     if ($ExpectedService -eq "operator") {
         return $null -ne (netstat -ano -p tcp | Select-String -Pattern ":8000\s+.*LISTENING\s+$ProcessId$" | Select-Object -First 1)
+    }
+    if ($ExpectedService -eq "analytics") {
+        if (Test-Path $AnalyticsStatePath) {
+            try {
+                $state = Get-Content -LiteralPath $AnalyticsStatePath -Raw | ConvertFrom-Json
+                if ([int]$state.worker_pid -eq $ProcessId) { return $true }
+            } catch { }
+        }
+        $proc = Get-CimInstance Win32_Process -Filter "ProcessId = $ProcessId" -ErrorAction SilentlyContinue
+        return $null -ne $proc -and ([string]$proc.CommandLine -like "*run_analytics_worker.py*")
     }
     if (-not (Test-Path $DispatcherStatePath)) { return $false }
     try {
@@ -75,4 +87,5 @@ function Stop-ProcessFromPidFile {
 }
 
 Stop-ProcessFromPidFile -Name "Event outbox dispatcher" -Path $DispatcherPidPath -ExpectedService "dispatcher"
+Stop-ProcessFromPidFile -Name "Analytics worker" -Path $AnalyticsPidPath -ExpectedService "analytics"
 Stop-ProcessFromPidFile -Name "Operator dashboard" -Path $PidPath -ExpectedService "operator"

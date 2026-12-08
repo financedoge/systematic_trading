@@ -11,7 +11,12 @@ from zoneinfo import ZoneInfo
 
 from systematic_trading.domain.enums import OrderSide, OrderType, OrderEnvironment
 from systematic_trading.execution.broker import InteractiveBrokersAdapter, InteractiveBrokersOrderRouter, _to_ib_contract
-from systematic_trading.execution.ib_compat import compatible_ib_errors
+from systematic_trading.execution.ib_compat import (
+    compatible_ib_errors,
+    ib_check_gate_and_connect,
+    ib_record_handshake,
+    safe_ib_run,
+)
 from systematic_trading.execution.benchmark_archive import capture, retained_state, validate_ready
 
 
@@ -121,11 +126,13 @@ class IBMinuteBars:
         profile = InteractiveBrokersAdapter(self.settings).profile_for(OrderEnvironment.PAPER)
         app, thread = App(), None
         try:
-            app.connect(profile.host, profile.port, self.settings.ib_benchmark_client_id or profile.client_id + 90)
-            thread = Thread(target=app.run, daemon=True)
+            ib_check_gate_and_connect(app, profile.host, profile.port, self.settings.ib_benchmark_client_id or profile.client_id + 90)
+            thread = Thread(target=safe_ib_run, args=(app,), daemon=True)
             thread.start()
             if not app.ready.wait(10):
+                ib_record_handshake(app, profile.host, profile.port, ok=False)
                 raise TimeoutError("Gateway benchmark connection unavailable.")
+            ib_record_handshake(app, profile.host, profile.port, ok=True)
             contract = InteractiveBrokersOrderRouter(self.settings).contract_spec_for(symbol)
             app.reqContractDetails(97100, _to_ib_contract(contract))
             if not app.contract_done.wait(10) or app.failures or len(app.contracts) != 1:

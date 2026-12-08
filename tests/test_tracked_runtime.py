@@ -162,3 +162,15 @@ def test_calculation_code_hashes_reject_a_missing_calculation_source(monkeypatch
     monkeypatch.setattr(tracked_runtime, "CALCULATION_EXTRA_SOURCES", ("recorders/absent.py",))
     with pytest.raises(ValueError, match="Calculation source is missing"):
         tracked_runtime.calculation_code_hashes()
+
+
+def test_external_data_path_resolves_portably_and_experiments_are_isolated(tmp_path):
+    from systematic_trading.config import AppSettings
+    from systematic_trading.research.tracked_inputs import resolve_external_data_path
+    from systematic_trading.research.tracked_runtime import calculation_code_hashes
+
+    settings = AppSettings(external_data_root=tmp_path)
+    missing_windows_path = r"D:\systematic_trading_data\nonexistent_dir\base_tree_models.json"
+    assert resolve_external_data_path(missing_windows_path, settings) == tmp_path / "nonexistent_dir/base_tree_models.json"
+    hashes = calculation_code_hashes()
+    assert not any(name.replace("\\", "/").startswith("experiments/") for name in hashes)

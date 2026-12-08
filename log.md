@@ -1,5 +1,17 @@
 # Project Log
 
+## 2026-12-08 — Phase 1B process split, IBKR gate, sleep recovery, portability and retention
+
+Completed Phase 1B (finishing Track A platform stabilization):
+- Verified Gmail SMTP alert configuration (`AutomationAlertNotifier(AppSettings()).email_configured() == True`).
+- Decoupled heavy `AnalyticsService` calculation into standalone daemon `scripts/run_analytics_worker.py` (`ST_ANALYTICS_WORKER_MODE=external`) and FastAPI `RemoteAnalyticsServiceProxy` (`var/run/analytics_worker.state.json`, `var/run/analytics_refresh_request.json`), keeping `"embedded"` default for test compatibility.
+- Raised `DOCUMENT_QUERY_SLOTS` to 3, added `check=ConnectionPool.check_connection` + `max_size=6` to `native_pool` in `storage/parquet_lake.py` for sleep/wake resilience, and retained verified `_performance_payload` on transient `dashboard-serving` errors.
+- Added `safe_ib_run` and a per-endpoint 25s IBKR handshake cooldown gate (`execution/ib_compat.py`), wired across all IBKR clients with `bypass_cooldown=True` on `ib_health.py` probes.
+- Added `ST_EXTERNAL_DATA_ROOT` fallback via `resolve_external_data_path` (`research/tracked_inputs.py`, `research/usd_monitored.py`) and created isolated `systematic_trading.experiments` outside `CALCULATION_PACKAGES`.
+- Expanded `CLOSED_STUDIES` (`storage/artifact_retention.py`), added `--max-candidates` (`scripts/retire_research_artifacts.py`), and added PID-identity verification + `'governance'` scope + `-MaxCandidatesPerScope 200` / `-Full` (`scripts/maintain_research_storage.ps1`).
+
+Verification: 165 focused tests passed (4 skipped, 1 nested-sandbox AppContainer test deselected), Ruff passed (exit 0), strategy dependency/asset contract pins passed (exit 0), and PowerShell syntax checks passed with 0 parse errors.
+
 ## 2026-12-08 — Track A/B roadmap decisions and Phase 1A stabilization
 
 Operator decisions recorded on 2026-12-07/08:

@@ -423,7 +423,7 @@ try {
         $recoveryProfile = @{
             schema_version = 1
             enabled = @{ nats = -not $SkipNats; clickhouse = (-not $SkipClickHouse -and $MarketDataStoreBackend -eq "clickhouse"); operator = -not $SkipOperator; recorder = -not $SkipMarketDataRecorder; backup = [bool]$syncConfig.enabled }
-            operator = @{ HostName = $HostName; Port = $Port; EventPublisher = $EventPublisher; NatsUrl = $NatsUrl; TransactionalStoreBackend = $TransactionalStoreBackend; MarketDataStoreBackend = $MarketDataStoreBackend; OperationLogPath = $ResolvedOperationLogPath }
+            operator = @{ HostName = $HostName; Port = $Port; EventPublisher = $EventPublisher; NatsUrl = $NatsUrl; TransactionalStoreBackend = $TransactionalStoreBackend; MarketDataStoreBackend = $MarketDataStoreBackend; OperationLogPath = $ResolvedOperationLogPath; AnalyticsWorkerExternal = $true }
             recorder = @{ RecorderSymbols = $RecorderSymbols; RecorderRealtimeChunkSeconds = $RecorderRealtimeChunkSeconds; RecorderGapFillLookbackMinutes = $RecorderGapFillLookbackMinutes; RecorderPollSeconds = $RecorderPollSeconds; RecorderClientId = $RecorderClientId; RecorderIntradayFeed = $RecorderIntradayFeed; RecorderMarketDataMode = $RecorderMarketDataMode; OperationLogPath = $ResolvedOperationLogPath }
         }
         $profilePath = Join-Path $RunDir "local_recovery.profile.json"

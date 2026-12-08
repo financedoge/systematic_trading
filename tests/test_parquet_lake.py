@@ -133,3 +133,43 @@ def test_market_updates_keep_newer_observation_and_do_not_mutate_old_manifest(la
     assert client.delete_daily_bar_dates(symbol='ABC',trade_dates=['2026-10-15'])==1
     assert client.query_daily_bars(symbol='ABC')==[]
     assert lake.select([old])[0]['close']==12.25
+
+
+def test_document_query_slots_and_native_pool_connection_health(monkeypatch):
+    import psycopg_pool
+    from systematic_trading.storage.parquet_lake import DOCUMENT_QUERY_SLOTS, native_pool
+    from systematic_trading.storage.postgres import PostgresConnectionConfig
+
+    acquired = [DOCUMENT_QUERY_SLOTS.acquire(blocking=False) for _ in range(3)]
+    try:
+        assert all(acquired)
+        assert not DOCUMENT_QUERY_SLOTS.acquire(blocking=False)
+    finally:
+        for ok in acquired:
+            if ok:
+                DOCUMENT_QUERY_SLOTS.release()
+
+    expected_check = psycopg_pool.ConnectionPool.check_connection
+    captured = {}
+
+    class FakePool:
+        check_connection = expected_check
+
+        def __init__(self, **kwargs):
+            captured.update(kwargs)
+            self.max_size = kwargs.get('max_size')
+            self.check = kwargs.get('check')
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(psycopg_pool, 'ConnectionPool', FakePool)
+    native_pool.cache_clear()
+    config = PostgresConnectionConfig(host='127.0.0.1', port=5432, database='postgres', user='st_app')
+    pool = native_pool(config)
+    try:
+        assert pool.max_size == 6
+        assert pool.check is expected_check
+        assert captured['min_size'] == 1
+    finally:
+        native_pool.cache_clear()

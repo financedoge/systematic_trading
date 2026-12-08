@@ -49,6 +49,8 @@ class LocalRecovery:
             if process_present(self.run / PIDS[service]):
                 if service == "operator" and not process_present(self.run / "event_outbox_dispatcher.pid"):
                     return "missing", "Dispatcher exited; guarded start will retain the running API."
+                if service == "operator" and profile.get("operator", {}).get("AnalyticsWorkerExternal") and not process_present(self.run / "analytics_worker.pid"):
+                    return "missing", "Analytics worker exited; guarded start will restore it."
                 return "running", "Process present; application health owns data and worker freshness."
             if service == "recorder" and process_present(self.run / "market_data_recorder.child.pid"):
                 return "waiting", "An existing capture child is still running; awaiting its bounded completion."

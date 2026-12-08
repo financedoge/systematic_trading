@@ -17,8 +17,12 @@ from systematic_trading.runtime_io import atomic_json
 
 REVISION = re.compile(r"^[a-f0-9]{64}$")
 CLOSED_STUDIES = {
-    # Operator closed these as research evidence on Oct31/Nov1; compact findings,
-    # recipes and dated closure records are retained outside generated outputs.
+    # Operator closed these as research evidence on Oct31/Nov1 and Nov-Dec 2026;
+    # compact findings, recipes and dated closure records are retained outside generated outputs.
+    'sota-budget-20261201-v1','macro-weather-20261202-v1',
+    'macro-budget-duration-20261202-v1','seven-group-momentum-20261203-v1',
+    'fr25-stops-20261122-v1','p421-alpha33-pilot-20261108-v2',
+    'class-vol-net-20261103-v1','fr25-breadth-20261103-v1','expanded-fr25-net-20261102-v1',
     'cash-relative-net-20261031-v1','alpha101-net-20261031-v1',
     'selection-width-timing-20261015-v1','target-change-rebalance-20261015-v1',
     *{f'alpha101-tilt-{kind}-20261011-v{version}' for kind in ('daily','exit','surface','replay') for version in (1,2)},

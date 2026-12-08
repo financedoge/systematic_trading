@@ -1,5 +1,17 @@
 # Execution Kanban
 
+## Phase 1B process split, IBKR gate, sleep recovery & retention — December 8, 2026 (completed)
+
+Completed Phase 1B stabilization following Phase 1A (`2ff1b0f`):
+- Verified Gmail SMTP alert configuration (`AutomationAlertNotifier(AppSettings()).email_configured() == True`).
+- Split heavy `AnalyticsService` compute into standalone `scripts/run_analytics_worker.py` (`ST_ANALYTICS_WORKER_MODE=external`) and `RemoteAnalyticsServiceProxy` in FastAPI (`var/run/analytics_worker.state.json`, `var/run/analytics_refresh_request.json`), preserving `"embedded"` default in `AppSettings`.
+- Raised `DOCUMENT_QUERY_SLOTS` from `1` to `3`, set `native_pool` `max_size=6` with `check=ConnectionPool.check_connection` in `storage/parquet_lake.py`, and retained last verified `_performance_payload` on transient `dashboard-serving` exceptions in `research/analytics_service.py`.
+- Added `safe_ib_run` (preventing `ibapi` `NoneType >= int` crashes on aborted handshakes) and per-endpoint handshake serialization + 25s cooldown gate (`ib_check_gate_and_connect`, `ib_record_handshake`, `IbGatewayCooldownError`) in `execution/ib_compat.py`, wired across all IBKR clients with `bypass_cooldown=True` on `ib_health.py` recovery probes.
+- Added portable `resolve_external_data_path` (`ST_EXTERNAL_DATA_ROOT`) in `research/tracked_inputs.py` and `research/usd_monitored.py`, and created isolated `src/systematic_trading/experiments/__init__.py` outside `CALCULATION_PACKAGES`.
+- Expanded `CLOSED_STUDIES` in `storage/artifact_retention.py`, added `--max-candidates` to `scripts/retire_research_artifacts.py`, and hardened `scripts/maintain_research_storage.ps1` with PID-identity checks, `'governance'` scope, and bounded `-MaxCandidatesPerScope 200` (`-Full` for unlimited).
+
+Verification: 165 focused tests passed (4 skipped for absent `ST_TEST_POSTGRES_BIN`; 1 deselected AppContainer test `test_python_engine_runs_frozen_definition_without_native_claim` failed inside the nested agent sandbox due to `_ctypes` DLL load), `ruff check` passed across all modified/new Python files (exit 0), `check_strategy_dependencies.py --contracts-only` and `check_strategy_assets.py --contracts-only` passed (exit 0), and PowerShell syntax checks passed with 0 parse errors. Next: Track B Phase 2A (honest unlevered long-only quant math & declarative auto-research pipeline).
+
 ## Phase 1A platform stabilization — December 8, 2026 (completed)
 
 Started Track A stabilization after checkpointing Nov 22–Dec 3 research/runtime

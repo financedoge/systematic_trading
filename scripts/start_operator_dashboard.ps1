@@ -3,6 +3,7 @@ param(
     [int]$Port = 8000,
     [switch]$Recovery,
     [switch]$DisableEventDispatcher,
+    [switch]$DisableAnalyticsWorker,
     [int]$EventDispatcherIntervalSeconds = 5,
     [ValidateSet("jsonl", "nats")]
     [string]$EventPublisher = "nats",
@@ -34,6 +35,10 @@ $DispatcherOutLog = Join-Path $LogDir "event_outbox_dispatcher.out.log"
 $DispatcherErrLog = Join-Path $LogDir "event_outbox_dispatcher.err.log"
 $DispatcherOutput = Join-Path $RepoRoot "var\events\platform_events.jsonl"
 $DispatcherStatePath = Join-Path $RunDir "event_outbox_dispatcher.state.json"
+$AnalyticsPidPath = Join-Path $RunDir "analytics_worker.pid"
+$AnalyticsStatePath = Join-Path $RunDir "analytics_worker.state.json"
+$AnalyticsOutLog = Join-Path $LogDir "analytics_worker.out.log"
+$AnalyticsErrLog = Join-Path $LogDir "analytics_worker.err.log"
 $DatabasePath = Join-Path $RepoRoot "var\systematic_trading.db"
 $ResolvedOperationLogPath = if ([System.IO.Path]::IsPathRooted($OperationLogPath)) { $OperationLogPath } else { Join-Path $RepoRoot $OperationLogPath }
 
@@ -47,6 +52,7 @@ New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
 $env:PYTHONPATH = Join-Path $RepoRoot "src"
 $env:ST_TRANSACTIONAL_STORE_BACKEND = $TransactionalStoreBackend
 $env:ST_MARKET_DATA_STORE_BACKEND = $MarketDataStoreBackend
+$env:ST_ANALYTICS_WORKER_MODE = if ($DisableAnalyticsWorker) { "embedded" } else { "external" }
 
 & $Python (Join-Path $ScriptDir "sync_databases.py") guard
 if ($LASTEXITCODE -ne 0) { throw "Database safety check failed. Inspect local restore state or start through start_local_platform.ps1." }
@@ -59,6 +65,75 @@ function Test-ProcessOwnsPort {
 
     $pattern = ":$ExpectedPort\s+.*LISTENING\s+$ProcessId$"
     return $null -ne (netstat -ano -p tcp | Select-String -Pattern $pattern | Select-Object -First 1)
+}
+
+function Test-AnalyticsStatePid {
+    param([int]$ProcessId)
+
+    if (-not (Test-Path $AnalyticsStatePath)) { return $false }
+    try {
+        $state = Get-Content -LiteralPath $AnalyticsStatePath -Raw | ConvertFrom-Json
+        return [int]$state.worker_pid -eq $ProcessId
+    } catch {
+        return $false
+    }
+}
+
+function Start-AnalyticsWorker {
+    if ($DisableAnalyticsWorker) {
+        Write-Output "External analytics worker disabled; running analytics embedded inside API."
+        return
+    }
+
+    if (Test-Path $AnalyticsPidPath) {
+        $existingAnalyticsPidText = (Get-Content -LiteralPath $AnalyticsPidPath -Raw).Trim()
+        if ($existingAnalyticsPidText) {
+            $existingAnalyticsPid = [int]$existingAnalyticsPidText
+            $existingAnalytics = Get-Process -Id $existingAnalyticsPid -ErrorAction SilentlyContinue
+            if ($existingAnalytics -and (Test-AnalyticsStatePid -ProcessId $existingAnalyticsPid)) {
+                Write-Output "Analytics worker already appears to be running."
+                Write-Output "Analytics worker PID: $existingAnalyticsPidText"
+                return
+            }
+        }
+        Remove-Item -LiteralPath $AnalyticsPidPath -Force
+    }
+
+    $analyticsArgs = @(
+        ".\scripts\run_analytics_worker.py",
+        "--pid-path",
+        $AnalyticsPidPath,
+        "--state-path",
+        $AnalyticsStatePath
+    )
+    $analyticsProcess = Start-Process `
+        -FilePath $Python `
+        -ArgumentList $analyticsArgs `
+        -WorkingDirectory $RepoRoot `
+        -RedirectStandardOutput $AnalyticsOutLog `
+        -RedirectStandardError $AnalyticsErrLog `
+        -WindowStyle Hidden `
+        -PassThru
+
+    $analyticsDeadline = (Get-Date).AddSeconds(5)
+    do {
+        Start-Sleep -Milliseconds 200
+        if (Test-Path $AnalyticsStatePath) {
+            try {
+                $analyticsState = Get-Content -LiteralPath $AnalyticsStatePath -Raw | ConvertFrom-Json
+                if ([int]$analyticsState.worker_pid -eq $analyticsProcess.Id) {
+                    break
+                }
+            } catch {
+                # State file may be mid-write; retry briefly.
+            }
+        }
+    } while ((Get-Date) -lt $analyticsDeadline)
+    Write-Output "Analytics worker started."
+    Write-Output "Analytics worker PID: $($analyticsProcess.Id)"
+    Write-Output "Analytics worker state: $AnalyticsStatePath"
+    Write-Output "Analytics worker logs: $AnalyticsOutLog"
+    Write-Output "Analytics worker errors: $AnalyticsErrLog"
 }
 
 function Test-DispatcherStatePid {
@@ -174,6 +249,7 @@ if (Test-Path $PidPath) {
         $existingPid = [int]$existingPidText
         $existing = Get-Process -Id $existingPid -ErrorAction SilentlyContinue
         if ($existing -and (Test-ProcessOwnsPort -ProcessId $existingPid -ExpectedPort $Port)) {
+            Start-AnalyticsWorker
             Start-EventOutboxDispatcher
             Write-Output "Operator dashboard already appears to be running."
             Write-Output "PID: $existingPidText"
@@ -188,6 +264,7 @@ if (Test-Path $PidPath) {
 }
 
 Update-IbTwsHealthState
+Start-AnalyticsWorker
 
 try {
     $client = [System.Net.Sockets.TcpClient]::new()

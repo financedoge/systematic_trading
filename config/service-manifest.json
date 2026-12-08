@@ -34,7 +34,8 @@
         "PYTHONPATH": "src",
         "ST_AUTOMATION_ENABLED": "true",
         "ST_TRANSACTIONAL_STORE_BACKEND": "postgres",
-        "ST_MARKET_DATA_STORE_BACKEND": "parquet"
+        "ST_MARKET_DATA_STORE_BACKEND": "parquet",
+        "ST_ANALYTICS_WORKER_MODE": "external"
       },
       "restart_policy": {
         "mode": "on_missing_with_backoff",
@@ -296,19 +297,38 @@
     {
       "service_id": "analytics",
       "display_name": "Strategy and account calculations",
-      "service_type": "embedded_worker",
+      "service_type": "worker",
       "implementation_status": "active",
       "required": true,
-      "startup_order": 45,
-      "command": [],
-      "depends_on": [
-        "operator_dashboard"
+      "startup_order": 25,
+      "command": [
+        ".venv/Scripts/python.exe",
+        "scripts/run_analytics_worker.py",
+        "--pid-path",
+        "var/run/analytics_worker.pid",
+        "--state-path",
+        "var/run/analytics_worker.state.json"
       ],
-      "supervised_by": "operator_dashboard",
-      "health_check": {
-        "kind": "none"
+      "working_directory": ".",
+      "pid_file": "var/run/analytics_worker.pid",
+      "stdout_log": "var/log/analytics_worker.out.log",
+      "stderr_log": "var/log/analytics_worker.err.log",
+      "environment": {
+        "PYTHONPATH": "src",
+        "ST_TRANSACTIONAL_STORE_BACKEND": "postgres",
+        "ST_MARKET_DATA_STORE_BACKEND": "parquet"
       },
-      "notes": "Runtime state is reported by the operator health endpoint."
+      "depends_on": [
+        "postgres_transactional"
+      ],
+      "supervised_by": "local_recovery",
+      "health_check": {
+        "kind": "state_file",
+        "target": "var/run/analytics_worker.state.json",
+        "timeout_seconds": 2,
+        "stale_after_seconds": 120
+      },
+      "notes": "Standalone analytical calculation and projection worker decoupled from the FastAPI web process."
     },
     {
       "service_id": "alert_delivery",
