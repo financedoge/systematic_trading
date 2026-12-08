@@ -43,7 +43,7 @@ def recorded_process_running(path: Path) -> bool:
 
 
 def assert_services_stopped():
-    for name in ("operator_dashboard", "event_outbox_dispatcher", "market_data_recorder", "market_data_recorder.child"):
+    for name in ("operator_dashboard", "analytics_worker", "event_outbox_dispatcher", "market_data_recorder", "market_data_recorder.child"):
         path = ROOT / "var/run" / (name + ".pid")
         if path.exists():
             value = path.read_text().strip()

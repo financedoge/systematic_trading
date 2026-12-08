@@ -41,6 +41,11 @@ $AnalyticsOutLog = Join-Path $LogDir "analytics_worker.out.log"
 $AnalyticsErrLog = Join-Path $LogDir "analytics_worker.err.log"
 $DatabasePath = Join-Path $RepoRoot "var\systematic_trading.db"
 $ResolvedOperationLogPath = if ([System.IO.Path]::IsPathRooted($OperationLogPath)) { $OperationLogPath } else { Join-Path $RepoRoot $OperationLogPath }
+$ServiceProcessLibrary = Join-Path $ScriptDir "service_process.ps1"
+if (-not (Test-Path $ServiceProcessLibrary)) {
+    throw "Process identity helper not found at $ServiceProcessLibrary"
+}
+. $ServiceProcessLibrary
 
 if (-not (Test-Path $Python)) {
     throw "Python virtualenv not found at $Python"
@@ -70,6 +75,8 @@ function Test-ProcessOwnsPort {
 function Test-AnalyticsStatePid {
     param([int]$ProcessId)
 
+    $procState = Get-ServiceProcessState -ProcessId $ProcessId -ExpectedScript "run_analytics_worker.py"
+    if ($procState.Matches -ne $true) { return $false }
     if (-not (Test-Path $AnalyticsStatePath)) { return $false }
     try {
         $state = Get-Content -LiteralPath $AnalyticsStatePath -Raw | ConvertFrom-Json
@@ -139,6 +146,8 @@ function Start-AnalyticsWorker {
 function Test-DispatcherStatePid {
     param([int]$ProcessId)
 
+    $procState = Get-ServiceProcessState -ProcessId $ProcessId -ExpectedScript "dispatch_event_outbox.py"
+    if ($procState.Matches -ne $true) { return $false }
     if (-not (Test-Path $DispatcherStatePath)) { return $false }
     try {
         $state = Get-Content -LiteralPath $DispatcherStatePath -Raw | ConvertFrom-Json

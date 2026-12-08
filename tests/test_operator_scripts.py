@@ -30,6 +30,7 @@ def test_operator_dashboard_scripts_manage_pid_logs_and_health() -> None:
     assert "operator_dashboard.pid" in start_script
     assert "Test-ProcessOwnsPort" in start_script
     assert "Test-DispatcherStatePid" in start_script
+    assert "service_process.ps1" in start_script
     assert "dispatcherState.details.process_id" in start_script
     assert "belongs to another process" in start_script
     assert "event_outbox_dispatcher.pid" in start_script
@@ -63,6 +64,8 @@ def test_operator_dashboard_scripts_manage_pid_logs_and_health() -> None:
 
     assert "operator_dashboard.pid" in stop_script
     assert "Test-ExpectedServiceProcess" in stop_script
+    assert "service_process.ps1" in stop_script
+    assert "Get-ServiceProcessState" in stop_script
     assert "Removed stale PID file without stopping it" in stop_script
     assert "event_outbox_dispatcher.pid" in stop_script
     assert "Event outbox dispatcher" in stop_script

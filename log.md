@@ -9,6 +9,7 @@ Completed Phase 1B (finishing Track A platform stabilization):
 - Added `safe_ib_run` and a per-endpoint 25s IBKR handshake cooldown gate (`execution/ib_compat.py`), wired across all IBKR clients with `bypass_cooldown=True` on `ib_health.py` probes.
 - Added `ST_EXTERNAL_DATA_ROOT` fallback via `resolve_external_data_path` (`research/tracked_inputs.py`, `research/usd_monitored.py`) and created isolated `systematic_trading.experiments` outside `CALCULATION_PACKAGES`.
 - Expanded `CLOSED_STUDIES` (`storage/artifact_retention.py`), added `--max-candidates` (`scripts/retire_research_artifacts.py`), and added PID-identity verification + `'governance'` scope + `-MaxCandidatesPerScope 200` / `-Full` (`scripts/maintain_research_storage.ps1`).
+- Hotfix (`stop_operator_dashboard.ps1`, `start_operator_dashboard.ps1`, `sync_databases.py`): verified `Get-ServiceProcessState` script identity before trusting `.state.json` PIDs so recycled Windows PIDs (such as `postgres`) are cleanly skipped and stale PID files removed; verified `stop_local_platform.ps1` exited cleanly (`tests/test_operator_scripts.py`, Ruff, PowerShell AST pass).
 
 Verification: 165 focused tests passed (4 skipped, 1 nested-sandbox AppContainer test deselected), Ruff passed (exit 0), strategy dependency/asset contract pins passed (exit 0), and PowerShell syntax checks passed with 0 parse errors.
 

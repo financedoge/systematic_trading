@@ -12,30 +12,27 @@ $DispatcherPidPath = Join-Path $RepoRoot "var\run\event_outbox_dispatcher.pid"
 $DispatcherStatePath = Join-Path $RepoRoot "var\run\event_outbox_dispatcher.state.json"
 $AnalyticsPidPath = Join-Path $RepoRoot "var\run\analytics_worker.pid"
 $AnalyticsStatePath = Join-Path $RepoRoot "var\run\analytics_worker.state.json"
+$ServiceProcessLibrary = Join-Path $ScriptDir "service_process.ps1"
+if (-not (Test-Path $ServiceProcessLibrary)) {
+    throw "Process identity helper not found at $ServiceProcessLibrary"
+}
+. $ServiceProcessLibrary
 
 function Test-ExpectedServiceProcess {
     param([int]$ProcessId, [string]$ExpectedService)
 
     if ($ExpectedService -eq "operator") {
+        $procState = Get-ServiceProcessState -ProcessId $ProcessId -ExpectedScript "serve_operator_dashboard.py"
+        if ($procState.Matches -eq $false) { return $false }
+        if ($procState.Matches -eq $true) { return $true }
         return $null -ne (netstat -ano -p tcp | Select-String -Pattern ":8000\s+.*LISTENING\s+$ProcessId$" | Select-Object -First 1)
     }
     if ($ExpectedService -eq "analytics") {
-        if (Test-Path $AnalyticsStatePath) {
-            try {
-                $state = Get-Content -LiteralPath $AnalyticsStatePath -Raw | ConvertFrom-Json
-                if ([int]$state.worker_pid -eq $ProcessId) { return $true }
-            } catch { }
-        }
-        $proc = Get-CimInstance Win32_Process -Filter "ProcessId = $ProcessId" -ErrorAction SilentlyContinue
-        return $null -ne $proc -and ([string]$proc.CommandLine -like "*run_analytics_worker.py*")
+        $procState = Get-ServiceProcessState -ProcessId $ProcessId -ExpectedScript "run_analytics_worker.py"
+        return ($procState.Matches -eq $true)
     }
-    if (-not (Test-Path $DispatcherStatePath)) { return $false }
-    try {
-        $state = Get-Content -LiteralPath $DispatcherStatePath -Raw | ConvertFrom-Json
-        return $state.running -and [int]$state.details.process_id -eq $ProcessId
-    } catch {
-        return $false
-    }
+    $procState = Get-ServiceProcessState -ProcessId $ProcessId -ExpectedScript "dispatch_event_outbox.py"
+    return ($procState.Matches -eq $true)
 }
 
 function Stop-ProcessFromPidFile {
