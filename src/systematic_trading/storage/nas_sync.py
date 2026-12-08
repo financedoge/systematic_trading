@@ -129,10 +129,24 @@ class LocalDatabases:
         if not binary:
             raise RuntimeError(f"Install PostgreSQL client tools or set postgres_bin ({program} missing)")
         result = subprocess.run([binary, *map(str, args)], env=self.pg_env(), capture_output=True,
-                                timeout=300, creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
+                                timeout=300, creationflags=(subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP) if os.name == "nt" else 0)
         if result.returncode:
             # Do not leak SQL payloads or credentials through tool stderr.
-            raise RuntimeError(f"{program} failed (exit {result.returncode}); check local DB roles, version and permissions")
+            if result.returncode == 1073807364:
+                raise RuntimeError(
+                    f"{program} interrupted by Windows session/console close (exit {result.returncode}); "
+                    "check local DB roles, version and permissions"
+                )
+            stderr_lines = [
+                line.strip()
+                for line in (result.stderr or b"").decode("utf-8", errors="replace").splitlines()
+                if line.strip() and "password" not in line.lower() and "://" not in line
+            ]
+            summary = stderr_lines[0][:160] if stderr_lines else None
+            detail = f" ({summary})" if summary else ""
+            raise RuntimeError(
+                f"{program} failed (exit {result.returncode}){detail}; check local DB roles, version and permissions"
+            )
 
     def connection(self):
         env = self.pg_env()

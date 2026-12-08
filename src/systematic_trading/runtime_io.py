@@ -3,6 +3,7 @@ from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
+import time
 from uuid import uuid4
 
 
@@ -25,7 +26,14 @@ def atomic_json(path, payload):
             stream.write("\n")
             stream.flush()
             os.fsync(stream.fileno())
-        temporary.replace(path)
+        for attempt in range(8):
+            try:
+                temporary.replace(path)
+                break
+            except PermissionError:
+                if attempt == 7:
+                    raise
+                time.sleep(0.01 * (2 ** min(attempt, 4)))
     finally:
         temporary.unlink(missing_ok=True)
 

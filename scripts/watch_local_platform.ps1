@@ -139,27 +139,7 @@ function Get-EmbeddedWorkerChecks {
     }
 }
 
-function Get-ContainerStatus {
-    param([string]$Name)
-
-    if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
-        return "docker unavailable (native runtime)"
-    }
-    try {
-        $status = docker ps -a --filter "name=^/$Name$" --format "{{.Status}}" 2>$null
-        if ($LASTEXITCODE -ne 0) {
-            return "docker ps failed (native runtime)"
-        }
-    } catch {
-        # Docker is retired for this runtime; a missing CLI/daemon must not abort
-        # the whole watchdog before the native checks run.
-        return "docker unavailable (native runtime)"
-    }
-    if (-not $status) {
-        return "missing"
-    }
-    return [string]$status
-}
+# Docker was retired on 2026-10-18; native runtime checks do not invoke docker ps.
 
 function Test-RecorderState {
     $recorderStatePath = Join-Path $RepoRoot "var\run\market_data_recorder.state.json"
@@ -258,7 +238,7 @@ try {
         -Status $(if ($natsHealth.ok) { "ok" } else { "error" }) `
         -Message $natsHealth.message `
         -Repaired $natsRepaired `
-        -Details @{ container_status = Get-ContainerStatus -Name "systematic-trading-nats" }
+        -Details @{ runtime = "native" }
 
     $postgresService = Get-PostgresService -ServiceName $ResolvedPostgresServiceName
     $postgres = Test-TcpEndpoint -Address "127.0.0.1" -TcpPort $PostgresPort
@@ -338,7 +318,7 @@ try {
         -Status $clickhouseStatus `
         -Message $clickhouseMessage `
         -Repaired $clickhouseRepaired `
-        -Details @{ container_status = Get-ContainerStatus -Name "systematic-trading-clickhouse"; backend = $marketDataBackend }
+        -Details @{ runtime = "native"; backend = $marketDataBackend }
 
     $operatorHealth = Test-HttpEndpoint -Url "http://$HostName`:$Port/health"
     $operatorRepaired = $false

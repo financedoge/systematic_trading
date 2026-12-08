@@ -185,6 +185,32 @@ def create_app(settings: AppSettings | None = None) -> FastAPI:
             result.services.append(ServiceHealthState(service_id='market_data_coverage', display_name='Market data freshness and coverage',
                 service_type='embedded', implementation_status='active', required=True, checked_at=checked_at,
                 status=coverage_status, message=coverage['message'], details=coverage))
+            if isinstance(coverage.get('daily'), dict):
+                daily_detail = coverage['daily']
+                result.services.append(ServiceHealthState(
+                    service_id='catalog_backfill_coverage',
+                    display_name='Background listed catalog backfill',
+                    service_type='embedded',
+                    implementation_status='active',
+                    required=False,
+                    checked_at=checked_at,
+                    status=daily_detail.get('status', 'unknown'),
+                    message=daily_detail.get('message', 'Catalog backfill status unavailable.'),
+                    details=daily_detail,
+                ))
+            if isinstance(coverage.get('intraday'), dict):
+                intraday_detail = coverage['intraday']
+                result.services.append(ServiceHealthState(
+                    service_id='intraday_recovery_coverage',
+                    display_name='Intraday 5s recovery coverage',
+                    service_type='embedded',
+                    implementation_status='active',
+                    required=False,
+                    checked_at=checked_at,
+                    status=intraday_detail.get('status', 'unknown'),
+                    message=intraday_detail.get('message', 'Intraday recovery status unavailable.'),
+                    details=intraday_detail,
+                ))
             from systematic_trading.web.strategy_control import calculation_readiness
             readiness = calculation_readiness(state)
             result.services.append(ServiceHealthState(service_id="analytics", display_name="Strategy and account calculations",

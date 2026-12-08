@@ -78,17 +78,55 @@ def intraday_coverage(settings, *, now=None):
         return dict(status='error', message=f'Intraday coverage unavailable: {exc}')
 
 
+def active_trading_symbols(settings) -> set[str]:
+    """Return active monitored/research ETF symbols whose freshness gates core health."""
+    from systematic_trading.research.etf_admission import admission_hold
+    from systematic_trading.research.etf_universe import (
+        MSCI_WORLD_PROXY_SYMBOL,
+        MULTI_ASSET_ETF_UNIVERSE,
+        RESEARCH_SECTOR_ETFS,
+    )
+
+    symbols = set(MULTI_ASSET_ETF_UNIVERSE) | set(RESEARCH_SECTOR_ETFS) | {MSCI_WORLD_PROXY_SYMBOL}
+    config_path = getattr(settings, "research_etf_recorder_config_path", None)
+    if config_path is not None and config_path.exists():
+        try:
+            payload = json.loads(config_path.read_text(encoding="utf8"))
+            for fund in payload.get("funds", []):
+                symbol = fund.get("symbol")
+                if symbol and not admission_hold(symbol, fund.get("admission_hold")):
+                    symbols.add(symbol)
+        except (OSError, ValueError, TypeError):
+            pass
+    return symbols
+
+
 def check_market_data(settings, analytics, *, now=None):
     now = now or datetime.now(UTC)
+    active = active_trading_symbols(settings)
     try:
         rows = [json.loads(r['payload']) for r in analytics.observations(
             'governance/catalog', family='governed_series_catalog', limit=100000)]
         daily = daily_coverage(settings, rows, now=now)
         daily.pop('series')
+        core_rows = [r for r in rows if r.get('symbol') in active]
+        if core_rows:
+            core_daily = daily_coverage(settings, core_rows, now=now)
+            core_daily.pop('series')
+        else:
+            core_daily = daily
     except Exception as exc:
         daily = dict(status='error', message=f'Daily coverage check failed: {exc}')
+        core_daily = daily
     intraday = intraday_coverage(settings, now=now)
-    status = 'error' if 'error' in {daily['status'], intraday['status']} else (
-        'degraded' if 'degraded' in {daily['status'], intraday['status']} else 'ok')
-    return dict(status=status, checked_at=now.isoformat(), daily=daily, intraday=intraday,
-                message=daily['message'] + ' ' + intraday['message'])
+    status = core_daily['status']
+    if core_daily['status'] == 'error':
+        message = core_daily['message']
+    else:
+        message = (
+            f"Core ETFs: {core_daily['message']} "
+            f"Catalog backfill: {daily.get('current', 0)}/{daily.get('supported', 0)} current. "
+            f"Intraday: {intraday['status']}."
+        )
+    return dict(status=status, checked_at=now.isoformat(), core_daily=core_daily, daily=daily, intraday=intraday,
+                message=message)

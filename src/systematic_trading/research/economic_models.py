@@ -50,7 +50,9 @@ def training_rows(day, known, states, opens):
 def predict_tree(tree, values):
     node=0
     while tree["left"][node] != -1:
-        node=tree["left"][node] if values[tree["feature"][node]] <= tree["threshold"][node] else tree["right"][node]
+        # Promote float32 inputs to Python float64 so NumPy 2.x NEP 50 does not
+        # demote the float64 split threshold to float32 during comparison.
+        node=tree["left"][node] if float(values[tree["feature"][node]]) <= float(tree["threshold"][node]) else tree["right"][node]
     return tree["value"][node]
 
 

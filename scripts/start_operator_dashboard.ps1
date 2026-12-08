@@ -12,7 +12,7 @@ param(
     [ValidateSet("sqlite", "clickhouse", "parquet")]
     [string]$MarketDataStoreBackend = "parquet",
     [string]$OperationLogPath = "var\log\platform_operations.jsonl",
-    [int]$DispatcherLogHeartbeatEveryIterations = 12
+    [int]$DispatcherLogHeartbeatEveryIterations = 120
 )
 
 $ErrorActionPreference = "Stop"

@@ -51,7 +51,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--log-heartbeat-every-iterations",
         type=int,
-        default=12,
+        default=120,
         help="Write a dispatcher heartbeat log every N loop iterations when no events are dispatched.",
     )
     args = parser.parse_args(argv)

@@ -122,6 +122,20 @@ def test_automation_alert_notifier_records_missing_email_configuration(tmp_path)
     assert "ST_AUTOMATION_ALERT_SMTP_HOST" in email_error_log.read_text(encoding="utf-8")
 
 
+def test_automation_alert_notifier_requires_password_when_smtp_username_set(tmp_path) -> None:
+    notifier = AutomationAlertNotifier(
+        AppSettings(
+            data_dir=tmp_path,
+            database_path=tmp_path / "alerts.db",
+            automation_alert_email_to="defeng.wu@gmail.com",
+            automation_alert_smtp_host="smtp.gmail.com",
+            automation_alert_smtp_username="defeng.wu@gmail.com",
+            automation_alert_smtp_password=None,
+        )
+    )
+    assert "ST_AUTOMATION_ALERT_SMTP_PASSWORD" in (notifier.email_config_issue() or "")
+
+
 class _FailingAlertEventStore:
     def append_platform_event(self, event):
         raise RuntimeError("outbox unavailable")

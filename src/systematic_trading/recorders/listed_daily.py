@@ -82,17 +82,19 @@ def refresh_listed_daily(settings, analytics, *, now=None, fetch=acquire, batch_
     sessions, _ = governed_sessions('1950-01-01', cutoff)
     accepted, old_rows = {}, {}
     acquisition_started = monotonic()
+    last_flush = acquisition_started
+    dirty_since_flush = 0
     for index, row in enumerate(chosen):
         # This lane must reach tracked calculations even during provider outages.
         # Finish the in-flight read/audit, publish accepted peers atomically, and
         # leave unattempted symbols in the normal fair queue for the next pass.
-        if index and monotonic() - acquisition_started >= acquisition_budget_seconds:
+        now_mono = acquisition_started if index == 0 else monotonic()
+        if index and now_mono - acquisition_started >= acquisition_budget_seconds:
             break
         symbol = row['symbol']
         receipt = dict(status='acquiring', attempted_at=now.isoformat(), cutoff=cutoff,
                        retry_at=(now + timedelta(minutes=5)).isoformat(), evidence_root=str(output))
         saved[symbol] = receipt
-        atomic_json(path, state)
         try:
             try:
                 raw = fetch(symbol, now)
@@ -104,7 +106,11 @@ def refresh_listed_daily(settings, analytics, *, now=None, fetch=acquire, batch_
                 # application queue; the existing publication stays untouched.
                 receipt.update(status='retry_pending', error=str(exc), failure_kind='transport',
                                retry_at=(now + timedelta(minutes=15)).isoformat())
-                atomic_json(path, state)
+                dirty_since_flush += 1
+                if dirty_since_flush >= 16 or now_mono - last_flush >= 10:
+                    atomic_json(path, state)
+                    last_flush = now_mono
+                    dirty_since_flush = 0
                 continue
             evidence = output / 'inspection' / (symbol + '.json')
             evidence.parent.mkdir(parents=True, exist_ok=True)
@@ -127,6 +133,12 @@ def refresh_listed_daily(settings, analytics, *, now=None, fetch=acquire, batch_
         except Exception as exc:
             receipt.update(status='quarantined', error=str(exc),
                            retry_at=(now + timedelta(hours=6)).isoformat())
+        dirty_since_flush += 1
+        if dirty_since_flush >= 16 or now_mono - last_flush >= 10:
+            atomic_json(path, state)
+            last_flush = now_mono
+            dirty_since_flush = 0
+    if dirty_since_flush:
         atomic_json(path, state)
     if not accepted:
         return False

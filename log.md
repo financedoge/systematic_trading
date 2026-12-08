@@ -1,5 +1,34 @@
 # Project Log
 
+## 2026-12-08 — Track A/B roadmap decisions and Phase 1A stabilization
+
+Operator decisions recorded on 2026-12-07/08:
+- Mandate stays strictly 100% long-only, unlevered, non-leveraged ETFs (no IBKR
+  margin leverage or leveraged ETFs); unlevered managed-futures ETFs and low-fee
+  unlevered active ETFs with orthogonal return sources are permitted in Phase 3.
+- Keep running on the Windows laptop for now while keeping paths/services
+  portable for a future mini-PC or Mac mini migration; execute Track A
+  (stabilization) before Track B (quant engine, auto-research, alpha research).
+- Created a separate IB paper trading username to prevent live mobile session
+  evictions; selected Gmail (`defeng.wu@gmail.com`) for operator alerts.
+- Discarded the opt-in Rust/PyO3 experiment (`native/`,
+  `docs/rust-calculation-experiment-20261118.md`) and stray `docs/log.md` before
+  checkpointing Nov 22–Dec 3 work (`1e5ffe3`).
+
+Phase 1A changes: fixed NumPy 2.x NEP 50 float32 threshold demotion in
+`economic_models.predict_tree`, added Windows `PermissionError` retry/backoff to
+`runtime_io.atomic_json`, batched `listed-daily-state.json` flushes, split core
+active ETF freshness (`required=True`) from background catalog backfill and
+intraday recovery (`required=False`), added 20 MiB × 5 rotation in
+`services/operational_log.py`, raised outbox heartbeat log interval to 120
+iterations, removed `docker ps` checks from `watch_local_platform.ps1`,
+configured Gmail SMTP fields in ignored `.env` (awaiting App Password in
+`ST_AUTOMATION_ALERT_SMTP_PASSWORD`), and added `CREATE_NEW_PROCESS_GROUP` +
+sanitized stderr diagnostics in `LocalDatabases.pg`. Verification: 188 focused
+tests passed (4 skipped, 1 nested-sandbox AppContainer test deselected), Ruff
+passed, strategy dependency/asset contract pins passed, and PowerShell syntax
+checks passed.
+
 ## P4.24 remaining data gates — 2026-11-22 (bounded checks complete; study gated)
 
 Counterpart evidence fills 97 of 112 missing anchor requests; combined coverage

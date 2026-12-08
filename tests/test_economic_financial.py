@@ -93,3 +93,20 @@ def test_financial_future_vintage_and_stale_endpoint(monkeypatch):
         f.panel(reader,'2026-09-29',datetime(2026,9,29,20,tzinfo=UTC))
     data['DRTSCIS']['last']='2025-01-01'
     assert not f.panel(reader,'2026-09-29',datetime(2026,9,30,20,tzinfo=UTC))['financial_ready']
+
+
+def test_predict_tree_matches_float64_threshold_under_numpy_nep50():
+    import numpy as np
+    from systematic_trading.research.economic_models import predict_tree
+
+    v32 = np.float32(0.15)
+    threshold = float(np.nextafter(np.float64(v32), np.float64(0.0)))
+    assert float(v32) > threshold
+    tree = dict(
+        left=[1, -1, -1],
+        right=[2, -1, -1],
+        feature=[0, -2, -2],
+        threshold=[threshold, -2.0, -2.0],
+        value=[0.0, -1.0, 1.0],
+    )
+    assert predict_tree(tree, np.array([v32], dtype=np.float32)) == 1.0

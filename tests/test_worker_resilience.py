@@ -21,6 +21,37 @@ def test_atomic_state_failure_retains_previous_document(tmp_path, monkeypatch):
     assert list(tmp_path.iterdir()) == [path]
 
 
+def test_atomic_json_retries_transient_permission_error_on_windows(tmp_path, monkeypatch):
+    path = tmp_path / "state.json"
+    atomic_json(path, {"complete": 1})
+    original_replace = Path.replace
+    attempts = {"count": 0}
+
+    def flaky_replace(self, target):
+        attempts["count"] += 1
+        if attempts["count"] <= 2:
+            raise PermissionError(5, "Access is denied")
+        return original_replace(self, target)
+
+    monkeypatch.setattr(Path, "replace", flaky_replace)
+    monkeypatch.setattr("systematic_trading.runtime_io.time.sleep", lambda _seconds: None)
+    atomic_json(path, {"complete": 2})
+    assert attempts["count"] == 3
+    assert json.loads(path.read_text()) == {"complete": 2}
+    assert list(tmp_path.iterdir()) == [path]
+
+
+def test_atomic_json_cleans_temp_file_when_permission_error_persists(tmp_path, monkeypatch):
+    path = tmp_path / "state.json"
+    atomic_json(path, {"complete": 1})
+    monkeypatch.setattr(Path, "replace", lambda *a: (_ for _ in ()).throw(PermissionError(5, "Access is denied")))
+    monkeypatch.setattr("systematic_trading.runtime_io.time.sleep", lambda _seconds: None)
+    with pytest.raises(PermissionError):
+        atomic_json(path, {"complete": 2})
+    assert json.loads(path.read_text()) == {"complete": 1}
+    assert list(tmp_path.iterdir()) == [path]
+
+
 def test_exclusive_worker_lock_rejects_overlap_and_releases(tmp_path):
     path = tmp_path / "worker.lock"
     with exclusive_lock(path):

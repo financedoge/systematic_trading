@@ -5,6 +5,7 @@ from datetime import UTC, date, datetime
 from decimal import Decimal
 from enum import StrEnum
 from pathlib import Path
+import time
 from typing import Any, Mapping
 
 from pydantic import BaseModel, Field
@@ -75,6 +76,32 @@ def default_operational_log_path(settings: AppSettings | None = None) -> Path:
     return resolved_settings.data_dir / "log" / "platform_operations.jsonl"
 
 
+def _rotate_log_if_needed(path: Path, *, max_bytes: int, backup_count: int) -> None:
+    """Rotate oversized JSONL logs best-effort without failing writes on Windows lock contention."""
+    if max_bytes <= 0 or backup_count <= 0:
+        return
+    try:
+        if not path.exists() or path.stat().st_size < max_bytes:
+            return
+    except OSError:
+        return
+    for index in range(backup_count, 0, -1):
+        source = path if index == 1 else path.with_name(f"{path.name}.{index - 1}")
+        target = path.with_name(f"{path.name}.{index}")
+        if not source.exists():
+            continue
+        for attempt in range(4):
+            try:
+                source.replace(target)
+                break
+            except PermissionError:
+                if attempt == 3:
+                    return
+                time.sleep(0.01 * (attempt + 1))
+            except OSError:
+                return
+
+
 def append_operational_log(
     path: Path | str,
     *,
@@ -84,6 +111,8 @@ def append_operational_log(
     message: str | None = None,
     details: Mapping[str, Any] | None = None,
     occurred_at: datetime | None = None,
+    max_bytes: int = 20 * 1024 * 1024,
+    backup_count: int = 5,
 ) -> OperationalLogRecord:
     record = OperationalLogRecord(
         occurred_at=_as_utc(occurred_at or datetime.now(tz=UTC)),
@@ -95,6 +124,7 @@ def append_operational_log(
     )
     output_path = Path(path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    _rotate_log_if_needed(output_path, max_bytes=max_bytes, backup_count=backup_count)
     with output_path.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(record.model_dump(mode="json"), sort_keys=True, separators=(",", ":")))
         handle.write("\n")

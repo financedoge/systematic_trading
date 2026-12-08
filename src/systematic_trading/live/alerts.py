@@ -139,6 +139,8 @@ class AutomationAlertNotifier:
             missing.append("ST_AUTOMATION_ALERT_EMAIL_TO")
         if not self.settings.automation_alert_smtp_host:
             missing.append("ST_AUTOMATION_ALERT_SMTP_HOST")
+        if self.settings.automation_alert_smtp_username and not self.settings.automation_alert_smtp_password:
+            missing.append("ST_AUTOMATION_ALERT_SMTP_PASSWORD")
         if not missing:
             return None
         return f"Email alert delivery is disabled; missing {', '.join(missing)}."

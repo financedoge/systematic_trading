@@ -1,5 +1,42 @@
 # Execution Kanban
 
+## Phase 1A platform stabilization — December 8, 2026 (completed)
+
+Started Track A stabilization after checkpointing Nov 22–Dec 3 research/runtime
+work (`1e5ffe3`) and discarding the opt-in Rust/PyO3 experiment. Durable operator
+directions: strictly 100% long-only unlevered non-leveraged ETFs (unlevered
+managed-futures and low-fee orthogonal active ETFs allowed in Phase 3 research),
+Windows laptop first with portable paths for future mini-PC/Mac mini migration,
+separate IB paper trading username, and Gmail alerts to `defeng.wu@gmail.com`.
+
+Completed Phase 1A fixes:
+- Fixed `economic_models.predict_tree` float32-vs-float64 threshold comparison under
+  NumPy 2.x NEP 50 (`ValueError: Frozen tree differs from fitted prediction`).
+- Added bounded `PermissionError` retry/backoff to `atomic_json` in `runtime_io.py`
+  and batched `listed-daily-state.json` flushes in `recorders/listed_daily.py`
+  (every 16 symbols or 10s, plus end-of-loop/publication flush).
+- Separated core active ETF freshness (`required=True`) from background
+  3,133-symbol catalog backfill and intraday 5s recovery (`required=False`) in
+  `services/market_data_health.py` and `app.py`.
+- Added 20 MiB × 5 size-based log rotation to `services/operational_log.py` and
+  increased default outbox dispatcher heartbeat log interval from 12 to 120
+  iterations in `scripts/dispatch_event_outbox.py` and `start_operator_dashboard.ps1`.
+- Removed obsolete `docker ps` checks from `scripts/watch_local_platform.ps1`.
+- Configured non-secret Gmail SMTP settings (`defeng.wu@gmail.com`) in ignored
+  `.env`, required `ST_AUTOMATION_ALERT_SMTP_PASSWORD` in `live/alerts.py` when
+  SMTP username is set (operator only needs to paste a Gmail App Password), and
+  hardened `LocalDatabases.pg` Windows subprocess flags (`CREATE_NO_WINDOW |
+  CREATE_NEW_PROCESS_GROUP`) and credential-safe stderr diagnostics.
+
+Verification: 188 focused tests passed (4 skipped for absent
+`ST_TEST_POSTGRES_BIN`; 1 deselected AppContainer test
+`test_python_engine_runs_frozen_definition_without_native_claim` failed inside the
+nested agent sandbox due to `_ctypes` DLL load), Ruff passed across all modified
+Python files, `check_strategy_dependencies.py --contracts-only` and
+`check_strategy_assets.py --contracts-only` passed (exit 0), and PowerShell
+syntax checks passed with 0 parse errors. Next: Phase 1B (process split +
+single IB Gateway connection layer + sleep/wake & backup drill).
+
 ## Within-group momentum factors and overfit audit — December 3, 2026 (completed)
 
 Operator authorized a bounded sweep of four or five1–12month momentum factors,

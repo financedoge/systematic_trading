@@ -357,3 +357,32 @@ def test_real_nas_handoff(tmp_path):
     b.release()
     # Retain this tiny isolated test artifact; never delete existing NAS content.
     print(f"NAS smoke evidence: {root}")
+
+
+def test_local_databases_pg_reports_session_kill_and_sanitized_stderr(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    import systematic_trading.storage.nas_sync as nas_mod
+
+    monkeypatch.setattr(nas_mod.shutil, "which", lambda _prog: "pg_dump")
+    db = LocalDatabases(tmp_path, {"sqlite_paths": [], "postgres": False}, AppSettings(_env_file=None))
+
+    monkeypatch.setattr(
+        nas_mod.subprocess,
+        "run",
+        lambda *a, **kw: SimpleNamespace(returncode=1073807364, stderr=b""),
+    )
+    with pytest.raises(RuntimeError, match="Windows session/console close"):
+        db.pg("pg_dump", "--version")
+
+    monkeypatch.setattr(
+        nas_mod.subprocess,
+        "run",
+        lambda *a, **kw: SimpleNamespace(
+            returncode=1,
+            stderr=b"postgresql://user:secret@host/db\npg_dump: error: role missing\n",
+        ),
+    )
+    with pytest.raises(RuntimeError) as exc_info:
+        db.pg("pg_dump", "--version")
+    assert "pg_dump: error: role missing" in str(exc_info.value)
+    assert "secret" not in str(exc_info.value)

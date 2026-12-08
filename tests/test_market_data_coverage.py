@@ -61,3 +61,29 @@ def test_missing_and_malformed_recovery_is_an_error(tmp_path):
     path.parent.mkdir()
     path.write_text('{}', encoding='utf8')
     assert intraday_coverage(settings)['status'] == 'error'
+
+
+def test_check_market_data_separates_core_etfs_from_catalog_backfill(tmp_path):
+    from systematic_trading.services.market_data_health import check_market_data
+
+    now = datetime(2026, 10, 15, 14, tzinfo=UTC)
+    settings = AppSettings(data_dir=tmp_path)
+    observations = [
+        {'payload': json.dumps(row('SPY', '2026-10-14'))},
+        {'payload': json.dumps(row('AAPL', '2026-09-25'))},
+    ]
+
+    class FakeAnalytics:
+        def observations(self, *_args, **_kwargs):
+            return observations
+
+    result = check_market_data(settings, FakeAnalytics(), now=now)
+    assert result['status'] == 'ok'
+    assert result['core_daily']['status'] == 'ok'
+    assert result['daily']['status'] == 'degraded'
+    assert result['intraday']['status'] == 'error'
+
+    observations[0] = {'payload': json.dumps(row('SPY', '2026-09-25'))}
+    degraded = check_market_data(settings, FakeAnalytics(), now=now)
+    assert degraded['status'] == 'degraded'
+    assert degraded['core_daily']['status'] == 'degraded'
