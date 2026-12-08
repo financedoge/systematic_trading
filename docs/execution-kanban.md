@@ -1,5 +1,22 @@
 # Execution Kanban
 
+## Phase 2 quant engine math & declarative auto-research pipeline — December 8, 2026 (completed)
+
+Completed Track B Phase 2 following Track A completion (`158b82e`):
+- Added opt-in `compute_excess_sharpe`, `compute_excess_sortino`, and `risk_free_returns_by_date` support (`excessSharpe`, `excessSortino`) in `src/systematic_trading/backtest/reporting.py` while keeping legacy payloads unchanged when omitted.
+- Implemented Phase 2A core quant math modules in `src/systematic_trading/experiments/`:
+  - `spec.py`: Pydantic v2 `ExperimentSpec` (`P4.1`) with strict long-only unlevered caps, leveraged/inverse ETF blocklist, full 52-ETF pool enforcement (unless rationalized subset), and mandatory fixed-vs-dynamic rebalancing controls (`tomllib`/JSON/optional YAML).
+  - `data.py`: `load_governed_panel` reading SHA-256 verified `GovernedInputs` batches without silent splicing/filling, respecting `admission_hold` quarantines, and precomputing causal volatility and raw dollar volume liquidity masks.
+  - `cash_sweep.py`: `apply_long_only_and_cash_sweep` projecting weights to unlevered caps, sweeping idle cash into `BIL` (with `SGOV` fallback), and `targets_to_allocation_targets` for paper/live alignment.
+  - `rebalance.py` & `simulator.py`: dynamic target-change vs fixed-interval schedulers (comparing cash too) and unified USD next-open+ simulation with causal tiered ADV half-spread + square-root impact costs, integer shares, and sells-before-buys non-negative cash enforcement.
+  - `metrics.py` & `signals.py`: excess-over-RF Sharpe/Sortino/CAGR, paired circular block bootstrap, guardrail-constrained selector, and causal signal registry (`bil_cash`, `spy_buy_and_hold`, `sixty_forty_spy_ief`, `equal_weight_pool`, `vol_scaled_tsmom_v1`).
+- Implemented Phase 2B auto-research pipeline, inspection, and promotion ledger:
+  - `walk_forward.py` & `diagnostics.py`: purged expanding/rolling walk-forward folds, stitched OOS replay, matched fixed-interval and zero-cash-sweep ablations, cost/delay sensitivity matrix, chronological eras, benchmark controls, top-1/top-3 winner-withholding, and mandatory weakest-risky-ETF 5-panel inspection charts/CSV/JSON.
+  - `deploy/postgres/migrations/008_experiment_ledger.sql` & `ledger.py`: immutable `ops.experiment_runs` + compare-and-swap `ops.strategy_promotion_state`/`events` (`candidate -> wf_pass -> lean_verified -> paper_shadow -> paper_funded -> live_ready`) on PostgreSQL & SQLite.
+  - `runner.py`, `scripts/run_experiment.py`, & `config/experiments/baseline_tsmom_pool_v1.toml`: CLI (`validate-spec`, `run`, `list`, `promote`), Markdown/JSON reports, and `export_lean_usd_decisions_and_quotes`.
+
+Verification: 30 focused tests passed (`tests/test_experiments_math_and_sim.py`, `tests/test_experiments_pipeline_and_ledger.py`, `test_backtest_reporting.py`, `test_backtest_engine.py`, `test_tracked_runtime.py`; 1 nested-sandbox AppContainer test deselected), Ruff passed (exit 0), `check_strategy_dependencies.py --contracts-only` and `check_strategy_assets.py --contracts-only` passed (exit 0). Next: run baseline & Phase 3 unlevered ETF alpha studies once `maintain_research_storage.ps1` finishes (plus apply Postgres migration `008_experiment_ledger.sql`).
+
 ## Phase 1B process split, IBKR gate, sleep recovery & retention — December 8, 2026 (completed)
 
 Completed Phase 1B stabilization following Phase 1A (`2ff1b0f`):

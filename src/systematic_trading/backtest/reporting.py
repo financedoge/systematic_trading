@@ -9,7 +9,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping, Sequence
 
 
 TRADING_DAYS_PER_YEAR = 252
@@ -66,6 +66,7 @@ def build_backtest_report_data(
     signal_diagnostics: dict[str, Any] | None = None,
     market_prices: dict[str, dict[str, float]] | None = None,
     market_fx_rates: dict[str, float] | None = None,
+    risk_free_returns_by_date: Mapping[str, float] | None = None,
 ) -> tuple[dict[str, Any], list[str]]:
     warnings: list[str] = []
     nav_points = _nav_points(result)
@@ -172,7 +173,11 @@ def build_backtest_report_data(
     colors = _color_map(symbols)
     benchmark_options = [{"id": choice["id"], "name": choice["name"]} for choice in benchmark_choices]
     summaries_by_benchmark = {
-        choice["id"]: _summary_metrics(chart_points, benchmark_id=choice["id"])
+        choice["id"]: _summary_metrics(
+            chart_points,
+            benchmark_id=choice["id"],
+            risk_free_returns_by_date=risk_free_returns_by_date,
+        )
         for choice in benchmark_choices
     }
     metrics_by_benchmark = {
@@ -603,7 +608,12 @@ def _drawdown_series(nav_points: list[dict[str, Any]]) -> tuple[list[float], lis
     return drawdowns, periods
 
 
-def _summary_metrics(chart_points: list[dict[str, Any]], benchmark_id: str = "primary") -> dict[str, Any]:
+def _summary_metrics(
+    chart_points: list[dict[str, Any]],
+    benchmark_id: str = "primary",
+    *,
+    risk_free_returns_by_date: Mapping[str, float] | None = None,
+) -> dict[str, Any]:
     first = chart_points[0]
     last = chart_points[-1]
     nav_values = [point["nav"] for point in chart_points]
@@ -628,7 +638,7 @@ def _summary_metrics(chart_points: list[dict[str, Any]], benchmark_id: str = "pr
             chart_points[last_benchmark_index]["nav"] / chart_points[first_benchmark_index]["nav"]
         ) - 1
     active = _active_return_metrics(chart_points, benchmark_id=benchmark_id)
-    return {
+    summary = {
         "start": first["date"],
         "end": last["date"],
         "benchmarkStart": benchmark_start,
@@ -650,6 +660,19 @@ def _summary_metrics(chart_points: list[dict[str, Any]], benchmark_id: str = "pr
         "trackingError": active["trackingError"],
         "informationRatio": active["informationRatio"],
     }
+    if risk_free_returns_by_date is not None:
+        aligned_returns: list[float] = []
+        aligned_rf: list[float] = []
+        for idx in range(1, len(chart_points)):
+            prev_nav = chart_points[idx - 1]["nav"]
+            cur_date = chart_points[idx]["date"]
+            if prev_nav == 0 or cur_date not in risk_free_returns_by_date:
+                continue
+            aligned_returns.append((chart_points[idx]["nav"] / prev_nav) - 1)
+            aligned_rf.append(float(risk_free_returns_by_date[cur_date]))
+        summary["excessSharpe"] = compute_excess_sharpe(aligned_returns, aligned_rf)
+        summary["excessSortino"] = compute_excess_sortino(aligned_returns, aligned_rf)
+    return summary
 
 
 def _period_metrics(chart_points: list[dict[str, Any]], frequency: str, benchmark_id: str = "primary") -> list[dict[str, Any]]:
@@ -886,6 +909,28 @@ def _period_label(day: date, frequency: str) -> str:
 
 def _returns(values: list[float]) -> list[float]:
     return [(values[index] / values[index - 1]) - 1 for index in range(1, len(values)) if values[index - 1] != 0]
+
+
+def compute_excess_sharpe(returns: Sequence[float], risk_free_returns: Sequence[float]) -> float | None:
+    if len(returns) != len(risk_free_returns):
+        raise ValueError("returns and risk_free_returns must have matching lengths.")
+    if len(returns) < 2:
+        return None
+    excess = [float(r) - float(rf) for r, rf in zip(returns, risk_free_returns)]
+    if max(abs(val) for val in excess) < 1e-12:
+        return None
+    return _sharpe(excess)
+
+
+def compute_excess_sortino(returns: Sequence[float], risk_free_returns: Sequence[float]) -> float | None:
+    if len(returns) != len(risk_free_returns):
+        raise ValueError("returns and risk_free_returns must have matching lengths.")
+    if len(returns) < 2:
+        return None
+    excess = [float(r) - float(rf) for r, rf in zip(returns, risk_free_returns)]
+    if max(abs(val) for val in excess) < 1e-12:
+        return None
+    return _sortino(excess)
 
 
 def _sharpe(returns: list[float]) -> float | None:

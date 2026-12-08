@@ -1,0 +1,85 @@
+schema_version = 1
+experiment_id = "baseline_tsmom_pool_v1"
+title = "Vol-Scaled Multi-Horizon TSMOM + BIL Cash Sweep (Full 52-ETF Pool)"
+hypothesis = "Excess-over-RF Sharpe selection with automatic BIL cash sweep and continuous vol-scaled TSMOM improves net OOS risk-adjusted returns vs fixed monthly controls and raw equal weight."
+
+[mandate]
+long_only = true
+max_gross_exposure = 1.0
+max_single_risky_weight = 0.25
+allow_leveraged_etfs = false
+base_currency = "USD"
+
+[data]
+start_date = 2012-01-03
+end_date = 2026-11-30
+allow_subset_universe = false
+min_adjusted_history_sessions = 253
+min_raw_activity_sessions = 63
+min_median_dollar_volume_63d = 5000000.0
+min_daily_dollar_volume_63d = 500000.0
+recorder_config_path = "config/research-etf-recorders.json"
+
+[cash_sweep]
+enabled = true
+sweep_symbol = "BIL"
+fallback_sweep_symbol = "SGOV"
+cash_reserve = 0.01
+include_zero_cash_ablation = true
+
+[walk_forward]
+mode = "expanding"
+warmup_sessions = 253
+min_train_sessions = 756
+test_sessions = 252
+rolling_train_sessions = 1260
+purge_sessions = 21
+holdout_start = 2025-10-01
+
+[walk_forward.guardrails]
+min_excess_sharpe = 0.0
+min_excess_cagr = -0.005
+max_drawdown = 0.25
+
+[friction]
+mode = "tiered_adv"
+account_capital_usd = 150000.0
+integer_shares = true
+cost_multipliers = [1.0, 1.5, 2.0]
+execution_delays = [1, 2]
+
+[[signal_candidates]]
+name = "tsmom_top6_v12"
+family = "vol_scaled_tsmom_v1"
+[signal_candidates.params]
+lookbacks = [63, 126, 252]
+skip_sessions = 5
+top_k = 6
+target_asset_vol = 0.12
+
+[[signal_candidates]]
+name = "tsmom_top10_v15"
+family = "vol_scaled_tsmom_v1"
+[signal_candidates.params]
+lookbacks = [63, 126, 252]
+skip_sessions = 5
+top_k = 10
+target_asset_vol = 0.15
+
+[[rebalance_candidates]]
+name = "monthly_fixed"
+mode = "monthly"
+drift_threshold = 0.15
+min_sessions_between_trades = 5
+
+[[rebalance_candidates]]
+name = "l1_drift_12"
+mode = "l1_drift"
+drift_threshold = 0.12
+min_sessions_between_trades = 5
+
+[[rebalance_candidates]]
+name = "monthly_or_l1_15"
+mode = "monthly_or_l1_drift"
+drift_threshold = 0.15
+min_sessions_between_trades = 5

@@ -1,5 +1,12 @@
 # Project Log
 
+## 2026-12-08 — Phase 2 quant engine math fixes and declarative auto-research pipeline
+
+Completed Track B Phase 2 (isolated under `src/systematic_trading/experiments/` outside `CALCULATION_PACKAGES`):
+- Fixed quantitative evaluation distortions: added opt-in excess-over-RF Sharpe/Sortino in `backtest/reporting.py` and full excess-RF metrics + paired circular block bootstrap in `experiments/metrics.py`; added automatic `BIL`/`SGOV` residual cash sweep + `AllocationTarget` adapter (`cash_sweep.py`); built unified USD next-open+ simulator with causal tiered ADV half-spread + square-root impact and non-negative cash affordability (`simulator.py`); added fixed-vs-dynamic target-change rebalancing comparing cash weights (`rebalance.py`); and built SHA-256-verified point-in-time panel loader respecting `admission_hold` quarantines (`data.py`) + pluggable signal registry (`signals.py`).
+- Built declarative auto-research pipeline (`spec.py`, `walk_forward.py`, `diagnostics.py`, `runner.py`, `scripts/run_experiment.py`, `config/experiments/baseline_tsmom_pool_v1.toml`) with purged walk-forward folds, zero-cash & fixed-interval ablations, cost/delay sensitivity grid, winner-withholding stress tests, mandatory weakest-risky-ETF 5-panel inspection charts, LEAN USD bundle export helper, PostgreSQL migration `deploy/postgres/migrations/008_experiment_ledger.sql`, and dual SQLite/PostgreSQL immutable promotion ledger (`ledger.py`).
+- Verification: 30 focused tests passed across new Phase 2 unit/integration suites and existing backtest/tracked runtime suites (1 nested-sandbox AppContainer test deselected), Ruff passed (exit 0), and strategy dependency/asset contract checks passed (exit 0). Next: run `008_experiment_ledger.sql` migration against local Postgres and begin Phase 3 unlevered ETF alpha discovery once background storage cleanup completes.
+
 ## 2026-12-08 — Phase 1B process split, IBKR gate, sleep recovery, portability and retention
 
 Completed Phase 1B (finishing Track A platform stabilization):
