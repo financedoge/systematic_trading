@@ -8,7 +8,8 @@ async function reportChecks() {
   const banner = {textContent: ''}, timers = [];
   let reloads = 0, requests = 0, reject = false;
   let payload = {strategy_serving_version:'v1', strategy_freshness_message:'NAV through September 25',
-    research_job:'tracked-strategies', compute:{completed:['one'],resources:{jobs:5}}, errors:{}};
+    research_job:'tracked-strategies', compute:{completed:['old'],resources:{jobs:99}},
+    progress:{summary:'Research refresh: 4/11 steps completed; running. Replays: 1/3 complete; running FR25.'}, errors:{}};
   const context = vm.createContext({document:{getElementById:() => banner},
     window:{location:{reload:() => reloads++}, setTimeout:fn => timers.push(fn)},
     fetch:async () => {requests++; if(reject) throw new Error('temporary outage');
@@ -18,7 +19,8 @@ async function reportChecks() {
   assert.equal(requests, 1);
   assert.equal(timers.length, 1);
   assert.equal(reloads, 0);
-  assert.match(banner.textContent, /Calculating strategies \(1\/5 runs complete\)/);
+  assert.match(banner.textContent, /Replays: 1\/3 complete; running FR25/);
+  assert.doesNotMatch(banner.textContent, /99 runs/);
   assert.match(banner.textContent, /NAV through September 25/);
   reject = true;
   await timers.shift()();

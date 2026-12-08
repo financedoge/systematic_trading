@@ -1,0 +1,38 @@
+{
+  "input_hashes": {
+    "research/p424-data-gates-20261122-v1/metadata/capture.json": "1880def4a926f24d055ab2a5c2455153d5ba40f6235f22326d29b5e82c8a85bc",
+    "research/p424-global-identity-20261122-v3/next-capture-plan.json": "1d20eb1a090ad72f045c9b25daf7317109d31e791b8b6a8482a1a0de5dcda791",
+    "scripts/p424_bounded_source_gate.py": "85f8aab052114ccfff4add9648020f488ce02bb6555ccf25f95c240a9ccddc4e",
+    "scripts/setup_wrds_access.py": "b527ebce76d9b4d6ec275a7f9de3e02e155a09d9bf4f4b2cb8aad366b79630f8",
+    "var/research/p424-global-identity-20261122-v3/next-capture-identifiers.json": "00872d03b0f033796e402eed35cf7a35347534ea37947803bafa62fa38a56cca"
+  },
+  "max_queries": 5,
+  "private_parameters": "D:\\projects\\systematic_trading\\var\\research\\p424-data-gates-20261122-v1\\counterpart-parameters.json",
+  "private_parameters_sha256": "902d05c38e0e2fd7caacefa62bb3ce8ab35bc6a90ed845e679eea9fe3016e52f",
+  "purpose": "Exact same58pairs/232anchors across counterpart feed; current context and reference definitions only; no prices/returns or listing admission",
+  "queries": [
+    {
+      "max_rows": 5000,
+      "name": "counterpart-currency-quotation",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.gvkey,k.iid,k.anchor_date,p.datadate,p.curcdd,p.qunit,p.prcstd FROM requests k LEFT JOIN comp_na_daily_all.sec_dprc p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-7 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate,p.curcdd,p.qunit,p.prcstd LIMIT 5001"
+    },
+    {
+      "max_rows": 1000,
+      "name": "counterpart-security-context",
+      "sql": "SELECT s.gvkey,s.iid,s.tic,s.cusip,s.dlrsni,s.dsci,s.epf,s.exchg,s.excntry,s.ibtic,s.isin,s.secstat,s.sedol,s.tpci,s.dldtei FROM comp_na_daily_all.security s JOIN unnest(%s::text[],%s::text[]) AS k(gvkey,iid) ON s.gvkey=k.gvkey AND s.iid=k.iid ORDER BY s.gvkey,s.iid LIMIT 1001"
+    },
+    {
+      "max_rows": 100,
+      "name": "comp_global_daily-definitions",
+      "sql": "SELECT mnemonic,itemdesc,itemdef,itemdefurl,itemunit,adjgroup,adjitem,adjmethod,refgroup,refitem FROM comp_global_daily.dd_item WHERE lower(mnemonic)=ANY(%s) ORDER BY mnemonic LIMIT 101"
+    },
+    {
+      "max_rows": 100,
+      "name": "comp_na_daily_all-definitions",
+      "sql": "SELECT mnemonic,itemdesc,itemdef,itemdefurl,itemunit,adjgroup,adjitem,adjmethod,refgroup,refitem FROM comp_na_daily_all.dd_item WHERE lower(mnemonic)=ANY(%s) ORDER BY mnemonic LIMIT 101"
+    }
+  ],
+  "read_only": true,
+  "statement_timeout_seconds": 90,
+  "tls": "verify-full"
+}

@@ -1,0 +1,89 @@
+{
+  "description": "Full 14-ETF candidate pool; blend 75% M1 score rank and 25% financial-ridge total-forecast rank before the positive 126-session gate and top-six selection. M1 includes 75% momentum and 25% volume. Missing ridge abstains to M1 selection. Preserve downstream XGBoost sizing, relative/adaptive trend, audited raw activity and USD ridge; final 45% cap leaves excess in cash. Monitoring only.",
+  "key": "research_fr25_14_v1",
+  "name": "FR25 \u00b7 75% M1 / 25% financial ridge",
+  "overlays": [
+    {
+      "kind": "financial_rank_selection",
+      "parameters": {
+        "blend": "R25",
+        "financialWeight": "0.25",
+        "forecast": "total_return",
+        "group": "financial",
+        "minimumLabels": 36,
+        "momentumWeight": "0.75",
+        "prospectiveStart": "2026-10-10",
+        "ridgeAlpha": "1",
+        "version": "fr25-financial-selection-v1",
+        "xgbWeight": "0"
+      }
+    },
+    {
+      "kind": "rolling_model",
+      "parameters": {
+        "maxActiveWeight": "0.06",
+        "spec": "{\"embargo\": \"label_end_strictly_before_fit_close\", \"family\": \"xgboost\", \"parameters\": {\"base_score\": 0, \"colsample_bytree\": 0.75, \"learning_rate\": 0.03, \"max_depth\": 3, \"min_child_weight\": 25, \"n_estimators\": 100, \"n_jobs\": 1, \"objective\": \"reg:squarederror\", \"random_state\": 20260927, \"reg_alpha\": 0, \"reg_lambda\": 10, \"subsample\": 0.8, \"tree_method\": \"hist\"}, \"refit\": \"monthly\", \"seed\": 20260927, \"target\": \"next_month_adjusted_usd_return_minus_cross_section_mean\", \"version\": \"rolling-xgboost-1y-v1\", \"window_years\": 1}",
+        "tilt": "0.16"
+      }
+    },
+    {
+      "kind": "relative_momentum",
+      "parameters": {
+        "calmTilt": "0.12",
+        "drawdownLookbackBars": "252",
+        "drawdownTrigger": "-0.08",
+        "fastVolatilityBars": "21",
+        "longLookbackBars": "60",
+        "maxActiveWeight": "0.05",
+        "mediumLookbackBars": "20",
+        "riskTilt": "0.12",
+        "slowVolatilityBars": "252",
+        "volatilityRatioTrigger": "1.35"
+      }
+    },
+    {
+      "kind": "adaptive_trend",
+      "parameters": {
+        "defensiveScale": "0.35",
+        "fastVolatilityBars": "21",
+        "longLookbackBars": "252",
+        "longThreshold": "-0.05",
+        "mediumLookbackBars": "126",
+        "mediumThreshold": "-0.03",
+        "neutralScale": "0.80",
+        "reallocateResidual": "true",
+        "reboundLookbackBars": "21",
+        "reboundScale": "1.00",
+        "shortLookbackBars": "63",
+        "shortThreshold": "0",
+        "slowVolatilityBars": "252",
+        "volumeLookbackBars": "21",
+        "weakScale": "0.50"
+      }
+    },
+    {
+      "kind": "audited_etf_activity",
+      "parameters": {
+        "basis": "raw_dollar_adjusted_direction_v1",
+        "spec": "{\"version\":\"activity-concentration-v1\",\"measure\":\"relative_dollar_activity\",\"derivative\":2,\"normalization_bars\":63,\"smoothing_span\":10,\"difference_lag\":20,\"noise_bars\":126,\"threshold\":0.5,\"directional_confirmation\":true,\"hurst_min\":null,\"action\":\"tilt\",\"relative_tilt\":0.15,\"active_cap\":0.03}"
+      }
+    },
+    {
+      "kind": "usd_ridge",
+      "parameters": {
+        "version": "usd-ridge-u1-v1"
+      }
+    },
+    {
+      "kind": "final_weight_cap",
+      "parameters": {
+        "cap": "0.45"
+      }
+    }
+  ],
+  "promotedOn": null,
+  "scheduler": "static_monthly",
+  "sleeveName": "research-fr25-14-v1",
+  "state": "tracked",
+  "universeKey": "multi_asset_14"
+}

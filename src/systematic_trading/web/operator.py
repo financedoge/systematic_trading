@@ -76,6 +76,8 @@ def _strategy_portal_html() -> str:
     html = html.replace("</main>", DEPENDENCY_HTML + "</main>", 1)
     html = html.replace("</script>", DEPENDENCY_JS + "</script>", 1)
     html = html.replace("</script>", SIGNAL_JS + "</script>", 1)
+    from systematic_trading.web.calculation_progress_panel import CALCULATION_PROGRESS_HTML
+    html = html.replace("<main>", "<main>" + CALCULATION_PROGRESS_HTML, 1)
     return with_app_shell(html, "strategies")
 
 

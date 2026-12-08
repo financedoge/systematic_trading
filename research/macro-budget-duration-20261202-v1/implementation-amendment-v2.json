@@ -1,0 +1,29 @@
+{
+  "authorization": "Root reviewed and authorized the v2 mechanism and support-restricted convex entropy solution.",
+  "authorized_at": "2026-12-02T15:54:31.006930+00:00",
+  "failure_evidence": {
+    "research\\macro-budget-duration-20261202-v1\\target-attempt1-diagnosis.json": "93c9bc1ff20a6026e24fd1f2991a6a5fecc109f9cacb8332c3dbb0103c624042",
+    "research\\macro-budget-duration-20261202-v1\\target-attempt1-failure.json": "45efc17bf9bc4eebb56c2419bf399ee75ae6aa73775aa158baa313ee3118bf03"
+  },
+  "kind": "implementation-only numerical correction before portfolio outcomes",
+  "mathematical_contract_unchanged": true,
+  "original_implementation_seal_sha256": "1ba8f30c8583c6f2299a58704aea2729dc02ec459c94dc2ad0a23229c5454550",
+  "portfolio_outcomes_observed": false,
+  "preservation": "Original protocol, qualified inputs, failed seal, v1 sources and failed geometry remain unchanged.",
+  "protocol_sha256": "d5d928d7e7065f69f4b56ea14ff80776a0d0b683baaccf0de081ef4bbc0733d1",
+  "qualified_inputs_unchanged": true,
+  "reason": "The2020-05-11 projected convex-hull point forces the pure-energy profile to zero. SLSQP initialized on an unrestricted LP vertex incorrectly reports incompatible inequalities.",
+  "remedy": "Maximize each profile mass under the fixed projected vector; average supporting LP witnesses for a relative-interior start; remove only numerically forced-zero profiles; rank-reduce supported equalities; certify the same full-asset entropy optimum using primal residual and primal-dual/KKT checks.",
+  "replaced_provider": {
+    "original": "scripts/macro_budget_duration_core.py",
+    "original_version": "macro-budget-duration-core-v1",
+    "replacement": "scripts/macro_budget_duration_core_v2.py",
+    "replacement_version": "macro-budget-duration-core-v2"
+  },
+  "replacement_sources": {
+    "scripts\\macro_budget_duration_core_v2.py": "3c5ad1ec1e3cc09fb7e73781a14bb0a6644cee45326289c26f844fa7b3401b52",
+    "scripts\\research_macro_budget_duration_v2.py": "247e3bf0a7061226ddcd01bfd981df6422258faa40b22be6e105e22dddeabea6"
+  },
+  "schema_version": 1,
+  "strategy_parameters_unchanged": true
+}

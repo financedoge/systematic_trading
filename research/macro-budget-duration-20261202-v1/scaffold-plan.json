@@ -1,0 +1,122 @@
+{
+  "cadence": {
+    "distance": "Full target L1, including residual cash, versus last adopted target.",
+    "execution": "Next session open or one extra session, frozen original target, size at prior execution close.",
+    "initial": "Adopt at the completed close immediately preceding the common replay start.",
+    "policies": {
+      "monthly": {
+        "base": "monthly",
+        "threshold": null
+      },
+      "quarterly": {
+        "base": "quarterly",
+        "threshold": null
+      },
+      "quarterly_l1_0.10": {
+        "base": "quarterly",
+        "threshold": 0.1
+      },
+      "quarterly_l1_0.20": {
+        "base": "quarterly",
+        "threshold": 0.2
+      }
+    },
+    "quarterly": "Mandatory adoption for first eligible execution session in January, April, July and October.",
+    "signal_horizon": "Unchanged by execution cadence; no three-month forecasting or response label conversion.",
+    "terminal": "Retain a pending terminal decision using the next supported US equity session.",
+    "theoretical_target": "Same completed-close daily target tape across every timing policy.",
+    "trigger": "Strictly exceeds threshold; numerical equality tolerance 1e-12.",
+    "version": "macro-budget-duration-cadence-v1"
+  },
+  "constraints": [
+    "No new real-data targets, fits or portfolio performance in preparation",
+    "No calendar-induced forecast/return-label horizon change",
+    "No changes to parent closure, source seals or runtime package",
+    "No registration, allocation, broker or approval changes"
+  ],
+  "input_pin_sha256": "5a7f28940b224daabf4a28f54794c4c336b1d785d6e80f9fb89578bff8093cd9",
+  "interface": {
+    "accounting": "Reuse research_macro_weather.result_audit; retain original target and pre-execution references.",
+    "daily": "Per-close membership, sleeve mapping/budgets, covariance/risk shares, cash and duration provenance.",
+    "inputs": "Existing parent inputs.npz/recipe.json, hash checked; duration provider unresolved.",
+    "old_control": "Reuse saved old strategic tape exactly and reconcile monthly baseline before comparison.",
+    "provider": "prepare_targets(arrays, recipe, *, duration_inputs, contract) -> weights + daily audit",
+    "replay": "run_range_breakout.Replay with 52 candidates plus nonselectable URTH; shared app accounting.",
+    "validation": "Separate new native validator; reuse standard reference/native APIs, no sealed source edits.",
+    "weights": "dict of three Nx52 arrays indexed by completed close; identical tape reused across timings."
+  },
+  "models": [
+    "old_strategic",
+    "seven_sleeves",
+    "availability_only",
+    "duration_2pct",
+    "duration_1_5pct",
+    "duration_3pct"
+  ],
+  "pending_before_freeze": [
+    "Final user seven-sleeve membership and budgets",
+    "Historically available duration input coverage and missing-data rule",
+    "Duration-adjustment mathematical definition, boundaries and monitoring",
+    "Primary timing, training-only selector guards, evaluation dates and sample-reuse disclosure",
+    "Root review, actual-time protocol freeze and source seal"
+  ],
+  "proposed_cells": [
+    "old_strategic__monthly",
+    "old_strategic__quarterly",
+    "old_strategic__quarterly_l1_0.10",
+    "old_strategic__quarterly_l1_0.20",
+    "seven_sleeves__monthly",
+    "seven_sleeves__quarterly",
+    "seven_sleeves__quarterly_l1_0.10",
+    "seven_sleeves__quarterly_l1_0.20",
+    "availability_only__monthly",
+    "availability_only__quarterly",
+    "availability_only__quarterly_l1_0.10",
+    "availability_only__quarterly_l1_0.20",
+    "duration_2pct__monthly",
+    "duration_2pct__quarterly",
+    "duration_2pct__quarterly_l1_0.10",
+    "duration_2pct__quarterly_l1_0.20",
+    "duration_1_5pct__monthly",
+    "duration_1_5pct__quarterly",
+    "duration_1_5pct__quarterly_l1_0.10",
+    "duration_1_5pct__quarterly_l1_0.20",
+    "duration_3pct__monthly",
+    "duration_3pct__quarterly",
+    "duration_3pct__quarterly_l1_0.10",
+    "duration_3pct__quarterly_l1_0.20"
+  ],
+  "proposed_scenarios": [
+    [
+      5,
+      0
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      20,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      20,
+      1
+    ]
+  ],
+  "schema_version": 1,
+  "status": "draft_not_frozen",
+  "study": "macro-budget-duration-20261202-v1",
+  "unchanged_price_history": {
+    "batch": "27d339516a853caf1f2c620c97dab95ad29f5dc6d0ee60595864c8734855287b",
+    "root": "D:\\projects\\systematic_trading\\var\\governance\\listed-2026-11-30-b72b20a92a03"
+  }
+}

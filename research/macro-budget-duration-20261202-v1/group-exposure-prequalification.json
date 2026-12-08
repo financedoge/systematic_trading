@@ -1,0 +1,83 @@
+{
+  "audited_at": "2026-12-02T15:42:55.683190+00:00",
+  "counts": {
+    "AGG": {
+      "ready": 25,
+      "total": 28
+    },
+    "DBA": {
+      "ready": 31,
+      "total": 31
+    },
+    "DBC": {
+      "ready": 31,
+      "total": 31
+    }
+  },
+  "failures": [
+    {
+      "accession": "0001752724-22-015639",
+      "as_of": "2021-11-30",
+      "failure": null,
+      "short_rows": [],
+      "symbol": "AGG",
+      "unknown_exposure_usd": 50638.0,
+      "unresolved": [
+        {
+          "asset": "SN",
+          "classification": "unclassified",
+          "cusip": "69506YSC4",
+          "description": "",
+          "issuer": "CORP",
+          "name": "PACIFIC WESTERN BANK",
+          "payoff": "Long",
+          "title": "Pacific Western Bank",
+          "value_usd": 50638.0
+        }
+      ]
+    },
+    {
+      "accession": "0001752724-22-092723",
+      "as_of": "2022-02-28",
+      "failure": null,
+      "short_rows": [],
+      "symbol": "AGG",
+      "unknown_exposure_usd": 161208.3,
+      "unresolved": [
+        {
+          "asset": "SN",
+          "classification": "unclassified",
+          "cusip": "69506YSC4",
+          "description": "",
+          "issuer": "CORP",
+          "name": "PACIFIC WESTERN BANK",
+          "payoff": "Long",
+          "title": "Pacific Western Bank",
+          "value_usd": 161208.3
+        }
+      ]
+    },
+    {
+      "accession": "0001752724-22-167583",
+      "as_of": "2022-05-31",
+      "failure": null,
+      "short_rows": [],
+      "symbol": "AGG",
+      "unknown_exposure_usd": 308302.5,
+      "unresolved": [
+        {
+          "asset": "SN",
+          "classification": "unclassified",
+          "cusip": "69506YSC4",
+          "description": "",
+          "issuer": "CORP",
+          "name": "PACIFIC WESTERN BANK",
+          "payoff": "Long",
+          "title": "Pacific Western Bank",
+          "value_usd": 308302.5
+        }
+      ]
+    }
+  ],
+  "portfolio_fitted": false
+}

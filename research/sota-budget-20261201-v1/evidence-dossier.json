@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "policy_version": "research-evidence-v1",
+  "policy_sha256": "6335fdb51082f56eabea53b75be5c30b42fdcc4edf972a18dcb819614a9dac58",
+  "study_id": "sota-budget-20261201-v1",
+  "candidate_id": "parent__scheduled__treasury_exempt__monthly",
+  "purpose": "retain_research",
+  "sample": {
+    "windows": [
+      {
+        "role": "calibration",
+        "start": "2018-01-02",
+        "end": "2020-12-31",
+        "prior_use": "previously_inspected"
+      },
+      {
+        "role": "evaluation",
+        "start": "2021-01-04",
+        "end": "2026-11-30",
+        "prior_use": "previously_inspected"
+      }
+    ],
+    "selection_basis": "training_only",
+    "claim": "retrospective_development",
+    "recipe_frozen_at": "2026-12-01T16:06:05.369431+00:00",
+    "observations_captured_after_freeze": false,
+    "trial_count": 40,
+    "prior_search_and_multiplicity": "40 preregistered cells, six friction scenarios; existing FR25 and earlier research history already inspected. Lifetime search count unknown. Later cells are diagnostics, not selection inputs.",
+    "label_boundary_and_overlap": "Parent model label completion/embargo remain frozen. New gate/covariance/virtual state use past closes and no forward labels. Continuous ledger across boundary; paired circular bootstrap accounts for serial dependence conditionally."
+  },
+  "inputs": {
+    "publication_batch": "ad427d0a5e23a212946a5bc13aefbdcc845196fbb4144ee1c3e5a72faaf40173",
+    "price_basis": "dividend_split_adjusted",
+    "activity_basis": "audited_raw",
+    "historical_availability": "reconstructed_or_unknown",
+    "historical_membership": "retrospective_or_unknown",
+    "full_supported_pool": false,
+    "limitations_and_missing_policy": "Operator explicitly requested current SOTA original14 before full-pool macro research. No full-pool transfer claim. Audited reconstructed prices; exact pinned monthly macro fallback; no input fill."
+  },
+  "fixed_and_dynamic_evaluated": true,
+  "preregistered_net_rule": "{'primary_sharpe_increment': 0.05, 'cagr_tolerance': 0.005, 'drawdown_tolerance': 0.02, 'stress_cases': ['10-0', '5-1'], 'rule': 'Training-only qualifiers against original SOTA; highest primary Sharpe, lower turnover, stable cell name; otherwise original SOTA.'}",
+  "net_verdict": "not_established",
+  "decay": [
+    {
+      "signal": "20-session momentum gate, covariance sizing and budget restoration",
+      "status": "not_applicable",
+      "horizons": [
+        1,
+        20,
+        21,
+        63
+      ],
+      "half_life_sessions": null,
+      "method_uncertainty_and_caveats": "This study evaluates an allocation/state-management policy, not a raw-score alpha decay curve. IC and exponential half-life are not asserted. Matched exit-only/restoring and sizing controls, annual net outcomes and delay stresses provide the alternative evidence.",
+      "cadence_and_delay_interpretation": "Monthly, fixed21, and target-L1 .10/.20 controls, next-open and one extra session, 5/10/20bp. No gate lookback tuning."
+    }
+  ],
+  "coverage_gaps": [
+    "Current-SOTA original14 scope is operator-authorized; general full-supported-pool validator flag is retained honestly. Follow-on macro study covers full supported pool.",
+    "No app-owned registered composite, prospective evidence or promotion approval for these research variants."
+  ],
+  "prospective_plan_or_gap": "No prospective observation claim; any future tracked recipe requires a separately frozen registered app-owned implementation and normal promotion controls.",
+  "operator_disposition": "Authorized finite current-SOTA research followed by full-pool macro hypothesis. Research completion does not change SOTA, funding, approval or broker authority.",
+  "artifacts": [
+    {
+      "path": "research\\sota-budget-20261201-v1\\protocol.json",
+      "sha256": "f68e0e2ed202c47e38267a7839164479db260bc5f41da49238a9b894cc902db0",
+      "roles": [
+        "protocol",
+        "strategy_recipe"
+      ]
+    },
+    {
+      "path": "research\\sota-budget-20261201-v1\\input-receipt.json",
+      "sha256": "d90b5969b60b502ebaac50901e88c021b9b4b804e15f41955f4b388a18e028b7",
+      "roles": [
+        "published_input_verification"
+      ]
+    },
+    {
+      "path": "research\\sota-budget-20261201-v1\\selection.json",
+      "sha256": "3ef7ac1640559fcd2797450d876e81036104fb6cbcee7835c12b01559d181352",
+      "roles": [
+        "selection"
+      ]
+    },
+    {
+      "path": "research\\sota-budget-20261201-v1\\grid-results.json",
+      "sha256": "5fcf6ecf90c847e922b8e6568eae90e68a73a42f6617b0c8b983b6adbe0d1d19",
+      "roles": [
+        "net_results",
+        "cost_delay",
+        "chronology"
+      ]
+    },
+    {
+      "path": "research\\sota-budget-20261201-v1\\controls.json",
+      "sha256": "67a6ea8b07ef14c8d513da8b476ce2b5f02e594c59d39764fafdc3d8ebd3f932",
+      "roles": [
+        "matched_controls"
+      ]
+    },
+    {
+      "path": "research\\sota-budget-20261201-v1\\uncertainty.json",
+      "sha256": "682c006364ac1546f078406250d102c4fa5f2fcfbbbdcfc8f56af95115455bb6",
+      "roles": [
+        "uncertainty"
+      ]
+    },
+    {
+      "path": "research\\sota-budget-20261201-v1\\mechanism-comparisons.json",
+      "sha256": "371cea13c6a0e749ac1752519e869aaccb24914d50ce4425a4caba3d8c58f74a",
+      "roles": [
+        "decay_stability"
+      ]
+    },
+    {
+      "path": "research\\sota-budget-20261201-v1\\weakest.json",
+      "sha256": "99829074b1b746eb73ea9a1342b5a7682217ae98df61fa377324ba0a34fefb59",
+      "roles": [
+        "weakest_inspections"
+      ]
+    },
+    {
+      "path": "research\\sota-budget-20261201-v1\\baseline-validation.json",
+      "sha256": "406d3ca9bef9a30c9e109493ce0c68ffd57f008c484e7e0db86c3fa7546f3b77",
+      "roles": [
+        "independent_validation"
+      ]
+    },
+    {
+      "path": "research\\sota-budget-20261201-v1\\native-validation.json",
+      "sha256": "b6539c47b4568ddde78e0181f71e90667a46501dbb00081d03a0d114d5c091cd",
+      "roles": [
+        "independent_validation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "completed_at": "2026-12-02T16:51:13.373678+00:00",
+  "derived_from": "independent-all-validation.json",
+  "derived_from_sha256": "d260805d4bab9e78ba74b1291f7ce6287b285af7b7b653254ab14e03522d2da6",
+  "results": {
+    "targets": {
+      "active_target_checks": 34760,
+      "checks": [
+        "Full52 exact parent target and overlap identities",
+        "Dated admission and common feature readiness",
+        "Independent group ranking/width/lexical ties and whole-ETF union",
+        "Mixed fund carry-through audit",
+        "Independent63-return covariance/Euler group risk/cash/caps"
+      ],
+      "decisions": 2077,
+      "exact_availability_control_dates": 1738,
+      "exact_saved_baseline": true,
+      "maximum_group_risk_error": 3.3306690738754696e-16,
+      "models": 20,
+      "symbols": 52
+    }
+  },
+  "score_receipt_sha256": "57cb3e4f6868d9da4c147b24a3fca32acf4306980529e563443b2bd323ebc2c1",
+  "stage": "targets",
+  "status": "passed",
+  "target_receipt_sha256": "cef04e38b224625273d75ed2d4dba131862b47b34d4da274126af02436374801",
+  "validator_sha256": "1e9165884c8e59fe12ac02f3aebbe0cec251db19acf107fae11add0b37b7d9f6"
+}

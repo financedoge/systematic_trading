@@ -1,0 +1,87 @@
+{
+  "input_hashes": {
+    "research/p424-identity-capture-20261122-v2/capture.json": "2184851eb7be3eaf47c059298bf9ff351bdf37cdbb6b07c4ecfc1b717a894929",
+    "research/p424-listing-cases-20261122-v1/artifact-manifest.json": "6f3e62fcf8127dbf109a8a45406d56b84258eb7f8d073b5a08ac4e2dc7f831f1",
+    "scripts/p424_bounded_source_gate.py": "85f8aab052114ccfff4add9648020f488ce02bb6555ccf25f95c240a9ccddc4e",
+    "scripts/setup_wrds_access.py": "b527ebce76d9b4d6ec275a7f9de3e02e155a09d9bf4f4b2cb8aad366b79630f8"
+  },
+  "max_queries": 15,
+  "private_parameters": "D:\\projects\\systematic_trading\\var\\research\\p424-data-gates-20261122-v1\\metadata-parameters.json",
+  "private_parameters_sha256": "798b89ebadee9c84da52f4683ffdf81cace05d72527b55a7d311ffca65ec1945",
+  "purpose": "Observed counterpart tables metadata/access only; no inferred fields or geographic coverage",
+  "queries": [
+    {
+      "max_rows": 500,
+      "name": "comp_na_daily_all-sec_dprc-columns",
+      "sql": "SELECT a.attnum AS ordinal,a.attname AS name,\nformat_type(a.atttypid,a.atttypmod) AS type,a.attnotnull AS not_null,\ncol_description(c.oid,a.attnum) AS description FROM pg_attribute a\nJOIN pg_class c ON c.oid=a.attrelid JOIN pg_namespace n ON n.oid=c.relnamespace\nWHERE n.nspname=%s AND c.relname=%s AND a.attnum>0 AND NOT a.attisdropped\nORDER BY a.attnum LIMIT 501"
+    },
+    {
+      "max_rows": 1,
+      "name": "comp_na_daily_all-sec_dprc-read",
+      "sql": "SELECT 1 AS row_present FROM \"comp_na_daily_all\".\"sec_dprc\" LIMIT 1"
+    },
+    {
+      "max_rows": 500,
+      "name": "comp_na_daily_all-sec_dtrt-columns",
+      "sql": "SELECT a.attnum AS ordinal,a.attname AS name,\nformat_type(a.atttypid,a.atttypmod) AS type,a.attnotnull AS not_null,\ncol_description(c.oid,a.attnum) AS description FROM pg_attribute a\nJOIN pg_class c ON c.oid=a.attrelid JOIN pg_namespace n ON n.oid=c.relnamespace\nWHERE n.nspname=%s AND c.relname=%s AND a.attnum>0 AND NOT a.attisdropped\nORDER BY a.attnum LIMIT 501"
+    },
+    {
+      "max_rows": 1,
+      "name": "comp_na_daily_all-sec_dtrt-read",
+      "sql": "SELECT 1 AS row_present FROM \"comp_na_daily_all\".\"sec_dtrt\" LIMIT 1"
+    },
+    {
+      "max_rows": 500,
+      "name": "comp_na_daily_all-security-columns",
+      "sql": "SELECT a.attnum AS ordinal,a.attname AS name,\nformat_type(a.atttypid,a.atttypmod) AS type,a.attnotnull AS not_null,\ncol_description(c.oid,a.attnum) AS description FROM pg_attribute a\nJOIN pg_class c ON c.oid=a.attrelid JOIN pg_namespace n ON n.oid=c.relnamespace\nWHERE n.nspname=%s AND c.relname=%s AND a.attnum>0 AND NOT a.attisdropped\nORDER BY a.attnum LIMIT 501"
+    },
+    {
+      "max_rows": 1,
+      "name": "comp_na_daily_all-security-read",
+      "sql": "SELECT 1 AS row_present FROM \"comp_na_daily_all\".\"security\" LIMIT 1"
+    },
+    {
+      "max_rows": 500,
+      "name": "comp_na_daily_all-sec_history-columns",
+      "sql": "SELECT a.attnum AS ordinal,a.attname AS name,\nformat_type(a.atttypid,a.atttypmod) AS type,a.attnotnull AS not_null,\ncol_description(c.oid,a.attnum) AS description FROM pg_attribute a\nJOIN pg_class c ON c.oid=a.attrelid JOIN pg_namespace n ON n.oid=c.relnamespace\nWHERE n.nspname=%s AND c.relname=%s AND a.attnum>0 AND NOT a.attisdropped\nORDER BY a.attnum LIMIT 501"
+    },
+    {
+      "max_rows": 1,
+      "name": "comp_na_daily_all-sec_history-read",
+      "sql": "SELECT 1 AS row_present FROM \"comp_na_daily_all\".\"sec_history\" LIMIT 1"
+    },
+    {
+      "max_rows": 500,
+      "name": "comp_na_daily_all-dd_item-columns",
+      "sql": "SELECT a.attnum AS ordinal,a.attname AS name,\nformat_type(a.atttypid,a.atttypmod) AS type,a.attnotnull AS not_null,\ncol_description(c.oid,a.attnum) AS description FROM pg_attribute a\nJOIN pg_class c ON c.oid=a.attrelid JOIN pg_namespace n ON n.oid=c.relnamespace\nWHERE n.nspname=%s AND c.relname=%s AND a.attnum>0 AND NOT a.attisdropped\nORDER BY a.attnum LIMIT 501"
+    },
+    {
+      "max_rows": 1,
+      "name": "comp_na_daily_all-dd_item-read",
+      "sql": "SELECT 1 AS row_present FROM \"comp_na_daily_all\".\"dd_item\" LIMIT 1"
+    },
+    {
+      "max_rows": 500,
+      "name": "comp_global_daily-dd_item-columns",
+      "sql": "SELECT a.attnum AS ordinal,a.attname AS name,\nformat_type(a.atttypid,a.atttypmod) AS type,a.attnotnull AS not_null,\ncol_description(c.oid,a.attnum) AS description FROM pg_attribute a\nJOIN pg_class c ON c.oid=a.attrelid JOIN pg_namespace n ON n.oid=c.relnamespace\nWHERE n.nspname=%s AND c.relname=%s AND a.attnum>0 AND NOT a.attisdropped\nORDER BY a.attnum LIMIT 501"
+    },
+    {
+      "max_rows": 1,
+      "name": "comp_global_daily-dd_item-read",
+      "sql": "SELECT 1 AS row_present FROM \"comp_global_daily\".\"dd_item\" LIMIT 1"
+    },
+    {
+      "max_rows": 500,
+      "name": "comp_na_daily_all-sec_divid-columns",
+      "sql": "SELECT a.attnum AS ordinal,a.attname AS name,\nformat_type(a.atttypid,a.atttypmod) AS type,a.attnotnull AS not_null,\ncol_description(c.oid,a.attnum) AS description FROM pg_attribute a\nJOIN pg_class c ON c.oid=a.attrelid JOIN pg_namespace n ON n.oid=c.relnamespace\nWHERE n.nspname=%s AND c.relname=%s AND a.attnum>0 AND NOT a.attisdropped\nORDER BY a.attnum LIMIT 501"
+    },
+    {
+      "max_rows": 1,
+      "name": "comp_na_daily_all-sec_divid-read",
+      "sql": "SELECT 1 AS row_present FROM \"comp_na_daily_all\".\"sec_divid\" LIMIT 1"
+    }
+  ],
+  "read_only": true,
+  "statement_timeout_seconds": 90,
+  "tls": "verify-full"
+}

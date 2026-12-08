@@ -1,0 +1,590 @@
+{
+  "checked_at": "2026-12-02T17:05:45.198Z",
+  "phase": "final",
+  "html_sha256": "54752ca4968d7b78008b841ac0c624805c73000ccc405795c5f4b25278e6fa07",
+  "browser": "158.0.4370.45",
+  "playwright": "1.62.1",
+  "views": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "collapsed": {
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyWidth": 1440,
+        "height": 22509,
+        "brokenImages": [],
+        "images": [
+          {
+            "src": "comparison.png",
+            "width": 1885,
+            "height": 1015
+          },
+          {
+            "src": "fit-versus-later.png",
+            "width": 1350,
+            "height": 900
+          },
+          {
+            "src": "model-factor-ic.png",
+            "width": 1445,
+            "height": 692
+          },
+          {
+            "src": "model-coefficients.png",
+            "width": 1726,
+            "height": 1426
+          },
+          {
+            "src": "model-collinearity.png",
+            "width": 1200,
+            "height": 575
+          },
+          {
+            "src": "model-choice-counts.png",
+            "width": 1332,
+            "height": 566
+          },
+          {
+            "src": "weakest-calibration.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-evaluation.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-early.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-later.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2023.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2024.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2025.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2026.png",
+            "width": 1960,
+            "height": 1820
+          }
+        ],
+        "uncontrolledOverflow": [],
+        "details": 13
+      },
+      "expanded": {
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyWidth": 1440,
+        "height": 37744,
+        "brokenImages": [],
+        "images": [
+          {
+            "src": "comparison.png",
+            "width": 1885,
+            "height": 1015
+          },
+          {
+            "src": "fit-versus-later.png",
+            "width": 1350,
+            "height": 900
+          },
+          {
+            "src": "model-factor-ic.png",
+            "width": 1445,
+            "height": 692
+          },
+          {
+            "src": "model-coefficients.png",
+            "width": 1726,
+            "height": 1426
+          },
+          {
+            "src": "model-collinearity.png",
+            "width": 1200,
+            "height": 575
+          },
+          {
+            "src": "model-choice-counts.png",
+            "width": 1332,
+            "height": 566
+          },
+          {
+            "src": "weakest-calibration.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-evaluation.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-early.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-later.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2023.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2024.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2025.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2026.png",
+            "width": 1960,
+            "height": 1820
+          }
+        ],
+        "uncontrolledOverflow": [],
+        "details": 13
+      },
+      "pageErrors": []
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "collapsed": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyWidth": 390,
+        "height": 22557,
+        "brokenImages": [],
+        "images": [
+          {
+            "src": "comparison.png",
+            "width": 1885,
+            "height": 1015
+          },
+          {
+            "src": "fit-versus-later.png",
+            "width": 1350,
+            "height": 900
+          },
+          {
+            "src": "model-factor-ic.png",
+            "width": 1445,
+            "height": 692
+          },
+          {
+            "src": "model-coefficients.png",
+            "width": 1726,
+            "height": 1426
+          },
+          {
+            "src": "model-collinearity.png",
+            "width": 1200,
+            "height": 575
+          },
+          {
+            "src": "model-choice-counts.png",
+            "width": 1332,
+            "height": 566
+          },
+          {
+            "src": "weakest-calibration.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-evaluation.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-early.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-later.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2023.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2024.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2025.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2026.png",
+            "width": 1960,
+            "height": 1820
+          }
+        ],
+        "uncontrolledOverflow": [],
+        "details": 13
+      },
+      "expanded": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyWidth": 390,
+        "height": 32883,
+        "brokenImages": [],
+        "images": [
+          {
+            "src": "comparison.png",
+            "width": 1885,
+            "height": 1015
+          },
+          {
+            "src": "fit-versus-later.png",
+            "width": 1350,
+            "height": 900
+          },
+          {
+            "src": "model-factor-ic.png",
+            "width": 1445,
+            "height": 692
+          },
+          {
+            "src": "model-coefficients.png",
+            "width": 1726,
+            "height": 1426
+          },
+          {
+            "src": "model-collinearity.png",
+            "width": 1200,
+            "height": 575
+          },
+          {
+            "src": "model-choice-counts.png",
+            "width": 1332,
+            "height": 566
+          },
+          {
+            "src": "weakest-calibration.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-evaluation.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-early.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-later.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2023.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2024.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2025.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2026.png",
+            "width": 1960,
+            "height": 1820
+          }
+        ],
+        "uncontrolledOverflow": [],
+        "details": 13
+      },
+      "pageErrors": []
+    }
+  ],
+  "artifacts": {
+    "final-desktop-top.png": "cb2827a33cb843a59313677e29596fbd961fa6da20a91fc8f0bb6cb4be335cc4",
+    "final-desktop-comparison.png": "3b7477d8e52936fbd1a4f4472c9b5523f817aa793d2ad0252b48c10044d2dba1",
+    "final-desktop-group-risk.png": "56b9309688614db06f3017c96ac4b0c995c9eb7af15e7d9a0741f2b3c1e03cd9",
+    "final-desktop-footer.png": "4bee56631a1d5f23747cc84bfa97b3303eb46222e9888ba7e33d277dc8a9d817",
+    "final-desktop-weakest.png": "d54b909f43d32803250fa3785964f3bbd6f4cbf03359148a6badaca7473f8df3",
+    "final-mobile-top.png": "ccb3e53060923e871f5694db6a930f930a03b1088f5200ed315c136d4d9d3dfa",
+    "final-mobile-comparison.png": "0621da31d2628cd854a8e5a9260ef39fe09c26c70bac158a6ada096105b99dc1",
+    "final-mobile-group-risk.png": "107b3ffd76b7b1b1a7c5965161177ab58f0d892037b7fbabb715873b9628cf3c",
+    "final-mobile-footer.png": "16f0ab6204922e957e69be1ec1ddfe30f0d59739883ec9a87b560769c06fb034",
+    "../weakest-evaluation.png": "7041684fa95c47abe0d64d5cc7a23cb364ba6a45109f96615c18880b3fbc6414"
+  },
+  "local_links": [
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/weakest-calibration.json",
+      "text": "Exact states, fills and trade outcomes",
+      "raw": "weakest-calibration.json",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\weakest-calibration.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/weakest-calibration.csv",
+      "text": "Daily CSV",
+      "raw": "weakest-calibration.csv",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\weakest-calibration.csv",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/weakest-evaluation.json",
+      "text": "Exact states, fills and trade outcomes",
+      "raw": "weakest-evaluation.json",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\weakest-evaluation.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/weakest-evaluation.csv",
+      "text": "Daily CSV",
+      "raw": "weakest-evaluation.csv",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\weakest-evaluation.csv",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/weakest-early.json",
+      "text": "Exact states, fills and trade outcomes",
+      "raw": "weakest-early.json",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\weakest-early.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/weakest-early.csv",
+      "text": "Daily CSV",
+      "raw": "weakest-early.csv",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\weakest-early.csv",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/weakest-later.json",
+      "text": "Exact states, fills and trade outcomes",
+      "raw": "weakest-later.json",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\weakest-later.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/weakest-later.csv",
+      "text": "Daily CSV",
+      "raw": "weakest-later.csv",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\weakest-later.csv",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/weakest-2023.json",
+      "text": "Exact states, fills and trade outcomes",
+      "raw": "weakest-2023.json",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\weakest-2023.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/weakest-2023.csv",
+      "text": "Daily CSV",
+      "raw": "weakest-2023.csv",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\weakest-2023.csv",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/weakest-2024.json",
+      "text": "Exact states, fills and trade outcomes",
+      "raw": "weakest-2024.json",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\weakest-2024.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/weakest-2024.csv",
+      "text": "Daily CSV",
+      "raw": "weakest-2024.csv",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\weakest-2024.csv",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/weakest-2025.json",
+      "text": "Exact states, fills and trade outcomes",
+      "raw": "weakest-2025.json",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\weakest-2025.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/weakest-2025.csv",
+      "text": "Daily CSV",
+      "raw": "weakest-2025.csv",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\weakest-2025.csv",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/weakest-2026.json",
+      "text": "Exact states, fills and trade outcomes",
+      "raw": "weakest-2026.json",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\weakest-2026.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/weakest-2026.csv",
+      "text": "Daily CSV",
+      "raw": "weakest-2026.csv",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\weakest-2026.csv",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/protocol.json",
+      "text": "Frozen protocol",
+      "raw": "protocol.json",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\protocol.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/selection.json",
+      "text": "Training selection",
+      "raw": "selection.json",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\selection.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/latest-rank-table.csv",
+      "text": "Latest group rank table",
+      "raw": "latest-rank-table.csv",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\latest-rank-table.csv",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/rank-leaderboard.csv",
+      "text": "80-cell rank table",
+      "raw": "rank-leaderboard.csv",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\rank-leaderboard.csv",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/all-results.csv",
+      "text": "All scenarios",
+      "raw": "all-results.csv",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\all-results.csv",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/findings.json",
+      "text": "Findings",
+      "raw": "findings.json",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\findings.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/native-validation.json",
+      "text": "Native validation",
+      "raw": "native-validation.json",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\native-validation.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/artifact-validation.json",
+      "text": "Artifact validation",
+      "raw": "artifact-validation.json",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\artifact-validation.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/implementation-amendment-v2.json",
+      "text": "Numerical amendment",
+      "raw": "implementation-amendment-v2.json",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\implementation-amendment-v2.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/prior-duration-context.json",
+      "text": "Matched capped context",
+      "raw": "prior-duration-context.json",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\prior-duration-context.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/seven-group-momentum-20261203-v1/evidence-assessment.json",
+      "text": "Evidence review",
+      "raw": "evidence-assessment.json",
+      "path": "D:\\projects\\systematic_trading\\research\\seven-group-momentum-20261203-v1\\evidence-assessment.json",
+      "exists": true,
+      "anchorOk": true
+    }
+  ],
+  "missing_links": [],
+  "external_links": [
+    {
+      "href": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library/det_mom_factor.html",
+      "text": "French momentum construction",
+      "raw": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library/det_mom_factor.html"
+    },
+    {
+      "href": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html",
+      "text": "Ridge objective",
+      "raw": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html"
+    }
+  ],
+  "visual_inspection": "pending",
+  "machine_checks_pass": true
+}

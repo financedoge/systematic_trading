@@ -1,0 +1,51 @@
+{
+  "gates": [
+    {
+      "evidence": "232 original snapshots across29 funds retained; eight snapshots/fund do not create a long continuous holdings history.",
+      "item": "Original SEC filing source capture",
+      "status": "source_complete"
+    },
+    {
+      "evidence": "32-case diagnostic covers217/232anchors; all96 ambiguous-case contexts have one currency match, but currency is not listing proof. Full9438 ambiguous observations and other identity gaps remain.",
+      "item": "Dated full-cohort listing identities",
+      "status": "unresolved"
+    },
+    {
+      "evidence": "Retained annual CRSP identities stop2025-12-31; prior monthly/quarterly alias probes denied. Need licensed readable newer vintage; do not extrapolate.",
+      "item": "U.S. 2026 coverage",
+      "status": "external_source_access_gap"
+    },
+    {
+      "evidence": "Prices match assembled records;1034 finite component/native factor comparisons differ.665 North American assembled factors missing. Reconcile construction and tax/terminal conventions before admission.",
+      "item": "Global total-return semantics",
+      "status": "unresolved"
+    },
+    {
+      "evidence": "68 distributions,8 delistings,56 daily case rows;4/4 selected terminal returns match daily vendor total returns. Clean split/missing-terminal positive controls still required.",
+      "item": "U.S. event diagnostic",
+      "status": "bounded_check_passed"
+    },
+    {
+      "evidence": "13 GBP currency links x202 dates:2626 records perfeed, exactagreement;52 CF rows/feed. Vendor2011 manual documents direction; current fixing/availability and policy for carried rates remain.",
+      "item": "FX source and direction",
+      "status": "bounded_source_check_passed_not_published"
+    },
+    {
+      "evidence": "No mapping, price, FX or return publication; require full supported pool, pinned hashes and explicit missingness.",
+      "item": "Full continuous audited publication",
+      "status": "not_started_pending_gates"
+    },
+    {
+      "evidence": "No research returns/backtests; no weakest-performance ETF chart until a declared performance study exists.",
+      "item": "Strategy discovery",
+      "status": "not_ready"
+    }
+  ],
+  "next_actions": [
+    "Obtain readable newer CRSP vintage for2026 or explicitly redesign study dates with operator agreement; preserve29-fund scope.",
+    "Qualify dated held-listing rules for full cohort, including32 absent ISINs and435 cross-source overlaps.",
+    "Resolve component-versus-assembled factor construction with vendor documentation; audit tax, split and terminal examples and absent factors.",
+    "Audit FX fixing/availability and carried-rate policy, then capture full histories and publish a verified batch before any strategy calculation."
+  ],
+  "ready_for_strategy_discovery": false
+}

@@ -1,0 +1,49 @@
+{
+  "failure_evidence": {
+    "research\\seven-group-momentum-20261203-v1\\independent-entropy-validation.json": "8e7178dee7b8ab2c5cea42d3c4f9c2f3cf6c6223e7bbabf0dfae847f6b8830d5",
+    "research\\seven-group-momentum-20261203-v1\\projection-failure.json": "97ee5579ceb2687924d15e8ec2dd24d9024e391b73edc9a3678e58aa87b34591",
+    "scripts\\diagnose_seven_group_projection.py": "eb9a410e810135e95290efffc073c2f245a029ec67912d4143edc4c3f6315f84",
+    "scripts\\validate_seven_group_entropy.py": "50a43661698fb3c6346accac2d1803c0b2e9e856adefa4f78aee1f8893b4e836",
+    "var\\research\\seven-group-momentum-20261203-v1\\diagnostics\\projection-failure.npz": "3b546c6740811347791a901c9ca3047ce34d4c6f0da4f0b8af019046d0821505"
+  },
+  "invariants": [
+    "Original protocol and source seals remain valid",
+    "Original score/model artifacts reused without refitting",
+    "Original successful entropy solutions remain bitwise unchanged",
+    "Same projected group vector and feasible profile support",
+    "Same maximum-entropy objective and all original acceptance certificates",
+    "Same selection recipes, widths, readiness, cadences, caps and outcome guards"
+  ],
+  "numerical_contract": {
+    "algorithm": "Positive-face nullspace Newton with fraction-to-boundary and Armijo descent.",
+    "certificates": {
+      "maximum_dual_gap": 1e-08,
+      "minimum_dual_gap": -1e-09,
+      "primal_equality": 1e-08,
+      "stationarity": 1e-06
+    },
+    "derivative": "True log(p/count)+1 on strictly positive supported face; no clipping in polish.",
+    "invariants": "Unchanged feasible-support LPs, projected group vector, profile multiplicity, entropy objective and acceptance certificates.",
+    "scope": "Numerical repair only after original entropy certificate failure.",
+    "successful_parent": "No polishing or numerical modification when original certificate passes.",
+    "version": "seven-group-momentum-projection-v2"
+  },
+  "original_implementation_seal_sha256": "bd9eeeaf6bf6efdf34f7757aa036102c8b531fb3b08881c5712e2cb9d742fbcf",
+  "original_score_receipt_sha256": "57cb3e4f6868d9da4c147b24a3fca32acf4306980529e563443b2bd323ebc2c1",
+  "portfolio_outcomes": false,
+  "protocol_sha256": "b31d1ed96209e146d866c5f0bd26576400c7ed2a68205a774176218d670cd7ce",
+  "reason": "Original SLSQP objective termination left stationarity marginally above the unchanged KKT limit.",
+  "recorded_at": "2026-12-02T16:48:01.334795+00:00",
+  "replacement_sources": {
+    "scripts\\research_seven_group_momentum_v2.py": "9a6a5a475cbe7e5f1a960e9ba4cd1e3b6fe73fc1dbb6f45c0f73194a1a43bf65",
+    "scripts\\seven_group_momentum_portfolio_v2.py": "038cad8699c6725d46fbf3fb275727696f51c6728ce40814d01448557357bfa8",
+    "scripts\\seven_group_momentum_projection_v2.py": "d419034d4e3b49f0d2724d60ac9d32983839aff28c2121c932751949fc32cc63"
+  },
+  "runtime_mutation": false,
+  "study": "seven-group-momentum-20261203-v1",
+  "targets_written_before_amendment": false,
+  "test_sources": {
+    "tests\\test_seven_group_entropy_review.py": "42f4ee23a270ffe66274ab546581af7d291253f411ed0b5dd4edd25212115ac4",
+    "tests\\test_seven_group_momentum_numerics_v2.py": "de8d25a2068d282cc2a9204e14cd6a448ce983148e94c6fc23280c1609f2b335"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "reviewed_at": "2026-12-01T16:31:00.040126+00:00",
+  "scope": "Independent read-only causal-contract, saved-artifact and scientific outcome review; no parameter changes.",
+  "causality": "No critical leakage found. Next-state forecasting matches monthly return conditioning; all end-open and matured-label cutoffs verified.",
+  "verification": {
+    "state_hashes": 132,
+    "forecast_hashes": 132,
+    "forecast_training_cutoffs": 6926,
+    "response_hashes": 132,
+    "response_interval_cutoffs": 4775,
+    "allocation_cash_and_risk_audits": 5214,
+    "evaluation_result_hashes": 54
+  },
+  "effective_sample": {
+    "first_ready_forecast": "2020-02-03",
+    "first_effective_portfolio_tilt": "2021-10-01",
+    "forecast_gap": [
+      "2025-11-03",
+      "2026-07-01"
+    ],
+    "forecast_resume": "2026-08-03",
+    "evaluation_scored_months": 37,
+    "evaluation_2026_scored_months": 4,
+    "latest_risky_response_models_ready": 45,
+    "risky_models": 51
+  },
+  "outcome": "No incremental macro or momentum advantage over its matched control under the frozen rule. Macro loses CAGR and Sharpe in all six aggregate cost/delay cases and both evaluation eras. All three timing selectors retain monthly.",
+  "limits": [
+    "Growth is relative recent activity; inflation is acceleration, not high/low levels or official recession/deflation.",
+    "Original daily archives do not establish actual historical app capture; first_seen applies only November2 and December1 monthly states.",
+    "Current supported ETF cohort is retrospective; dated liquidity admission does not remove survivorship or full-market selection bias.",
+    "Only24 total return examples required; some zones have zero observations and shrink to own unconditional mean.",
+    "Rank tilts discard effect size: tiny noisy active-return differences can span full0.75–1.25 multipliers.",
+    "US macro states on foreign assets, overlapping bond groups, and all-admitted scores versus momentum-held members limit interpretation.",
+    "Independent marginal probability product is uncalibrated; repeated development history is not prospective validation."
+  ],
+  "source_mutations": false,
+  "selection_mutations": false
+}

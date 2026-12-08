@@ -1,0 +1,172 @@
+{
+  "anchors": 232,
+  "anchors_with_dated_observation": 120,
+  "anchors_without_dated_observation": 112,
+  "audit_runner_sha256": "880ee671f4a78ace8dd50d215516e00a790f6922c722d0219ab48c2ac8a90c06",
+  "backtests": 0,
+  "capture_manifest_sha256": "59a520f20fcc53ed2822591f1bccd9f886dd3340fcae8d3c0a77f7146d767e50",
+  "cases": 32,
+  "category_counts": {
+    "historical_transition": 2,
+    "same_company_ambiguity": 24,
+    "unique_control": 6
+  },
+  "category_diagnostics": {
+    "historical_transition": {
+      "contexts_with_exactly_one_raw_currency_match": 0,
+      "contexts_with_multiple_raw_currency_matches": 0,
+      "contexts_with_no_raw_currency_match": 8,
+      "missing_SEC_currency": 8,
+      "no_observed_currency": 8
+    },
+    "same_company_ambiguity": {
+      "contexts_with_exactly_one_raw_currency_match": 0,
+      "contexts_with_multiple_raw_currency_matches": 0,
+      "contexts_with_no_raw_currency_match": 96,
+      "missing_SEC_currency": 80,
+      "no_observed_currency": 104,
+      "raw_currency_differs_from_SEC": 8
+    },
+    "unique_control": {
+      "contexts_with_exactly_one_raw_currency_match": 0,
+      "contexts_with_multiple_raw_currency_matches": 0,
+      "contexts_with_no_raw_currency_match": 24,
+      "missing_SEC_currency": 24
+    }
+  },
+  "companies": 34,
+  "current_descriptor_pairs": 33,
+  "descriptor_item_counts": {
+    "EPF": 53,
+    "MKTLIST": 27,
+    "PRIHISTROW": 32
+  },
+  "descriptor_null_end_rows": 110,
+  "identifier_item_counts": {
+    "CUSIP": 26,
+    "EXCHG": 25,
+    "ISIN": 60,
+    "SEDOL": 62,
+    "TIC": 25
+  },
+  "licensed_mappings_exported": 0,
+  "limits": [
+    "This32-case diagnostic does not narrow the full29-fund cohort.",
+    "Raw currency equality is context only; matching currency and missing competing-feed rows do not identify the held listing.",
+    "Current descriptors cannot backfill history. NULL primary-history boundaries and provider item/status/quotation conventions remain unqualified.",
+    "No OHLCV or return values were selected; currency/quotation/status rows are retained licensed source context."
+  ],
+  "mapping_admissions": 0,
+  "pairs": 58,
+  "pairs_without_current_global_descriptor": 25,
+  "price_status_counts": {
+    "10": 648,
+    "5": 54
+  },
+  "prices_or_returns_downloaded": 0,
+  "protocol_sha256": "62d64331539d87bda1cb49ee704bf3919dad2aa6f1484053cacc812b08ee110b",
+  "publications": 0,
+  "queries": [
+    {
+      "columns": [
+        "read_only",
+        "statement_timeout"
+      ],
+      "name": "connection",
+      "response_sha256": "7cc6e7688f3bf57ffb797702f794e3e4e725acb758748a0d86eeee67f56cc062",
+      "rows": 1,
+      "sha256": "864febc623d7838f5efb07bb5bb38d2a3b3b7d5bf4a39869479aaddfe7bd62d5"
+    },
+    {
+      "columns": [
+        "gvkey",
+        "iid",
+        "item",
+        "itemvalue",
+        "effdate",
+        "thrudate"
+      ],
+      "name": "dated-issue-descriptor-history",
+      "response_sha256": "d7e4b243d02e205d53ac84ab297756902d74bd317fa5223867fb29789c78dcab",
+      "rows": 112,
+      "sha256": "4e8729fb6fdbc01a57aa02126f89ef037e39b3afdc3d87465e0a198d81482094"
+    },
+    {
+      "columns": [
+        "gvkey",
+        "iid",
+        "tic",
+        "cusip",
+        "dlrsni",
+        "dsci",
+        "epf",
+        "exchg",
+        "excntry",
+        "ibtic",
+        "isin",
+        "secstat",
+        "sedol",
+        "tpci",
+        "dldtei"
+      ],
+      "name": "current-security-context",
+      "response_sha256": "04a56ddbb04cae1f3dff9d53863568651befcc6c96a843656ccc0acc40f7ab59",
+      "rows": 33,
+      "sha256": "449386889db438a35dd52ff5d40574a936027735199d52939189084a8a909b04"
+    },
+    {
+      "columns": [
+        "gvkey",
+        "iid",
+        "conm",
+        "sedol",
+        "isin",
+        "fic",
+        "gsubind",
+        "gind"
+      ],
+      "name": "current-daily-name-context",
+      "response_sha256": "903cfa4a9610bbe0cbed7ebdfe00a0818b57282d7f67ad0327a5eee252e7e643",
+      "rows": 33,
+      "sha256": "5457f7d055ddd647b0245a80b46601c4b008f426b03b6ef49f946e53783ca292"
+    },
+    {
+      "columns": [
+        "gvkey",
+        "iid",
+        "item",
+        "itemvalue",
+        "efffrom",
+        "effthru"
+      ],
+      "name": "all-identifier-history-for-cases",
+      "response_sha256": "4a9ba721ed1d837d03b91a798810f8f7eb852ab1b0321fe23a9040ec542bef85",
+      "rows": 198,
+      "sha256": "0bc782f2ed3d03822b273cb5df07871a832854ed57bcdf8b16c321ea7a2ab626"
+    },
+    {
+      "columns": [
+        "gvkey",
+        "iid",
+        "anchor_date",
+        "datadate",
+        "curcdd",
+        "qunit",
+        "prcstd"
+      ],
+      "name": "dated-currency-and-quotation-context",
+      "response_sha256": "4ca34a4d580ee5ee71252003f5eec5cb60bda20ce50c2675ffcc53f833bebda7",
+      "rows": 814,
+      "sha256": "789af78188f23cfdaa917b093634dad8bd94793a664142ad20a48a7c7b2e001b"
+    }
+  ],
+  "quotation_unit_counts": {
+    "1.0000": 702
+  },
+  "raw_currency_comparisons": {
+    "missing_SEC_currency": 112,
+    "no_observed_currency": 112,
+    "raw_currency_differs_from_SEC": 8
+  },
+  "status": "bounded_listing_source_diagnostic_complete_no_mapping_admission"
+}

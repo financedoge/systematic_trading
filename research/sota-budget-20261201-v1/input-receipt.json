@@ -1,0 +1,130 @@
+{
+  "baseline_oracle": "D:\\projects\\systematic_trading\\var\\tracked_strategies\\7f6f8fe2e79493404876bdb13b50c7628bb77618ee77d4fa5e553174da238a2c\\m1_14\\python\\research_fr25_14_v1.json",
+  "benchmarks": {
+    "BIL": {
+      "complete_from_parent_start": true,
+      "missing_replay_dates": [],
+      "published": true,
+      "rows": 3747
+    },
+    "URTH": {
+      "complete_from_parent_start": true,
+      "missing_replay_dates": [],
+      "published": true,
+      "rows": 3742
+    }
+  },
+  "bundle": "D:\\projects\\systematic_trading\\var\\tracked_strategies\\7f6f8fe2e79493404876bdb13b50c7628bb77618ee77d4fa5e553174da238a2c\\m1_14\\bundles\\research_fr25_14_v1",
+  "captured_at": "2026-12-01T16:02:20.648609+00:00",
+  "end": "2026-11-30",
+  "history_start": "2012-01-05",
+  "inputs": {
+    "D:\\projects\\systematic_trading\\research\\sota-budget-20261201-v1\\dependency-impact.json": "85bb9ce49dd985b2e9ae0581dcd191cb48a5fa0376aa61424f4cf62c5de37d5a",
+    "D:\\projects\\systematic_trading\\research\\sota-budget-20261201-v1\\reuse-review.json": "1b4a6a77aa0296b24347836e85b0a5db2387f0fdda7abf439a98c095519e0d71",
+    "D:\\projects\\systematic_trading\\var\\research\\sota-budget-20261201-v1\\inputs.npz": "8c8b8468b65a5bef44f825285ca1156920d6ac7a17979c88c3efab51cddfaab0",
+    "D:\\projects\\systematic_trading\\var\\research\\sota-budget-20261201-v1\\monthly.json": "301fd8a735a863a6c3e9de71d61f080129b352837ac83911db84af69e34a8dc0",
+    "D:\\projects\\systematic_trading\\var\\research\\sota-budget-20261201-v1\\parent-reference.json": "bab9cb09ca6524decb66716b76535f7941390570d021b22dc18712d740ac4ea1",
+    "D:\\projects\\systematic_trading\\var\\research\\sota-budget-20261201-v1\\recipe.json": "b48cf7cd771c64f121ab518111b3b06e9781c77d1e68c3d4f703dc425c25b4a8",
+    "D:\\projects\\systematic_trading\\var\\tracked_strategies\\7f6f8fe2e79493404876bdb13b50c7628bb77618ee77d4fa5e553174da238a2c\\m1_14\\bundles\\research_fr25_14_v1\\decisions.json": "301fd8a735a863a6c3e9de71d61f080129b352837ac83911db84af69e34a8dc0",
+    "D:\\projects\\systematic_trading\\var\\tracked_strategies\\7f6f8fe2e79493404876bdb13b50c7628bb77618ee77d4fa5e553174da238a2c\\m1_14\\bundles\\research_fr25_14_v1\\manifest.json": "dba0271332898df7b4d71217b035305f8e80e1add8fcaaa6a973e9475b6632ba",
+    "D:\\projects\\systematic_trading\\var\\tracked_strategies\\7f6f8fe2e79493404876bdb13b50c7628bb77618ee77d4fa5e553174da238a2c\\m1_14\\bundles\\research_fr25_14_v1\\spec.json": "2f6d54d92dba91d7d4b3be8b1e95d27fa2ab4a2ed902a713c6e713572ba722cc",
+    "D:\\projects\\systematic_trading\\var\\tracked_strategies\\7f6f8fe2e79493404876bdb13b50c7628bb77618ee77d4fa5e553174da238a2c\\m1_14\\input_manifest.json": "67827d9b1ea9cbac22a3b9810fbe2c287e0dbe630d353d32e4e6723e01eff204",
+    "D:\\projects\\systematic_trading\\var\\tracked_strategies\\7f6f8fe2e79493404876bdb13b50c7628bb77618ee77d4fa5e553174da238a2c\\m1_14\\protocol.json": "70a80df94cd1ec2c82c60b355b4ccdba344433e017e26821f9cac8792dba915e",
+    "D:\\projects\\systematic_trading\\var\\tracked_strategies\\7f6f8fe2e79493404876bdb13b50c7628bb77618ee77d4fa5e553174da238a2c\\m1_14\\python\\research_fr25_14_v1.json": "6effdfadcd01f4eab109f5ccae8d160ea2b07f6bd0823bec4c7a4df8cf45c50b",
+    "D:\\projects\\systematic_trading\\var\\tracked_strategies\\7f6f8fe2e79493404876bdb13b50c7628bb77618ee77d4fa5e553174da238a2c\\m1_14\\worker.json": "af295ae62bdf2dc795342a80fc2413e49936a9c93f8bf0a221f37f101fd1518f"
+  },
+  "key": "research_fr25_14_v1",
+  "latest_global_catalog": {
+    "cutoff": "2026-11-30",
+    "published_at": "2026-12-01T12:27:07.550199+00:00",
+    "version": "27d339516a853caf1f2c620c97dab95ad29f5dc6d0ee60595864c8734855287b"
+  },
+  "limitations": [
+    "Historical adjusted prices are reconstructed vintages; publication availability remains uncertified.",
+    "Historical macro uses explicit archive_daily assumptions; actual first_seen applies prospectively.",
+    "Daily theoretical targets require a separately declared historical monthly macro carry policy.",
+    "USD research accounting uses whole adjusted units and no FX; no claim about CNH realized PnL.",
+    "Previously inspected history is retrospective; no untouched holdout claim.",
+    "This current-SOTA scope has 14 candidates, not a full-pool new-universe study.",
+    "Missing benchmark observations remain NaN; no filled or substituted prices."
+  ],
+  "observations": 3747,
+  "parent": "D:\\projects\\systematic_trading\\var\\tracked_strategies\\7f6f8fe2e79493404876bdb13b50c7628bb77618ee77d4fa5e553174da238a2c\\m1_14",
+  "parent_calculation_status": "Current",
+  "parent_financial_pin": {
+    "batch": "932c23cfe748eaf0c013d0cb0860edf9354bf2d7eeacdc9c844c3100f05d7226",
+    "root": "D:\\projects\\systematic_trading\\var\\governance\\economic-catalogs\\acf4d417c96589132ec25ced15c8691614701a628c8bb35db55398f90adc1d85"
+  },
+  "parent_start": "2016-01-04",
+  "parent_usd_pin": {
+    "basis": "Same-vintage nominal broad dollar index; Jan 2006 average = 100",
+    "batch": "f839d732388f22b0bab0ee00d60b42138c617b2a7a6e0888119b7cfe0a0d2c38",
+    "files": {
+      "audit.json": "b9113d5fed57429968f578092697d38390aa24c15c6a2e878f5dbf577f5ae043",
+      "history.json": "1161ad5f4e6bceb042245a684b8c7455ff781cebefbde637d057dcf79627ca1f",
+      "snapshots.json": "425b43792d6cfe65053fed13e478367e367c34439935908318c7d82be2affd51"
+    },
+    "limitations": [
+      "ALFRED vintage dates are daily archive evidence, not independently certified intraday dissemination timestamps.",
+      "An index level history can change across vintages; each feature uses one intact vintage.",
+      "Valid-observation horizons can span missing source observations; calendar span is bounded and reported."
+    ],
+    "root": "D:\\projects\\systematic_trading\\var\\governance\\usd-52999ff9fa576fb3252fcee21dbfc8d7e7d37a6ee1db8b6561a0d1f62bed750d"
+  },
+  "price_pin": {
+    "batch": "ad427d0a5e23a212946a5bc13aefbdcc845196fbb4144ee1c3e5a72faaf40173",
+    "root": "D:\\projects\\systematic_trading\\var\\governance\\listed-2026-11-30-278551b111d5"
+  },
+  "role": {
+    "active_version": "fe2d3613-4694-4d27-925a-c53536932eab",
+    "allocations": [
+      {
+        "strategy_key": "research_fr25_14_v1",
+        "weight": "1"
+      }
+    ],
+    "pending": false,
+    "revision": 7,
+    "sota_key": "research_fr25_14_v1"
+  },
+  "schema_version": 1,
+  "source_sha256": {
+    "D:\\projects\\systematic_trading\\scripts\\prepare_sota_budget_study.py": "27bfb6a8f9caf4e746b8ffc9449adeff066551977f1b9f70a073890bb7b282b7"
+  },
+  "study": "sota-budget-20261201-v1",
+  "symbols": [
+    "DBC",
+    "EWH",
+    "EWJ",
+    "EWY",
+    "GLD",
+    "HYG",
+    "IEF",
+    "LQD",
+    "MCHI",
+    "SPY",
+    "TLT",
+    "VGK",
+    "XLB",
+    "XLE"
+  ],
+  "verified_governed_files": {
+    "bars/BIL.jsonl.gz": "85bccef2df2f81da9026be369d70b3484aa795cbdbcbecb84644e1361ed9c4a8",
+    "bars/DBC.jsonl.gz": "dcd2bddb2bd0e96995b03c8815bb62b93c5989901d4dabb65b3835b668d76764",
+    "bars/EWH.jsonl.gz": "2b7fc2e33030d0d38c17b718cce7eef175187e25771998b76ab5a581baf54443",
+    "bars/EWJ.jsonl.gz": "324a9683902ffe957f2cf0bac856e72dbf0c73769efd222732750086ae280482",
+    "bars/EWY.jsonl.gz": "0adf174234abe95621eedccf2bb8193fddaac495cb2ba621c6ee00e735692202",
+    "bars/GLD.jsonl.gz": "74db4478d585128965c4be63f266c7182b0ce0cd179807b0703d4a6638cfbe12",
+    "bars/HYG.jsonl.gz": "1d48022f5aa1dd26bfb56dfd7eefed3259eb2139a1c789f0bfa627f0f38c0d73",
+    "bars/IEF.jsonl.gz": "4d69d9ba02951a4562e6724d5097ff4aa00c78ac2c7b6d08c838c1f4d5baf3bf",
+    "bars/LQD.jsonl.gz": "e148a4a1f72c6b0b36c5e53833c83201a65687c57b6d51ef2a5763f552319f5d",
+    "bars/MCHI.jsonl.gz": "86bdde01fc1d5d0e6c951ea4d18b9f2304c3a194c3d7e14843d659d92b150eec",
+    "bars/SPY.jsonl.gz": "2136a358f212ddeeed8bd521763e1cd98150a7adfaed82ef08e47a41a3bf4537",
+    "bars/TLT.jsonl.gz": "0dbde2cdc2f2482c3001fa6489720992b93d42c19876884202afa87fa1b62e97",
+    "bars/URTH.jsonl.gz": "09d59b4f03a961dee7d2cafdc2c023f1ac7ee812950da44e5d78950f135e8a69",
+    "bars/VGK.jsonl.gz": "f7c1bd5c858bd74d3f92cc1e54a1f42ebc2dffb8ae501ac2f67298ebb92c7fc7",
+    "bars/XLB.jsonl.gz": "dd5829f76777697edb16499fedc94e27aad3a058ece81c680c9649f06e1553fc",
+    "bars/XLE.jsonl.gz": "24e5b6f5af1c5a7b5ba747f3c0a0c896c24e85a3553b791e98698ec1374a05c8",
+    "parent.json": "fa0b32ad699850676d2fea768db59ba8222a1d9c5e8b414880c395595b8e8206"
+  }
+}

@@ -22,6 +22,11 @@ below remain authoritative; dated deployment receipts are historical observation
 
 ## Strategy dependency contracts
 
+Strategies and System expose [calculation progress](strategy-calculation-progress.md)
+from the application's refresh queues and atomic calculation telemetry. Replay
+groups, publication stages and freshness/readiness remain separate; progress
+does not grant execution authority or relax dependency/publication guards.
+
 `research/strategy_dependencies.json` pins the executable contracts of registered
 strategy versions and declares recipe ancestry, shared services, report benchmarks
 and any dependency requiring continuing monitoring. The application resolves
@@ -354,6 +359,17 @@ research candidate is not automatically a tracked strategy or an executable
 allocation. [First expanded study](etf-expansion-findings-2026-10-14.md).
 
 ### Monitoring state and refresh
+
+The native USD/M1 target worker uses a bounded `FeatureWorkspace` for one
+verified input generation and decision date, shared across that day's strategy
+variants. It reuses technical features, volatility and audited activity while
+preserving provider arithmetic, Decimal state, exact windows and raw/adjusted
+separation. All references are cleared on exit; admission limits fall back to
+normal calculation. It does not cache models, portfolio state or future jobs.
+`calculation.feature_reuse_enabled=false` selects the uncached rollback path in
+a new immutable revision. The switch and workspace source are included in
+worker manifests and code invalidation. See the
+[contract and matched validation](shared-feature-implementation-20261118.md).
 
 Monitoring membership is application state in the transactional strategy-control tables, under the global `strategy-monitoring-v1` scope. The versioned config seeds membership; immutable operator events override it across account resets. Each archive/restore increments a generation and uses compare-and-swap, with guarded allocation revisions. PostgreSQL serializes lifecycle and allocation commits with a shared advisory lock; SQLite tests use an immediate transaction.
 

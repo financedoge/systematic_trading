@@ -1,0 +1,28 @@
+{
+  "anchors": 232,
+  "categories": {
+    "historical_transition": {
+      "contexts_one_matching_issues": 8,
+      "no_observed_currency": 8,
+      "raw_currency_matches_SEC": 8
+    },
+    "same_company_ambiguity": {
+      "contexts_one_matching_issues": 96,
+      "no_observed_currency": 7,
+      "raw_currency_differs_from_SEC": 89,
+      "raw_currency_matches_SEC": 96
+    },
+    "unique_control": {
+      "contexts_one_matching_issues": 24,
+      "raw_currency_matches_SEC": 24
+    }
+  },
+  "coverage": {
+    "(False, False)": 15,
+    "(False, True)": 97,
+    "(True, False)": 120
+  },
+  "limitation": "Currency matches are diagnostic only; no primary-listing inference or current-descriptor backfill.",
+  "mapping_admissions": 0,
+  "publications": 0
+}

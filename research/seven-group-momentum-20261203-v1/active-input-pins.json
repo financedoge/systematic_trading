@@ -1,0 +1,435 @@
+{
+  "asset_search": {
+    "catalog_sha256": "d6b842ccd78766d47766173063fd27cf511e510b42de7820a4fae6442afb9b7f",
+    "commands": [
+      "scripts/check_strategy_assets.py --search momentum",
+      "scripts/check_strategy_assets.py --search ridge"
+    ],
+    "inspected_assets": {
+      "economic-ridge-v1": {
+        "contract": {
+          "availability": "Completed observations only; actual capture and vintage cutoffs remain binding.",
+          "basis": "adjusted",
+          "cadence": "monthly fit; daily inference",
+          "inputs": {
+            "economic-context-v1": "f755c1c4cfd9f086a2a5a39336d101e8e809110919c0d4e4fa3c5f2e22c8b060",
+            "prices-adjusted-v1": "95820f8d59b4b1a0dde448f7d99f1956d29a1a2fe1cd91144b4a28516ab6b17c"
+          },
+          "kind": "signal",
+          "missing": "Abstain or fail under the frozen provider contract; never fill or substitute.",
+          "monitor": "evidence_gap",
+          "parameters": {},
+          "provider": "systematic_trading.research.economic_tracking:economic_inputs"
+        },
+        "limitations": [
+          "Audited histories do not certify historical dissemination availability."
+        ],
+        "name": "Economic expanding ridge",
+        "sha256": "faf9bbf9b8de8f36aeb518ee21504e1dc159cd7ab634907a0212e7b531649402",
+        "source": null
+      },
+      "m1-selection-v1": {
+        "contract": {
+          "availability": "Completed observations only; actual capture and vintage cutoffs remain binding.",
+          "basis": "adjusted",
+          "cadence": "daily",
+          "inputs": {
+            "activity-raw-v1": "29c24b0ad948a89d39d1c280a05f4da684b15a412f609d9744dee8b48862b4e8",
+            "prices-adjusted-v1": "95820f8d59b4b1a0dde448f7d99f1956d29a1a2fe1cd91144b4a28516ab6b17c"
+          },
+          "kind": "signal",
+          "missing": "Abstain or fail under the frozen provider contract; never fill or substitute.",
+          "monitor": "m1_rank_ic",
+          "parameters": {},
+          "provider": "systematic_trading.research.signal_decay_job:signal_values"
+        },
+        "limitations": [
+          "Audited histories do not certify historical dissemination availability."
+        ],
+        "name": "M1 momentum and volume selection",
+        "sha256": "6d69d9d053b30906da639e2913717043bd1aab3627136a7cbe223d2d53250f2f",
+        "source": null
+      },
+      "usd-ridge-12-v1": {
+        "contract": {
+          "availability": "Completed observations only; actual capture and vintage cutoffs remain binding.",
+          "basis": "adjusted",
+          "cadence": "monthly fit; daily inference",
+          "inputs": {
+            "prices-adjusted-v1": "95820f8d59b4b1a0dde448f7d99f1956d29a1a2fe1cd91144b4a28516ab6b17c",
+            "usd-vintages-v1": "1ae826542bbb2ff41995135a6d0a11a61790f59460c8a268ab7286a18777ff84"
+          },
+          "kind": "signal",
+          "missing": "Abstain or fail under the frozen provider contract; never fill or substitute.",
+          "monitor": "evidence_gap",
+          "parameters": {
+            "universe_size": 12
+          },
+          "provider": "systematic_trading.research.usd_tracking:prepare_usd_schedule"
+        },
+        "limitations": [
+          "Audited histories do not certify historical dissemination availability."
+        ],
+        "name": "USD ridge \u00b7 12 ETFs",
+        "sha256": "812d254c869e81d081bf3331017dae642d7f23482bde0e2820200ad8aae4d111",
+        "source": null
+      },
+      "usd-ridge-14-v1": {
+        "contract": {
+          "availability": "Completed observations only; actual capture and vintage cutoffs remain binding.",
+          "basis": "adjusted",
+          "cadence": "monthly fit; daily inference",
+          "inputs": {
+            "prices-adjusted-v1": "95820f8d59b4b1a0dde448f7d99f1956d29a1a2fe1cd91144b4a28516ab6b17c",
+            "usd-vintages-v1": "1ae826542bbb2ff41995135a6d0a11a61790f59460c8a268ab7286a18777ff84"
+          },
+          "kind": "signal",
+          "missing": "Abstain or fail under the frozen provider contract; never fill or substitute.",
+          "monitor": "evidence_gap",
+          "parameters": {
+            "universe_size": 14
+          },
+          "provider": "systematic_trading.research.usd_tracking:prepare_usd_schedule"
+        },
+        "limitations": [
+          "Audited histories do not certify historical dissemination availability."
+        ],
+        "name": "USD ridge \u00b7 14 ETFs",
+        "sha256": "414f8dab5b9afe0e326c07e1f03eb57c13c1c4d9ee7e8d3275dcbc536904e780",
+        "source": null
+      }
+    }
+  },
+  "limitations": [
+    "Reconstructed audited price vintage does not certify historical dissemination.",
+    "Current supported cohort is not a historical security master.",
+    "Both2020-22 and2023-26 were previously inspected; next fits are retrospective development, not fresh OOS.",
+    "Foreign bond units remain missing in duration-required construction."
+  ],
+  "model_warmup": "Published model-only2012panel; exactparent prices/mapping throughoutoverlap; legitimate earlyadmission retained, parentreplayadmission exactfrom2019Dec31.",
+  "new_fits": false,
+  "new_portfolio_outcomes": false,
+  "new_targets": false,
+  "price_pin": {
+    "batch": "27d339516a853caf1f2c620c97dab95ad29f5dc6d0ee60595864c8734855287b",
+    "root": "D:\\projects\\systematic_trading\\var\\governance\\listed-2026-11-30-b72b20a92a03"
+  },
+  "protected_paths": [
+    "D:\\projects\\systematic_trading\\var\\research\\macro-budget-duration-20261202-v1",
+    "D:\\projects\\systematic_trading\\var\\research\\macro-weather-20261202-v1",
+    "D:\\projects\\systematic_trading\\var\\governance\\listed-2026-11-30-b72b20a92a03",
+    "D:\\projects\\systematic_trading\\var\\published\\macro-group-exposures-v1\\batch-20261202",
+    "D:\\projects\\systematic_trading\\var\\governance\\macro-duration-20261202-v1",
+    "D:\\projects\\systematic_trading\\var\\research\\seven-group-momentum-20261203-v1"
+  ],
+  "protection": "This active consumer protects needed prior qualified input/target/benchmark files despite prior exploratory closure. Existing maintenance operates at folder granularity; no previous closure, registry or seal modified. No duplicated input archive.",
+  "published_inputs": {
+    "duration": {
+      "audit": {
+        "by_symbol": {
+          "AGG": {
+            "captured": 28,
+            "expected": 28,
+            "published": 28,
+            "qualified": 28
+          },
+          "EMB": {
+            "captured": 29,
+            "expected": 29,
+            "published": 29,
+            "qualified": 29
+          },
+          "HYG": {
+            "captured": 28,
+            "expected": 28,
+            "published": 28,
+            "qualified": 28
+          },
+          "IBND": {
+            "captured": 1,
+            "expected": 28,
+            "published": 28,
+            "qualified": 0
+          },
+          "IEF": {
+            "captured": 28,
+            "expected": 28,
+            "published": 28,
+            "qualified": 28
+          },
+          "IGOV": {
+            "captured": 1,
+            "expected": 28,
+            "published": 28,
+            "qualified": 0
+          },
+          "LEMB": {
+            "captured": 1,
+            "expected": 29,
+            "published": 29,
+            "qualified": 0
+          },
+          "LQD": {
+            "captured": 28,
+            "expected": 28,
+            "published": 28,
+            "qualified": 28
+          },
+          "MBB": {
+            "captured": 28,
+            "expected": 28,
+            "published": 28,
+            "qualified": 28
+          },
+          "SHY": {
+            "captured": 29,
+            "expected": 29,
+            "published": 29,
+            "qualified": 29
+          },
+          "TIP": {
+            "captured": 28,
+            "expected": 28,
+            "published": 28,
+            "qualified": 28
+          },
+          "TLT": {
+            "captured": 28,
+            "expected": 28,
+            "published": 28,
+            "qualified": 28
+          }
+        },
+        "captured_filings": 257,
+        "checks": [
+          "exact source hashes",
+          "SEC series and CIK identity",
+          "USD NAV balance",
+          "XML versus bulk all tenors",
+          "independent public index date",
+          "original acceptance timestamp"
+        ],
+        "current_inventory_sha256": "b6acd1de2fa44ee4ef4b5bea18c55230ddefbd2acda5eddad5e9f963b35eb3ae",
+        "errors": [],
+        "expected_source_filings": 339,
+        "limitation": "Bulk inventory ends 2026Q3, supplemented by seven verified August2026 reports public in October. Every known unavailable or unqualified filing is explicit. Current supported fund cohort is not a historical security master.",
+        "published_filings": 339,
+        "qualified_usd_filings": 254,
+        "source_inventory_sha256": "23c144f4f5a4cedfddb1cd0bdc0174516e436ddbd85ae0043eb9ec4c4ac528a9",
+        "unavailable_markers": 82
+      },
+      "batch_id": "6866386fa3e2343e19186f541b6fc6d76ad699d9760f559537b82e398670a447",
+      "contract": {
+        "acquisition_public_cutoff": "2026-11-30",
+        "asset_id": "sec-nport-usd-keyrate-risk-v1",
+        "availability": "End of evidenced public filing date in America/New_York; strictly before decision close.",
+        "cadence": "Latest observed public filing, historically quarterly; no synthetic monthly observations.",
+        "currency_policy": "Only vectors whose every reported currency is USD qualify; foreign units unresolved remain missing.",
+        "curve_identity": "USD_reported_fund_rate; SEC currency field does not establish a Treasury/real-yield curve.",
+        "formula": "100 * sum(abs(reported USD key-rate DV01)) / reported USD NAV",
+        "max_publication_age_days": 120,
+        "max_report_age_days": 180,
+        "meaning": "Non-cancelling adverse +/-100bp tenor sensitivity norm; not issuer duration or directional parallel loss.",
+        "missingness": "No backfill, forward fill beyond age gates, FX guess, current-duration substitution or synthetic scalar.",
+        "monitoring": "Publication/source hashes, identity/accounting/risk reconciliation, availability, report/publication age, missingness.",
+        "normalization_version": "nport-usd-keyrate-norm-v1",
+        "selection": "Latest report date publicly available, then latest acceptance timestamp; never backfill an amendment."
+      },
+      "files": {
+        "observations.json.gz": "df3a56dde65fe02eada7d8945d863f539559fece5a587ac31c9190ff183c7a8e"
+      },
+      "manifest_sha256": "e539118e12498b7e9633d1bbeb64354c0df4da30f59f832ee7a1538d9ef350da",
+      "publication": "D:\\projects\\systematic_trading\\var\\governance\\macro-duration-20261202-v1"
+    },
+    "mapping": {
+      "batch": "batch-20261202",
+      "files": {
+        "audit.json.gz": "43009c4800ada7d15e63011e40bfe3a03270edd7c4bd0d6c59d76aded6936c97",
+        "observations.json": "bd96eefb68c90ae58a7b01cd00144197977b3a8fb643d9c951cba16d9ffd3386",
+        "qualification.json": "b75b310139058f5cfcfb5dc19faaabb2080d63b31e8c4d62620b6286ab302ff4"
+      },
+      "groups": [
+        "rate",
+        "credit",
+        "equity",
+        "precious_metals_inflation_linked",
+        "industrial_commodities",
+        "energy_commodities",
+        "food_commodities"
+      ],
+      "manifest_sha256": "70028aff4cce0b590251a36c18afd902ea9a5a9eb40620eb2d3c989b5a9dc21f",
+      "path": "D:\\projects\\systematic_trading\\var\\published\\macro-group-exposures-v1\\batch-20261202",
+      "rows": 90
+    }
+  },
+  "reuse_reviews": [
+    {
+      "decision": "Existing M1 volume/momentum and12/14-ETF USD/economic ridge assets have incompatible features, labels or universe. Reuse audited adjusted-price basis but define a separate five-feature within-group signal and chronological model; no provider overwrite.",
+      "inspected": [
+        "m1-selection-v1",
+        "usd-ridge-12-v1",
+        "usd-ridge-14-v1",
+        "economic-ridge-v1"
+      ]
+    },
+    {
+      "decision": "Reuse exact immutable qualified observations and allocation/cap primitives. Momentum ranking/selection is new and must declare its own group eligibility, model, label availability and monitoring.",
+      "inspected": [
+        "sec-economic-budget-exposures-v1",
+        "sec-nport-usd-keyrate-risk-v1",
+        "macro-budget-duration-core-v2"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "shared_price_histories": {
+    "audits/AGG.json": "f36717a0d32866e57fce9f99cd391ef86eb11f9113d8bf557d0bedc41f61f449",
+    "audits/BIL.json": "48d5d3110d6078df3a83583df24cfcc15b81cc28e88a753bc0e5b37a7df7f8fb",
+    "audits/CORN.json": "510285c4e5dd0e89af3d083221a5b135076559c5b6ff405925ea0f09e8347584",
+    "audits/CPER.json": "5011dfdbb9d1e503749c946a0d72bf79e42b9265d3e4b14b1e01996df6fea75d",
+    "audits/DBA.json": "9328550c58dd745cbdebe9e2632d67c27a78b900a0026e7644d5d5030ca82d64",
+    "audits/DBB.json": "811420576b569a5541f52d587c6875cc843bd97dc65a2492baa6c5ffc843a2cc",
+    "audits/DBC.json": "6d6bf3f16e431c02c5718fd083d360fe92f507b6843111ead5713a722151f7da",
+    "audits/EEM.json": "b2437139a11b505e7d166a9f5bddbe20878aaa34c83a1a753de3fc1f1d53eed2",
+    "audits/EFA.json": "bc389683307624dee53dbf4908e9e6717d38011bc9b009fda37e525504a424f1",
+    "audits/EMB.json": "487a93a2ba813c2facc1c7a41ef1e513c403d5e4db51883a6cd9806fbd64a7f3",
+    "audits/EWA.json": "68296d6b19c127ba48b4ccda078c6cf769ceea26e3039f0d487df845a4d276ec",
+    "audits/EWC.json": "0e6d63c8497577c77e09193364e3bbadf39887905268f30cbf1f676ff341f3d4",
+    "audits/EWG.json": "af98bfff8af1305ea23b34392cd112737410d3d44181d488c79132209ac6da75",
+    "audits/EWH.json": "b322bd25b10ec4e92d75bf48f1a06faa457e923b2127271432ecb95a58af0da6",
+    "audits/EWJ.json": "3cad48e88aa245380136e8141ea8ecacdcb8dc6c89388ff3a01a146fdcf3b395",
+    "audits/EWT.json": "3e7ffded5bbf2cda3a86a2ffba14993299d038edd87df95c896f9f20a7e98c2b",
+    "audits/EWU.json": "9a4329f01ed701923a0c72b4a608f679bfd4da47df19be1fe3a07272907e058e",
+    "audits/EWY.json": "fd6eab34fd23246c9eeae02bf5e009e1f3eb109841a60c9773b2f7d1d182cb70",
+    "audits/GLD.json": "00239eeb6c9432081146cffb60c20bf9ffc8995cd4846b46e89439b5952118be",
+    "audits/HYG.json": "e6ad8336031c298bace28fe78fa9bc9e10c6139bd6f699d63bbc03154277453f",
+    "audits/IAT.json": "b7be347c0e4ac5c214618efe574d64955ba8d13fe64deabf9f5235a3bb24a0df",
+    "audits/IBB.json": "c6e0701ee805adf173c25fb906f479d5748a6d340ea632a99742ffc1b2dc93a1",
+    "audits/IBND.json": "4790cc936ed6600ac3237025ac9ca72836f440bf837828fb436ca71c82eede05",
+    "audits/IEF.json": "8da83c78f3ca8cd5047eb803c12ba68e16697ce960d9a1d8644814cb2d69dcb3",
+    "audits/IGOV.json": "c4e2d82e55eb7e51c65353ac10d441d2143a8188842f2eeaf701e35f8c458d08",
+    "audits/INDA.json": "6b32b426ce2f074107c7f7189a254399c50e9aab71d032dd985e0ec09d130845",
+    "audits/ITA.json": "6bb0fbc63b9091fb1d3d20868ae41780b9cd4ae270c8017bd3c32fa1be371970",
+    "audits/IWM.json": "5208cb21dc1d80eab1427cacfcacf5581f715695175ef9ee67a95376a08aa1b3",
+    "audits/LEMB.json": "74b417d360751f16f179a691ec094d8dbb6e5216347b27613a50e5389a0fb264",
+    "audits/LQD.json": "314a2805766cbd947d3434e138762e3ab4179774b7e192b54bba52e60465602c",
+    "audits/MBB.json": "396b62ab2c226cd60abc61d3f95a48b74aaa9cb7a80d49143e04b297eaf315d2",
+    "audits/MCHI.json": "0a096c9b3d10c5fc1d349b488885021d9af2e8dda6f04f30c8c28cd81b5f98fe",
+    "audits/MDY.json": "994ab8bb3213002b277aeb76588562b2e8fc4851929c4c92b5853d38c72dd4be",
+    "audits/PPLT.json": "90d7761aff06075be6d42aab461988e6de7940aed91e220a16914d3aff089a0a",
+    "audits/SHY.json": "fc279a05f4b11ca60955dc157e8d01262febc65d4d2ee7e30326fadd35d657d2",
+    "audits/SLV.json": "46400e9bbaeed17a68d13b148903775be00f59cb8618280d1bbd177102221269",
+    "audits/SOXX.json": "811a3c744c3a7421ce9aebf5b159edced2e3b29011d15f91a037591da189e759",
+    "audits/SPY.json": "beb28107a650e9e45182aa6b8acf63281a4124b0a5fdf8a0fc359bae50220fc1",
+    "audits/TIP.json": "fcceacd382a6dd3868707c7b26bd6f52d19e01460a2c2db7d24eecda6d0ddf30",
+    "audits/TLT.json": "eeed1f0b2964e2880bf15d2e8c21c1d81384f1e21365ac7140d77e9fc58b710f",
+    "audits/URTH.json": "37a1b513e7a734416bc6addba9251f8d2e3ded90a1788bf751104b77478581b2",
+    "audits/USO.json": "b4ba3ea2d89275881601766b0c4f50ecdc303f70605df5052d2e86f04ab4ea7f",
+    "audits/VGK.json": "a2f338a366eb6a9cae45654e037fdd8fc1d08c3b410c3cec38c3dbb26fe096e0",
+    "audits/WEAT.json": "837713a636041016f4cef7644aaa5ab48f05a06a9e21a1f3152bcfd2d20eefd1",
+    "audits/XLB.json": "758de8007f33aa97b529f59f6822e6d61eb20b84c01373408397ee0010870f23",
+    "audits/XLC.json": "f6a9b4020b0d81c8f9ef9c1f88fdf1863bfef7d97cabad81672231af745c966e",
+    "audits/XLE.json": "6be8397e6326c06d5494e38b39c3836c9ae380a81babd2e630268ed72305430a",
+    "audits/XLI.json": "a25c57e6e7bea8cf44b17391556efce78fa2acfa6650a5118c5ff97d1362311f",
+    "audits/XLK.json": "9744b003297ba19eca88ea17752668324f05d3cdf4e76fc344ad928392f69e49",
+    "audits/XLP.json": "8a4304597a08eee96ab12484708561bbe1c2b025bad58b67d176a608cf1bcf24",
+    "audits/XLU.json": "698cf5a6fd95e9249ee0981755b58b33ac7ce8ecbb9ffd3d5a6ca1b7675433f3",
+    "audits/XLV.json": "b791daf356d296fde0c153ec3aef232d3fc48f30e97a9380c6cdcb0e1b3f7cbe",
+    "audits/XLY.json": "0af5853063edc847cf637b6b58261592f41ba6472abc22da20ac1e3064d6d8c8",
+    "bars/AGG.jsonl.gz": "dfde43032dd93001e8a55ccdbd841318a80088fa80cf6a961ead5f9b43d3f03c",
+    "bars/BIL.jsonl.gz": "85bccef2df2f81da9026be369d70b3484aa795cbdbcbecb84644e1361ed9c4a8",
+    "bars/CORN.jsonl.gz": "bf15d9955a024b5274981689cd63defdbe78a2dff217c6332756ad2bd4ad3ff9",
+    "bars/CPER.jsonl.gz": "0a348c14146b93499d0883209e0593ed59c86da1b07543f16e333a168107e118",
+    "bars/DBA.jsonl.gz": "0869dbd91721650f9157ece7ddcd300c053b7dc50ac8e2ae3e4c68db9deaa666",
+    "bars/DBB.jsonl.gz": "604892047e3eeb300bb07444afb1241f1375e2a9b3bc4d637909d920e00df4b7",
+    "bars/DBC.jsonl.gz": "dcd2bddb2bd0e96995b03c8815bb62b93c5989901d4dabb65b3835b668d76764",
+    "bars/EEM.jsonl.gz": "b0c441f39fb8854a4c17d5bf1de6d330ec82e46d6fc343a5009654148ccc2589",
+    "bars/EFA.jsonl.gz": "ced4126a4b038c934bbd03bc22021e33be33e29ca8e008f629573e61831b93c9",
+    "bars/EMB.jsonl.gz": "88a03daf4b644fee3ba835828c4edcbf5ec07fae20e6c66a6f7c32ade17d3a01",
+    "bars/EWA.jsonl.gz": "a1b9a422758b7450b358b4d77da7dca44a03be088c3643efea424abcd185faf0",
+    "bars/EWC.jsonl.gz": "59bf5b3dd36d79e952fb04694940f48906582fcd26aeb502fd7d1c562120d858",
+    "bars/EWG.jsonl.gz": "e43ce63c48ae9bb26b88c94495646d8d3f834b7f355008ac0149a37ba6127c33",
+    "bars/EWH.jsonl.gz": "2b7fc2e33030d0d38c17b718cce7eef175187e25771998b76ab5a581baf54443",
+    "bars/EWJ.jsonl.gz": "324a9683902ffe957f2cf0bac856e72dbf0c73769efd222732750086ae280482",
+    "bars/EWT.jsonl.gz": "68e3955d6042ff926928f486e34adf57a16b5ae980234c121de959a55e9cc654",
+    "bars/EWU.jsonl.gz": "b81db066d01246e30653ff33ed649f952db4fc636a9687b8c0aa86fe0b07e0e1",
+    "bars/EWY.jsonl.gz": "0adf174234abe95621eedccf2bb8193fddaac495cb2ba621c6ee00e735692202",
+    "bars/GLD.jsonl.gz": "74db4478d585128965c4be63f266c7182b0ce0cd179807b0703d4a6638cfbe12",
+    "bars/HYG.jsonl.gz": "1d48022f5aa1dd26bfb56dfd7eefed3259eb2139a1c789f0bfa627f0f38c0d73",
+    "bars/IAT.jsonl.gz": "d3024370ab836b0915063d4af9c9be5b2252eb44667c7de46b779308fc30935a",
+    "bars/IBB.jsonl.gz": "39be9aa98dd1c90079b71e09a01d6ca8553863e83d1c212e3326161a589fbcba",
+    "bars/IBND.jsonl.gz": "963cdcc162688913bcb5534c3bc9c61ff28ad33218c025dba5287bb88d7b749d",
+    "bars/IEF.jsonl.gz": "4d69d9ba02951a4562e6724d5097ff4aa00c78ac2c7b6d08c838c1f4d5baf3bf",
+    "bars/IGOV.jsonl.gz": "2376643deeaf2c845788d6bf38a25458c9964b96b40847ca151fc49b7808815b",
+    "bars/INDA.jsonl.gz": "8a9079c4daaf518f8b7ee42db5ee6138029ed690f405cb8f5d9c9dbce26fc979",
+    "bars/ITA.jsonl.gz": "f60890227e24f63e4a8ff734ac162a13ea66d97c196ee4ccbe4376cacb41432f",
+    "bars/IWM.jsonl.gz": "3616c36324335ad4f9e5bb34b63c04b4017d6c6187f24a7cf58281734e91c4dc",
+    "bars/LEMB.jsonl.gz": "123e39db9850a01a3fb60d97ed8cbcaca57a080ed08ff6b830e03f71ab07a020",
+    "bars/LQD.jsonl.gz": "e148a4a1f72c6b0b36c5e53833c83201a65687c57b6d51ef2a5763f552319f5d",
+    "bars/MBB.jsonl.gz": "b8cfe2fedd1391f64721c07a81b50938f2b12709604d60d446156bfbb003181b",
+    "bars/MCHI.jsonl.gz": "86bdde01fc1d5d0e6c951ea4d18b9f2304c3a194c3d7e14843d659d92b150eec",
+    "bars/MDY.jsonl.gz": "ba37e1aace3fd8be148e1e9e66ae09a4c30d0ff8b8bde62659a934a0bcbb4c99",
+    "bars/PPLT.jsonl.gz": "209f3829ceaeb41498f457b8b1c4f83b63ce4bdc1a7be3ee48609f00304b25aa",
+    "bars/SHY.jsonl.gz": "ba89b0f84f1e9955553496db54c7dc174ae95ce9539d6ed59a7a280a954f1057",
+    "bars/SLV.jsonl.gz": "72df29fcf0b9ae130702b84a55d1ae644df0aebe14b77af8e7d8a538de14a099",
+    "bars/SOXX.jsonl.gz": "6ca7539d38e048dd5e252d8cd492b76ea1243981a768953a8c7d8df4754b3fe1",
+    "bars/SPY.jsonl.gz": "2136a358f212ddeeed8bd521763e1cd98150a7adfaed82ef08e47a41a3bf4537",
+    "bars/TIP.jsonl.gz": "c16514b39759297aae9830ead5107de943b742b2c46a40d56406ddc490a3fdd2",
+    "bars/TLT.jsonl.gz": "0dbde2cdc2f2482c3001fa6489720992b93d42c19876884202afa87fa1b62e97",
+    "bars/URTH.jsonl.gz": "09d59b4f03a961dee7d2cafdc2c023f1ac7ee812950da44e5d78950f135e8a69",
+    "bars/USO.jsonl.gz": "802591ac03f09a77b4b50da212247801ff176aa4b0127fbf1858d464d568a41c",
+    "bars/VGK.jsonl.gz": "f7c1bd5c858bd74d3f92cc1e54a1f42ebc2dffb8ae501ac2f67298ebb92c7fc7",
+    "bars/WEAT.jsonl.gz": "d57fddcbbdb5698cd7718a044041719939c2453c0793c7dde4e65f2b108ac28f",
+    "bars/XLB.jsonl.gz": "dd5829f76777697edb16499fedc94e27aad3a058ece81c680c9649f06e1553fc",
+    "bars/XLC.jsonl.gz": "298bf7232e71f390e7a37bc6a780db42e3691880097fe074aabad3ea74c88bba",
+    "bars/XLE.jsonl.gz": "24e5b6f5af1c5a7b5ba747f3c0a0c896c24e85a3553b791e98698ec1374a05c8",
+    "bars/XLI.jsonl.gz": "f2d3c7bfa5a7a4d735057e98e9d1196fa5774450d24e2367c0286109e52aa63f",
+    "bars/XLK.jsonl.gz": "2be59706943eb6509041ac723080942428d250e14137ded3f2f58ddc628a2043",
+    "bars/XLP.jsonl.gz": "1e1260ccff53b0b5565bd470c15fb3b04d1fe34aa11d13fe9c1ed667e7bd2d1a",
+    "bars/XLU.jsonl.gz": "32c1e8fdddc8a14e9b4ca34571bd61be0c26b702d0f2e41b14387f80ffd52922",
+    "bars/XLV.jsonl.gz": "e83fcf0c4c4004287c946db298271aa0da320372a9a7da3c089b6c167cfe7048",
+    "bars/XLY.jsonl.gz": "d07a8e6ecd8cc7259ea7857998d6e0a09832a1c8e00314072c3dfef5e2db7044",
+    "parent.json": "fa0b32ad699850676d2fea768db59ba8222a1d9c5e8b414880c395595b8e8206"
+  },
+  "source_pins": {
+    "scripts/prepare_seven_group_momentum.py": "bfee2c31a844d4fd350d2dd74a50f464338cbd7331a5a849b465e7e289ae89c8",
+    "scripts\\macro_budget_duration_core_v2.py": "3c5ad1ec1e3cc09fb7e73781a14bb0a6644cee45326289c26f844fa7b3401b52",
+    "scripts\\macro_duration_inputs.py": "d13d6bf32d9ea05cd2233099f7a320fe5a77c94c179ca9744eda450fcaa5b87e",
+    "scripts\\macro_group_exposures.py": "7f22f0e33aa437e95763b2aa8e848dd38b2f9bb0435bb942b0d0bc7f7f7f1154",
+    "scripts\\macro_weather_portfolio.py": "4766d4a4a36148d084bc9caf689c55e3c5c94bf045ccb0929f2e556bf4dbac66",
+    "scripts\\research_macro_budget_duration_v2.py": "247e3bf0a7061226ddcd01bfd981df6422258faa40b22be6e105e22dddeabea6",
+    "scripts\\research_macro_weather.py": "20b847271f475f5b6b6fbf4f1657ccd658d44b81aad6fb91f028f5eae0f6115a",
+    "scripts\\run_range_breakout.py": "02b7948694ba6f1efeb9b15eac4a736bce66fc773192f5190ea65cdc6c26d446"
+  },
+  "status": "active_preparation",
+  "study": "seven-group-momentum-20261203-v1",
+  "verified_at": "2026-12-02T16:22:01.245214+00:00",
+  "verified_files": {
+    "research\\macro-budget-duration-20261202-v1\\closure-20261203.json": "c04d36456a7a3209ad5a79a076ff5e51986ec6875432989d6fe5d182c5ac712e",
+    "research\\macro-budget-duration-20261202-v1\\completion-manifest.json": "e21dd786d2f1aa195a0a297a6d4e0c2951575f04296c5a75caa2e3ddc4c869c8",
+    "research\\macro-budget-duration-20261202-v1\\controls.json": "d7505f27df514fef1b642b2752ed5825dd37b23c5953cd2a9926f496e31a739c",
+    "research\\macro-budget-duration-20261202-v1\\grid-results.json": "a6e691ecf47a8bca9cd731e02a3c971bb6570660a50d585c99a78dd17d1923bf",
+    "research\\macro-budget-duration-20261202-v1\\implementation-amendment-v2.json": "54a8409d32d1e53ed9fccc5b32ca3075a42c7f68e56df56cd2f9d3b063b435ae",
+    "research\\macro-budget-duration-20261202-v1\\implementation-seal-v2.json": "171cc1c58642b3d39b8c41c40c8e9df4ef6a2d64fe2d00d7a8446bbb3f21c549",
+    "research\\macro-budget-duration-20261202-v1\\implementation-seal.json": "1ba8f30c8583c6f2299a58704aea2729dc02ec459c94dc2ad0a23229c5454550",
+    "research\\macro-budget-duration-20261202-v1\\input-receipt.json": "c81036a4f844ca8ed8a5ae2f61d5eac6b97112f650af2ef43000c568fd0e9166",
+    "research\\macro-budget-duration-20261202-v1\\protocol.json": "d5d928d7e7065f69f4b56ea14ff80776a0d0b683baaccf0de081ef4bbc0733d1",
+    "research\\macro-budget-duration-20261202-v1\\target-receipt.json": "07ce89d62b11700c86ee531346ab5723b11364e19989d7b2819ee114ea0821de",
+    "research\\seven-group-momentum-20261203-v1\\model-input-receipt.json": "5d8538ae27ba6f409c292e113aec5bf1d7631f885b60d88826c5cc2f4dfba538",
+    "var\\governance\\macro-duration-20261202-v1\\manifest.json": "e539118e12498b7e9633d1bbeb64354c0df4da30f59f832ee7a1538d9ef350da",
+    "var\\governance\\macro-duration-20261202-v1\\observations.json.gz": "df3a56dde65fe02eada7d8945d863f539559fece5a587ac31c9190ff183c7a8e",
+    "var\\governance\\macro-duration-20261202-v1\\publication-receipt.json": "0cd77360128043efd3ac715335d465e5d7897328f9dab3d51bca2ba7183ef6ec",
+    "var\\published\\macro-group-exposures-v1\\batch-20261202\\audit.json.gz": "43009c4800ada7d15e63011e40bfe3a03270edd7c4bd0d6c59d76aded6936c97",
+    "var\\published\\macro-group-exposures-v1\\batch-20261202\\manifest.json": "70028aff4cce0b590251a36c18afd902ea9a5a9eb40620eb2d3c989b5a9dc21f",
+    "var\\published\\macro-group-exposures-v1\\batch-20261202\\observations.json": "bd96eefb68c90ae58a7b01cd00144197977b3a8fb643d9c951cba16d9ffd3386",
+    "var\\published\\macro-group-exposures-v1\\batch-20261202\\qualification.json": "b75b310139058f5cfcfb5dc19faaabb2080d63b31e8c4d62620b6286ab302ff4",
+    "var\\research\\macro-budget-duration-20261202-v1\\input-audit.json.gz": "4ae9851025e10c0068b0c8d6cc227786e61477703364f6bdd9b0a8850f99a90e",
+    "var\\research\\macro-budget-duration-20261202-v1\\qualified-inputs.npz": "cced032f302ed6e6f6b84d39270e52c93956b321e48483957a7b03868c1c204f",
+    "var\\research\\macro-budget-duration-20261202-v1\\target-audit.json.gz": "beb8534021db93dc63f4954a025bc46c395915213b28d06ba339c2d6e8cf0ef3",
+    "var\\research\\macro-budget-duration-20261202-v1\\targets.npz": "910c4cbe55cb88b99847c5da29ae6270e9aa766ee72c6d74623ef2fa81a006b6",
+    "var\\research\\macro-weather-20261202-v1\\inputs.npz": "52dfa47e5875a43272bb7ad9cc71088c6dc38e78b024a0d79c1a0cd5cfdba470",
+    "var\\research\\macro-weather-20261202-v1\\recipe.json": "9e47f50539ef9d29b3e02fd65ed34edd4fa7a425b23da89c73f5a4645046868a",
+    "var\\research\\seven-group-momentum-20261203-v1\\model-inputs.npz": "ad7b2d7a40911abbaa8dc2c0c92428bb574dcfa468bca11346d4cb1223d26dbe",
+    "var\\research\\seven-group-momentum-20261203-v1\\model-mapping-audit.json.gz": "82f89d62206f7f0c9642f41238e1914dde638a61d24a7108a12adaf90eed86e6"
+  }
+}

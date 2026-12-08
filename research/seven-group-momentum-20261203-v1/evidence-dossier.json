@@ -1,0 +1,133 @@
+{
+  "artifacts": [
+    {
+      "path": "research\\seven-group-momentum-20261203-v1\\protocol.json",
+      "roles": [
+        "protocol",
+        "strategy_recipe"
+      ],
+      "sha256": "b31d1ed96209e146d866c5f0bd26576400c7ed2a68205a774176218d670cd7ce"
+    },
+    {
+      "path": "research\\seven-group-momentum-20261203-v1\\model-input-receipt.json",
+      "roles": [
+        "published_input_verification"
+      ],
+      "sha256": "5d8538ae27ba6f409c292e113aec5bf1d7631f885b60d88826c5cc2f4dfba538"
+    },
+    {
+      "path": "research\\seven-group-momentum-20261203-v1\\selection.json",
+      "roles": [
+        "selection"
+      ],
+      "sha256": "d54bc13cd33bda49fab55b0b87cedc84768a526f9aec543e01b4cbff9e42dc81"
+    },
+    {
+      "path": "research\\seven-group-momentum-20261203-v1\\grid-results.json",
+      "roles": [
+        "net_results",
+        "cost_delay",
+        "chronology"
+      ],
+      "sha256": "75dbc013b7854c4cd29baf092dde3900dae2db3c3d846a1755c31bce7c8f27ec"
+    },
+    {
+      "path": "research\\seven-group-momentum-20261203-v1\\controls.json",
+      "roles": [
+        "matched_controls"
+      ],
+      "sha256": "b51c0aecc5a21aba7698266439170a7df6fbffaa9026140ac8d8538d2a978da2"
+    },
+    {
+      "path": "research\\seven-group-momentum-20261203-v1\\uncertainty.json",
+      "roles": [
+        "uncertainty"
+      ],
+      "sha256": "73d1acad97db93fe4be11d387fe76f53ee515cad4b505b82cffccb9f8e54ef7b"
+    },
+    {
+      "path": "research\\seven-group-momentum-20261203-v1\\model-diagnostics-summary.json",
+      "roles": [
+        "decay_stability"
+      ],
+      "sha256": "fae9a742e19606b581b6f70927eda6cf1fe770afbee316a13a7f6a092dc31f2a"
+    },
+    {
+      "path": "research\\seven-group-momentum-20261203-v1\\weakest.json",
+      "roles": [
+        "weakest_inspections"
+      ],
+      "sha256": "4396dd416cfb5295f78fe90d60047e25ec0fe5c96bdd9fd0aadf68d2581eaba9"
+    },
+    {
+      "path": "research\\seven-group-momentum-20261203-v1\\native-validation.json",
+      "roles": [
+        "independent_validation"
+      ],
+      "sha256": "e1722e28a329ebdb0e60a91d9edb5d52a957c2defe09c69ccc5fb2c0872b0588"
+    }
+  ],
+  "candidate_id": "ridge_l1_top2__monthly",
+  "coverage_gaps": [
+    "No prospective sample or app-owned monitored composite.",
+    "Small commodity crosssections and overlapping mixedfund exposures.",
+    "Audited sourcecapture not historical dissemination certification."
+  ],
+  "decay": [
+    {
+      "cadence_and_delay_interpretation": "Same daily score and target tapes under4adoptionpolicies; nextopen/extra-session execution.",
+      "half_life_sessions": null,
+      "horizons": [
+        21,
+        63,
+        126,
+        252
+      ],
+      "method_uncertainty_and_caveats": "Per-group chronological rankIC/order diagnostics, monthly coefficient drift, modeltrain/forwarderrors, fixed/dynamic cadence and cost/delay stability. A single forward-label horizon cannot identify an alpha half-life; no independent-cell significance.",
+      "signal": "Within-group momentum and partially pooled ridge",
+      "status": "unidentifiable"
+    }
+  ],
+  "fixed_and_dynamic_evaluated": true,
+  "inputs": {
+    "activity_basis": "audited_raw",
+    "full_supported_pool": true,
+    "historical_availability": "reconstructed_or_unknown",
+    "historical_membership": "retrospective_or_unknown",
+    "limitations_and_missing_policy": "Full52currentcohort,51riskycandidates; audited histories not historical vintages. Dated fractionalfilings, sparsecommoditycrosssections, unknownforeignbondDV01. Missingfeature/mapping excludes; missingduration cash only in pairedcapdiagnostic.",
+    "price_basis": "dividend_split_adjusted",
+    "publication_batch": "27d339516a853caf1f2c620c97dab95ad29f5dc6d0ee60595864c8734855287b"
+  },
+  "net_verdict": "not_established",
+  "operator_disposition": "Research only; no promotion, tracking, allocation or broker authorization.",
+  "policy_sha256": "6335fdb51082f56eabea53b75be5c30b42fdcc4edf972a18dcb819614a9dac58",
+  "policy_version": "research-evidence-v1",
+  "preregistered_net_rule": "{'cagr_sacrifice': 0.005, 'comparator': 'score_available at identical timing', 'families': ['rank', 'linear'], 'headline': ['unfiltered monthly', 'training-selected rank challenger', 'training-selected linear challenger'], 'max_drawdown_increase': 0.02, 'no_eligible': 'Retain raw highest-Sharpe challenger, explicitly unqualified; operational choice remains baseline', 'order': 'Highest primary Sharpe, then lowest primary turnover, then lexical cell identifier', 'primary_sharpe_increment': 0.05, 'stress_scenarios': ['10-0', '5-1'], 'stress_sharpe': 'strict improvement'}",
+  "prospective_plan_or_gap": "Any future tracked implementation needs separately governed app-owned composite/providers and prospective evidence before promotion.",
+  "purpose": "retain_research",
+  "sample": {
+    "claim": "retrospective_development",
+    "label_boundary_and_overlap": "Monthly21-session open-to-open labels,21 additional embargo sessions,60calendar-month origins; rolling refits after maturity; mixed rows/overlapping labels dependent.",
+    "observations_captured_after_freeze": false,
+    "prior_search_and_multiplicity": "80 correlated cells and six cost/delay cases;18 paired duration diagnostics. Previous related rounds inspected the history; lifetime trial count unknown.",
+    "recipe_frozen_at": "2026-12-02T16:37:48.269094+00:00",
+    "selection_basis": "training_only",
+    "trial_count": 80,
+    "windows": [
+      {
+        "end": "2022-12-31",
+        "prior_use": "previously_inspected",
+        "role": "calibration",
+        "start": "2020-01-02"
+      },
+      {
+        "end": "2026-11-30",
+        "prior_use": "previously_inspected",
+        "role": "evaluation",
+        "start": "2023-01-03"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "study_id": "seven-group-momentum-20261203-v1"
+}

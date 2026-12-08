@@ -1,0 +1,87 @@
+{
+  "caveat": "Conditional on frozen choices; serial dependence sensitivity, not lifetime-search-adjusted or untouched-holdout confidence.",
+  "circular": true,
+  "comparisons": {
+    "macro__monthly minus momentum__monthly": {
+      "126": {
+        "annualized_mean_return_difference_95": [
+          -0.0073754392379710414,
+          -0.0007831333082185077
+        ],
+        "draws": 2000,
+        "seed": 20261328,
+        "sharpe_difference_95": [
+          -0.16189143593026914,
+          -0.022790575484147157
+        ]
+      },
+      "21": {
+        "annualized_mean_return_difference_95": [
+          -0.007491905822643128,
+          -0.0004747382803869126
+        ],
+        "draws": 2000,
+        "seed": 20261223,
+        "sharpe_difference_95": [
+          -0.17431866064098664,
+          -0.01448467752940917
+        ]
+      },
+      "63": {
+        "annualized_mean_return_difference_95": [
+          -0.007564639287492058,
+          -0.00047979187931221644
+        ],
+        "draws": 2000,
+        "seed": 20261265,
+        "sharpe_difference_95": [
+          -0.16812664237268118,
+          -0.015178254796408773
+        ]
+      }
+    },
+    "momentum__monthly minus strategic__monthly": {
+      "126": {
+        "annualized_mean_return_difference_95": [
+          -0.030524804526490017,
+          0.0011796819632045204
+        ],
+        "draws": 2000,
+        "seed": 20261328,
+        "sharpe_difference_95": [
+          -0.5163831437014155,
+          0.09746296920638872
+        ]
+      },
+      "21": {
+        "annualized_mean_return_difference_95": [
+          -0.03870755461192185,
+          0.009103542166720715
+        ],
+        "draws": 2000,
+        "seed": 20261223,
+        "sharpe_difference_95": [
+          -0.6847286378262917,
+          0.304793227997446
+        ]
+      },
+      "63": {
+        "annualized_mean_return_difference_95": [
+          -0.034654842431502145,
+          0.005650258203821654
+        ],
+        "draws": 2000,
+        "seed": 20261265,
+        "sharpe_difference_95": [
+          -0.6002711569046458,
+          0.2148027599765871
+        ]
+      }
+    }
+  },
+  "paired": true,
+  "window": [
+    "2023-01-03",
+    "2026-11-30"
+  ]
+}

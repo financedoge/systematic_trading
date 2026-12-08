@@ -1,5 +1,15 @@
 # Platform performance profile — November 17–18, 2026
 
+The subsequent [shared-feature profile](shared-feature-profile-20261118.md)
+identified repeated technical, volatility and activity work. Bounded per-decision
+reuse reduced its matched serial target workload by 53.5% with exact parity;
+the prototype is isolated and a full parallel-refresh gain remains unmeasured.
+
+Follow-up: a Rust/PyO3 activity-kernel experiment compiled with exact parity,
+but its isolated 11.8× speedup did not establish a meaningful full
+target-workload gain and was discarded on 2026-12-07.
+The observations and recommendations below retain their original session context.
+
 The strongest measured opportunity is avoiding repeated work and separating
 interactive reads from historical computation. A small compiled feature kernel
 is worth benchmarking later; a platform or accounting-engine rewrite is not

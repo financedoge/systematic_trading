@@ -1,0 +1,11 @@
+{
+  "compounding": "Product of (1 + daily_return) minus one over the declared window; no-capital days have zero return",
+  "criterion": "Lowest net cumulative capital-weighted daily invested-sleeve return among exposed risky ETFs",
+  "daily_return": "actual net per-symbol contribution / (previous-close held market value + executed buy notional)",
+  "declaration_scope": "Exact phase-one proxy carried into the phase-two hypothesis before fitting; no ranking or selection tuning.",
+  "declared_at": "2026-12-01T16:28:32.693872+00:00",
+  "eligibility": "Require positive invested denominator; exclude CASH, BIL and URTH; alphabetical tie break",
+  "limitations": "Capital-weighted daily invested-sleeve proxy, not an exact time-weighted return; same-day buys treated as start-of-day capital. Actual fill fees included in contribution; sale proceeds are not new capital.",
+  "phase1_source": "research\\sota-budget-20261201-v1\\denominator-method.json",
+  "phase1_source_sha256": "d999722bb4aef3ba96d41dd4a9bedb8fa573308671c69ae423cbdaa4ace92d5c"
+}

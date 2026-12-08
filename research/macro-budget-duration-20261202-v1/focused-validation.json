@@ -1,0 +1,16 @@
+{
+  "completed_at": "2026-12-02T15:55:45.921626+00:00",
+  "pytest_count": 63,
+  "pytest_exit_code": 0,
+  "ruff_status": "passed",
+  "scope": "Qualified source readers, publication hashes, availability/revisions/ages, mapping, convex projection/entropy including forced-zero regression, weighted ERC, bond-only caps, calendar/L1 timing, current-known held-risk reporting and candidate-specific verdicts. No runtime package changes.",
+  "status": "passed",
+  "tests": {
+    "test_macro_budget_duration_cadence.py": "c51c7946f719be0e26d49866345af0c396513a6576b357a3f5d9a7f2fe6911f8",
+    "test_macro_budget_duration_core.py": "1418377b195a3b9565be365fdd8880cef30261eb1c8845810e46f02204ee7fc2",
+    "test_macro_budget_duration_core_v2.py": "004609c6838f7ef9daf4f1d5135ab0c5b57fb1ce09e49d46de11d70d1b07421f",
+    "test_macro_budget_duration_report.py": "5e436709f2c6f6ecd5cf381c0e0520a0610d9e580ca58468d34bc17782ce4e67",
+    "test_macro_duration_inputs.py": "85767166502494c071e1f046bef0c539ee765a8c3a18829a5617ea356dc954f2",
+    "test_macro_group_exposures.py": "38b2ed67cdbc078fa1b79438bd4bedea4d2be8bab1f73a390429857baaab7d98"
+  }
+}

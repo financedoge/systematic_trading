@@ -1,0 +1,16 @@
+{
+  "bytes": 654329,
+  "confirmed": "WRDS describes total return as the adjacent-date ratio of (PRCCD/AJEXDI)*TRFD minus one. The factor incorporates distributions and dividend reinvestment; do not separately add those cash flows again.",
+  "local_source": "D:\\projects\\systematic_trading\\var\\research\\p424-data-gates-20261122-v1\\docs\\Compustat_Global_in_WRDS_the_basics.pptx",
+  "not_established": [
+    "NULL interval boundaries and carry-forward policy",
+    "North American quotation-unit convention",
+    "dividend-tax basis",
+    "FX direction, fixing time and historical availability",
+    "listing identity or terminal-return handling"
+  ],
+  "research_return_calculation": false,
+  "sha256": "aa31633a9139796f027d6a4864a7f7d247f1331152264173d283c53be80a459f",
+  "slide": 25,
+  "source_url": "https://wrds-www.wharton.upenn.edu/documents/1402/Compustat_Global_in_WRDS_the_basics.pptx"
+}

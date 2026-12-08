@@ -1,0 +1,8 @@
+{
+  "archive": "D:\\systematic_trading_data\\source-archives\\wrds\\p424-listing-cases-20261122T150326798677Z",
+  "bytes": 480466,
+  "files": 12,
+  "manifest_sha256": "59a520f20fcc53ed2822591f1bccd9f886dd3340fcae8d3c0a77f7146d767e50",
+  "policy": "Retain WRDS source archive and private case recipe for reuse; no licensed mappings in Git.",
+  "private_preparation": "D:\\projects\\systematic_trading\\var\\research\\p424-global-identity-20261122-v3\\next-capture-identifiers.json"
+}

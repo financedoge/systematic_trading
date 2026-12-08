@@ -26,12 +26,14 @@ def test_native_usd_parallel_preparation_preserves_targets_fills_and_nav(tmp_pat
             ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
         definition=risk_parity_definition()
         write_json(root/'worker.json',dict(bars=bars,rolling=None,base_models={},usd=None,economic=None,
-            definitions=[definition.to_dict(),replace(definition,key='engineering-control').to_dict()]))
+            definitions=[definition.to_dict(),replace(definition,key='engineering-control').to_dict()],
+            feature_reuse_enabled=workers>1))
         write_json(root/'protocol.json',dict(initial_cash_usd='10000',limitations=['Synthetic engineering fixture']))
         write_json(root/'input_manifest.json',{p.relative_to(root).as_posix():sha256(p) for p in root.rglob('*') if p.is_file()})
         receipt={}
         result=prepare(root,start='2024-11-01',cost='5',max_workers=workers,receipt=receipt)
         assert receipt['workers']==workers and receipt['replay_workers']==workers
+        assert receipt['feature_reuse_enabled'] == (workers>1)
         assert receipt['aggregate_memory_limit_bytes'] is None
         assert receipt['memory_policy']=='windows_managed'
         outputs.append((root,{k:{f:v for f,v in value.items() if f!='elapsed_seconds'} for k,value in result.items()}))

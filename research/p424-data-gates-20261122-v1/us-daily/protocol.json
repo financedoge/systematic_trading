@@ -1,0 +1,29 @@
+{
+  "case_kinds": [
+    "delisting",
+    "delisting",
+    "delisting",
+    "delisting",
+    "ordinary",
+    "nonordinary",
+    "adjustment",
+    "security_payment"
+  ],
+  "input_hashes": {
+    "research/p424-data-gates-20261122-v1/us-events/capture.json": "35606cd1ae4294df90c11d2a20f00329d238b25b7439a4cc759cee9a2b4e71b5",
+    "research/p424-stock-sources-20261122-v1/governed-catalog-inventory.json": "1feb90a2ffe24580df60d8857ce7bfa079efca8f2580a4d3e5f8dbf1c3ffbdd6",
+    "scripts/p424_bounded_source_gate.py": "85f8aab052114ccfff4add9648020f488ce02bb6555ccf25f95c240a9ccddc4e",
+    "scripts/prepare_p424_us_daily_diagnostic.py": "8b22fcd8556dbe14644651ed38f712153aee049d9157b38eac49c6cf80e87307"
+  },
+  "max_queries": 2,
+  "private_parameters": "D:\\projects\\systematic_trading\\var\\research\\p424-data-gates-20261122-v1\\us-daily-parameters.json",
+  "private_parameters_sha256": "ab6e40538e83fb86ce832cce0b9dac99016da47df23d9d4b0e957dc773345cd1",
+  "purpose": "First4 terminal dates plus first ordinary/nonordinary/adjustment/security-payment cases; 7 calendar days each side; no performance selection. Same day may serve multiple categories, retained explicitly. No portfolio return computation.",
+  "queries": [
+    {
+      "max_rows": 500,
+      "name": "us-event-daily",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::bigint[],%s::date[],%s::integer[]) AS k(permno,anchor_date,case_id)) SELECT k.case_id,k.anchor_date,p.permno,p.dlycaldt,p.dlydelflg,p.dlyprc,p.dlyprcflg,p.dlyprevprc,p.dlyprevdt,p.dlyret,p.dlyretx,p.dlyreti,p.dlyretmissflg,p.dlyretdurflg,p.dlyorddivamt,p.dlynonorddivamt,p.dlyfacprc,p.dlydistretflg FROM requests k JOIN crsp_a_stock.dsf_v2 p ON p.permno=k.permno AND p.dlycaldt BETWEEN k.anchor_date-7 AND k.anchor_date+7 ORDER BY k.case_id,p.dlycaldt LIMIT 501"
+    }
+  ]
+}

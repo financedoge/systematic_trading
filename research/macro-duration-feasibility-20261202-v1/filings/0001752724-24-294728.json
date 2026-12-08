@@ -1,0 +1,90 @@
+{
+  "accepted_new_york": "2024-12-26 10:51:59",
+  "availability_rule": "Use a session close strictly after evidenced public date; no as-of backdating.",
+  "exact_intraday_dissemination": null,
+  "explanatory_notes": [
+    {
+      "note": "Monthly returns presented in Item B.5(a) have been calculated without deducting any applicable sales loads or redemption fees.",
+      "noteItem": "B.5.a"
+    }
+  ],
+  "fund_name": "iShares International Treasury Bond ETF",
+  "holdings_count": 812,
+  "net_assets_usd": "509835656.09",
+  "public_daily_index_row": "1100663|iSHARES TRUST|NPORT-P|20241226|edgar/data/1100663/0001752724-24-294728.txt",
+  "public_date": "2024-12-26",
+  "record": {
+    "accession": "0001752724-24-294728",
+    "as_of": "2024-10-31",
+    "cik": 1100663,
+    "filed": "2024-12-26",
+    "filing": "NPORT-P",
+    "interest_rate_rows": [],
+    "nav": "509835656.09",
+    "releases": [
+      "2024q4"
+    ],
+    "series": "S000023614",
+    "share_class": "C000069477",
+    "symbol": "IGOV"
+  },
+  "references": {
+    "daily": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\daily-2024-12-26.gz",
+      "body_sha256": "0353f0b5ae3b2c56ba1b511bc5d5d6d1d93f3b338fdb21c9c7ab36db4ed83a12",
+      "metadata": {
+        "byte_basis": "decoded HTTP entity body",
+        "bytes": 490132,
+        "content_encoding": "gzip",
+        "content_type": "application/octet-stream",
+        "requested_at": "2026-12-02T15:23:04.544148+00:00",
+        "retrieved_at": "2026-12-02T15:23:16.062308+00:00",
+        "sha256": "86e2b02b188c40f8e0fbe3b1d078ae9aa5c403ebc16d40d5c8015c9e2b474693",
+        "status": 200,
+        "url": "https://www.sec.gov/Archives/edgar/daily-index/2024/QTR4/master.20241226.idx"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\daily-2024-12-26.json",
+      "receipt_sha256": "b15da24a04d0b3b8128092815a05a8cc867d806440abb2be1a3fe02ea117396d"
+    },
+    "index": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\0001752724-24-294728-index.gz",
+      "body_sha256": "50c9bebd4dfd305d3495618138dc6112089dec729e0073c0a9d2ff9e7f81c10b",
+      "metadata": {
+        "byte_basis": "decoded HTTP entity body",
+        "bytes": 8608,
+        "content_encoding": "gzip",
+        "content_type": "text/html",
+        "requested_at": "2026-12-02T15:24:21.007026+00:00",
+        "retrieved_at": "2026-12-02T15:24:22.142060+00:00",
+        "sha256": "f29bc9f5f80d07063609086cfe22fc4340e455d48bfc8d3ee2fc639ad5cf4068",
+        "status": 200,
+        "url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272424294728/0001752724-24-294728-index.htm"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\0001752724-24-294728-index.json",
+      "receipt_sha256": "4900ca1bc615c510ef1e1ae574df27922ba7a6de80308398da2c752b098787e9"
+    },
+    "xml": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\0001752724-24-294728-xml.gz",
+      "body_sha256": "f403b45e4595bb28b0c529fadac6b8544da88daf18ec970c018933b9ace9a61f",
+      "metadata": {
+        "byte_basis": "decoded HTTP entity body",
+        "bytes": 1026279,
+        "content_encoding": "gzip",
+        "content_type": "text/xml",
+        "requested_at": "2026-12-02T15:24:19.527958+00:00",
+        "retrieved_at": "2026-12-02T15:24:20.985568+00:00",
+        "sha256": "98c65dadc027aa693491d85e8a9c0932c39e861d7fb5076109d7ba2f46ce9483",
+        "status": 200,
+        "url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272424294728/primary_doc.xml"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\0001752724-24-294728-xml.json",
+      "receipt_sha256": "022b9a17837c8ecd18afbb1c4d56d7b5b6ab032222158cc18c85bd9dac12bdfb"
+    }
+  },
+  "risk_nodes": {
+    "creditSprdRiskInvstGrade": "<ns0:creditSprdRiskInvstGrade xmlns:ns0=\"http://www.sec.gov/edgar/nport\" period10Yr=\"59233.67000000\" period1Yr=\"6200.98000000\" period30Yr=\"69755.57000000\" period3Mon=\"0.02000000\" period5Yr=\"59929.95000000\" />\n      ",
+    "creditSprdRiskNonInvstGrade": "<ns0:creditSprdRiskNonInvstGrade xmlns:ns0=\"http://www.sec.gov/edgar/nport\" period10Yr=\"0.00000000\" period1Yr=\"0.00000000\" period30Yr=\"0.00000000\" period3Mon=\"0.00000000\" period5Yr=\"0.00000000\" />\n      ",
+    "curMetrics": "<ns0:curMetrics xmlns:ns0=\"http://www.sec.gov/edgar/nport\">\n        <ns0:curMetric>\n          <ns0:curCd>AUD</ns0:curCd>\n          <ns0:intrstRtRiskdv01 period10Yr=\"5380.35000000\" period1Yr=\"737.00000000\" period30Yr=\"1805.64000000\" period3Mon=\"13.75000000\" period5Yr=\"6592.04000000\" />\n          <ns0:intrstRtRiskdv100 period10Yr=\"536658.11000000\" period1Yr=\"74241.54000000\" period30Yr=\"181999.52000000\" period3Mon=\"1390.94000000\" period5Yr=\"661599.73000000\" />\n        </ns0:curMetric>\n        <ns0:curMetric>\n          <ns0:curCd>CAD</ns0:curCd>\n          <ns0:intrstRtRiskdv01 period10Yr=\"3211.65000000\" period1Yr=\"906.08000000\" period30Yr=\"5735.24000000\" period3Mon=\"12.62000000\" period5Yr=\"6215.03000000\" />\n          <ns0:intrstRtRiskdv100 period10Yr=\"318581.66000000\" period1Yr=\"90792.29000000\" period30Yr=\"548110.45000000\" period3Mon=\"1248.65000000\" period5Yr=\"622736.23000000\" />\n        </ns0:curMetric>\n        <ns0:curMetric>\n          <ns0:curCd>DKK</ns0:curCd>\n          <ns0:intrstRtRiskdv01 period10Yr=\"5136.16000000\" period1Yr=\"390.15000000\" period30Yr=\"2708.38000000\" period3Mon=\"-6.14000000\" period5Yr=\"2898.27000000\" />\n          <ns0:intrstRtRiskdv100 period10Yr=\"515156.66000000\" period1Yr=\"39235.31000000\" period30Yr=\"273291.16000000\" period3Mon=\"-648.94000000\" period5Yr=\"290760.07000000\" />\n        </ns0:curMetric>\n        <ns0:curMetric>\n          <ns0:curCd>EUR</ns0:curCd>\n          <ns0:intrstRtRiskdv01 period10Yr=\"68163.77000000\" period1Yr=\"8831.04000000\" period30Yr=\"67745.22000000\" period3Mon=\"167.18000000\" period5Yr=\"73452.71000000\" />\n          <ns0:intrstRtRiskdv100 period10Yr=\"6814455.65000000\" period1Yr=\"893463.57000000\" period30Yr=\"6287573.79000000\" period3Mon=\"16890.28000000\" period5Yr=\"7353216.55000000\" />\n        </ns0:curMetric>\n        <ns0:curMetric>\n          <ns0:curCd>GBP</ns0:curCd>\n          <ns0:intrstRtRiskdv01 period10Yr=\"8861.45000000\" period1Yr=\"788.59000000\" period30Yr=\"11948.26000000\" period3Mon=\"21.16000000\" period5Yr=\"6335.76000000\" />\n          <ns0:intrstRtRiskdv100 period10Yr=\"888549.30000000\" period1Yr=\"79994.59000000\" period30Yr=\"1205332.01000000\" period3Mon=\"2179.18000000\" period5Yr=\"637331.22000000\" />\n        </ns0:curMetric>\n        <ns0:curMetric>\n          <ns0:curCd>ILS</ns0:curCd>\n          <ns0:intrstRtRiskdv01 period10Yr=\"3437.72000000\" period1Yr=\"609.04000000\" period30Yr=\"2350.99000000\" period3Mon=\"2.65000000\" period5Yr=\"3749.10000000\" />\n          <ns0:intrstRtRiskdv100 period10Yr=\"343854.69000000\" period1Yr=\"61286.23000000\" period30Yr=\"238382.48000000\" period3Mon=\"253.28000000\" period5Yr=\"373870.38000000\" />\n        </ns0:curMetric>\n        <ns0:curMetric>\n          <ns0:curCd>JPY</ns0:curCd>\n          <ns0:intrstRtRiskdv01 period10Yr=\"27028.83000000\" period1Yr=\"1297.90000000\" period30Yr=\"36920.20000000\" period3Mon=\"16.77000000\" period5Yr=\"10723.65000000\" />\n          <ns0:intrstRtRiskdv100 period10Yr=\"2712132.01000000\" period1Yr=\"130641.36000000\" period30Yr=\"3385233.61000000\" period3Mon=\"1556.90000000\" period5Yr=\"1076314.52000000\" />\n        </ns0:curMetric>\n        <ns0:curMetric>\n          <ns0:curCd>NOK</ns0:curCd>\n          <ns0:intrstRtRiskdv01 period10Yr=\"1095.56000000\" period1Yr=\"309.39000000\" period30Yr=\"328.29000000\" period3Mon=\"-0.47000000\" period5Yr=\"2582.99000000\" />\n          <ns0:intrstRtRiskdv100 period10Yr=\"0.00000000\" period1Yr=\"0.00000000\" period30Yr=\"0.00000000\" period3Mon=\"0.00000000\" period5Yr=\"0.00000000\" />\n        </ns0:curMetric>\n        <ns0:curMetric>\n          <ns0:curCd>NZD</ns0:curCd>\n          <ns0:intrstRtRiskdv01 period10Yr=\"3429.45000000\" period1Yr=\"358.69000000\" period30Yr=\"1383.25000000\" period3Mon=\"1.14000000\" period5Yr=\"4341.53000000\" />\n          <ns0:intrstRtRiskdv100 period10Yr=\"342823.48000000\" period1Yr=\"36243.54000000\" period30Yr=\"139365.81000000\" period3Mon=\"124.23000000\" period5Yr=\"435213.14000000\" />\n        </ns0:curMetric>\n        <ns0:curMetric>\n          <ns0:curCd>SEK</ns0:curCd>\n          <ns0:intrstRtRiskdv01 period10Yr=\"2046.32000000\" period1Yr=\"225.56000000\" period30Yr=\"0.00000000\" period3Mon=\"-1.29000000\" period5Yr=\"2885.00000000\" />\n          <ns0:intrstRtRiskdv100 period10Yr=\"204009.68000000\" period1Yr=\"22915.13000000\" period30Yr=\"0.00000000\" period3Mon=\"-129.65000000\" period5Yr=\"289312.75000000\" />\n        </ns0:curMetric>\n        <ns0:curMetric>\n          <ns0:curCd>SGD</ns0:curCd>\n          <ns0:intrstRtRiskdv01 period10Yr=\"4783.59000000\" period1Yr=\"1042.11000000\" period30Yr=\"7976.54000000\" period3Mon=\"9.55000000\" period5Yr=\"4269.55000000\" />\n          <ns0:intrstRtRiskdv100 period10Yr=\"0.00000000\" period1Yr=\"0.00000000\" period30Yr=\"0.00000000\" period3Mon=\"0.00000000\" period5Yr=\"0.00000000\" />\n        </ns0:curMetric>\n      </ns0:curMetrics>\n      "
+  },
+  "status": "source captured and identity/accounting checked; sensitivity units pending review"
+}

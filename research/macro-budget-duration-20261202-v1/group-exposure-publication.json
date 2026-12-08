@@ -1,0 +1,35 @@
+{
+  "batch": "batch-20261202",
+  "counts": {
+    "AGG": {
+      "ready": 28,
+      "total": 28
+    },
+    "DBA": {
+      "ready": 31,
+      "total": 31
+    },
+    "DBC": {
+      "ready": 31,
+      "total": 31
+    }
+  },
+  "files": {
+    "audit.json.gz": "43009c4800ada7d15e63011e40bfe3a03270edd7c4bd0d6c59d76aded6936c97",
+    "observations.json": "bd96eefb68c90ae58a7b01cd00144197977b3a8fb643d9c951cba16d9ffd3386",
+    "qualification.json": "b75b310139058f5cfcfb5dc19faaabb2080d63b31e8c4d62620b6286ab302ff4"
+  },
+  "groups": [
+    "rate",
+    "credit",
+    "equity",
+    "precious_metals_inflation_linked",
+    "industrial_commodities",
+    "energy_commodities",
+    "food_commodities"
+  ],
+  "manifest_sha256": "70028aff4cce0b590251a36c18afd902ea9a5a9eb40620eb2d3c989b5a9dc21f",
+  "path": "D:\\projects\\systematic_trading\\var\\published\\macro-group-exposures-v1\\batch-20261202",
+  "qualified_at": "2026-12-02T15:44:57.620333+00:00",
+  "rows": 90
+}

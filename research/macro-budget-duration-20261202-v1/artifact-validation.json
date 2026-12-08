@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "Qualified exposure sums and full52 inventory",
+    "Strict historical publication and180/120day ages",
+    "Verified monetary units and nonnegative sensitivity norms",
+    "Matched missing-data cash and all three independent cap equations",
+    "Full-target dated admission, gross/name limits and BIL exclusion",
+    "Independent shrunk covariance Euler group-risk identity"
+  ],
+  "completed_at": "2026-12-02T15:56:45.266236+00:00",
+  "maximum_errors": {
+    "duration_equation_error": 0.0,
+    "group_risk_error": 4.996003610813204e-16,
+    "target_norm": 0.02000000000000001
+  },
+  "model_risk_identities": 10422,
+  "old_target_exact": true,
+  "primary_cap_active_sessions": 1719,
+  "primary_missing_duration_sessions": 1076,
+  "rows": 2077,
+  "status": "passed",
+  "symbols": 52,
+  "target_receipt_sha256": "07ce89d62b11700c86ee531346ab5723b11364e19989d7b2819ee114ea0821de",
+  "validator_sha256": "7f721af1ba1c16b549ee781ca6811107f129187e89c15c541adb4481242949b8"
+}

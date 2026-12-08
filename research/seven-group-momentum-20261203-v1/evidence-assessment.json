@@ -1,0 +1,40 @@
+{
+  "authority": {
+    "allocation": false,
+    "execution": false,
+    "monitoring": false,
+    "promotion": false
+  },
+  "candidate_id": "ridge_l1_top2__monthly",
+  "dossier_fingerprint": "d76001b30f4134eddcc4613c36bf469ab9fbd5f4a986e7e51cd671303417f3dc",
+  "evidence_gaps": [
+    "Audited sourcecapture not historical dissemination certification.",
+    "No prospective sample or app-owned monitored composite.",
+    "Small commodity crosssections and overlapping mixedfund exposures."
+  ],
+  "integrity_and_claim_issues": [],
+  "net_verdict": "not_established",
+  "policy_sha256": "6335fdb51082f56eabea53b75be5c30b42fdcc4edf972a18dcb819614a9dac58",
+  "policy_version": "research-evidence-v1",
+  "purpose": "retain_research",
+  "requested_stage": "ready_for_human_review",
+  "schema_version": 1,
+  "status": "research_evidence_reviewable",
+  "study_id": "seven-group-momentum-20261203-v1",
+  "validator_sha256": "7a69022bead50b35a7f8590f9de96e1864180836063f1c4a0a65dd0c770619bf",
+  "verified_artifacts": [
+    "research\\seven-group-momentum-20261203-v1\\protocol.json",
+    "research\\seven-group-momentum-20261203-v1\\model-input-receipt.json",
+    "research\\seven-group-momentum-20261203-v1\\selection.json",
+    "research\\seven-group-momentum-20261203-v1\\grid-results.json",
+    "research\\seven-group-momentum-20261203-v1\\controls.json",
+    "research\\seven-group-momentum-20261203-v1\\uncertainty.json",
+    "research\\seven-group-momentum-20261203-v1\\model-diagnostics-summary.json",
+    "research\\seven-group-momentum-20261203-v1\\weakest.json",
+    "research\\seven-group-momentum-20261203-v1\\native-validation.json"
+  ],
+  "warnings": [
+    "Chronological separation is not a claim of untouched or prospective validation",
+    "Checklist verifies supplied file integrity and declarations; reviewer must assess scientific adequacy and provenance"
+  ]
+}

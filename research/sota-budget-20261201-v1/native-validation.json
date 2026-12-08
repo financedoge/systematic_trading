@@ -1,0 +1,92 @@
+{
+  "completed_at": "2026-12-01T16:15:09.366716+00:00",
+  "status": "passed",
+  "cases": [
+    {
+      "case": "parent__scheduled__treasury_exempt__monthly__c5d0",
+      "status": "succeeded",
+      "comparison": {
+        "exact_fills_fees": true,
+        "fills": 906,
+        "observations": 2743,
+        "max_nav_difference_usd": "0.00",
+        "max_cash_difference_usd": "0",
+        "final_positions": {
+          "XLE": 7952,
+          "EWJ": 3836,
+          "SPY": 792,
+          "VGK": 4777,
+          "DBC": 11826,
+          "XLB": 14112
+        },
+        "final_nav_usd": "2968259.31"
+      },
+      "input_result_sha256": "cbebf85c5831403be973b3d643333bede928224c023d2c1a188cd130a160246a",
+      "bundle_manifest_sha256": "60774066baa6a16f35feb40fc4d49ed48baaf16e7463a9be5282af48154bdd08",
+      "run_receipt": "D:\\projects\\systematic_trading\\var\\research\\sota-budget-20261201-v1\\native\\parent__scheduled__treasury_exempt__monthly__c5d0\\run.json",
+      "run_receipt_sha256": "f19c199a91aaebe18f6599439939639da17cdc8c093d3c9ef4758cbc8a460fa6"
+    },
+    {
+      "case": "parent__restore__treasury_exempt__monthly__c5d0",
+      "status": "succeeded",
+      "comparison": {
+        "exact_fills_fees": true,
+        "fills": 1788,
+        "observations": 2743,
+        "max_nav_difference_usd": "0.00",
+        "max_cash_difference_usd": "0",
+        "final_positions": {},
+        "final_nav_usd": "1907119.06"
+      },
+      "input_result_sha256": "d698b070cb276a4525936e137f6038c20fb10ae9556c560a2269a9e7726fb2b1",
+      "bundle_manifest_sha256": "c73bc8f60d3d63c8920e88b765366be2a371b2e9e2ca8d3233e42f495d9d93a4",
+      "run_receipt": "D:\\projects\\systematic_trading\\var\\research\\sota-budget-20261201-v1\\native\\parent__restore__treasury_exempt__monthly__c5d0\\run.json",
+      "run_receipt_sha256": "e011202b86b8ef6b64cb8648b717e74f0c42bce84a5dc5f1d16992fbeb34c684"
+    },
+    {
+      "case": "erc__scheduled__treasury_exempt__monthly__c5d0",
+      "status": "succeeded",
+      "comparison": {
+        "exact_fills_fees": true,
+        "fills": 904,
+        "observations": 2743,
+        "max_nav_difference_usd": "0.00",
+        "max_cash_difference_usd": "0",
+        "final_positions": {
+          "XLE": 5539,
+          "EWJ": 4356,
+          "SPY": 811,
+          "VGK": 5992,
+          "DBC": 16447,
+          "XLB": 7828
+        },
+        "final_nav_usd": "2786335.04"
+      },
+      "input_result_sha256": "aa3855937855b5880c1dc8ee689ec9289fc3131d75680364da68da0184e2c70c",
+      "bundle_manifest_sha256": "7be98b81444753261eae2c306bd7e501b406ae712576c230c0661604f39980c1",
+      "run_receipt": "D:\\projects\\systematic_trading\\var\\research\\sota-budget-20261201-v1\\native\\erc__scheduled__treasury_exempt__monthly__c5d0\\run.json",
+      "run_receipt_sha256": "75640f5e5ef16870d693f2df65ceaeff659b817229fd9cc7601b57c96ff74235"
+    },
+    {
+      "case": "parent__restore__treasury_exempt__monthly__c20d1",
+      "status": "succeeded",
+      "comparison": {
+        "exact_fills_fees": true,
+        "fills": 1786,
+        "observations": 2743,
+        "max_nav_difference_usd": "0.00",
+        "max_cash_difference_usd": "0",
+        "final_positions": {},
+        "final_nav_usd": "1116216.82"
+      },
+      "input_result_sha256": "4cb73a5437266e1a65c93f98c3013d13bb780aae5c345ef821236e3c8ce5eb0c",
+      "bundle_manifest_sha256": "c41e22f38143c71cf0b3c5eac4c461796622bef2b984004c2254a9453a9a1ce2",
+      "run_receipt": "D:\\projects\\systematic_trading\\var\\research\\sota-budget-20261201-v1\\native\\parent__restore__treasury_exempt__monthly__c20d1\\run.json",
+      "run_receipt_sha256": "fc025d27407e6ed9f4b3c5b146152d33059d28c70be7e489a324e85352eac1e6"
+    }
+  ],
+  "validator_sha256": "fa6311de4022a7c2659415218ae4d8adf1f4433f4e14dc95dcede01db5085c63",
+  "implementation_seal_sha256": "d2ffc0d48d013e8c9f3b0faab93f983ddbe25d933e795a6b8c983ed5e649f1db",
+  "scope": "Independent native orders, fills, fees, cash and NAV; exact requested-order encoding is also checked against the standard app engine. This validates accounting, not independent signal derivation.",
+  "retention": "The bounded native contract/bundles and run outputs are disposable study artifacts after compact verified receipts/findings are retained and normal dependency retirement preflight passes."
+}

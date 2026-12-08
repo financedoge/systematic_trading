@@ -1,0 +1,85 @@
+{
+  "all_capture_hashes_verified": true,
+  "documentation_errors": 0,
+  "documentation_links_checked": 1006,
+  "failed_receipts_retained": 4,
+  "focused_tests_passed": 51,
+  "implementation_hashes": {
+    "scripts/audit_p424_assembled_diagnostic.py": "d5b022e716b494a0e69c33eec138b37f8ba84dc4cfe32776d08c501d5ac277dc",
+    "scripts/audit_p424_fx_us_diagnostic.py": "b3cdc2ecdaf8c7c3353a8ccadf90e5f25dc477b13b1d6a9e7ff2b8a55bf8f3f1",
+    "scripts/audit_p424_return_diagnostic.py": "76ca74073dedaa8ec1a77ea0011a4f2dfbc3a190f57f7e0d4cb4badd60abd120",
+    "scripts/p424_bounded_source_gate.py": "85f8aab052114ccfff4add9648020f488ce02bb6555ccf25f95c240a9ccddc4e",
+    "scripts/prepare_p424_assembled_diagnostic.py": "f5ac177f01c76e26d5f8a761bc427c62be30e2c9a78f9f53297f959f93ec41bc",
+    "scripts/prepare_p424_return_diagnostic.py": "79dbc11f2f2a5adbbb49563e9a00a1b65a1e3f7dca185eb122084018d3323fea",
+    "scripts/prepare_p424_us_daily_diagnostic.py": "8b22fcd8556dbe14644651ed38f712153aee049d9157b38eac49c6cf80e87307",
+    "scripts/prepare_p424_us_event_diagnostic.py": "a6896c8f4115f63389653efdff70f146ed9c51f7244a2c1b143c7d074ccfb436",
+    "tests/test_p424_assembled_diagnostic.py": "b756b4dc67701337bf37c8a1fc94b4b2129faab1087c03dc2ef1222260612403",
+    "tests/test_p424_bounded_source_gate.py": "735670967831739d269659e3bbc06e9d59fb53c566da10b49282055f6d9a79e0",
+    "tests/test_p424_return_diagnostic.py": "e31196901a964231d2b4a9237722271e38a55ab533d112894f4122baed3d9e12"
+  },
+  "lint": "Pass with F541 exception for already frozen prepare_p424_assembled_diagnostic.py; redundant f-string prefix, no behavior effect.",
+  "no_mapping_or_publication": true,
+  "query_receipts": 73,
+  "source_captures": [
+    {
+      "failures": 0,
+      "manifest_sha256": "5002e2dcb4177ffefae2cc4710b289bcffae0c16ed0e35b84ac9390a0aef59d3",
+      "phase": "assembled",
+      "queries": 19
+    },
+    {
+      "failures": 0,
+      "manifest_sha256": "e601a45bf0b6691a6fbe51e9cf965e9213d76ba41f0de3d0dd565954cc34b3e7",
+      "phase": "counterpart",
+      "queries": 5
+    },
+    {
+      "failures": 0,
+      "manifest_sha256": "c887c2066d6f9221799628724f2fec732ff07d4aa67d87f294f40d90656c8427",
+      "phase": "fx",
+      "queries": 3
+    },
+    {
+      "failures": 0,
+      "manifest_sha256": "247c61aab73a8db476e691526f0013d8632bdfa80caa5ab89ded5f83cc1decf9",
+      "phase": "fx-gbp-route",
+      "queries": 3
+    },
+    {
+      "failures": 0,
+      "manifest_sha256": "06a5394cb69cfc56b96bf577fc21d487700e032a44bafd28c7ade2f003490c84",
+      "phase": "metadata",
+      "queries": 15
+    },
+    {
+      "failures": 4,
+      "manifest_sha256": "d3cefdda71d56f930352802fee06a5406bee344c2f15794d326e7a606f8d73e6",
+      "phase": "returns",
+      "queries": 8
+    },
+    {
+      "failures": 0,
+      "manifest_sha256": "891a7a3f419874d48c9b54616ca8e9e0c1c1c39563bbc37d84ad1ba935de7c0e",
+      "phase": "returns-recovery",
+      "queries": 12
+    },
+    {
+      "failures": 0,
+      "manifest_sha256": "1263055077f3b9388d88d158237518fb76cdd441ff058ff2dbf878c4f35a0076",
+      "phase": "semantics",
+      "queries": 3
+    },
+    {
+      "failures": 0,
+      "manifest_sha256": "438c7b67061e27572f2ecf7e37c1ff6f89e3c1f59646eb218cd61f127462af0d",
+      "phase": "us-daily",
+      "queries": 2
+    },
+    {
+      "failures": 0,
+      "manifest_sha256": "a1eee692cbb6c0f71cbce9a9c0d69c461381cade0a027de158ca3f0c86a367c3",
+      "phase": "us-events",
+      "queries": 3
+    }
+  ]
+}

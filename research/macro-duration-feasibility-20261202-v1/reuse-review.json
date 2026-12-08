@@ -1,0 +1,56 @@
+{
+  "review_date": "2026-12-02",
+  "status": "New research-only input asset; no runtime registration or live authority",
+  "asset_pool_search": {
+    "command": ".venv/Scripts/python.exe scripts/check_strategy_assets.py --search duration",
+    "result": {},
+    "catalog": "src/systematic_trading/research/strategy_assets.json",
+    "catalog_sha256": "d6b842ccd78766d47766173063fd27cf511e510b42de7820a4fae6442afb9b7f"
+  },
+  "reuse_decisions": [
+    {
+      "existing": "scripts/acquire_p421_quarter.py and retained p421-quarter-20261104-v1 SEC registry/bulk archives",
+      "decision": "Reuse provenance-preserving source capture and verified adequate retained prefixes by reference; new source captures retained separately. No existing source or provider modification."
+    },
+    {
+      "existing": "scripts/qualify_p424_filings.py",
+      "decision": "Reuse exact-body archive, HTTP receipt, registered SEC contact and public-index reconciliation. New archive root only."
+    },
+    {
+      "existing": "Current issuer duration and holdings pages",
+      "decision": "Source feasibility inspection only. Current duration cannot be backfilled historically; no established historical publication contract."
+    },
+    {
+      "new_asset": "sec-nport-usd-keyrate-risk-v1",
+      "decision": "New separately governed risk input. Source-audit and immutable publication precede portfolio consumption; no price or strategy outcomes used to set normalization."
+    }
+  ],
+  "source_contract": {
+    "original_source": "SEC N-PORT B.3 reported key-rate DV01/DV100 and B.1 USD NAV",
+    "primary_sources": [
+      "https://www.sec.gov/files/formn-port.pdf",
+      "https://www.sec.gov/data-research/sec-markets-data/form-n-port-data-sets",
+      "https://www.sec.gov/rules-regulations/staff-guidance/investment-company-reporting-modernization-frequently-asked-questions",
+      "https://www.sec.gov/files/rules/proposed/2026/ic-35962.pdf"
+    ],
+    "normalization": "100 times sum of absolute reported USD key-rate DV01 divided by USD NAV",
+    "interpretation": "Deliberately non-cancelling linear sensitivity norm for adverse plus/minus 100bp tenor moves, not issuer effective duration, actual nonlinear scenario P&L, or a directional parallel-yield loss forecast.",
+    "units": "Only filings with every risk currency code USD qualify. Historical B.3 foreign-currency monetary units are not consistently prescribed; IGOV, LEMB and IBND remain unqualified. No guessed FX conversion.",
+    "curve_identity": "Currency USD is reported. Specific Treasury/real-yield curve identity and filer methodology are not established by the currency field. TIP instrument identity remains inflation-linked.",
+    "availability": "Public index exact accession/form/date plus original index acceptance; use end of public date in New York, strictly before decision close. Quarterly master index is an alternative official public-index source when a daily index is unavailable. No report-date backdating.",
+    "selection": "Latest publicly known report, latest accepted amendment for that report. Known unavailable newer filings block stale fallback.",
+    "age_limits": {"report_calendar_days":180,"public_calendar_days":120},
+    "public_cutoff": "2026-11-30",
+    "source_scope": "28 quarterly SEC releases 2019Q4–2026Q3 plus seven original August2026 reports publicly filed in October2026.",
+    "current_filings_note": "Original XML/accounting/identity/public-index checks apply; independent bulk cross-check is unavailable because 2026Q4 bulk has not been published.",
+    "monitoring": "Hash/identity/accounting/tenor reconciliation, chronological publication and amendment ordering, age and missingness. No portfolio NAV inference."
+  },
+  "limitations": [
+    "Historical public N-PORT starts late2019. Seven USD fund histories first become public January28,2020; the first common monthly decision is February2020.",
+    "Quarterly lagged snapshots cannot measure intraday or newly changed rate exposure.",
+    "The norm is a first-order sensitivity proxy; reported DV100 is retained as a separate nonlinear diagnostic.",
+    "Different funds use their own reported methodologies. Rate risk does not cover credit-spread, FX, liquidity or full prepayment risks.",
+    "The current supported ETF cohort is not a historical security master. No survivorship-free claim.",
+    "Foreign funds remain missing in duration arms, requiring matched availability-only controls."
+  ]
+}

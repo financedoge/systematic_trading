@@ -7,6 +7,8 @@ state and reviewed controls, never in a prose status note.
 ## Start here
 
 - [Architecture](architecture.md)
+- [Shared-feature workspace implementation and validation — 2026-11-18](shared-feature-implementation-20261118.md)
+- [Shared-feature duplication profile and reuse trials — 2026-11-18](shared-feature-profile-20261118.md)
 - [Industrial Platform Plan](industrial-platform-plan.md)
 - [Execution Kanban](execution-kanban.md)
 - [Research State](research-state.md)

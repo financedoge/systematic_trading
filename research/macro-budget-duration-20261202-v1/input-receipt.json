@@ -1,0 +1,497 @@
+{
+  "artifacts": {
+    "research\\macro-budget-duration-20261202-v1\\active-input-pins.json": "df47718ebc43a0fa07052dcae9d106d2b4d969c0920b82eac0509b9b814c9ffa",
+    "research\\macro-weather-20261202-v1\\closure-20261202.json": "0d282d1b3a82a1f9ad8a00cb39dadc885b35ecf451c52e59f3bb44bcc168d23e",
+    "research\\macro-weather-20261202-v1\\controls.json": "481e81e13df420ab2553496e9c0477f442d9ddf56adc8c9a31600c7241668da1",
+    "research\\macro-weather-20261202-v1\\grid-results.json": "379bcc0a04f985fe0e7c07673f77f0c1b27566b73b1fc78b1d322d9476ab55c8",
+    "research\\macro-weather-20261202-v1\\implementation-seal.json": "b69664b4ca86fe617ac438cf50e8f87999484aa643fa8316f1378e17e394b534",
+    "research\\macro-weather-20261202-v1\\input-receipt.json": "0f1c1475920a93943d7dabc7d5c0d3a7132305ebcc435b6c4546b6337128d81a",
+    "research\\macro-weather-20261202-v1\\protocol.json": "cce6af9db8576a2810b203aa826499963e8cc5926118b39f74a04705f821b6ec",
+    "research\\macro-weather-20261202-v1\\report-manifest.json": "4f556edc2e4c5a0fa51902df51ec25828c9516cdd8a7dca0378d6450debaa53a",
+    "research\\macro-weather-20261202-v1\\target-receipt.json": "910ae8ae0ec07dcddd79575b14607c8a6ad8785206a4ec288691ee9eb54fc9be",
+    "var\\research\\macro-budget-duration-20261202-v1\\input-audit.json.gz": "4ae9851025e10c0068b0c8d6cc227786e61477703364f6bdd9b0a8850f99a90e",
+    "var\\research\\macro-budget-duration-20261202-v1\\qualified-inputs.npz": "cced032f302ed6e6f6b84d39270e52c93956b321e48483957a7b03868c1c204f",
+    "var\\research\\macro-weather-20261202-v1\\grid\\strategic__monthly__c5d0.json.gz": "0c24bbd98286e840a8e27fe46a8f0b3bfa5044fc704d685b97ec8c61272c6c50",
+    "var\\research\\macro-weather-20261202-v1\\inputs.npz": "52dfa47e5875a43272bb7ad9cc71088c6dc38e78b024a0d79c1a0cd5cfdba470",
+    "var\\research\\macro-weather-20261202-v1\\recipe.json": "9e47f50539ef9d29b3e02fd65ed34edd4fa7a425b23da89c73f5a4645046868a",
+    "var\\research\\macro-weather-20261202-v1\\target-audit.json.gz": "394de641b76234dbc759550042b80ce9586047cd19f3a7086eec33451ae5b60c",
+    "var\\research\\macro-weather-20261202-v1\\targets.npz": "d593a0d10def52d8038fca8ba57d4332a617a4a031f8e158a8ebf9772e6db8af"
+  },
+  "bond_symbols": [
+    "IEF",
+    "TLT",
+    "SHY",
+    "IGOV",
+    "AGG",
+    "MBB",
+    "HYG",
+    "LQD",
+    "IBND",
+    "EMB",
+    "LEMB",
+    "TIP"
+  ],
+  "completed_at": "2026-12-02T15:46:31.318192+00:00",
+  "duration_ready_rows": {
+    "AGG": 1719,
+    "EMB": 1741,
+    "HYG": 1719,
+    "IBND": 0,
+    "IEF": 1719,
+    "IGOV": 0,
+    "LEMB": 0,
+    "LQD": 1719,
+    "MBB": 1719,
+    "SHY": 1719,
+    "TIP": 1741,
+    "TLT": 1719
+  },
+  "groups": [
+    "rate",
+    "credit",
+    "equity",
+    "precious_metals_inflation_linked",
+    "industrial_commodities",
+    "energy_commodities",
+    "food_commodities"
+  ],
+  "limitations": [
+    "All price histories are audited reconstructed adjusted vintages, not certified historical dissemination.",
+    "Current-cohort membership is retrospective; supported pool is not a historical security-master reconstruction.",
+    "Historical macro inputs use exact ALFRED daily archives; actual first capture is not backdated.",
+    "The new pressure signal preserves missing October2025 CPI; it is unavailable Jan-Jun2026. Original13-row context remains unavailable throughDec2026.",
+    "No historical intraday release timing or consensus surprise data; US indicators do not describe every foreign economy.",
+    "December1 macro decision state has no executable price observation in this November30 price batch.",
+    "Dynamic allocation may retain declared monthly forecasts; it cannot claim unobserved historical daily macro updates.",
+    "Input preparation confers no monitoring, allocation, promotion or broker authority.",
+    "New taxonomy and full asset ERC are a joint construction change.",
+    "Current supported ETF cohort and already inspected historical returns are reused.",
+    "Static mandates are economic budget conventions, not historically observed factor exposures.",
+    "USD key-rate sensitivity norm is neither effective duration nor a signed parallel-loss forecast.",
+    "Unqualified foreign monetary units remain missing; matched availability control isolates exclusion/cash effects."
+  ],
+  "mapping_ready_rows": {
+    "AGG": 1719,
+    "BIL": 2077,
+    "CORN": 2077,
+    "CPER": 2077,
+    "DBA": 1900,
+    "DBB": 2077,
+    "DBC": 1900,
+    "EEM": 2077,
+    "EFA": 2077,
+    "EMB": 2077,
+    "EWA": 2077,
+    "EWC": 2077,
+    "EWG": 2077,
+    "EWH": 2077,
+    "EWJ": 2077,
+    "EWT": 2077,
+    "EWU": 2077,
+    "EWY": 2077,
+    "GLD": 2077,
+    "HYG": 2077,
+    "IAT": 2077,
+    "IBB": 2077,
+    "IBND": 2077,
+    "IEF": 2077,
+    "IGOV": 2077,
+    "INDA": 2077,
+    "ITA": 2077,
+    "IWM": 2077,
+    "LEMB": 2077,
+    "LQD": 2077,
+    "MBB": 2077,
+    "MCHI": 2077,
+    "MDY": 2077,
+    "PPLT": 2077,
+    "SHY": 2077,
+    "SLV": 2077,
+    "SOXX": 2077,
+    "SPY": 2077,
+    "TIP": 2077,
+    "TLT": 2077,
+    "USO": 2077,
+    "VGK": 2077,
+    "WEAT": 2077,
+    "XLB": 2077,
+    "XLC": 2077,
+    "XLE": 2077,
+    "XLI": 2077,
+    "XLK": 2077,
+    "XLP": 2077,
+    "XLU": 2077,
+    "XLV": 2077,
+    "XLY": 2077
+  },
+  "new_targets_generated": false,
+  "observations": 2077,
+  "portfolio_performance_calculated": false,
+  "price_pin": {
+    "batch": "27d339516a853caf1f2c620c97dab95ad29f5dc6d0ee60595864c8734855287b",
+    "root": "D:\\projects\\systematic_trading\\var\\governance\\listed-2026-11-30-b72b20a92a03"
+  },
+  "publications": {
+    "duration": {
+      "audit": {
+        "by_symbol": {
+          "AGG": {
+            "captured": 28,
+            "expected": 28,
+            "published": 28,
+            "qualified": 28
+          },
+          "EMB": {
+            "captured": 29,
+            "expected": 29,
+            "published": 29,
+            "qualified": 29
+          },
+          "HYG": {
+            "captured": 28,
+            "expected": 28,
+            "published": 28,
+            "qualified": 28
+          },
+          "IBND": {
+            "captured": 1,
+            "expected": 28,
+            "published": 28,
+            "qualified": 0
+          },
+          "IEF": {
+            "captured": 28,
+            "expected": 28,
+            "published": 28,
+            "qualified": 28
+          },
+          "IGOV": {
+            "captured": 1,
+            "expected": 28,
+            "published": 28,
+            "qualified": 0
+          },
+          "LEMB": {
+            "captured": 1,
+            "expected": 29,
+            "published": 29,
+            "qualified": 0
+          },
+          "LQD": {
+            "captured": 28,
+            "expected": 28,
+            "published": 28,
+            "qualified": 28
+          },
+          "MBB": {
+            "captured": 28,
+            "expected": 28,
+            "published": 28,
+            "qualified": 28
+          },
+          "SHY": {
+            "captured": 29,
+            "expected": 29,
+            "published": 29,
+            "qualified": 29
+          },
+          "TIP": {
+            "captured": 28,
+            "expected": 28,
+            "published": 28,
+            "qualified": 28
+          },
+          "TLT": {
+            "captured": 28,
+            "expected": 28,
+            "published": 28,
+            "qualified": 28
+          }
+        },
+        "captured_filings": 257,
+        "checks": [
+          "exact source hashes",
+          "SEC series and CIK identity",
+          "USD NAV balance",
+          "XML versus bulk all tenors",
+          "independent public index date",
+          "original acceptance timestamp"
+        ],
+        "current_inventory_sha256": "b6acd1de2fa44ee4ef4b5bea18c55230ddefbd2acda5eddad5e9f963b35eb3ae",
+        "errors": [],
+        "expected_source_filings": 339,
+        "limitation": "Bulk inventory ends 2026Q3, supplemented by seven verified August2026 reports public in October. Every known unavailable or unqualified filing is explicit. Current supported fund cohort is not a historical security master.",
+        "published_filings": 339,
+        "qualified_usd_filings": 254,
+        "source_inventory_sha256": "23c144f4f5a4cedfddb1cd0bdc0174516e436ddbd85ae0043eb9ec4c4ac528a9",
+        "unavailable_markers": 82
+      },
+      "batch_id": "6866386fa3e2343e19186f541b6fc6d76ad699d9760f559537b82e398670a447",
+      "contract": {
+        "acquisition_public_cutoff": "2026-11-30",
+        "asset_id": "sec-nport-usd-keyrate-risk-v1",
+        "availability": "End of evidenced public filing date in America/New_York; strictly before decision close.",
+        "cadence": "Latest observed public filing, historically quarterly; no synthetic monthly observations.",
+        "currency_policy": "Only vectors whose every reported currency is USD qualify; foreign units unresolved remain missing.",
+        "curve_identity": "USD_reported_fund_rate; SEC currency field does not establish a Treasury/real-yield curve.",
+        "formula": "100 * sum(abs(reported USD key-rate DV01)) / reported USD NAV",
+        "max_publication_age_days": 120,
+        "max_report_age_days": 180,
+        "meaning": "Non-cancelling adverse +/-100bp tenor sensitivity norm; not issuer duration or directional parallel loss.",
+        "missingness": "No backfill, forward fill beyond age gates, FX guess, current-duration substitution or synthetic scalar.",
+        "monitoring": "Publication/source hashes, identity/accounting/risk reconciliation, availability, report/publication age, missingness.",
+        "normalization_version": "nport-usd-keyrate-norm-v1",
+        "selection": "Latest report date publicly available, then latest acceptance timestamp; never backfill an amendment."
+      },
+      "files": {
+        "observations.json.gz": "df3a56dde65fe02eada7d8945d863f539559fece5a587ac31c9190ff183c7a8e"
+      },
+      "manifest_sha256": "e539118e12498b7e9633d1bbeb64354c0df4da30f59f832ee7a1538d9ef350da",
+      "publication": "D:\\projects\\systematic_trading\\var\\governance\\macro-duration-20261202-v1"
+    },
+    "exposures": {
+      "batch": "batch-20261202",
+      "files": {
+        "audit.json.gz": "43009c4800ada7d15e63011e40bfe3a03270edd7c4bd0d6c59d76aded6936c97",
+        "observations.json": "bd96eefb68c90ae58a7b01cd00144197977b3a8fb643d9c951cba16d9ffd3386",
+        "qualification.json": "b75b310139058f5cfcfb5dc19faaabb2080d63b31e8c4d62620b6286ab302ff4"
+      },
+      "groups": [
+        "rate",
+        "credit",
+        "equity",
+        "precious_metals_inflation_linked",
+        "industrial_commodities",
+        "energy_commodities",
+        "food_commodities"
+      ],
+      "manifest_sha256": "70028aff4cce0b590251a36c18afd902ea9a5a9eb40620eb2d3c989b5a9dc21f",
+      "path": "D:\\projects\\systematic_trading\\var\\published\\macro-group-exposures-v1\\batch-20261202",
+      "rows": 90
+    }
+  },
+  "published_files": {
+    "var\\governance\\macro-duration-20261202-v1\\manifest.json": "e539118e12498b7e9633d1bbeb64354c0df4da30f59f832ee7a1538d9ef350da",
+    "var\\governance\\macro-duration-20261202-v1\\observations.json.gz": "df3a56dde65fe02eada7d8945d863f539559fece5a587ac31c9190ff183c7a8e",
+    "var\\governance\\macro-duration-20261202-v1\\publication-receipt.json": "0cd77360128043efd3ac715335d465e5d7897328f9dab3d51bca2ba7183ef6ec",
+    "var\\published\\macro-group-exposures-v1\\batch-20261202\\audit.json.gz": "43009c4800ada7d15e63011e40bfe3a03270edd7c4bd0d6c59d76aded6936c97",
+    "var\\published\\macro-group-exposures-v1\\batch-20261202\\manifest.json": "70028aff4cce0b590251a36c18afd902ea9a5a9eb40620eb2d3c989b5a9dc21f",
+    "var\\published\\macro-group-exposures-v1\\batch-20261202\\observations.json": "bd96eefb68c90ae58a7b01cd00144197977b3a8fb643d9c951cba16d9ffd3386",
+    "var\\published\\macro-group-exposures-v1\\batch-20261202\\qualification.json": "b75b310139058f5cfcfb5dc19faaabb2080d63b31e8c4d62620b6286ab302ff4"
+  },
+  "reuse_reviews": [
+    {
+      "decision": "Reuse exact audited price/admission inputs, old strategic targets, saved matched benchmark metrics, full covariance primitive and app replay; no refit of prior macro models.",
+      "inspected": "macro-weather-20261202-v1"
+    },
+    {
+      "decision": "New full-covariance asset risk-budget projection and entropy allocation; prior hierarchical provider remains immutable.",
+      "inspected": "risk-parity-volatility-v1 / macro-weather hierarchical provider"
+    },
+    {
+      "decision": "No compatible governed historical provider; consume separately audited published SEC group and key-rate input versions.",
+      "inspected": "Existing duration/holdings/commodity asset searches",
+      "pinned_publications": {
+        "duration": {
+          "audit": {
+            "by_symbol": {
+              "AGG": {
+                "captured": 28,
+                "expected": 28,
+                "published": 28,
+                "qualified": 28
+              },
+              "EMB": {
+                "captured": 29,
+                "expected": 29,
+                "published": 29,
+                "qualified": 29
+              },
+              "HYG": {
+                "captured": 28,
+                "expected": 28,
+                "published": 28,
+                "qualified": 28
+              },
+              "IBND": {
+                "captured": 1,
+                "expected": 28,
+                "published": 28,
+                "qualified": 0
+              },
+              "IEF": {
+                "captured": 28,
+                "expected": 28,
+                "published": 28,
+                "qualified": 28
+              },
+              "IGOV": {
+                "captured": 1,
+                "expected": 28,
+                "published": 28,
+                "qualified": 0
+              },
+              "LEMB": {
+                "captured": 1,
+                "expected": 29,
+                "published": 29,
+                "qualified": 0
+              },
+              "LQD": {
+                "captured": 28,
+                "expected": 28,
+                "published": 28,
+                "qualified": 28
+              },
+              "MBB": {
+                "captured": 28,
+                "expected": 28,
+                "published": 28,
+                "qualified": 28
+              },
+              "SHY": {
+                "captured": 29,
+                "expected": 29,
+                "published": 29,
+                "qualified": 29
+              },
+              "TIP": {
+                "captured": 28,
+                "expected": 28,
+                "published": 28,
+                "qualified": 28
+              },
+              "TLT": {
+                "captured": 28,
+                "expected": 28,
+                "published": 28,
+                "qualified": 28
+              }
+            },
+            "captured_filings": 257,
+            "checks": [
+              "exact source hashes",
+              "SEC series and CIK identity",
+              "USD NAV balance",
+              "XML versus bulk all tenors",
+              "independent public index date",
+              "original acceptance timestamp"
+            ],
+            "current_inventory_sha256": "b6acd1de2fa44ee4ef4b5bea18c55230ddefbd2acda5eddad5e9f963b35eb3ae",
+            "errors": [],
+            "expected_source_filings": 339,
+            "limitation": "Bulk inventory ends 2026Q3, supplemented by seven verified August2026 reports public in October. Every known unavailable or unqualified filing is explicit. Current supported fund cohort is not a historical security master.",
+            "published_filings": 339,
+            "qualified_usd_filings": 254,
+            "source_inventory_sha256": "23c144f4f5a4cedfddb1cd0bdc0174516e436ddbd85ae0043eb9ec4c4ac528a9",
+            "unavailable_markers": 82
+          },
+          "batch_id": "6866386fa3e2343e19186f541b6fc6d76ad699d9760f559537b82e398670a447",
+          "contract": {
+            "acquisition_public_cutoff": "2026-11-30",
+            "asset_id": "sec-nport-usd-keyrate-risk-v1",
+            "availability": "End of evidenced public filing date in America/New_York; strictly before decision close.",
+            "cadence": "Latest observed public filing, historically quarterly; no synthetic monthly observations.",
+            "currency_policy": "Only vectors whose every reported currency is USD qualify; foreign units unresolved remain missing.",
+            "curve_identity": "USD_reported_fund_rate; SEC currency field does not establish a Treasury/real-yield curve.",
+            "formula": "100 * sum(abs(reported USD key-rate DV01)) / reported USD NAV",
+            "max_publication_age_days": 120,
+            "max_report_age_days": 180,
+            "meaning": "Non-cancelling adverse +/-100bp tenor sensitivity norm; not issuer duration or directional parallel loss.",
+            "missingness": "No backfill, forward fill beyond age gates, FX guess, current-duration substitution or synthetic scalar.",
+            "monitoring": "Publication/source hashes, identity/accounting/risk reconciliation, availability, report/publication age, missingness.",
+            "normalization_version": "nport-usd-keyrate-norm-v1",
+            "selection": "Latest report date publicly available, then latest acceptance timestamp; never backfill an amendment."
+          },
+          "files": {
+            "observations.json.gz": "df3a56dde65fe02eada7d8945d863f539559fece5a587ac31c9190ff183c7a8e"
+          },
+          "manifest_sha256": "e539118e12498b7e9633d1bbeb64354c0df4da30f59f832ee7a1538d9ef350da",
+          "publication": "D:\\projects\\systematic_trading\\var\\governance\\macro-duration-20261202-v1"
+        },
+        "exposures": {
+          "batch": "batch-20261202",
+          "files": {
+            "audit.json.gz": "43009c4800ada7d15e63011e40bfe3a03270edd7c4bd0d6c59d76aded6936c97",
+            "observations.json": "bd96eefb68c90ae58a7b01cd00144197977b3a8fb643d9c951cba16d9ffd3386",
+            "qualification.json": "b75b310139058f5cfcfb5dc19faaabb2080d63b31e8c4d62620b6286ab302ff4"
+          },
+          "groups": [
+            "rate",
+            "credit",
+            "equity",
+            "precious_metals_inflation_linked",
+            "industrial_commodities",
+            "energy_commodities",
+            "food_commodities"
+          ],
+          "manifest_sha256": "70028aff4cce0b590251a36c18afd902ea9a5a9eb40620eb2d3c989b5a9dc21f",
+          "path": "D:\\projects\\systematic_trading\\var\\published\\macro-group-exposures-v1\\batch-20261202",
+          "rows": 90
+        }
+      }
+    }
+  ],
+  "schema_version": 1,
+  "sources": {
+    "scripts\\macro_duration_inputs.py": "d13d6bf32d9ea05cd2233099f7a320fe5a77c94c179ca9744eda450fcaa5b87e",
+    "scripts\\macro_group_exposures.py": "7f22f0e33aa437e95763b2aa8e848dd38b2f9bb0435bb942b0d0bc7f7f7f1154",
+    "scripts\\research_macro_budget_duration.py": "eaaad33989908282ef0889bf0819672bd47d88f233670e7495af95c3df0a8b0e"
+  },
+  "start": "2018-08-24",
+  "symbols": [
+    "AGG",
+    "BIL",
+    "CORN",
+    "CPER",
+    "DBA",
+    "DBB",
+    "DBC",
+    "EEM",
+    "EFA",
+    "EMB",
+    "EWA",
+    "EWC",
+    "EWG",
+    "EWH",
+    "EWJ",
+    "EWT",
+    "EWU",
+    "EWY",
+    "GLD",
+    "HYG",
+    "IAT",
+    "IBB",
+    "IBND",
+    "IEF",
+    "IGOV",
+    "INDA",
+    "ITA",
+    "IWM",
+    "LEMB",
+    "LQD",
+    "MBB",
+    "MCHI",
+    "MDY",
+    "PPLT",
+    "SHY",
+    "SLV",
+    "SOXX",
+    "SPY",
+    "TIP",
+    "TLT",
+    "USO",
+    "VGK",
+    "WEAT",
+    "XLB",
+    "XLC",
+    "XLE",
+    "XLI",
+    "XLK",
+    "XLP",
+    "XLU",
+    "XLV",
+    "XLY"
+  ],
+  "through": "2026-11-30"
+}

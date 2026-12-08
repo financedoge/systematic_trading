@@ -1,0 +1,17 @@
+{
+  "artifacts": {
+    "var\\research\\macro-weather-20261202-v1\\forecasts.json.gz": "58ab7c39b66150e9c1ae447925f90dd702ab67cf9cf4d8ea1526a57dd63ce490",
+    "var\\research\\macro-weather-20261202-v1\\monthly-response.json.gz": "b0c39d9ad00df56bd6256d4ccbabde25e74de3ffc359a97374c97ed791e67600",
+    "var\\research\\macro-weather-20261202-v1\\states.json.gz": "be41f9d337bc61d0808c309c0ae01ffeae5164e334f1e8e285934e2c0c82e608",
+    "var\\research\\macro-weather-20261202-v1\\target-audit.json.gz": "394de641b76234dbc759550042b80ce9586047cd19f3a7086eec33451ae5b60c",
+    "var\\research\\macro-weather-20261202-v1\\targets.npz": "d593a0d10def52d8038fca8ba57d4332a617a4a031f8e158a8ebf9772e6db8af"
+  },
+  "completed_at": "2026-12-01T16:26:35.305399+00:00",
+  "decisions": 2077,
+  "elapsed_seconds": 13.920808600028977,
+  "implementation_seal_sha256": "b69664b4ca86fe617ac438cf50e8f87999484aa643fa8316f1378e17e394b534",
+  "monthly_states": 132,
+  "portfolio_performance_calculated": false,
+  "ready_forecasts": 74,
+  "symbols": 52
+}

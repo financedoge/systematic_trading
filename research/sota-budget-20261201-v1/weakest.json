@@ -1,0 +1,146 @@
+[
+  {
+    "era": "calibration",
+    "policy": "parent__scheduled__treasury_exempt__monthly",
+    "symbol": "VGK",
+    "attribution": {
+      "symbol": "VGK",
+      "net_pnl": -41677.83000000001,
+      "opening_nav_pp": -3.174552866883604,
+      "share_net": -0.19896936332885828,
+      "share_positive": 0.0,
+      "invested_sessions": 212,
+      "invested_sleeve_return": -0.1278759926741972
+    },
+    "start": "2018-01-02",
+    "end": "2020-12-31",
+    "chart": "weakest-calibration-VGK.png",
+    "protection": "No stop loss. Momentum gate is disabled for scheduled policy; otherwise next-open execution plus declared delay. IEF/TLT exemption applies only in treasury_exempt cases."
+  },
+  {
+    "era": "evaluation",
+    "policy": "parent__scheduled__treasury_exempt__monthly",
+    "symbol": "TLT",
+    "attribution": {
+      "symbol": "TLT",
+      "net_pnl": -41334.04999999999,
+      "opening_nav_pp": -2.715163631896592,
+      "share_net": -0.02858671238321988,
+      "share_positive": 0.0,
+      "invested_sessions": 198,
+      "invested_sleeve_return": -0.17472568157878934
+    },
+    "start": "2021-01-04",
+    "end": "2026-11-30",
+    "chart": "weakest-evaluation-TLT.png",
+    "protection": "No stop loss. Momentum gate is disabled for scheduled policy; otherwise next-open execution plus declared delay. IEF/TLT exemption applies only in treasury_exempt cases."
+  },
+  {
+    "era": "2021",
+    "policy": "parent__scheduled__treasury_exempt__monthly",
+    "symbol": "GLD",
+    "attribution": {
+      "symbol": "GLD",
+      "net_pnl": -29527.619999999995,
+      "opening_nav_pp": -1.939619271773815,
+      "share_net": -0.1535108015484993,
+      "share_positive": 0.0,
+      "invested_sessions": 23,
+      "invested_sleeve_return": -0.06867872991037148
+    },
+    "start": "2021-01-04",
+    "end": "2021-12-31",
+    "chart": "weakest-2021-GLD.png",
+    "protection": "No stop loss. Momentum gate is disabled for scheduled policy; otherwise next-open execution plus declared delay. IEF/TLT exemption applies only in treasury_exempt cases."
+  },
+  {
+    "era": "2022",
+    "policy": "parent__scheduled__treasury_exempt__monthly",
+    "symbol": "SPY",
+    "attribution": {
+      "symbol": "SPY",
+      "net_pnl": -61786.750000000015,
+      "opening_nav_pp": -3.6033776230924666,
+      "share_net": -1.0973902973801748,
+      "share_positive": 0.0,
+      "invested_sessions": 61,
+      "invested_sleeve_return": -0.16945963651289428
+    },
+    "start": "2022-01-03",
+    "end": "2022-12-30",
+    "chart": "weakest-2022-SPY.png",
+    "protection": "No stop loss. Momentum gate is disabled for scheduled policy; otherwise next-open execution plus declared delay. IEF/TLT exemption applies only in treasury_exempt cases."
+  },
+  {
+    "era": "2023",
+    "policy": "parent__scheduled__treasury_exempt__monthly",
+    "symbol": "MCHI",
+    "attribution": {
+      "symbol": "MCHI",
+      "net_pnl": -20079.660000000003,
+      "opening_nav_pp": -1.1338078606615085,
+      "share_net": -0.12887133179801846,
+      "share_positive": 0.0,
+      "invested_sessions": 20,
+      "invested_sleeve_return": -0.08162852049109019
+    },
+    "start": "2023-01-03",
+    "end": "2023-12-29",
+    "chart": "weakest-2023-MCHI.png",
+    "protection": "No stop loss. Momentum gate is disabled for scheduled policy; otherwise next-open execution plus declared delay. IEF/TLT exemption applies only in treasury_exempt cases."
+  },
+  {
+    "era": "2024",
+    "policy": "parent__scheduled__treasury_exempt__monthly",
+    "symbol": "TLT",
+    "attribution": {
+      "symbol": "TLT",
+      "net_pnl": -25119.88,
+      "opening_nav_pp": -1.3037064759769554,
+      "share_net": -0.27455581204204016,
+      "share_positive": 0.0,
+      "invested_sessions": 108,
+      "invested_sleeve_return": -0.12179484125526363
+    },
+    "start": "2024-01-02",
+    "end": "2024-12-31",
+    "chart": "weakest-2024-TLT.png",
+    "protection": "No stop loss. Momentum gate is disabled for scheduled policy; otherwise next-open execution plus declared delay. IEF/TLT exemption applies only in treasury_exempt cases."
+  },
+  {
+    "era": "2025",
+    "policy": "parent__scheduled__treasury_exempt__monthly",
+    "symbol": "XLE",
+    "attribution": {
+      "symbol": "XLE",
+      "net_pnl": -18242.969999999987,
+      "opening_nav_pp": -0.9038790551451255,
+      "share_net": -0.03710701570683182,
+      "share_positive": 0.0,
+      "invested_sessions": 43,
+      "invested_sleeve_return": -0.11784945376022808
+    },
+    "start": "2025-01-02",
+    "end": "2025-12-31",
+    "chart": "weakest-2025-XLE.png",
+    "protection": "No stop loss. Momentum gate is disabled for scheduled policy; otherwise next-open execution plus declared delay. IEF/TLT exemption applies only in treasury_exempt cases."
+  },
+  {
+    "era": "2026",
+    "policy": "parent__scheduled__treasury_exempt__monthly",
+    "symbol": "HYG",
+    "attribution": {
+      "symbol": "HYG",
+      "net_pnl": 914.1299999999999,
+      "opening_nav_pp": 0.036420552570457794,
+      "share_net": 0.0019944784803030934,
+      "share_positive": 0.0019861662983909545,
+      "invested_sessions": 22,
+      "invested_sleeve_return": 0.0007971053265677969
+    },
+    "start": "2026-01-02",
+    "end": "2026-11-30",
+    "chart": "weakest-2026-HYG.png",
+    "protection": "No stop loss. Momentum gate is disabled for scheduled policy; otherwise next-open execution plus declared delay. IEF/TLT exemption applies only in treasury_exempt cases."
+  }
+]

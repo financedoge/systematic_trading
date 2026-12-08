@@ -1,0 +1,51 @@
+{
+  "input_hashes": {
+    "research/p424-data-gates-20261122-v1/counterpart/capture.json": "0b918f6c5a5158fae786bceff4fb64dda022e9b70db145bf1b22ddcd88295c42",
+    "research/p424-data-gates-20261122-v1/metadata/capture.json": "1880def4a926f24d055ab2a5c2455153d5ba40f6235f22326d29b5e82c8a85bc",
+    "research/p424-global-metadata-20261122-v1/capture.json": "f9b69b1d524ab077ddcaea2798d1b168a4e6ce93c485fc5a58c39020904acc86",
+    "scripts/p424_bounded_source_gate.py": "85f8aab052114ccfff4add9648020f488ce02bb6555ccf25f95c240a9ccddc4e",
+    "scripts/prepare_p424_return_diagnostic.py": "79dbc11f2f2a5adbbb49563e9a00a1b65a1e3f7dca185eb122084018d3323fea",
+    "var/research/p424-global-identity-20261122-v3/next-capture-identifiers.json": "00872d03b0f033796e402eed35cf7a35347534ea37947803bafa62fa38a56cca"
+  },
+  "max_queries": 8,
+  "private_parameters": "D:\\projects\\systematic_trading\\var\\research\\p424-data-gates-20261122-v1\\returns-parameters.json",
+  "private_parameters_sha256": "ed6664dcfc87d0a88e78202ec38b861447bcd7781a1572390f708230b99b4f20",
+  "purpose": "Same deterministic 58 issue pairs;14-day anchor price windows and bounded event/factor intervals; source diagnosis only, no research returns/publication. NULL factor ends remain unresolved.",
+  "queries": [
+    {
+      "max_rows": 10000,
+      "name": "global-price",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.qunit,p.prcstd,p.cshtrd FROM requests k JOIN comp_global_daily.g_sec_dprc p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 10001"
+    },
+    {
+      "max_rows": 10000,
+      "name": "global-factor",
+      "sql": "SELECT p.gvkey,p.iid,p.datadate,p.thrudate,p.trfd,p.carryfwd FROM comp_global_daily.g_sec_dtrt p JOIN unnest(%s::text[],%s::text[]) AS k(gvkey,iid) ON p.gvkey=k.gvkey AND p.iid=k.iid WHERE p.datadate<=%s AND (p.thrudate>=%s OR p.thrudate IS NULL) ORDER BY p.gvkey,p.iid,p.datadate,p.thrudate LIMIT 10001"
+    },
+    {
+      "max_rows": 10000,
+      "name": "global-dividend",
+      "sql": "SELECT p.gvkey,p.iid,p.datadate,p.curcddv,p.div,p.divgross,p.divnet,p.cheqv,p.anncdate,p.paydate FROM comp_global_daily.g_sec_divid p JOIN unnest(%s::text[],%s::text[]) AS k(gvkey,iid) ON p.gvkey=k.gvkey AND p.iid=k.iid WHERE p.datadate BETWEEN %s AND %s ORDER BY p.gvkey,p.iid,p.datadate LIMIT 10001"
+    },
+    {
+      "max_rows": 10000,
+      "name": "counterpart-price",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.qunit,p.prcstd,p.cshtrd FROM requests k JOIN comp_na_daily_all.sec_dprc p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 10001"
+    },
+    {
+      "max_rows": 10000,
+      "name": "counterpart-factor",
+      "sql": "SELECT p.gvkey,p.iid,p.datadate,p.thrudate,p.trfd,p.carryfwd FROM comp_na_daily_all.sec_dtrt p JOIN unnest(%s::text[],%s::text[]) AS k(gvkey,iid) ON p.gvkey=k.gvkey AND p.iid=k.iid WHERE p.datadate<=%s AND (p.thrudate>=%s OR p.thrudate IS NULL) ORDER BY p.gvkey,p.iid,p.datadate,p.thrudate LIMIT 10001"
+    },
+    {
+      "max_rows": 10000,
+      "name": "counterpart-dividend",
+      "sql": "SELECT p.gvkey,p.iid,p.datadate,p.curcddv,p.div,p.divgross,p.divnet,p.cheqv,p.anncdate,p.paydate FROM comp_na_daily_all.sec_divid p JOIN unnest(%s::text[],%s::text[]) AS k(gvkey,iid) ON p.gvkey=k.gvkey AND p.iid=k.iid WHERE p.datadate BETWEEN %s AND %s ORDER BY p.gvkey,p.iid,p.datadate LIMIT 10001"
+    },
+    {
+      "max_rows": 1000,
+      "name": "global-split",
+      "sql": "SELECT p.gvkey,p.iid,p.datadate,p.split,p.splitf FROM comp_global_daily.g_sec_split p JOIN unnest(%s::text[],%s::text[]) AS k(gvkey,iid) ON p.gvkey=k.gvkey AND p.iid=k.iid WHERE p.datadate BETWEEN %s AND %s ORDER BY p.gvkey,p.iid,p.datadate LIMIT 1001"
+    }
+  ]
+}

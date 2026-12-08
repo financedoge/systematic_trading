@@ -1,0 +1,122 @@
+{
+  "active_input_pin_disposition": "This research consumer is complete; its immutable pins are retained as historical lineage. Do not rewrite sealed pins. Fresh consumer checks and reviewed closure classification govern later release; this file itself performs no release or deletion.",
+  "compact_evidence": {
+    "baseline-validation.json": "40032a32829b9783fcc8502ce60d014a11795a16b034d874b5e317a87157df8c",
+    "dependency-impact.json": "b8ad9191124eeb31e154cd821fa778d59dc983b0c9d98d40cc55d5cbe54b7895",
+    "evidence-assessment.json": "7fa9acb0f99f3aa46a98d6fdb7922edba2b30eaf3a6037511767457d425cd7c6",
+    "findings.json": "111eb188f1004369dd523aa369abf0a5bfecfeaa6fdb70344452a989f09b8d18",
+    "focused-validation.json": "6d1c344ced1e11a6cbf953acbf256999f206d423d4281106a3159b0d7c590cbc",
+    "independent-review.json": "7f11da60f153d892d1d5ff4893d58d7447267b71fc770b2265b92e2ffad3f972",
+    "independent-scores-validation.json": "9a3e2e0de2866058a2480c7dd27c71aa2b582a2b521038f79383c93223b4113c",
+    "independent-targets-validation.json": "b015996b8739e9a654cd3a15fb34f6ba12c3a38b45cba8634d21ee127518f7e0",
+    "index.html": "54752ca4968d7b78008b841ac0c624805c73000ccc405795c5f4b25278e6fa07",
+    "latest-rank-table.csv": "cb7a6992fd011a84e37e333baa26f3c5662693872b567fb7e7061a364dde1371",
+    "model-diagnostics-summary.json": "fae9a742e19606b581b6f70927eda6cf1fe770afbee316a13a7f6a092dc31f2a",
+    "native-validation.json": "e1722e28a329ebdb0e60a91d9edb5d52a957c2defe09c69ccc5fb2c0872b0588",
+    "overfit-audit.json": "f53c8984d31b2fac9794fb9a20389ac056ad7335c5415d85af8fdb31178d1146",
+    "weakest.json": "4396dd416cfb5295f78fe90d60047e25ec0fe5c96bdd9fd0aadf68d2581eaba9"
+  },
+  "completed_at": "2026-12-02T17:08:06.578192+00:00",
+  "conditions": "Classification only. Protect monitored/funded/pending strategies, canonical histories and broker/approval/reconciliation evidence; emit target-specific receipts for any later retirement.",
+  "deleted": false,
+  "generated_folders_classified_for_guarded_retirement": [
+    {
+      "files": 240,
+      "logical_bytes": 26377675,
+      "path": "var\\research\\seven-group-momentum-20261203-v1\\calibration"
+    },
+    {
+      "files": 1,
+      "logical_bytes": 1402,
+      "path": "var\\research\\seven-group-momentum-20261203-v1\\diagnostics"
+    },
+    {
+      "files": 21,
+      "logical_bytes": 12670571,
+      "path": "var\\research\\seven-group-momentum-20261203-v1\\duration"
+    },
+    {
+      "files": 480,
+      "logical_bytes": 440352289,
+      "path": "var\\research\\seven-group-momentum-20261203-v1\\grid"
+    },
+    {
+      "files": 92,
+      "logical_bytes": 42353938,
+      "path": "var\\research\\seven-group-momentum-20261203-v1\\native"
+    },
+    {
+      "files": 1716,
+      "logical_bytes": 83837285,
+      "path": "var\\research\\seven-group-momentum-20261203-v1\\native-bundles"
+    },
+    {
+      "files": 373,
+      "logical_bytes": 4680668,
+      "path": "var\\research\\seven-group-momentum-20261203-v1\\native-contract"
+    }
+  ],
+  "generated_standalone_files_classified_for_guarded_retirement": [
+    {
+      "logical_bytes": 664548,
+      "path": "var\\research\\seven-group-momentum-20261203-v1\\model-audit.json.gz",
+      "sha256": "c760e6e6207694433628b197fb035458bb3f3cdf27520004dd4ace9c51a5f715"
+    },
+    {
+      "logical_bytes": 8658303,
+      "path": "var\\research\\seven-group-momentum-20261203-v1\\model-inputs.npz",
+      "sha256": "ad7b2d7a40911abbaa8dc2c0c92428bb574dcfa468bca11346d4cb1223d26dbe"
+    },
+    {
+      "logical_bytes": 28975,
+      "path": "var\\research\\seven-group-momentum-20261203-v1\\model-mapping-audit.json.gz",
+      "sha256": "82f89d62206f7f0c9642f41238e1914dde638a61d24a7108a12adaf90eed86e6"
+    },
+    {
+      "logical_bytes": 11715692,
+      "path": "var\\research\\seven-group-momentum-20261203-v1\\scores.npz",
+      "sha256": "1f680e89897920bcecf90df3c6edbd7dd93e5c3e4b11c33e0b279de8eec7637e"
+    },
+    {
+      "logical_bytes": 28035632,
+      "path": "var\\research\\seven-group-momentum-20261203-v1\\target-audit.json.gz",
+      "sha256": "8eceef165d3f7e54e59782598043f024f45f57e2ab2bfedc2902535fbed8cd5d"
+    },
+    {
+      "logical_bytes": 5670161,
+      "path": "var\\research\\seven-group-momentum-20261203-v1\\targets.npz",
+      "sha256": "f88eb1e612c58d23e3a1bf071c90e57a764893dadae3ada7b7e8f6d083b8a51f"
+    }
+  ],
+  "immutable_lineage": {
+    "implementation-seal.json": "bd9eeeaf6bf6efdf34f7757aa036102c8b531fb3b08881c5712e2cb9d742fbcf",
+    "protocol.json": "b31d1ed96209e146d866c5f0bd26576400c7ed2a68205a774176218d670cd7ce",
+    "research\\seven-group-momentum-20261203-v1\\implementation-amendment-v2.json": "6e81ab4c3f3f83cde1f6f012258b4d783dd573eb4172fe0c76aa428ce16eae30",
+    "research\\seven-group-momentum-20261203-v1\\implementation-seal-v2.json": "1273c2f362e3723baaa1f714ae720e3a83d276a48db4126b02d929088df0d4a5",
+    "score-receipt.json": "57cb3e4f6868d9da4c147b24a3fca32acf4306980529e563443b2bd323ebc2c1",
+    "target-receipt.json": "cef04e38b224625273d75ed2d4dba131862b47b34d4da274126af02436374801"
+  },
+  "maintenance_followup": "Apply explicit closure classifications in normal stopped-startup housekeeping with fresh active-job, dependency, operational/promotion and resolved-path checks. Running-package CLOSED_STUDIES registry remains unchanged.",
+  "promotion_or_execution_authority": false,
+  "protected_reusable_inputs": [
+    "Canonical published adjusted/raw price history batch and publication audit lineage.",
+    "var/published/macro-group-exposures-v1/batch-20261202",
+    "var/governance/macro-duration-20261202-v1",
+    "var/research/macro-duration-source-20261202-v1",
+    "var/research/macro-group-source-20261202-v1",
+    "Every sole retained WRDS extract and its query/source provenance; all active/protected consumers."
+  ],
+  "registered_strategy_or_runtime_changes": false,
+  "reproduction": "Exact reproduction after intentional retirement is not promised. A later run on a new audited batch is new evidence; do not duplicate bulky source/native outputs for backup.",
+  "retained": "Compact findings, latest rank/fit summaries, charts and inspection states, exact protocol/recipes/source seals, original numerical failure and amendment, validation and closure evidence.",
+  "schema_version": 1,
+  "status": "completed_exploratory_research",
+  "study": "seven-group-momentum-20261203-v1",
+  "surface": {
+    "calibration_cases": 240,
+    "cells": 80,
+    "evaluation_cases": 480,
+    "paired_duration_cases": 18
+  },
+  "upstream_demand": "Parent-study closures remain unchanged. Their source publications remain reusable; any generated parent output still required by another active or promotion consumer remains protected."
+}

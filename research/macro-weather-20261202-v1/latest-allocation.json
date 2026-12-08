@@ -1,0 +1,1249 @@
+{
+  "admitted": [
+    "AGG",
+    "CPER",
+    "DBA",
+    "DBC",
+    "EEM",
+    "EFA",
+    "EMB",
+    "EWA",
+    "EWC",
+    "EWG",
+    "EWH",
+    "EWJ",
+    "EWT",
+    "EWU",
+    "EWY",
+    "GLD",
+    "HYG",
+    "IAT",
+    "IBB",
+    "IEF",
+    "INDA",
+    "ITA",
+    "IWM",
+    "LQD",
+    "MBB",
+    "MCHI",
+    "MDY",
+    "PPLT",
+    "SHY",
+    "SLV",
+    "SOXX",
+    "SPY",
+    "TIP",
+    "TLT",
+    "USO",
+    "VGK",
+    "WEAT",
+    "XLB",
+    "XLC",
+    "XLE",
+    "XLI",
+    "XLK",
+    "XLP",
+    "XLU",
+    "XLV",
+    "XLY"
+  ],
+  "arms": {
+    "macro": {
+      "actual_risk_contributions": {
+        "AGG": 0.0,
+        "CPER": -0.0,
+        "DBA": 0.0,
+        "DBC": 0.0,
+        "EEM": -0.0,
+        "EFA": -0.0,
+        "EMB": 0.0,
+        "EWA": 0.0,
+        "EWC": 0.0,
+        "EWG": -0.0,
+        "EWH": -0.0,
+        "EWJ": -0.0,
+        "EWT": -0.0,
+        "EWU": 0.0,
+        "EWY": -0.0,
+        "GLD": -0.0,
+        "HYG": -0.0,
+        "IAT": 0.0,
+        "IBB": 0.0642230007936367,
+        "IEF": 0.0,
+        "INDA": -0.0,
+        "ITA": -0.0,
+        "IWM": -0.0,
+        "LQD": 0.0,
+        "MBB": 0.0,
+        "MCHI": -0.0,
+        "MDY": -0.0,
+        "PPLT": -0.0,
+        "SHY": 0.1285777009458277,
+        "SLV": -0.0,
+        "SOXX": -0.0,
+        "SPY": -0.0,
+        "TIP": 0.0,
+        "TLT": 0.0,
+        "USO": 0.7111405922515222,
+        "VGK": -0.0,
+        "WEAT": -0.0,
+        "XLB": -0.0,
+        "XLC": -0.0,
+        "XLE": 0.0,
+        "XLI": -0.0,
+        "XLK": -0.0,
+        "XLP": 0.0,
+        "XLU": 0.0,
+        "XLV": 0.09605870600901366,
+        "XLY": -0.0
+      },
+      "annualized_variance": 0.0003658430113140863,
+      "available_group_count": 7,
+      "base_cash": 0.02,
+      "cap_binding": [],
+      "cap_cash": 0.0,
+      "cash": 0.4773385632524503,
+      "covariance_rows": 63,
+      "gross": 0.5226614367475497,
+      "group_quotas": {
+        "credit": 0.14285714285714285,
+        "equities": 0.11904761904761905,
+        "inflation_linked": 0.17857142857142858,
+        "mixed_securitized": 0.15476190476190474,
+        "nominal_sovereign": 0.16666666666666669,
+        "other_commodities": 0.13095238095238096,
+        "precious_metals": 0.10714285714285714
+      },
+      "group_solver_iterations": 12,
+      "groups": {
+        "credit": {
+          "actual_risk_fraction": 0.0,
+          "actual_target_weight": 0.0,
+          "admitted": [
+            "HYG",
+            "LQD",
+            "EMB"
+          ],
+          "cap_cash": 0.0,
+          "capital_before_gross": 0.13822545292158103,
+          "covariance_members": [
+            "HYG",
+            "LQD",
+            "EMB"
+          ],
+          "covariance_risk_fraction": 0.14285714282911283,
+          "covariance_solver_iterations": 10,
+          "covariance_weights": [
+            0.4456828950691205,
+            0.2914406833883376,
+            0.262876421542542
+          ],
+          "empty_reason": "no_positive_momentum",
+          "parked_momentum_cash": 0.1354609438631494,
+          "planned_capital": 0.1354609438631494,
+          "reserved_missing_cash": 0.0,
+          "risk_quota": 0.14285714285714285,
+          "selected": [],
+          "within_solver_iterations": 0,
+          "within_weights": []
+        },
+        "equities": {
+          "actual_risk_fraction": 0.16028170680265036,
+          "actual_target_weight": 0.05074392240429254,
+          "admitted": [
+            "EEM",
+            "EFA",
+            "EWA",
+            "EWC",
+            "EWG",
+            "EWH",
+            "EWJ",
+            "EWT",
+            "EWU",
+            "EWY",
+            "IAT",
+            "IBB",
+            "INDA",
+            "ITA",
+            "IWM",
+            "MCHI",
+            "MDY",
+            "SOXX",
+            "SPY",
+            "VGK",
+            "XLB",
+            "XLC",
+            "XLE",
+            "XLI",
+            "XLK",
+            "XLP",
+            "XLU",
+            "XLV",
+            "XLY"
+          ],
+          "cap_cash": 0.0,
+          "capital_before_gross": 0.05177951265744137,
+          "covariance_members": [
+            "IBB",
+            "XLV"
+          ],
+          "covariance_risk_fraction": 0.1190476190369545,
+          "covariance_solver_iterations": 8,
+          "covariance_weights": [
+            0.3992361652963765,
+            0.6007638347036235
+          ],
+          "empty_reason": null,
+          "parked_momentum_cash": 0.0,
+          "planned_capital": 0.05074392240429254,
+          "reserved_missing_cash": 0.0,
+          "risk_quota": 0.11904761904761905,
+          "selected": [
+            "IBB",
+            "XLV"
+          ],
+          "within_solver_iterations": 8,
+          "within_weights": [
+            0.3992361652963765,
+            0.6007638347036235
+          ]
+        },
+        "inflation_linked": {
+          "actual_risk_fraction": 0.0,
+          "actual_target_weight": 0.0,
+          "admitted": [
+            "TIP"
+          ],
+          "cap_cash": 0.0,
+          "capital_before_gross": 0.17280862742850478,
+          "covariance_members": [
+            "TIP"
+          ],
+          "covariance_risk_fraction": 0.17857142859531858,
+          "covariance_solver_iterations": 1,
+          "covariance_weights": [
+            1.0
+          ],
+          "empty_reason": "no_positive_momentum",
+          "parked_momentum_cash": 0.1693524548799347,
+          "planned_capital": 0.1693524548799347,
+          "reserved_missing_cash": 0.0,
+          "risk_quota": 0.17857142857142858,
+          "selected": [],
+          "within_solver_iterations": 0,
+          "within_weights": []
+        },
+        "mixed_securitized": {
+          "actual_risk_fraction": 0.0,
+          "actual_target_weight": 0.0,
+          "admitted": [
+            "AGG",
+            "MBB"
+          ],
+          "cap_cash": 0.0,
+          "capital_before_gross": 0.12514977698795257,
+          "covariance_members": [
+            "AGG",
+            "MBB"
+          ],
+          "covariance_risk_fraction": 0.1547619047746229,
+          "covariance_solver_iterations": 10,
+          "covariance_weights": [
+            0.5546648148218758,
+            0.4453351851781241
+          ],
+          "empty_reason": "no_positive_momentum",
+          "parked_momentum_cash": 0.12264678144819352,
+          "planned_capital": 0.12264678144819352,
+          "reserved_missing_cash": 0.0,
+          "risk_quota": 0.15476190476190474,
+          "selected": [],
+          "within_solver_iterations": 0,
+          "within_weights": []
+        },
+        "nominal_sovereign": {
+          "actual_risk_fraction": 0.1285777009458277,
+          "actual_target_weight": 0.43027226053567663,
+          "admitted": [
+            "IEF",
+            "TLT",
+            "SHY"
+          ],
+          "cap_cash": 0.0,
+          "capital_before_gross": 0.43905332707722106,
+          "covariance_members": [
+            "SHY"
+          ],
+          "covariance_risk_fraction": 0.1666666666390397,
+          "covariance_solver_iterations": 1,
+          "covariance_weights": [
+            1.0
+          ],
+          "empty_reason": null,
+          "parked_momentum_cash": 0.0,
+          "planned_capital": 0.43027226053567663,
+          "reserved_missing_cash": 0.0,
+          "risk_quota": 0.16666666666666669,
+          "selected": [
+            "SHY"
+          ],
+          "within_solver_iterations": 1,
+          "within_weights": [
+            1.0
+          ]
+        },
+        "other_commodities": {
+          "actual_risk_fraction": 0.7111405922515222,
+          "actual_target_weight": 0.04164525380758053,
+          "admitted": [
+            "CPER",
+            "DBA",
+            "DBC",
+            "USO",
+            "WEAT"
+          ],
+          "cap_cash": 0.0,
+          "capital_before_gross": 0.042495156946510744,
+          "covariance_members": [
+            "USO"
+          ],
+          "covariance_risk_fraction": 0.13095238096983675,
+          "covariance_solver_iterations": 1,
+          "covariance_weights": [
+            1.0
+          ],
+          "empty_reason": null,
+          "parked_momentum_cash": 0.0,
+          "planned_capital": 0.04164525380758053,
+          "reserved_missing_cash": 0.0,
+          "risk_quota": 0.13095238095238096,
+          "selected": [
+            "USO"
+          ],
+          "within_solver_iterations": 1,
+          "within_weights": [
+            1.0
+          ]
+        },
+        "precious_metals": {
+          "actual_risk_fraction": 0.0,
+          "actual_target_weight": 0.0,
+          "admitted": [
+            "GLD",
+            "SLV",
+            "PPLT"
+          ],
+          "cap_cash": 0.0,
+          "capital_before_gross": 0.030488145980788455,
+          "covariance_members": [
+            "GLD",
+            "SLV",
+            "PPLT"
+          ],
+          "covariance_risk_fraction": 0.10714285715511476,
+          "covariance_solver_iterations": 10,
+          "covariance_weights": [
+            0.44520652338515376,
+            0.24427601398294355,
+            0.3105174626319027
+          ],
+          "empty_reason": "no_positive_momentum",
+          "parked_momentum_cash": 0.029878383061172686,
+          "planned_capital": 0.029878383061172686,
+          "reserved_missing_cash": 0.0,
+          "risk_quota": 0.10714285714285714,
+          "selected": [],
+          "within_solver_iterations": 0,
+          "within_weights": []
+        }
+      },
+      "parked_momentum_cash": 0.4573385632524503,
+      "reserved_missing_group_cash": 0.0
+    },
+    "momentum": {
+      "actual_risk_contributions": {
+        "AGG": 0.0,
+        "CPER": -0.0,
+        "DBA": 0.0,
+        "DBC": 0.0,
+        "EEM": -0.0,
+        "EFA": -0.0,
+        "EMB": -0.0,
+        "EWA": 0.0,
+        "EWC": 0.0,
+        "EWG": -0.0,
+        "EWH": -0.0,
+        "EWJ": -0.0,
+        "EWT": -0.0,
+        "EWU": 0.0,
+        "EWY": -0.0,
+        "GLD": -0.0,
+        "HYG": -0.0,
+        "IAT": 0.0,
+        "IBB": 0.07409877069554056,
+        "IEF": 0.0,
+        "INDA": -0.0,
+        "ITA": -0.0,
+        "IWM": -0.0,
+        "LQD": 0.0,
+        "MBB": 0.0,
+        "MCHI": -0.0,
+        "MDY": -0.0,
+        "PPLT": -0.0,
+        "SHY": 0.0939293802384195,
+        "SLV": -0.0,
+        "SOXX": -0.0,
+        "SPY": -0.0,
+        "TIP": 0.0,
+        "TLT": 0.0,
+        "USO": 0.7262237671064619,
+        "VGK": -0.0,
+        "WEAT": -0.0,
+        "XLB": -0.0,
+        "XLC": -0.0,
+        "XLE": 0.0,
+        "XLI": -0.0,
+        "XLK": -0.0,
+        "XLP": 0.0,
+        "XLU": 0.0,
+        "XLV": 0.10574808195957795,
+        "XLY": -0.0
+      },
+      "annualized_variance": 0.0004466562598767929,
+      "available_group_count": 7,
+      "base_cash": 0.02,
+      "cap_binding": [],
+      "cap_cash": 0.0,
+      "cash": 0.479571757160533,
+      "covariance_rows": 63,
+      "gross": 0.520428242839467,
+      "group_quotas": {
+        "credit": 0.14285714285714285,
+        "equities": 0.14285714285714285,
+        "inflation_linked": 0.14285714285714285,
+        "mixed_securitized": 0.14285714285714285,
+        "nominal_sovereign": 0.14285714285714285,
+        "other_commodities": 0.14285714285714285,
+        "precious_metals": 0.14285714285714285
+      },
+      "group_solver_iterations": 12,
+      "groups": {
+        "credit": {
+          "actual_risk_fraction": 0.0,
+          "actual_target_weight": 0.0,
+          "admitted": [
+            "HYG",
+            "LQD",
+            "EMB"
+          ],
+          "cap_cash": 0.0,
+          "capital_before_gross": 0.1466614093224616,
+          "covariance_members": [
+            "HYG",
+            "LQD",
+            "EMB"
+          ],
+          "covariance_risk_fraction": 0.14285714282630846,
+          "covariance_solver_iterations": 10,
+          "covariance_weights": [
+            0.4456828950691205,
+            0.2914406833883376,
+            0.262876421542542
+          ],
+          "empty_reason": "no_positive_momentum",
+          "parked_momentum_cash": 0.14372818113601238,
+          "planned_capital": 0.14372818113601238,
+          "reserved_missing_cash": 0.0,
+          "risk_quota": 0.14285714285714285,
+          "selected": [],
+          "within_solver_iterations": 0,
+          "within_weights": []
+        },
+        "equities": {
+          "actual_risk_fraction": 0.17984685265511852,
+          "actual_target_weight": 0.05856927743733596,
+          "admitted": [
+            "EEM",
+            "EFA",
+            "EWA",
+            "EWC",
+            "EWG",
+            "EWH",
+            "EWJ",
+            "EWT",
+            "EWU",
+            "EWY",
+            "IAT",
+            "IBB",
+            "INDA",
+            "ITA",
+            "IWM",
+            "MCHI",
+            "MDY",
+            "SOXX",
+            "SPY",
+            "VGK",
+            "XLB",
+            "XLC",
+            "XLE",
+            "XLI",
+            "XLK",
+            "XLP",
+            "XLU",
+            "XLV",
+            "XLY"
+          ],
+          "cap_cash": 0.0,
+          "capital_before_gross": 0.05976456881360812,
+          "covariance_members": [
+            "IBB",
+            "XLV"
+          ],
+          "covariance_risk_fraction": 0.14285714284983805,
+          "covariance_solver_iterations": 8,
+          "covariance_weights": [
+            0.3992361652963765,
+            0.6007638347036235
+          ],
+          "empty_reason": null,
+          "parked_momentum_cash": 0.0,
+          "planned_capital": 0.05856927743733596,
+          "reserved_missing_cash": 0.0,
+          "risk_quota": 0.14285714285714285,
+          "selected": [
+            "IBB",
+            "XLV"
+          ],
+          "within_solver_iterations": 8,
+          "within_weights": [
+            0.3992361652963765,
+            0.6007638347036235
+          ]
+        },
+        "inflation_linked": {
+          "actual_risk_fraction": 0.0,
+          "actual_target_weight": 0.0,
+          "admitted": [
+            "TIP"
+          ],
+          "cap_cash": 0.0,
+          "capital_before_gross": 0.15589634806031366,
+          "covariance_members": [
+            "TIP"
+          ],
+          "covariance_risk_fraction": 0.14285714287644316,
+          "covariance_solver_iterations": 1,
+          "covariance_weights": [
+            1.0
+          ],
+          "empty_reason": "no_positive_momentum",
+          "parked_momentum_cash": 0.1527784210991074,
+          "planned_capital": 0.1527784210991074,
+          "reserved_missing_cash": 0.0,
+          "risk_quota": 0.14285714285714285,
+          "selected": [],
+          "within_solver_iterations": 0,
+          "within_weights": []
+        },
+        "mixed_securitized": {
+          "actual_risk_fraction": 0.0,
+          "actual_target_weight": 0.0,
+          "admitted": [
+            "AGG",
+            "MBB"
+          ],
+          "cap_cash": 0.0,
+          "capital_before_gross": 0.12859607099946702,
+          "covariance_members": [
+            "AGG",
+            "MBB"
+          ],
+          "covariance_risk_fraction": 0.14285714286608847,
+          "covariance_solver_iterations": 10,
+          "covariance_weights": [
+            0.5546648148218758,
+            0.4453351851781241
+          ],
+          "empty_reason": "no_positive_momentum",
+          "parked_momentum_cash": 0.12602414957947766,
+          "planned_capital": 0.12602414957947766,
+          "reserved_missing_cash": 0.0,
+          "risk_quota": 0.14285714285714285,
+          "selected": [],
+          "within_solver_iterations": 0,
+          "within_weights": []
+        },
+        "nominal_sovereign": {
+          "actual_risk_fraction": 0.0939293802384195,
+          "actual_target_weight": 0.41536055213380707,
+          "admitted": [
+            "IEF",
+            "TLT",
+            "SHY"
+          ],
+          "cap_cash": 0.0,
+          "capital_before_gross": 0.4238372980957215,
+          "covariance_members": [
+            "SHY"
+          ],
+          "covariance_risk_fraction": 0.14285714283289683,
+          "covariance_solver_iterations": 1,
+          "covariance_weights": [
+            1.0
+          ],
+          "empty_reason": null,
+          "parked_momentum_cash": 0.0,
+          "planned_capital": 0.41536055213380707,
+          "reserved_missing_cash": 0.0,
+          "risk_quota": 0.14285714285714285,
+          "selected": [
+            "SHY"
+          ],
+          "within_solver_iterations": 1,
+          "within_weights": [
+            1.0
+          ]
+        },
+        "other_commodities": {
+          "actual_risk_fraction": 0.7262237671064619,
+          "actual_target_weight": 0.04649841326832392,
+          "admitted": [
+            "CPER",
+            "DBA",
+            "DBC",
+            "USO",
+            "WEAT"
+          ],
+          "cap_cash": 0.0,
+          "capital_before_gross": 0.047447360477881555,
+          "covariance_members": [
+            "USO"
+          ],
+          "covariance_risk_fraction": 0.14285714287622486,
+          "covariance_solver_iterations": 1,
+          "covariance_weights": [
+            1.0
+          ],
+          "empty_reason": null,
+          "parked_momentum_cash": 0.0,
+          "planned_capital": 0.04649841326832392,
+          "reserved_missing_cash": 0.0,
+          "risk_quota": 0.14285714285714285,
+          "selected": [
+            "USO"
+          ],
+          "within_solver_iterations": 1,
+          "within_weights": [
+            1.0
+          ]
+        },
+        "precious_metals": {
+          "actual_risk_fraction": 0.0,
+          "actual_target_weight": 0.0,
+          "admitted": [
+            "GLD",
+            "SLV",
+            "PPLT"
+          ],
+          "cap_cash": 0.0,
+          "capital_before_gross": 0.037796944230546484,
+          "covariance_members": [
+            "GLD",
+            "SLV",
+            "PPLT"
+          ],
+          "covariance_risk_fraction": 0.1428571428722002,
+          "covariance_solver_iterations": 10,
+          "covariance_weights": [
+            0.44520652338515376,
+            0.24427601398294355,
+            0.3105174626319027
+          ],
+          "empty_reason": "no_positive_momentum",
+          "parked_momentum_cash": 0.03704100534593555,
+          "planned_capital": 0.03704100534593555,
+          "reserved_missing_cash": 0.0,
+          "risk_quota": 0.14285714285714285,
+          "selected": [],
+          "within_solver_iterations": 0,
+          "within_weights": []
+        }
+      },
+      "parked_momentum_cash": 0.459571757160533,
+      "reserved_missing_group_cash": 0.0
+    },
+    "strategic": {
+      "actual_risk_contributions": {
+        "AGG": 0.07185342622742565,
+        "CPER": 0.09319843712314504,
+        "DBA": 0.025909000518558198,
+        "DBC": 0.0014705665602599272,
+        "EEM": 0.0039185192968037895,
+        "EFA": 0.0047438590181152155,
+        "EMB": 0.05032533139162155,
+        "EWA": 0.005891983223375585,
+        "EWC": 0.006167028447045717,
+        "EWG": 0.004919811563098972,
+        "EWH": 0.005285651061035542,
+        "EWJ": 0.00403948405542462,
+        "EWT": 0.00311261173871453,
+        "EWU": 0.005687154397603489,
+        "EWY": 0.0032741435122052537,
+        "GLD": 0.0487405765360601,
+        "HYG": 0.04528945922388663,
+        "IAT": 0.0054078160264782234,
+        "IBB": 0.0035153683446228394,
+        "IEF": 0.04766383917757274,
+        "INDA": 0.00920344542135841,
+        "ITA": 0.004253110653370301,
+        "IWM": 0.004548932389312421,
+        "LQD": 0.04831282537632923,
+        "MBB": 0.07198901496555109,
+        "MCHI": 0.0063854734243659304,
+        "MDY": 0.004363543193770713,
+        "PPLT": 0.04559531406744347,
+        "SHY": 0.04663349127539893,
+        "SLV": 0.04766409267019509,
+        "SOXX": 0.003152498610011379,
+        "SPY": 0.003708927719000687,
+        "TIP": 0.14586035818253662,
+        "TLT": 0.04862310134633512,
+        "USO": -0.016905128642154415,
+        "VGK": 0.004979406184614184,
+        "WEAT": 0.037472266783104155,
+        "XLB": 0.005830652283976549,
+        "XLC": 0.003948969054888112,
+        "XLE": 0.0029428039509168512,
+        "XLI": 0.0038160198441669815,
+        "XLK": 0.0032597370728469017,
+        "XLP": 0.007388076190405283,
+        "XLU": 0.008386384886042942,
+        "XLV": 0.003972701172208658,
+        "XLY": 0.0041999144809507965
+      },
+      "annualized_variance": 0.0016566587333246958,
+      "available_group_count": 7,
+      "base_cash": 0.02,
+      "cap_binding": [],
+      "cap_cash": 0.0,
+      "cash": 0.020000000000000018,
+      "covariance_rows": 63,
+      "gross": 0.98,
+      "group_quotas": {
+        "credit": 0.14285714285714285,
+        "equities": 0.14285714285714285,
+        "inflation_linked": 0.14285714285714285,
+        "mixed_securitized": 0.14285714285714285,
+        "nominal_sovereign": 0.14285714285714285,
+        "other_commodities": 0.14285714285714285,
+        "precious_metals": 0.14285714285714285
+      },
+      "group_solver_iterations": 11,
+      "groups": {
+        "credit": {
+          "actual_risk_fraction": 0.1439276159918374,
+          "actual_target_weight": 0.1447795422852514,
+          "admitted": [
+            "HYG",
+            "LQD",
+            "EMB"
+          ],
+          "cap_cash": 0.0,
+          "capital_before_gross": 0.14773422682168508,
+          "covariance_members": [
+            "HYG",
+            "LQD",
+            "EMB"
+          ],
+          "covariance_risk_fraction": 0.14285714286819196,
+          "covariance_solver_iterations": 10,
+          "covariance_weights": [
+            0.4456828950691205,
+            0.2914406833883376,
+            0.262876421542542
+          ],
+          "empty_reason": null,
+          "parked_momentum_cash": 0.0,
+          "planned_capital": 0.14477954228525136,
+          "reserved_missing_cash": 0.0,
+          "risk_quota": 0.14285714285714285,
+          "selected": [
+            "HYG",
+            "LQD",
+            "EMB"
+          ],
+          "within_solver_iterations": 10,
+          "within_weights": [
+            0.4456828950691205,
+            0.2914406833883376,
+            0.262876421542542
+          ]
+        },
+        "equities": {
+          "actual_risk_fraction": 0.14030402721673088,
+          "actual_target_weight": 0.08068818928066963,
+          "admitted": [
+            "EEM",
+            "EFA",
+            "EWA",
+            "EWC",
+            "EWG",
+            "EWH",
+            "EWJ",
+            "EWT",
+            "EWU",
+            "EWY",
+            "IAT",
+            "IBB",
+            "INDA",
+            "ITA",
+            "IWM",
+            "MCHI",
+            "MDY",
+            "SOXX",
+            "SPY",
+            "VGK",
+            "XLB",
+            "XLC",
+            "XLE",
+            "XLI",
+            "XLK",
+            "XLP",
+            "XLU",
+            "XLV",
+            "XLY"
+          ],
+          "cap_cash": 0.0,
+          "capital_before_gross": 0.08233488702109149,
+          "covariance_members": [
+            "EEM",
+            "EFA",
+            "EWA",
+            "EWC",
+            "EWG",
+            "EWH",
+            "EWJ",
+            "EWT",
+            "EWU",
+            "EWY",
+            "IAT",
+            "IBB",
+            "INDA",
+            "ITA",
+            "IWM",
+            "MCHI",
+            "MDY",
+            "SOXX",
+            "SPY",
+            "VGK",
+            "XLB",
+            "XLC",
+            "XLE",
+            "XLI",
+            "XLK",
+            "XLP",
+            "XLU",
+            "XLV",
+            "XLY"
+          ],
+          "covariance_risk_fraction": 0.14285714282876075,
+          "covariance_solver_iterations": 13,
+          "covariance_weights": [
+            0.018179723110702706,
+            0.027739669086751635,
+            0.02898383775860373,
+            0.027214841815412817,
+            0.027542660322071394,
+            0.04482620319820358,
+            0.02130996951793518,
+            0.009691251660578038,
+            0.03269894620424524,
+            0.011767864664489277,
+            0.030269524568098272,
+            0.023457856851059104,
+            0.09761737245788779,
+            0.026590510969277146,
+            0.024196913672231327,
+            0.041999171366301755,
+            0.027148125077469738,
+            0.011192567419754933,
+            0.02560663358214547,
+            0.02975319557899558,
+            0.027607008745801156,
+            0.03204974875458147,
+            0.11358679612362932,
+            0.026476740682283804,
+            0.01674476728318914,
+            0.07481823482602853,
+            0.057296849149347316,
+            0.040176547427559,
+            0.023456468125365417
+          ],
+          "empty_reason": null,
+          "parked_momentum_cash": 0.0,
+          "planned_capital": 0.08068818928066965,
+          "reserved_missing_cash": 0.0,
+          "risk_quota": 0.14285714285714285,
+          "selected": [
+            "EEM",
+            "EFA",
+            "EWA",
+            "EWC",
+            "EWG",
+            "EWH",
+            "EWJ",
+            "EWT",
+            "EWU",
+            "EWY",
+            "IAT",
+            "IBB",
+            "INDA",
+            "ITA",
+            "IWM",
+            "MCHI",
+            "MDY",
+            "SOXX",
+            "SPY",
+            "VGK",
+            "XLB",
+            "XLC",
+            "XLE",
+            "XLI",
+            "XLK",
+            "XLP",
+            "XLU",
+            "XLV",
+            "XLY"
+          ],
+          "within_solver_iterations": 13,
+          "within_weights": [
+            0.018179723110702706,
+            0.027739669086751635,
+            0.02898383775860373,
+            0.027214841815412817,
+            0.027542660322071394,
+            0.04482620319820358,
+            0.02130996951793518,
+            0.009691251660578038,
+            0.03269894620424524,
+            0.011767864664489277,
+            0.030269524568098272,
+            0.023457856851059104,
+            0.09761737245788779,
+            0.026590510969277146,
+            0.024196913672231327,
+            0.041999171366301755,
+            0.027148125077469738,
+            0.011192567419754933,
+            0.02560663358214547,
+            0.02975319557899558,
+            0.027607008745801156,
+            0.03204974875458147,
+            0.11358679612362932,
+            0.026476740682283804,
+            0.01674476728318914,
+            0.07481823482602853,
+            0.057296849149347316,
+            0.040176547427559,
+            0.023456468125365417
+          ]
+        },
+        "inflation_linked": {
+          "actual_risk_fraction": 0.14586035818253662,
+          "actual_target_weight": 0.19577962489082895,
+          "admitted": [
+            "TIP"
+          ],
+          "cap_cash": 0.0,
+          "capital_before_gross": 0.1997751274396214,
+          "covariance_members": [
+            "TIP"
+          ],
+          "covariance_risk_fraction": 0.14285714286175025,
+          "covariance_solver_iterations": 1,
+          "covariance_weights": [
+            1.0
+          ],
+          "empty_reason": null,
+          "parked_momentum_cash": 0.0,
+          "planned_capital": 0.19577962489082895,
+          "reserved_missing_cash": 0.0,
+          "risk_quota": 0.14285714285714285,
+          "selected": [
+            "TIP"
+          ],
+          "within_solver_iterations": 1,
+          "within_weights": [
+            1.0
+          ]
+        },
+        "mixed_securitized": {
+          "actual_risk_fraction": 0.14384244119297673,
+          "actual_target_weight": 0.14901939941452408,
+          "admitted": [
+            "AGG",
+            "MBB"
+          ],
+          "cap_cash": 0.0,
+          "capital_before_gross": 0.1520606116474736,
+          "covariance_members": [
+            "AGG",
+            "MBB"
+          ],
+          "covariance_risk_fraction": 0.142857142878901,
+          "covariance_solver_iterations": 10,
+          "covariance_weights": [
+            0.5546648148218758,
+            0.4453351851781241
+          ],
+          "empty_reason": null,
+          "parked_momentum_cash": 0.0,
+          "planned_capital": 0.1490193994145241,
+          "reserved_missing_cash": 0.0,
+          "risk_quota": 0.14285714285714285,
+          "selected": [
+            "AGG",
+            "MBB"
+          ],
+          "within_solver_iterations": 10,
+          "within_weights": [
+            0.5546648148218758,
+            0.4453351851781241
+          ]
+        },
+        "nominal_sovereign": {
+          "actual_risk_fraction": 0.1429204317993068,
+          "actual_target_weight": 0.2518867943414042,
+          "admitted": [
+            "IEF",
+            "TLT",
+            "SHY"
+          ],
+          "cap_cash": 0.0,
+          "capital_before_gross": 0.25702734116469816,
+          "covariance_members": [
+            "IEF",
+            "TLT",
+            "SHY"
+          ],
+          "covariance_risk_fraction": 0.14285714283993398,
+          "covariance_solver_iterations": 10,
+          "covariance_weights": [
+            0.18600337142373694,
+            0.11220447280324165,
+            0.7017921557730215
+          ],
+          "empty_reason": null,
+          "parked_momentum_cash": 0.0,
+          "planned_capital": 0.2518867943414042,
+          "reserved_missing_cash": 0.0,
+          "risk_quota": 0.14285714285714285,
+          "selected": [
+            "IEF",
+            "TLT",
+            "SHY"
+          ],
+          "within_solver_iterations": 10,
+          "within_weights": [
+            0.18600337142373694,
+            0.11220447280324165,
+            0.7017921557730215
+          ]
+        },
+        "other_commodities": {
+          "actual_risk_fraction": 0.14114514234291292,
+          "actual_target_weight": 0.12735788551716593,
+          "admitted": [
+            "CPER",
+            "DBA",
+            "DBC",
+            "USO",
+            "WEAT"
+          ],
+          "cap_cash": 0.0,
+          "capital_before_gross": 0.12995702603792442,
+          "covariance_members": [
+            "CPER",
+            "DBA",
+            "DBC",
+            "USO",
+            "WEAT"
+          ],
+          "covariance_risk_fraction": 0.14285714286208798,
+          "covariance_solver_iterations": 10,
+          "covariance_weights": [
+            0.20617474503574537,
+            0.31033794886867255,
+            0.18123560053018795,
+            0.10625499872954493,
+            0.19599670683584922
+          ],
+          "empty_reason": null,
+          "parked_momentum_cash": 0.0,
+          "planned_capital": 0.12735788551716593,
+          "reserved_missing_cash": 0.0,
+          "risk_quota": 0.14285714285714285,
+          "selected": [
+            "CPER",
+            "DBA",
+            "DBC",
+            "USO",
+            "WEAT"
+          ],
+          "within_solver_iterations": 10,
+          "within_weights": [
+            0.20617474503574537,
+            0.31033794886867255,
+            0.18123560053018795,
+            0.10625499872954493,
+            0.19599670683584922
+          ]
+        },
+        "precious_metals": {
+          "actual_risk_fraction": 0.14199998327369867,
+          "actual_target_weight": 0.03048856427015579,
+          "admitted": [
+            "GLD",
+            "SLV",
+            "PPLT"
+          ],
+          "cap_cash": 0.0,
+          "capital_before_gross": 0.03111077986750591,
+          "covariance_members": [
+            "GLD",
+            "SLV",
+            "PPLT"
+          ],
+          "covariance_risk_fraction": 0.14285714286037413,
+          "covariance_solver_iterations": 10,
+          "covariance_weights": [
+            0.44520652338515376,
+            0.24427601398294355,
+            0.3105174626319027
+          ],
+          "empty_reason": null,
+          "parked_momentum_cash": 0.0,
+          "planned_capital": 0.03048856427015579,
+          "reserved_missing_cash": 0.0,
+          "risk_quota": 0.14285714285714285,
+          "selected": [
+            "GLD",
+            "SLV",
+            "PPLT"
+          ],
+          "within_solver_iterations": 10,
+          "within_weights": [
+            0.44520652338515376,
+            0.24427601398294355,
+            0.3105174626319027
+          ]
+        }
+      },
+      "parked_momentum_cash": 0.0,
+      "reserved_missing_group_cash": 0.0
+    }
+  },
+  "index": 2076,
+  "known_through": "2026-11-30",
+  "macro_carry_age_days": 0,
+  "macro_forecast_ready": true,
+  "macro_known_through": "2026-11-30",
+  "macro_probabilities": {
+    "growth_down_inflation_down": 0.002005706375546918,
+    "growth_down_inflation_up": 0.1741963519454321,
+    "growth_up_inflation_down": 0.00937728423568202,
+    "growth_up_inflation_up": 0.8144206574433389
+  },
+  "macro_source": "2026-12-01",
+  "macro_tilt": {
+    "macro_ready": true,
+    "multipliers": {
+      "credit": 1.0,
+      "equities": 0.8333333333333334,
+      "inflation_linked": 1.25,
+      "mixed_securitized": 1.0833333333333333,
+      "nominal_sovereign": 1.1666666666666667,
+      "other_commodities": 0.9166666666666666,
+      "precious_metals": 0.75
+    },
+    "quotas": {
+      "credit": 0.14285714285714285,
+      "equities": 0.11904761904761905,
+      "inflation_linked": 0.17857142857142858,
+      "mixed_securitized": 0.15476190476190474,
+      "nominal_sovereign": 0.16666666666666669,
+      "other_commodities": 0.13095238095238096,
+      "precious_metals": 0.10714285714285714
+    },
+    "ranks": {
+      "credit": 3.0,
+      "equities": 1.0,
+      "inflation_linked": 6.0,
+      "mixed_securitized": 4.0,
+      "nominal_sovereign": 5.0,
+      "other_commodities": 2.0,
+      "precious_metals": 0.0
+    },
+    "scores": {
+      "credit": -0.001115063290424054,
+      "equities": -0.004160845437509731,
+      "inflation_linked": 0.0016016351350958962,
+      "mixed_securitized": 0.0006736560104369554,
+      "nominal_sovereign": 0.0014959739947897198,
+      "other_commodities": -0.0011898365999453927,
+      "precious_metals": -0.008050924859787055
+    }
+  },
+  "momentum126": {
+    "AGG": -0.008033128483089458,
+    "CPER": -0.17467466722111513,
+    "DBA": -0.02826727108052629,
+    "DBC": -0.020673522394683563,
+    "EEM": -0.14282801028536896,
+    "EFA": -0.0231783958798778,
+    "EMB": -0.03280692195430224,
+    "EWA": -0.027718464596930836,
+    "EWC": -0.013779922584836624,
+    "EWG": -0.056422089862022906,
+    "EWH": -0.012538976352815756,
+    "EWJ": -0.027024445842562472,
+    "EWT": -0.14574323222796248,
+    "EWU": 0.013238217219270876,
+    "EWY": -0.33281031902558367,
+    "GLD": -0.19236009821189526,
+    "HYG": -0.016464345972304728,
+    "IAT": 0.04227449210547074,
+    "IBB": 0.30207762455447873,
+    "IEF": -0.010145285399047355,
+    "INDA": 0.11335691678356241,
+    "ITA": -0.06934156452480944,
+    "IWM": -0.04849152901602949,
+    "LQD": -0.02609003143370392,
+    "MBB": -0.009685660088264214,
+    "MCHI": -0.13237421640849623,
+    "MDY": -0.02293055433793212,
+    "PPLT": -0.32034388893176025,
+    "SHY": 0.009210701526239484,
+    "SLV": -0.4266292258469958,
+    "SOXX": -0.2757905084419272,
+    "SPY": -0.030550142099514455,
+    "TIP": -0.021212882720052173,
+    "TLT": -0.027309356146667296,
+    "USO": 0.01453875439633312,
+    "VGK": -0.018982140195341612,
+    "WEAT": -0.08236808752823899,
+    "XLB": 0.025982859444072304,
+    "XLC": -0.049344584771366606,
+    "XLE": 0.10019582225617651,
+    "XLI": -0.02662095800823938,
+    "XLK": -0.17127047563924747,
+    "XLP": 0.12698880899307707,
+    "XLU": 0.024605440524529287,
+    "XLV": 0.2500879596208885,
+    "XLY": 0.022042165439404515
+  },
+  "ready": true,
+  "reason": "completed_close_only",
+  "response_hash": "5a875077a1e6965f4639218dd02980aea76223224403396a7a19bf1a9134e46f",
+  "signal_session": "2026-12-01"
+}

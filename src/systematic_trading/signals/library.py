@@ -158,6 +158,23 @@ def compute_signal_features(
     valuation_scores: Mapping[str, Decimal | str | int | float] | None = None,
     macro_scores: Mapping[str, Decimal | str | int | float] | None = None,
 ) -> dict[str, float | None]:
+    workspace = getattr(context, "feature_workspace", None)
+    if workspace is not None:
+        return workspace.get(provider=_compute_signal_features, as_of=context.as_of,
+            windows=(context.bars_by_symbol.get(symbol, ()),),
+            parameters=(symbol, {} if valuation_scores is None else valuation_scores,
+                        {} if macro_scores is None else macro_scores),
+            calculate=lambda: _compute_signal_features(symbol=symbol, context=context,
+                valuation_scores=valuation_scores, macro_scores=macro_scores))
+    return _compute_signal_features(symbol=symbol, context=context,
+        valuation_scores=valuation_scores, macro_scores=macro_scores)
+
+
+def _compute_signal_features(
+    *, symbol: str, context: SignalContext,
+    valuation_scores: Mapping[str, Decimal | str | int | float] | None = None,
+    macro_scores: Mapping[str, Decimal | str | int | float] | None = None,
+) -> dict[str, float | None]:
     valuation = _score_map(valuation_scores)
     macro = _score_map(macro_scores)
     history = _history(symbol, context)

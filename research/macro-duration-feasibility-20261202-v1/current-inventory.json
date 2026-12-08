@@ -1,0 +1,355 @@
+{
+  "records": [
+    {
+      "accession": "0002071691-26-024228",
+      "as_of": "2026-08-31",
+      "cik": 1100663,
+      "discovery": "official_filing_index_after_latest_bulk",
+      "discovery_references": {
+        "index": {
+          "body": "var\\research\\macro-duration-source-20261202-v1\\0002071691-26-024228-index.gz",
+          "body_sha256": "2b9eb93d2cbb47bcd0667b172ff0cd50c93669fb13ae4c3971f7f184c926dfea",
+          "metadata": {
+            "byte_basis": "decoded HTTP entity body",
+            "bytes": 8595,
+            "content_encoding": "gzip",
+            "content_type": "text/html",
+            "requested_at": "2026-12-02T15:39:53.775569+00:00",
+            "retrieved_at": "2026-12-02T15:39:54.866713+00:00",
+            "sha256": "64c3e2d6f054c3be99dbc196096852ca216b08f6bb23761de952a68b46b55263",
+            "status": 200,
+            "url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169126024228/0002071691-26-024228-index.htm"
+          },
+          "receipt": "var\\research\\macro-duration-source-20261202-v1\\0002071691-26-024228-index.json",
+          "receipt_sha256": "a664139ba96211363cc5b8f9c96d9d1c8e2a96a1f65357ff6dbef4851cde4f01"
+        },
+        "xml": {
+          "body": "var\\research\\macro-duration-source-20261202-v1\\0002071691-26-024228-xml.gz",
+          "body_sha256": "6b2d9ce10adc7942aa8805c4b87209ffa612a16d290c034635e526ac306da8ac",
+          "metadata": {
+            "byte_basis": "decoded HTTP entity body",
+            "bytes": 40185,
+            "content_encoding": "gzip",
+            "content_type": "text/xml",
+            "requested_at": "2026-12-02T15:39:52.772528+00:00",
+            "retrieved_at": "2026-12-02T15:39:53.773126+00:00",
+            "sha256": "f37cdf4892627eaedf21893223a00c007c4ea7c78f8cb67b83edb391bda6e76b",
+            "status": 200,
+            "url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169126024228/primary_doc.xml"
+          },
+          "receipt": "var\\research\\macro-duration-source-20261202-v1\\0002071691-26-024228-xml.json",
+          "receipt_sha256": "d923825d76d4c62a26330228f6bd4fe0826385ae4ce5580b7b93923646cc6544"
+        }
+      },
+      "filed": "2026-10-22",
+      "filing": "NPORT-P",
+      "interest_rate_rows": [],
+      "nav": "41824055447.36",
+      "releases": [],
+      "series": "S000004358",
+      "share_class": "C000012088",
+      "symbol": "IEF"
+    },
+    {
+      "accession": "0002071691-26-024225",
+      "as_of": "2026-08-31",
+      "cik": 1100663,
+      "discovery": "official_filing_index_after_latest_bulk",
+      "discovery_references": {
+        "index": {
+          "body": "var\\research\\macro-duration-source-20261202-v1\\0002071691-26-024225-index.gz",
+          "body_sha256": "ba1193f9ac246e17fa1aff062059d68450a97a5f5afbcaf482fc24c9e44e31d5",
+          "metadata": {
+            "byte_basis": "decoded HTTP entity body",
+            "bytes": 8593,
+            "content_encoding": "gzip",
+            "content_type": "text/html",
+            "requested_at": "2026-12-02T15:39:55.935954+00:00",
+            "retrieved_at": "2026-12-02T15:39:57.299206+00:00",
+            "sha256": "07967623f8dd0bd3aca1d02e52666c87ddfd78e028a4a1f2f92555a7668a73b7",
+            "status": 200,
+            "url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169126024225/0002071691-26-024225-index.htm"
+          },
+          "receipt": "var\\research\\macro-duration-source-20261202-v1\\0002071691-26-024225-index.json",
+          "receipt_sha256": "9303edc9bcadf205773e3f4a4e29b142783850dea0eced916192238ae4e2c104"
+        },
+        "xml": {
+          "body": "var\\research\\macro-duration-source-20261202-v1\\0002071691-26-024225-xml.gz",
+          "body_sha256": "05075b3640c8e8bd6906022978b3f2def9e69b50c00ae4c3ed3952f40526f7e9",
+          "metadata": {
+            "byte_basis": "decoded HTTP entity body",
+            "bytes": 79495,
+            "content_encoding": "gzip",
+            "content_type": "text/xml",
+            "requested_at": "2026-12-02T15:39:54.870397+00:00",
+            "retrieved_at": "2026-12-02T15:39:55.931558+00:00",
+            "sha256": "96faf09ee6d2eb8056cb591b770d799f84b20b1ba9f8f8f781fccd0167ad8a3a",
+            "status": 200,
+            "url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169126024225/primary_doc.xml"
+          },
+          "receipt": "var\\research\\macro-duration-source-20261202-v1\\0002071691-26-024225-xml.json",
+          "receipt_sha256": "fce5867fb05d97530f4a3efc9e4c3ed623fb8b4b089c821f655ccd2d18c25db7"
+        }
+      },
+      "filed": "2026-10-22",
+      "filing": "NPORT-P",
+      "interest_rate_rows": [],
+      "nav": "47046327933.96",
+      "releases": [],
+      "series": "S000004360",
+      "share_class": "C000012090",
+      "symbol": "TLT"
+    },
+    {
+      "accession": "0002071691-26-024219",
+      "as_of": "2026-08-31",
+      "cik": 1100663,
+      "discovery": "official_filing_index_after_latest_bulk",
+      "discovery_references": {
+        "index": {
+          "body": "var\\research\\macro-duration-source-20261202-v1\\0002071691-26-024219-index.gz",
+          "body_sha256": "5de63806b9a1985e0317c8553d9ecb3cc451271e98da82fabe829b514fd69ef7",
+          "metadata": {
+            "byte_basis": "decoded HTTP entity body",
+            "bytes": 8595,
+            "content_encoding": "gzip",
+            "content_type": "text/html",
+            "requested_at": "2026-12-02T15:39:58.368962+00:00",
+            "retrieved_at": "2026-12-02T15:39:59.556954+00:00",
+            "sha256": "f6446c254634363e20f0ac07c7045768521cf4ff7dfe2fc147257e908cc2c947",
+            "status": 200,
+            "url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169126024219/0002071691-26-024219-index.htm"
+          },
+          "receipt": "var\\research\\macro-duration-source-20261202-v1\\0002071691-26-024219-index.json",
+          "receipt_sha256": "0f50635c020f1d09e1062a51dd524ed279629e61ca58cd9919d89e99de4fb7bb"
+        },
+        "xml": {
+          "body": "var\\research\\macro-duration-source-20261202-v1\\0002071691-26-024219-xml.gz",
+          "body_sha256": "81cd8e5fd8ba12c38c147eed894394b86ed7cc4488dc328acedcab677f46fd39",
+          "metadata": {
+            "byte_basis": "decoded HTTP entity body",
+            "bytes": 136458,
+            "content_encoding": "gzip",
+            "content_type": "text/xml",
+            "requested_at": "2026-12-02T15:39:57.306883+00:00",
+            "retrieved_at": "2026-12-02T15:39:58.363655+00:00",
+            "sha256": "42afa71af2c7dfd135201e626b3377ca1958ca608977118e2b57ce62fe33fba1",
+            "status": 200,
+            "url": "https://www.sec.gov/Archives/edgar/data/1100663/000207169126024219/primary_doc.xml"
+          },
+          "receipt": "var\\research\\macro-duration-source-20261202-v1\\0002071691-26-024219-xml.json",
+          "receipt_sha256": "2ba5b4279738455d1bb7d2e029037e9c4771ee1ff54cc0f88b88998ffb685b4d"
+        }
+      },
+      "filed": "2026-10-22",
+      "filing": "NPORT-P",
+      "interest_rate_rows": [],
+      "nav": "25913065081.02",
+      "releases": [],
+      "series": "S000004357",
+      "share_class": "C000012087",
+      "symbol": "SHY"
+    },
+    {
+      "accession": "0001410368-26-108090",
+      "as_of": "2026-08-31",
+      "cik": 1100663,
+      "discovery": "official_filing_index_after_latest_bulk",
+      "discovery_references": {
+        "index": {
+          "body": "var\\research\\macro-duration-source-20261202-v1\\0001410368-26-108090-index.gz",
+          "body_sha256": "877a7c424c7c106e9946e8d3532d20335630a8a4993088186ba6e49c7eedac50",
+          "metadata": {
+            "byte_basis": "decoded HTTP entity body",
+            "bytes": 8603,
+            "content_encoding": "gzip",
+            "content_type": "text/html",
+            "requested_at": "2026-12-02T15:40:01.774026+00:00",
+            "retrieved_at": "2026-12-02T15:40:02.917301+00:00",
+            "sha256": "3b64692a6b11562030497254065a480be484aa84f0f80dc02491508c2b7ab91d",
+            "status": 200,
+            "url": "https://www.sec.gov/Archives/edgar/data/1100663/000141036826108090/0001410368-26-108090-index.htm"
+          },
+          "receipt": "var\\research\\macro-duration-source-20261202-v1\\0001410368-26-108090-index.json",
+          "receipt_sha256": "85d4fbb858f48e85a90f71431e46bd29e05b010744fba3c27b7ed48d3b1affdf"
+        },
+        "xml": {
+          "body": "var\\research\\macro-duration-source-20261202-v1\\0001410368-26-108090-xml.gz",
+          "body_sha256": "e3da27df364f3991ffb69e1f2cc01467120e9757214ee05bdc777e25fe98a9e5",
+          "metadata": {
+            "byte_basis": "decoded HTTP entity body",
+            "bytes": 16054899,
+            "content_encoding": "gzip",
+            "content_type": "text/xml",
+            "requested_at": "2026-12-02T15:39:59.565512+00:00",
+            "retrieved_at": "2026-12-02T15:40:01.572706+00:00",
+            "sha256": "0427598f22aad70995fa2c1b7c1d29620bdf2c43b7e5b7b6eebec80ddc0eb28e",
+            "status": 200,
+            "url": "https://www.sec.gov/Archives/edgar/data/1100663/000141036826108090/primary_doc.xml"
+          },
+          "receipt": "var\\research\\macro-duration-source-20261202-v1\\0001410368-26-108090-xml.json",
+          "receipt_sha256": "c938479eff19e67986f35a27b58e72408dac85c4881e6efa4361b3809b72ce46"
+        }
+      },
+      "filed": "2026-10-23",
+      "filing": "NPORT-P",
+      "interest_rate_rows": [],
+      "nav": "138317871958.15",
+      "releases": [],
+      "series": "S000004362",
+      "share_class": "C000012092",
+      "symbol": "AGG"
+    },
+    {
+      "accession": "0001410368-26-108088",
+      "as_of": "2026-08-31",
+      "cik": 1100663,
+      "discovery": "official_filing_index_after_latest_bulk",
+      "discovery_references": {
+        "index": {
+          "body": "var\\research\\macro-duration-source-20261202-v1\\0001410368-26-108088-index.gz",
+          "body_sha256": "a2259689b32b8a023347e9fcfd3055b1f683b81e0a93146f2fda27ecc64657c0",
+          "metadata": {
+            "byte_basis": "decoded HTTP entity body",
+            "bytes": 8561,
+            "content_encoding": "gzip",
+            "content_type": "text/html",
+            "requested_at": "2026-12-02T15:40:05.479222+00:00",
+            "retrieved_at": "2026-12-02T15:40:06.641485+00:00",
+            "sha256": "2fbbb9b52889ba7c3d7516cf573f83bb1ecbb25049e94ff618ade8a860cb6762",
+            "status": 200,
+            "url": "https://www.sec.gov/Archives/edgar/data/1100663/000141036826108088/0001410368-26-108088-index.htm"
+          },
+          "receipt": "var\\research\\macro-duration-source-20261202-v1\\0001410368-26-108088-index.json",
+          "receipt_sha256": "beee94b2e093a9fbd868283e38b482077411c68ba0574017bc6ad1f075ab2d11"
+        },
+        "xml": {
+          "body": "var\\research\\macro-duration-source-20261202-v1\\0001410368-26-108088-xml.gz",
+          "body_sha256": "7da8a00a42f7ea7312f1c5bb5050e3f85b89cd51b6a6a4257b3b88fa5ceea309",
+          "metadata": {
+            "byte_basis": "decoded HTTP entity body",
+            "bytes": 13350251,
+            "content_encoding": "gzip",
+            "content_type": "text/xml",
+            "requested_at": "2026-12-02T15:40:03.400961+00:00",
+            "retrieved_at": "2026-12-02T15:40:05.323641+00:00",
+            "sha256": "12528c12b74a3e1101c2e6c4c27e7b67632e150f0a2ce3c0a13dd5b337ba9709",
+            "status": 200,
+            "url": "https://www.sec.gov/Archives/edgar/data/1100663/000141036826108088/primary_doc.xml"
+          },
+          "receipt": "var\\research\\macro-duration-source-20261202-v1\\0001410368-26-108088-xml.json",
+          "receipt_sha256": "8c1749401264524eda2a0f7a573c3e05128223879fcc169e05804c8affc1e589"
+        }
+      },
+      "filed": "2026-10-23",
+      "filing": "NPORT-P",
+      "interest_rate_rows": [],
+      "nav": "39634150529.97",
+      "releases": [],
+      "series": "S000013702",
+      "share_class": "C000037544",
+      "symbol": "MBB"
+    },
+    {
+      "accession": "0001410368-26-108075",
+      "as_of": "2026-08-31",
+      "cik": 1100663,
+      "discovery": "official_filing_index_after_latest_bulk",
+      "discovery_references": {
+        "index": {
+          "body": "var\\research\\macro-duration-source-20261202-v1\\0001410368-26-108075-index.gz",
+          "body_sha256": "876b98f516313916ad66d063751e9a2efbb3e6da2c70fcd8e448691fa13b0478",
+          "metadata": {
+            "byte_basis": "decoded HTTP entity body",
+            "bytes": 8619,
+            "content_encoding": "gzip",
+            "content_type": "text/html",
+            "requested_at": "2026-12-02T15:40:08.685299+00:00",
+            "retrieved_at": "2026-12-02T15:40:09.764224+00:00",
+            "sha256": "88be8e8af986ccd06165e64aa7559f7b3202cf0ed2a9ca5000ff2a31e305c5cf",
+            "status": 200,
+            "url": "https://www.sec.gov/Archives/edgar/data/1100663/000141036826108075/0001410368-26-108075-index.htm"
+          },
+          "receipt": "var\\research\\macro-duration-source-20261202-v1\\0001410368-26-108075-index.json",
+          "receipt_sha256": "43514272f08c20181a330387a0e067dcacb7bf9f00f3720e8786f7c061ab617d"
+        },
+        "xml": {
+          "body": "var\\research\\macro-duration-source-20261202-v1\\0001410368-26-108075-xml.gz",
+          "body_sha256": "3506f9ed1a5802e86927f2949e60e251d81855b4568675494f2b02953a56fcd2",
+          "metadata": {
+            "byte_basis": "decoded HTTP entity body",
+            "bytes": 1620607,
+            "content_encoding": "gzip",
+            "content_type": "text/xml",
+            "requested_at": "2026-12-02T15:40:07.161152+00:00",
+            "retrieved_at": "2026-12-02T15:40:08.658162+00:00",
+            "sha256": "540407aa395d78a30feb2f2edb8732ec804fe5898a219bfb7633b7aadeeaab2f",
+            "status": 200,
+            "url": "https://www.sec.gov/Archives/edgar/data/1100663/000141036826108075/primary_doc.xml"
+          },
+          "receipt": "var\\research\\macro-duration-source-20261202-v1\\0001410368-26-108075-xml.json",
+          "receipt_sha256": "124610cbf852ecfe34646bec067c1cb9ba6d05b42cfe70c609a090be0a37220a"
+        }
+      },
+      "filed": "2026-10-23",
+      "filing": "NPORT-P",
+      "interest_rate_rows": [],
+      "nav": "16186193407.53",
+      "releases": [],
+      "series": "S000016772",
+      "share_class": "C000046846",
+      "symbol": "HYG"
+    },
+    {
+      "accession": "0001410368-26-108086",
+      "as_of": "2026-08-31",
+      "cik": 1100663,
+      "discovery": "official_filing_index_after_latest_bulk",
+      "discovery_references": {
+        "index": {
+          "body": "var\\research\\macro-duration-source-20261202-v1\\0001410368-26-108086-index.gz",
+          "body_sha256": "650b0f3729c3f96885d82c7c293d22b0522d42a473e876a1cb0e9498176093b6",
+          "metadata": {
+            "byte_basis": "decoded HTTP entity body",
+            "bytes": 8631,
+            "content_encoding": "gzip",
+            "content_type": "text/html",
+            "requested_at": "2026-12-02T15:40:11.552093+00:00",
+            "retrieved_at": "2026-12-02T15:40:12.648512+00:00",
+            "sha256": "6f161059458394c107ee2f807a5e934c80d01cfaaf9fe17292aca5beaeb55777",
+            "status": 200,
+            "url": "https://www.sec.gov/Archives/edgar/data/1100663/000141036826108086/0001410368-26-108086-index.htm"
+          },
+          "receipt": "var\\research\\macro-duration-source-20261202-v1\\0001410368-26-108086-index.json",
+          "receipt_sha256": "ddbb1b319ee81354e65a7c03c7204f0f54e8b625c0d2bce5a15274d011713e97"
+        },
+        "xml": {
+          "body": "var\\research\\macro-duration-source-20261202-v1\\0001410368-26-108086-xml.gz",
+          "body_sha256": "6b5a1d063d99b996ae752cdc140a9ff6cc4b46c9970f4ff192747843c0c1435c",
+          "metadata": {
+            "byte_basis": "decoded HTTP entity body",
+            "bytes": 3845729,
+            "content_encoding": "gzip",
+            "content_type": "text/xml",
+            "requested_at": "2026-12-02T15:40:09.862787+00:00",
+            "retrieved_at": "2026-12-02T15:40:11.492922+00:00",
+            "sha256": "4a0ad4d6274fef8d4e2a5ade269c0cfaa55bad26cec4c0174362bd4f86c4a1d3",
+            "status": 200,
+            "url": "https://www.sec.gov/Archives/edgar/data/1100663/000141036826108086/primary_doc.xml"
+          },
+          "receipt": "var\\research\\macro-duration-source-20261202-v1\\0001410368-26-108086-xml.json",
+          "receipt_sha256": "8d511c00aa369faf1d298c017facf2aa94bee43fa7f418a033036693be94ac45"
+        }
+      },
+      "filed": "2026-10-23",
+      "filing": "NPORT-P",
+      "interest_rate_rows": [],
+      "nav": "32042812350.82",
+      "releases": [],
+      "series": "S000004361",
+      "share_class": "C000012091",
+      "symbol": "LQD"
+    }
+  ],
+  "scope": "Seven August2026 reports identified on original SEC filing indexes; current bulk unavailable."
+}

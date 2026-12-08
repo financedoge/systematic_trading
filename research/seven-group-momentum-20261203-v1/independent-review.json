@@ -1,0 +1,138 @@
+{
+  "final_review": {
+    "checked_at": "2026-12-02T17:06:32.872922+00:00",
+    "closure_pending": "Root visual QA receipt and final report manifest update; no closure or deletion performed.",
+    "evidence_integrity_issues": [],
+    "evidence_sha256": "7fa9acb0f99f3aa46a98d6fdb7922edba2b30eaf3a6037511767457d425cd7c6",
+    "evidence_status": "research_evidence_reviewable",
+    "findings_sha256": "111eb188f1004369dd523aa369abf0a5bfecfeaa6fdb70344452a989f09b8d18",
+    "focused_validation_sha256": "6d1c344ced1e11a6cbf953acbf256999f206d423d4281106a3159b0d7c590cbc",
+    "native_sha256": "e1722e28a329ebdb0e60a91d9edb5d52a957c2defe09c69ccc5fb2c0872b0588",
+    "native_status": "passed",
+    "report_sha256": "54752ca4968d7b78008b841ac0c624805c73000ccc405795c5f4b25278e6fa07",
+    "reporting_checks": [
+      "Final later guard matches exact selected policy and samecadence control.",
+      "Prior cappedquarterly context is explicitly post-result, source-hashed, and does not change primary verdict.",
+      "Selected group effectiveness separates daily theoretical from exact adopteddecision counts.",
+      "Rank correlation handles average ties; exact guard boundaries use directmetric inequalities.",
+      "Current-close held-risk qualification and prior-close theoretical target remain distinct.",
+      "Evidence review has no integrity/claim issues; native validation passed."
+    ]
+  },
+  "issues": [
+    {
+      "issue": "Original SLSQP stationarity certificate failed before completed targets/outcomes.",
+      "resolution": "Original failure retained; reviewed numerical-only v2 amendment and separate seal, no parameter retuning.",
+      "resolved": true
+    },
+    {
+      "issue": "Later guard alone could imply qualified claim for training-ineligible raw-best challenger.",
+      "resolution": "Dossier advantage now also requires training eligibility; later guard remains descriptive.",
+      "resolved": true
+    },
+    {
+      "issue": "Delta-subtraction guard arithmetic could falsely reject exact CAGR/drawdown boundary.",
+      "resolution": "Direct metric comparisons match frozen selector; synthetic exact-boundary test passes.",
+      "resolved": true
+    },
+    {
+      "issue": "Ordinal lexical tie ranks could inflate rank correlation.",
+      "resolution": "Correlation now uses average-tie ranks; independent duplicate-result test passes.",
+      "resolved": true
+    }
+  ],
+  "no_sealed_source_edits": true,
+  "numerical_amendment": {
+    "independent_entropy_receipt_sha256": "8e7178dee7b8ab2c5cea42d3c4f9c2f3cf6c6223e7bbabf0dfae847f6b8830d5",
+    "path": "implementation-amendment-v2.json",
+    "review": "Conditional positive-face nullspace Newton preserves fixed projectedvector, support, wholeasset entropy multiplicity and original KKT/dual-gap tolerances; successful original solutions unchanged. Driver preserves original protocol/score seals and fixed score/selection/replay contracts.",
+    "sha256": "6e81ab4c3f3f83cde1f6f012258b4d783dd573eb4172fe0c76aa428ce16eae30"
+  },
+  "outcome_review": {
+    "path": "independent-outcome-review.json",
+    "primary_selection_or_verdict_changed": false,
+    "sha256": "b073b9500d000bafd5cf580b1da2735ebf99b4b44a9f0a3c3a353ad393b18ec7"
+  },
+  "passed": true,
+  "portfolio_outcomes_inspected": true,
+  "pre_outcome_validation_completed_at": "2026-12-02T16:51:36.457490+00:00",
+  "prior_duration_context": {
+    "new_replay": false,
+    "path": "prior-duration-context.json",
+    "post_result_diagnostic": true,
+    "sha256": "848a694a58ab808e7557c953df7eb1cce89fba6bfd3bef925c6699d678cd478d"
+  },
+  "rechecked_at": "2026-12-02T17:06:32.872922+00:00",
+  "remaining_issues": [],
+  "residual_limits": [
+    "Previously inspected sample; chronological development rather than fresh untouched holdout.",
+    "Supported current ETF cohort and adjusted source capture do not establish historical dissemination or eliminate survivorship.",
+    "Static mandate mappings are classification conventions; mixed AGG/DBC/DBA only use actually public age-qualified filings.",
+    "Early commodity groups have little/no specific training evidence; shared coefficients transfer from other groups.",
+    "Five overlapping/redundant momentum factors and mixed ETF/month rows are dependent; no independent-row significance claim.",
+    "No absolute return forecast: date/group centering removes common BIL label return.",
+    "Duration diagnostic covers only qualified USD bond key-rate norm; missing foreign bonds become cash, not inferred durations."
+  ],
+  "review_checks": [
+    "Independent raw endpoints/internal gaps/tie ranks/common availability",
+    "Independent origin-fixed group labels, exposure weighting,60month fit window and21session embargo",
+    "Saved coefficients satisfy independent normal equations without refitting",
+    "Latest monthly learned/fallback score carry and daily inference",
+    "WholeETF union and nonseparable mixed exposures",
+    "Nextopen covariance/adoption contract and fixed duration paired adoption dates",
+    "Currentclose held-risk input readiness distinguished from priorclose theoretical targets",
+    "Conditional entropy repair before outcomes; original seals preserved"
+  ],
+  "reviewed_at": "2026-12-02T16:49:33.478214+00:00",
+  "reviewer": "macro_phase2 independent input/statistical/artifact reviewer",
+  "score_validation": {
+    "first_learned_fit": "2015-03-31",
+    "normal_equation_max_residual": 5.529431079676073e-18,
+    "path": "independent-scores-validation.json",
+    "sha256": "9a3e2e0de2866058a2480c7dd27c71aa2b582a2b521038f79383c93223b4113c",
+    "status": "passed",
+    "validator_sha256": "1e9165884c8e59fe12ac02f3aebbe0cec251db19acf107fae11add0b37b7d9f6"
+  },
+  "selection_effectiveness": {
+    "check": "Exact common group candidate set, nominal winners subset of whole ETF union subset of group candidates; original adoption_indices on frozen selected tapes; separate daily/adopted periods.",
+    "checked_at": "2026-12-02T16:56:21.498933+00:00",
+    "path": "selection-effectiveness.json",
+    "sha256": "d3d7043a0d3030518241cc5f87097f819941f6aa22be8b999be53cc552ee4adc"
+  },
+  "source_files": {
+    "scripts\\close_seven_group_momentum.py": "a9a421b8d6d04975817c371d163af90b803c0c5cf595eab6cafa71fe4dcb00ce",
+    "scripts\\diagnose_seven_group_projection.py": "eb9a410e810135e95290efffc073c2f245a029ec67912d4143edc4c3f6315f84",
+    "scripts\\prepare_seven_group_momentum.py": "bfee2c31a844d4fd350d2dd74a50f464338cbd7331a5a849b465e7e289ae89c8",
+    "scripts\\report_seven_group_momentum.py": "5a16c8d0ae9eebe384302281bb1cf0ba5cc2678b6c7a80a63a5c0f845b119ad4",
+    "scripts\\report_seven_group_momentum_models.py": "58baa745c2667e77dadb7533a072968f9bfda56c7748a501449cab4c025667b1",
+    "scripts\\research_seven_group_momentum.py": "1844c0eef49cdd62f8fe8cd0a321cca257dae232082a8551616a7a9cf67e099d",
+    "scripts\\research_seven_group_momentum_v2.py": "9a6a5a475cbe7e5f1a960e9ba4cd1e3b6fe73fc1dbb6f45c0f73194a1a43bf65",
+    "scripts\\seven_group_momentum_models.py": "a9dbcd7d0d777fa682722c37dd45be68b484cc2a90b9f37d2381ba5320d87fe6",
+    "scripts\\seven_group_momentum_portfolio.py": "adb29d64de6ea65135daa09308b77551ecc4cd204cd8cd9b58d451650fa0e4eb",
+    "scripts\\seven_group_momentum_portfolio_v2.py": "038cad8699c6725d46fbf3fb275727696f51c6728ce40814d01448557357bfa8",
+    "scripts\\seven_group_momentum_projection_v2.py": "d419034d4e3b49f0d2724d60ac9d32983839aff28c2121c932751949fc32cc63",
+    "scripts\\validate_seven_group_entropy.py": "50a43661698fb3c6346accac2d1803c0b2e9e856adefa4f78aee1f8893b4e836",
+    "scripts\\validate_seven_group_momentum.py": "526dd88816079db8ee6929f805202e4940970ce643585e3c294962194674bcd4",
+    "scripts\\validate_seven_group_momentum_artifacts.py": "1e9165884c8e59fe12ac02f3aebbe0cec251db19acf107fae11add0b37b7d9f6"
+  },
+  "status": "passed",
+  "target_validation": {
+    "active_target_checks": 34760,
+    "checks": [
+      "Full52 exact parent target and overlap identities",
+      "Dated admission and common feature readiness",
+      "Independent group ranking/width/lexical ties and whole-ETF union",
+      "Mixed fund carry-through audit",
+      "Independent63-return covariance/Euler group risk/cash/caps"
+    ],
+    "decisions": 2077,
+    "exact_availability_control_dates": 1738,
+    "exact_saved_baseline": true,
+    "maximum_group_risk_error": 3.3306690738754696e-16,
+    "models": 20,
+    "path": "independent-targets-validation.json",
+    "sha256": "b015996b8739e9a654cd3a15fb34f6ba12c3a38b45cba8634d21ee127518f7e0",
+    "status": "passed",
+    "symbols": 52
+  }
+}

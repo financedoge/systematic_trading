@@ -1,0 +1,104 @@
+{
+  "comparisons": {
+    "macro__monthly minus momentum__monthly": {
+      "10-0": {
+        "delta_cagr": -0.0040943762297076525,
+        "delta_drawdown": -8.749331481539002e-06,
+        "delta_sharpe": -0.09069264719613734
+      },
+      "10-1": {
+        "delta_cagr": -0.0033614906143273338,
+        "delta_drawdown": 0.0011513020805894447,
+        "delta_sharpe": -0.07536965308979326
+      },
+      "20-0": {
+        "delta_cagr": -0.004192158068006657,
+        "delta_drawdown": 0.0020678939081861802,
+        "delta_sharpe": -0.09287727088773146
+      },
+      "20-1": {
+        "delta_cagr": -0.0034625829651200313,
+        "delta_drawdown": 0.0007277974186140623,
+        "delta_sharpe": -0.07755668869735077
+      },
+      "5-0": {
+        "delta_cagr": -0.004055249559026031,
+        "delta_drawdown": 1.925714325412553e-05,
+        "delta_sharpe": -0.08985750221744582
+      },
+      "5-1": {
+        "delta_cagr": -0.0033094851949595494,
+        "delta_drawdown": 0.001639341861886301,
+        "delta_sharpe": -0.07432904683224806
+      }
+    },
+    "momentum__monthly minus strategic__monthly": {
+      "10-0": {
+        "delta_cagr": -0.017545371042919422,
+        "delta_drawdown": -0.009281852734491891,
+        "delta_sharpe": -0.2627614197501573
+      },
+      "10-1": {
+        "delta_cagr": -0.0200903326329831,
+        "delta_drawdown": -0.009052028347415031,
+        "delta_sharpe": -0.3149595064310873
+      },
+      "20-0": {
+        "delta_cagr": -0.022562698292029726,
+        "delta_drawdown": -0.008762836125976503,
+        "delta_sharpe": -0.379276841442058
+      },
+      "20-1": {
+        "delta_cagr": -0.02510774961786355,
+        "delta_drawdown": -0.005846317355434616,
+        "delta_sharpe": -0.43105219788830385
+      },
+      "5-0": {
+        "delta_cagr": -0.015061751161902448,
+        "delta_drawdown": -0.009209676929401889,
+        "delta_sharpe": -0.20538860296217132
+      },
+      "5-1": {
+        "delta_cagr": -0.017604813717306378,
+        "delta_drawdown": -0.010636727077416919,
+        "delta_sharpe": -0.25772353160778894
+      }
+    }
+  },
+  "deployment_authority": false,
+  "generated_at": "2026-12-01T16:32:45.979384+00:00",
+  "headlines": [
+    "strategic__monthly",
+    "momentum__monthly",
+    "macro__monthly"
+  ],
+  "interpretation": "Controlled monthly contrasts and training-selected timing are separate. No broad superiority or probability calibration established by this finite retrospective development sample.",
+  "net_verdict": "not_established",
+  "preregistered_cross_arm_guards": {
+    "macro__monthly minus momentum__monthly": {
+      "cases": {
+        "10-0": false,
+        "5-0": false,
+        "5-1": false
+      },
+      "passed": false
+    },
+    "momentum__monthly minus strategic__monthly": {
+      "cases": {
+        "10-0": false,
+        "5-0": false,
+        "5-1": false
+      },
+      "passed": false
+    }
+  },
+  "report_source_sha256": "c40e5b1d6367e6c653adfab4a61dc28496a9f4484310f0f7830a6b2243e8a5d2",
+  "selected_timing": {
+    "macro": "macro__monthly",
+    "momentum": "momentum__monthly",
+    "strategic": "strategic__monthly"
+  },
+  "validation": "passed",
+  "validation_environment_incident": "Initial native strategic case could not create an AppContainer profile (80070057). The unchanged case was retried under approved execution and passed; no data, parameters or protocol changed.",
+  "weakest_policy": "macro__monthly"
+}

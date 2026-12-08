@@ -1,0 +1,495 @@
+{
+  "schema_version": 1,
+  "study": "sota-budget-20261201-v1",
+  "frozen_at": "2026-12-01T16:06:05.369431+00:00",
+  "parent_key": "research_fr25_14_v1",
+  "price_pin": {
+    "batch": "ad427d0a5e23a212946a5bc13aefbdcc845196fbb4144ee1c3e5a72faaf40173",
+    "root": "D:\\projects\\systematic_trading\\var\\governance\\listed-2026-11-30-278551b111d5"
+  },
+  "symbols": [
+    "DBC",
+    "EWH",
+    "EWJ",
+    "EWY",
+    "GLD",
+    "HYG",
+    "IEF",
+    "LQD",
+    "MCHI",
+    "SPY",
+    "TLT",
+    "VGK",
+    "XLB",
+    "XLE"
+  ],
+  "start": "2016-01-04",
+  "end": "2026-11-30",
+  "initial_cash_usd": 1000000,
+  "calibration": [
+    "2018-01-02",
+    "2020-12-31"
+  ],
+  "evaluation": [
+    "2021-01-04",
+    "2026-11-30"
+  ],
+  "scenarios": [
+    [
+      5,
+      0
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      20,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      20,
+      1
+    ]
+  ],
+  "calibration_scenarios": [
+    [
+      5,
+      0
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      5,
+      1
+    ]
+  ],
+  "cells": {
+    "parent__scheduled__treasury_exempt__monthly": {
+      "method": "parent",
+      "holding": "scheduled",
+      "timing": "monthly",
+      "gate": "treasury_exempt"
+    },
+    "parent__scheduled__treasury_exempt__fixed21": {
+      "method": "parent",
+      "holding": "scheduled",
+      "timing": "fixed21",
+      "gate": "treasury_exempt"
+    },
+    "parent__scheduled__treasury_exempt__0.10": {
+      "method": "parent",
+      "holding": "scheduled",
+      "timing": "0.10",
+      "gate": "treasury_exempt"
+    },
+    "parent__scheduled__treasury_exempt__0.20": {
+      "method": "parent",
+      "holding": "scheduled",
+      "timing": "0.20",
+      "gate": "treasury_exempt"
+    },
+    "parent__latch__treasury_exempt__monthly": {
+      "method": "parent",
+      "holding": "latch",
+      "timing": "monthly",
+      "gate": "treasury_exempt"
+    },
+    "parent__latch__treasury_exempt__fixed21": {
+      "method": "parent",
+      "holding": "latch",
+      "timing": "fixed21",
+      "gate": "treasury_exempt"
+    },
+    "parent__latch__treasury_exempt__0.10": {
+      "method": "parent",
+      "holding": "latch",
+      "timing": "0.10",
+      "gate": "treasury_exempt"
+    },
+    "parent__latch__treasury_exempt__0.20": {
+      "method": "parent",
+      "holding": "latch",
+      "timing": "0.20",
+      "gate": "treasury_exempt"
+    },
+    "parent__latch__uniform__monthly": {
+      "method": "parent",
+      "holding": "latch",
+      "timing": "monthly",
+      "gate": "uniform"
+    },
+    "parent__latch__uniform__fixed21": {
+      "method": "parent",
+      "holding": "latch",
+      "timing": "fixed21",
+      "gate": "uniform"
+    },
+    "parent__latch__uniform__0.10": {
+      "method": "parent",
+      "holding": "latch",
+      "timing": "0.10",
+      "gate": "uniform"
+    },
+    "parent__latch__uniform__0.20": {
+      "method": "parent",
+      "holding": "latch",
+      "timing": "0.20",
+      "gate": "uniform"
+    },
+    "parent__restore__treasury_exempt__monthly": {
+      "method": "parent",
+      "holding": "restore",
+      "timing": "monthly",
+      "gate": "treasury_exempt"
+    },
+    "parent__restore__treasury_exempt__fixed21": {
+      "method": "parent",
+      "holding": "restore",
+      "timing": "fixed21",
+      "gate": "treasury_exempt"
+    },
+    "parent__restore__treasury_exempt__0.10": {
+      "method": "parent",
+      "holding": "restore",
+      "timing": "0.10",
+      "gate": "treasury_exempt"
+    },
+    "parent__restore__treasury_exempt__0.20": {
+      "method": "parent",
+      "holding": "restore",
+      "timing": "0.20",
+      "gate": "treasury_exempt"
+    },
+    "parent__restore__uniform__monthly": {
+      "method": "parent",
+      "holding": "restore",
+      "timing": "monthly",
+      "gate": "uniform"
+    },
+    "parent__restore__uniform__fixed21": {
+      "method": "parent",
+      "holding": "restore",
+      "timing": "fixed21",
+      "gate": "uniform"
+    },
+    "parent__restore__uniform__0.10": {
+      "method": "parent",
+      "holding": "restore",
+      "timing": "0.10",
+      "gate": "uniform"
+    },
+    "parent__restore__uniform__0.20": {
+      "method": "parent",
+      "holding": "restore",
+      "timing": "0.20",
+      "gate": "uniform"
+    },
+    "erc__scheduled__treasury_exempt__monthly": {
+      "method": "erc",
+      "holding": "scheduled",
+      "timing": "monthly",
+      "gate": "treasury_exempt"
+    },
+    "erc__scheduled__treasury_exempt__fixed21": {
+      "method": "erc",
+      "holding": "scheduled",
+      "timing": "fixed21",
+      "gate": "treasury_exempt"
+    },
+    "erc__scheduled__treasury_exempt__0.10": {
+      "method": "erc",
+      "holding": "scheduled",
+      "timing": "0.10",
+      "gate": "treasury_exempt"
+    },
+    "erc__scheduled__treasury_exempt__0.20": {
+      "method": "erc",
+      "holding": "scheduled",
+      "timing": "0.20",
+      "gate": "treasury_exempt"
+    },
+    "erc__latch__treasury_exempt__monthly": {
+      "method": "erc",
+      "holding": "latch",
+      "timing": "monthly",
+      "gate": "treasury_exempt"
+    },
+    "erc__latch__treasury_exempt__fixed21": {
+      "method": "erc",
+      "holding": "latch",
+      "timing": "fixed21",
+      "gate": "treasury_exempt"
+    },
+    "erc__latch__treasury_exempt__0.10": {
+      "method": "erc",
+      "holding": "latch",
+      "timing": "0.10",
+      "gate": "treasury_exempt"
+    },
+    "erc__latch__treasury_exempt__0.20": {
+      "method": "erc",
+      "holding": "latch",
+      "timing": "0.20",
+      "gate": "treasury_exempt"
+    },
+    "erc__latch__uniform__monthly": {
+      "method": "erc",
+      "holding": "latch",
+      "timing": "monthly",
+      "gate": "uniform"
+    },
+    "erc__latch__uniform__fixed21": {
+      "method": "erc",
+      "holding": "latch",
+      "timing": "fixed21",
+      "gate": "uniform"
+    },
+    "erc__latch__uniform__0.10": {
+      "method": "erc",
+      "holding": "latch",
+      "timing": "0.10",
+      "gate": "uniform"
+    },
+    "erc__latch__uniform__0.20": {
+      "method": "erc",
+      "holding": "latch",
+      "timing": "0.20",
+      "gate": "uniform"
+    },
+    "erc__restore__treasury_exempt__monthly": {
+      "method": "erc",
+      "holding": "restore",
+      "timing": "monthly",
+      "gate": "treasury_exempt"
+    },
+    "erc__restore__treasury_exempt__fixed21": {
+      "method": "erc",
+      "holding": "restore",
+      "timing": "fixed21",
+      "gate": "treasury_exempt"
+    },
+    "erc__restore__treasury_exempt__0.10": {
+      "method": "erc",
+      "holding": "restore",
+      "timing": "0.10",
+      "gate": "treasury_exempt"
+    },
+    "erc__restore__treasury_exempt__0.20": {
+      "method": "erc",
+      "holding": "restore",
+      "timing": "0.20",
+      "gate": "treasury_exempt"
+    },
+    "erc__restore__uniform__monthly": {
+      "method": "erc",
+      "holding": "restore",
+      "timing": "monthly",
+      "gate": "uniform"
+    },
+    "erc__restore__uniform__fixed21": {
+      "method": "erc",
+      "holding": "restore",
+      "timing": "fixed21",
+      "gate": "uniform"
+    },
+    "erc__restore__uniform__0.10": {
+      "method": "erc",
+      "holding": "restore",
+      "timing": "0.10",
+      "gate": "uniform"
+    },
+    "erc__restore__uniform__0.20": {
+      "method": "erc",
+      "holding": "restore",
+      "timing": "0.20",
+      "gate": "uniform"
+    }
+  },
+  "baseline": "parent__scheduled__treasury_exempt__monthly",
+  "diagnostic": "parent__restore__treasury_exempt__monthly",
+  "protocol_document": "docs/sota-budget-research-20261201.md",
+  "protocol_document_sha256": "e2aa9994e1d26ea2db0c5bf57216b0db85dfee12e7f0c20e15c487c0fc84b74d",
+  "input_receipt_sha256": "d90b5969b60b502ebaac50901e88c021b9b4b804e15f41955f4b388a18e028b7",
+  "composite_inputs": {
+    "activity-audited-lag20-v1": "e90e9fe4ef9919a8e642256d146c1e22f73736b31462c813b58fcfe74b3ae495",
+    "fr25-selection-v1": "58bae506608804c64ffc0c06c3a0e23539e8466b37a1cf8c99c4fb9036a7515c",
+    "fx-usdcnh-v1": "cce18bf6b62fff3dfe8ab5a2780242ee88faa90c958b801bcbaef5b58edd948a",
+    "m1-selection-v1": "6d69d9d053b30906da639e2913717043bd1aab3627136a7cbe223d2d53250f2f",
+    "prices-adjusted-v1": "95820f8d59b4b1a0dde448f7d99f1956d29a1a2fe1cd91144b4a28516ab6b17c",
+    "rolling-xgboost-14-v1": "ee238c8d68d8fd6b56c4dd89b8c1901911e85e255159b4387435424c3e432718",
+    "technical-features-v1": "97b349b80f88dc1b7e16149f36ef4f54639fe1c76937e9ea096aaae58b5df218",
+    "usd-ridge-14-v1": "414f8dab5b9afe0e326c07e1f03eb57c13c1c4d9ee7e8d3275dcbc536904e780"
+  },
+  "reuse_reviews": [
+    {
+      "decision": "Reuse every frozen FR25 signal/model provider and published price basis. Study-only covariance allocation and virtual budgets are new construction policies; do not alter or migrate the active composite.",
+      "direct_parent_inputs": {
+        "activity-audited-lag20-v1": "e90e9fe4ef9919a8e642256d146c1e22f73736b31462c813b58fcfe74b3ae495",
+        "fr25-selection-v1": "58bae506608804c64ffc0c06c3a0e23539e8466b37a1cf8c99c4fb9036a7515c",
+        "fx-usdcnh-v1": "cce18bf6b62fff3dfe8ab5a2780242ee88faa90c958b801bcbaef5b58edd948a",
+        "m1-selection-v1": "6d69d9d053b30906da639e2913717043bd1aab3627136a7cbe223d2d53250f2f",
+        "prices-adjusted-v1": "95820f8d59b4b1a0dde448f7d99f1956d29a1a2fe1cd91144b4a28516ab6b17c",
+        "rolling-xgboost-14-v1": "ee238c8d68d8fd6b56c4dd89b8c1901911e85e255159b4387435424c3e432718",
+        "technical-features-v1": "97b349b80f88dc1b7e16149f36ef4f54639fe1c76937e9ea096aaae58b5df218",
+        "usd-ridge-14-v1": "414f8dab5b9afe0e326c07e1f03eb57c13c1c4d9ee7e8d3275dcbc536904e780"
+      },
+      "inherited_pins": {
+        "activity-audited-lag20-v1": "e90e9fe4ef9919a8e642256d146c1e22f73736b31462c813b58fcfe74b3ae495",
+        "activity-raw-v1": "29c24b0ad948a89d39d1c280a05f4da684b15a412f609d9744dee8b48862b4e8",
+        "financial-context-v1": "31a2713fa803ffb82bd2da91be568d69b5780c140c36e28bc717e4d37ccd9e82",
+        "fr25-selection-v1": "58bae506608804c64ffc0c06c3a0e23539e8466b37a1cf8c99c4fb9036a7515c",
+        "fx-usdcnh-v1": "cce18bf6b62fff3dfe8ab5a2780242ee88faa90c958b801bcbaef5b58edd948a",
+        "m1-selection-v1": "6d69d9d053b30906da639e2913717043bd1aab3627136a7cbe223d2d53250f2f",
+        "prices-adjusted-v1": "95820f8d59b4b1a0dde448f7d99f1956d29a1a2fe1cd91144b4a28516ab6b17c",
+        "rolling-xgboost-14-v1": "ee238c8d68d8fd6b56c4dd89b8c1901911e85e255159b4387435424c3e432718",
+        "technical-features-v1": "97b349b80f88dc1b7e16149f36ef4f54639fe1c76937e9ea096aaae58b5df218",
+        "usd-ridge-14-v1": "414f8dab5b9afe0e326c07e1f03eb57c13c1c4d9ee7e8d3275dcbc536904e780",
+        "usd-vintages-v1": "1ae826542bbb2ff41995135a6d0a11a61790f59460c8a268ab7286a18777ff84"
+      },
+      "inspected_assets": [
+        "activity-audited-lag20-v1",
+        "activity-raw-v1",
+        "financial-context-v1",
+        "fr25-selection-v1",
+        "fx-usdcnh-v1",
+        "m1-selection-v1",
+        "prices-adjusted-v1",
+        "rolling-xgboost-14-v1",
+        "technical-features-v1",
+        "usd-ridge-14-v1",
+        "usd-vintages-v1"
+      ],
+      "parent_reuse_review": {
+        "decision": "Initial migration: reuse the existing application providers and frozen recipes; no model refit or parameter change.",
+        "inspected_assets": [
+          "prices-adjusted-v1",
+          "fx-usdcnh-v1",
+          "technical-features-v1",
+          "activity-audited-lag20-v1",
+          "rolling-xgboost-14-v1",
+          "usd-ridge-14-v1",
+          "m1-selection-v1",
+          "fr25-selection-v1"
+        ],
+        "search_terms": [
+          "existing executable providers",
+          "time-series",
+          "rolling models"
+        ]
+      },
+      "search_results": {
+        "budget": {},
+        "covariance": {},
+        "financial": {
+          "financial-context-v1": "31a2713fa803ffb82bd2da91be568d69b5780c140c36e28bc717e4d37ccd9e82",
+          "fr25-selection-v1": "58bae506608804c64ffc0c06c3a0e23539e8466b37a1cf8c99c4fb9036a7515c"
+        },
+        "momentum": {
+          "m1-selection-v1": "6d69d9d053b30906da639e2913717043bd1aab3627136a7cbe223d2d53250f2f"
+        },
+        "prices": {
+          "activity-audited-lag20-v1": "e90e9fe4ef9919a8e642256d146c1e22f73736b31462c813b58fcfe74b3ae495",
+          "activity-lag20-v1": "22d7a7a12268b83ba5998e311855bf47fa12d082c599f8d9630f2cbdceef9e43",
+          "activity-raw-v1": "29c24b0ad948a89d39d1c280a05f4da684b15a412f609d9744dee8b48862b4e8",
+          "alpha101-tilt-v1": "d2f9e4e5e29a24f8de06008beb3089770138c5f0875f1dcceb6e868290b69541",
+          "broadtrend-signals-v1": "35a3723c6f4fcfeb5f026ce427ca6b83bcfe197b80bb2d3bbe5f9bf54a43e137",
+          "conditional-snapshot-v1": "c553f96ae0f0e8b27ec6f9d0932bc6cb15bdff9b2959d2bafb7d902c11043d50",
+          "economic-ridge-v1": "faf9bbf9b8de8f36aeb518ee21504e1dc159cd7ab634907a0212e7b531649402",
+          "fr25-selection-v1": "58bae506608804c64ffc0c06c3a0e23539e8466b37a1cf8c99c4fb9036a7515c",
+          "m1-selection-v1": "6d69d9d053b30906da639e2913717043bd1aab3627136a7cbe223d2d53250f2f",
+          "prices-adjusted-v1": "95820f8d59b4b1a0dde448f7d99f1956d29a1a2fe1cd91144b4a28516ab6b17c",
+          "risk-parity-volatility-v1": "b81f75c98a6de9879087fb4c000c17e151b59aa4ac2a0ff5712534db7f0c9918",
+          "technical-features-v1": "97b349b80f88dc1b7e16149f36ef4f54639fe1c76937e9ea096aaae58b5df218",
+          "usd-ridge-12-v1": "812d254c869e81d081bf3331017dae642d7f23482bde0e2820200ad8aae4d111",
+          "usd-ridge-14-v1": "414f8dab5b9afe0e326c07e1f03eb57c13c1c4d9ee7e8d3275dcbc536904e780"
+        },
+        "volatility": {
+          "risk-parity-volatility-v1": "b81f75c98a6de9879087fb4c000c17e151b59aa4ac2a0ff5712534db7f0c9918"
+        }
+      },
+      "search_terms": [
+        "momentum",
+        "financial",
+        "volatility",
+        "covariance",
+        "budget",
+        "prices"
+      ]
+    }
+  ],
+  "new_components": {
+    "sota-momentum20-gate-v1": {
+      "kind": "signal",
+      "basis": "audited adjusted close",
+      "provider": "scripts/sota_budget_core.py:momentum_mask",
+      "reused_definition": "systematic_trading.signals.trend:TimeSeriesMomentumOverlay._momentum",
+      "inputs": {
+        "prices-adjusted-v1": "95820f8d59b4b1a0dde448f7d99f1956d29a1a2fe1cd91144b4a28516ab6b17c"
+      },
+      "parameters": {
+        "lookback_sessions": 20,
+        "threshold": 0,
+        "treasury_exempt": [
+          "IEF",
+          "TLT"
+        ]
+      },
+      "cadence": "completed daily close; next open plus registered delay",
+      "availability": "21 strictly prior supported closes; no same-close fill",
+      "missing": "fail; never forward fill",
+      "monitoring_contract": "Per-ETF return, eligibility, gate flips, exits/reentries, source cutoff and matched net marginal outcomes. App-owned registration required before tracking."
+    },
+    "sota-covariance63-v1": {
+      "kind": "signal",
+      "basis": "audited adjusted close returns",
+      "provider": "scripts/sota_budget_core.py:allocate",
+      "inputs": {
+        "prices-adjusted-v1": "95820f8d59b4b1a0dde448f7d99f1956d29a1a2fe1cd91144b4a28516ab6b17c"
+      },
+      "parameters": {
+        "lookback_returns": 63,
+        "diagonal_shrinkage": 0.1,
+        "annualization": 252,
+        "ridge": 1e-10
+      },
+      "cadence": "daily theoretical allocation; adopted by frozen schedule",
+      "availability": "64 completed prior closes",
+      "missing": "fail; no substitution",
+      "monitoring_contract": "Covariance conditioning, ERC residual, cap binding, realized exposures and missingness; no NAV-derived health verdict."
+    }
+  },
+  "sample_claim": "retrospective_development; histories previously inspected",
+  "limitations": [
+    "Historical adjusted prices are reconstructed vintages; publication availability remains uncertified.",
+    "Historical macro uses explicit archive_daily assumptions; actual first_seen applies prospectively.",
+    "Daily theoretical targets require a separately declared historical monthly macro carry policy.",
+    "USD research accounting uses whole adjusted units and no FX; no claim about CNH realized PnL.",
+    "Previously inspected history is retrospective; no untouched holdout claim.",
+    "This current-SOTA scope has 14 candidates, not a full-pool new-universe study.",
+    "Missing benchmark observations remain NaN; no filled or substituted prices.",
+    "No leverage or volatility scaling; zero cash interest.",
+    "Parent-to-ERC replaces final sizing tilts, not just inverse volatility.",
+    "Uniform gate and mapped Treasury exemption are distinct declared adaptations."
+  ],
+  "selection": {
+    "primary_sharpe_increment": 0.05,
+    "cagr_tolerance": 0.005,
+    "drawdown_tolerance": 0.02,
+    "stress_cases": [
+      "10-0",
+      "5-1"
+    ],
+    "rule": "Training-only qualifiers against original SOTA; highest primary Sharpe, lower turnover, stable cell name; otherwise original SOTA."
+  }
+}

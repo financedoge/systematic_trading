@@ -1,0 +1,538 @@
+{
+  "checked_at": "2026-12-02T16:03:31.114Z",
+  "phase": "preliminary",
+  "html_sha256": "dce8ae0df1826eff112361283adf67a49d8886f0d2d6edbab650cc5da82b4f32",
+  "browser": "158.0.4370.45",
+  "playwright": "1.62.1",
+  "views": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "collapsed": {
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyWidth": 1440,
+        "height": 7835,
+        "brokenImages": [],
+        "images": [
+          {
+            "src": "comparison.png",
+            "width": 1885,
+            "height": 1015
+          },
+          {
+            "src": "allocation-and-rate-risk.png",
+            "width": 2030,
+            "height": 1740
+          },
+          {
+            "src": "weakest-calibration.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-evaluation.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-early.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-later.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2023.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2024.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2025.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2026.png",
+            "width": 1960,
+            "height": 1820
+          }
+        ],
+        "uncontrolledOverflow": [],
+        "details": 24
+      },
+      "expanded": {
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyWidth": 1440,
+        "height": 19169,
+        "brokenImages": [],
+        "images": [
+          {
+            "src": "comparison.png",
+            "width": 1885,
+            "height": 1015
+          },
+          {
+            "src": "allocation-and-rate-risk.png",
+            "width": 2030,
+            "height": 1740
+          },
+          {
+            "src": "weakest-calibration.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-evaluation.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-early.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-later.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2023.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2024.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2025.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2026.png",
+            "width": 1960,
+            "height": 1820
+          }
+        ],
+        "uncontrolledOverflow": [],
+        "details": 24
+      },
+      "pageErrors": []
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "collapsed": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyWidth": 390,
+        "height": 8824,
+        "brokenImages": [],
+        "images": [
+          {
+            "src": "comparison.png",
+            "width": 1885,
+            "height": 1015
+          },
+          {
+            "src": "allocation-and-rate-risk.png",
+            "width": 2030,
+            "height": 1740
+          },
+          {
+            "src": "weakest-calibration.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-evaluation.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-early.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-later.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2023.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2024.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2025.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2026.png",
+            "width": 1960,
+            "height": 1820
+          }
+        ],
+        "uncontrolledOverflow": [],
+        "details": 24
+      },
+      "expanded": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyWidth": 390,
+        "height": 15586,
+        "brokenImages": [],
+        "images": [
+          {
+            "src": "comparison.png",
+            "width": 1885,
+            "height": 1015
+          },
+          {
+            "src": "allocation-and-rate-risk.png",
+            "width": 2030,
+            "height": 1740
+          },
+          {
+            "src": "weakest-calibration.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-evaluation.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-early.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-later.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2023.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2024.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2025.png",
+            "width": 1960,
+            "height": 1820
+          },
+          {
+            "src": "weakest-2026.png",
+            "width": 1960,
+            "height": 1820
+          }
+        ],
+        "uncontrolledOverflow": [],
+        "details": 24
+      },
+      "pageErrors": []
+    }
+  ],
+  "artifacts": {
+    "preliminary-desktop-top.png": "9320b6daf3b925d8454e3decaba92912a385bf6727752932b9cb284fbc507649",
+    "preliminary-desktop-comparison.png": "e65989894ca55ccb47a57c3a3b7d76c9f8abd5192bb6a9141f382e11dc9d74d4",
+    "preliminary-desktop-weakest.png": "838c913768acb5f65de927ff85fa125bffece0bd0b3b3401ae4d3e023a7bc230",
+    "preliminary-mobile-top.png": "0585529e5e8142b4dcad19714c750cd9fcad2bfb7ae531309eef5fe219834a44",
+    "preliminary-mobile-comparison.png": "e3d545fa32557a3e9101dd0d76ccf0dd9db396fe00e0ba0497c453060213e76a",
+    "../weakest-evaluation.png": "e627fdc874151982ab93bc105dccce073de1febe93ff9802cf6f262636f2491a"
+  },
+  "local_links": [
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/protocol.json",
+      "text": "Frozen protocol",
+      "raw": "protocol.json",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\protocol.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/selection.json",
+      "text": "Training selections",
+      "raw": "selection.json",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\selection.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/all-results.csv",
+      "text": "All 144 evaluation cases / eras",
+      "raw": "all-results.csv",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\all-results.csv",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/native-validation.json",
+      "text": "Independent native validation",
+      "raw": "native-validation.json",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\native-validation.json",
+      "exists": false,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/risk-summary.json",
+      "text": "Risk and coverage audit",
+      "raw": "risk-summary.json",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\risk-summary.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/findings.json",
+      "text": "Findings",
+      "raw": "findings.json",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\findings.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/implementation-amendment-v2.json",
+      "text": "versioned numerical correction",
+      "raw": "implementation-amendment-v2.json",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\implementation-amendment-v2.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/target-attempt1-failure.json",
+      "text": "original failure",
+      "raw": "target-attempt1-failure.json",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\target-attempt1-failure.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/controls.json",
+      "text": "All individual buy-and-hold controls",
+      "raw": "controls.json",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\controls.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/attribution.json",
+      "text": "Full ETF attribution",
+      "raw": "attribution.json",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\attribution.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/winner-stress.json",
+      "text": "Training and retrospective winner withholding",
+      "raw": "winner-stress.json",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\winner-stress.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/uncertainty.json",
+      "text": "Paired 20-session block bootstrap",
+      "raw": "uncertainty.json",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\uncertainty.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/weakest-calibration.json",
+      "text": "Daily states, exact fills and trade outcomes",
+      "raw": "weakest-calibration.json",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\weakest-calibration.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/weakest-calibration.csv",
+      "text": "Daily CSV",
+      "raw": "weakest-calibration.csv",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\weakest-calibration.csv",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/weakest-evaluation.json",
+      "text": "Daily states, exact fills and trade outcomes",
+      "raw": "weakest-evaluation.json",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\weakest-evaluation.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/weakest-evaluation.csv",
+      "text": "Daily CSV",
+      "raw": "weakest-evaluation.csv",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\weakest-evaluation.csv",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/weakest-early.json",
+      "text": "Daily states, exact fills and trade outcomes",
+      "raw": "weakest-early.json",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\weakest-early.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/weakest-early.csv",
+      "text": "Daily CSV",
+      "raw": "weakest-early.csv",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\weakest-early.csv",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/weakest-later.json",
+      "text": "Daily states, exact fills and trade outcomes",
+      "raw": "weakest-later.json",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\weakest-later.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/weakest-later.csv",
+      "text": "Daily CSV",
+      "raw": "weakest-later.csv",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\weakest-later.csv",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/weakest-2023.json",
+      "text": "Daily states, exact fills and trade outcomes",
+      "raw": "weakest-2023.json",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\weakest-2023.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/weakest-2023.csv",
+      "text": "Daily CSV",
+      "raw": "weakest-2023.csv",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\weakest-2023.csv",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/weakest-2024.json",
+      "text": "Daily states, exact fills and trade outcomes",
+      "raw": "weakest-2024.json",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\weakest-2024.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/weakest-2024.csv",
+      "text": "Daily CSV",
+      "raw": "weakest-2024.csv",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\weakest-2024.csv",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/weakest-2025.json",
+      "text": "Daily states, exact fills and trade outcomes",
+      "raw": "weakest-2025.json",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\weakest-2025.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/weakest-2025.csv",
+      "text": "Daily CSV",
+      "raw": "weakest-2025.csv",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\weakest-2025.csv",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/weakest-2026.json",
+      "text": "Daily states, exact fills and trade outcomes",
+      "raw": "weakest-2026.json",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\weakest-2026.json",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/weakest-2026.csv",
+      "text": "Daily CSV",
+      "raw": "weakest-2026.csv",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\weakest-2026.csv",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/docs/macro-budget-duration-research-20261202.md",
+      "text": "Research design and fixed decisions",
+      "raw": "../../docs/macro-budget-duration-research-20261202.md",
+      "path": "D:\\projects\\systematic_trading\\docs\\macro-budget-duration-research-20261202.md",
+      "exists": true,
+      "anchorOk": true
+    },
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/report-manifest.json",
+      "text": "Report hashes",
+      "raw": "report-manifest.json",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\report-manifest.json",
+      "exists": true,
+      "anchorOk": true
+    }
+  ],
+  "missing_links": [
+    {
+      "href": "file:///D:/projects/systematic_trading/research/macro-budget-duration-20261202-v1/native-validation.json",
+      "text": "Independent native validation",
+      "raw": "native-validation.json",
+      "path": "D:\\projects\\systematic_trading\\research\\macro-budget-duration-20261202-v1\\native-validation.json",
+      "exists": false,
+      "anchorOk": true
+    }
+  ],
+  "external_links": [],
+  "visual_inspection": {
+    "inspected_at": "2026-12-02T16:04:19.300119+00:00",
+    "desktop_top": "passed",
+    "mobile_top": "passed",
+    "desktop_comparison": "passed",
+    "mobile_comparison": "fits viewport; scientific labels require zoom/full-size viewing",
+    "weakest_evaluation": "WEAT full-size PNG visually inspected; six panels, dates, fills, positions and risk states clear; no clipping/overlap",
+    "scope": "Read-only report layout; no scientific parameter/portfolio changes"
+  },
+  "machine_checks_pass": false,
+  "expected_pending_link": "native-validation.json while independent validation is running",
+  "definitive_qa": "Pending final HTML refresh after native validation."
+}

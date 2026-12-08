@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "policy_version": "research-evidence-v1",
+  "policy_sha256": "6335fdb51082f56eabea53b75be5c30b42fdcc4edf972a18dcb819614a9dac58",
+  "dossier_fingerprint": "d83fb882a7c0c2e32873d9f5eec385430eea6e2699c446c521ea0686b463b779",
+  "study_id": "sota-budget-20261201-v1",
+  "candidate_id": "parent__scheduled__treasury_exempt__monthly",
+  "purpose": "retain_research",
+  "status": "incomplete_evidence",
+  "requested_stage": "needs_evidence",
+  "net_verdict": "not_established",
+  "integrity_and_claim_issues": [
+    "Full supported candidate-pool evaluation is missing"
+  ],
+  "evidence_gaps": [
+    "Current-SOTA original14 scope is operator-authorized; general full-supported-pool validator flag is retained honestly. Follow-on macro study covers full supported pool.",
+    "No app-owned registered composite, prospective evidence or promotion approval for these research variants."
+  ],
+  "warnings": [
+    "Chronological separation is not a claim of untouched or prospective validation",
+    "Checklist verifies supplied file integrity and declarations; reviewer must assess scientific adequacy and provenance"
+  ],
+  "verified_artifacts": [
+    "research\\sota-budget-20261201-v1\\protocol.json",
+    "research\\sota-budget-20261201-v1\\input-receipt.json",
+    "research\\sota-budget-20261201-v1\\selection.json",
+    "research\\sota-budget-20261201-v1\\grid-results.json",
+    "research\\sota-budget-20261201-v1\\controls.json",
+    "research\\sota-budget-20261201-v1\\uncertainty.json",
+    "research\\sota-budget-20261201-v1\\mechanism-comparisons.json",
+    "research\\sota-budget-20261201-v1\\weakest.json",
+    "research\\sota-budget-20261201-v1\\baseline-validation.json",
+    "research\\sota-budget-20261201-v1\\native-validation.json"
+  ],
+  "authority": {
+    "monitoring": false,
+    "promotion": false,
+    "allocation": false,
+    "execution": false
+  },
+  "validator_sha256": "7a69022bead50b35a7f8590f9de96e1864180836063f1c4a0a65dd0c770619bf"
+}

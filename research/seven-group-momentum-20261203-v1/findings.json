@@ -1,0 +1,541 @@
+{
+  "deployment_authority": false,
+  "generated_at": "2026-12-02T17:04:19.156546+00:00",
+  "guards": {
+    "rank_mean5_top2__quarterly minus score_available__quarterly": {
+      "candidate": "rank_mean5_top2__quarterly",
+      "cases": {
+        "10-0": {
+          "differences": {
+            "annual_turnover": 3.1292662043399924,
+            "cagr": -0.008817699127573464,
+            "max_drawdown": 0.001354807138058689,
+            "sharpe": -0.2364371950482862
+          },
+          "passed": false
+        },
+        "5-0": {
+          "differences": {
+            "annual_turnover": 3.128165077180598,
+            "cagr": -0.007182905396473149,
+            "max_drawdown": 0.000912386089200079,
+            "sharpe": -0.21050823511037475
+          },
+          "passed": false
+        },
+        "5-1": {
+          "differences": {
+            "annual_turnover": 3.1248863766147323,
+            "cagr": -0.007677574673087273,
+            "max_drawdown": 0.0025072839871606023,
+            "sharpe": -0.22052965440685046
+          },
+          "passed": false
+        }
+      },
+      "chronology": {
+        "2023": {
+          "cagr": -0.012693209518776838,
+          "max_drawdown": 0.00030108190347744035,
+          "sharpe": -0.19216373045677893
+        },
+        "2024": {
+          "cagr": -0.009477642267208486,
+          "max_drawdown": 0.01922263372235189,
+          "sharpe": -0.42406548025232527
+        },
+        "2025": {
+          "cagr": 0.01959661352854547,
+          "max_drawdown": -0.006483533507967376,
+          "sharpe": 0.17941134457397667
+        },
+        "2026": {
+          "cagr": -0.025907436825804098,
+          "max_drawdown": 0.007984388918081287,
+          "sharpe": -0.5483381534988258
+        },
+        "early": {
+          "cagr": -0.011113352903837637,
+          "max_drawdown": 0.00030108190347744035,
+          "sharpe": -0.2512186959940431
+        },
+        "later": {
+          "cagr": -0.0029473018937740125,
+          "max_drawdown": 0.005129994565824747,
+          "sharpe": -0.12480531220424029
+        }
+      },
+      "control": "score_available__quarterly",
+      "passed": false
+    },
+    "ridge_l1_top2__monthly minus rank_mean5_top2__monthly": {
+      "candidate": "ridge_l1_top2__monthly",
+      "cases": {
+        "10-0": {
+          "differences": {
+            "annual_turnover": -0.4458696723440614,
+            "cagr": 0.002876047125553116,
+            "max_drawdown": 0.0034847645867951416,
+            "sharpe": 0.081208457218092
+          },
+          "passed": true
+        },
+        "5-0": {
+          "differences": {
+            "annual_turnover": -0.4451698302743843,
+            "cagr": 0.0026391602933837355,
+            "max_drawdown": 0.002466732167038632,
+            "sharpe": 0.08152398420339668
+          },
+          "passed": true
+        },
+        "5-1": {
+          "differences": {
+            "annual_turnover": -0.44254659127217977,
+            "cagr": 0.004634981911221914,
+            "max_drawdown": 0.008167035356230423,
+            "sharpe": 0.12010784388629236
+          },
+          "passed": true
+        }
+      },
+      "chronology": {
+        "2023": {
+          "cagr": 0.002999555742933424,
+          "max_drawdown": 3.399022847894173e-05,
+          "sharpe": 0.05392027800702276
+        },
+        "2024": {
+          "cagr": 0.011184255215768824,
+          "max_drawdown": -0.004718350590172671,
+          "sharpe": 0.20888676474106393
+        },
+        "2025": {
+          "cagr": -0.03545941447452994,
+          "max_drawdown": -0.0051432967238181915,
+          "sharpe": -0.26947229652054094
+        },
+        "2026": {
+          "cagr": 0.031285884853353485,
+          "max_drawdown": 0.002466732167038632,
+          "sharpe": 0.5765476837879362
+        },
+        "early": {
+          "cagr": 0.0070352720248811895,
+          "max_drawdown": 3.399022847894173e-05,
+          "sharpe": 0.13261353583960567
+        },
+        "later": {
+          "cagr": -0.0021251568152760303,
+          "max_drawdown": 0.002466732167038632,
+          "sharpe": 0.032629351203393275
+        }
+      },
+      "control": "rank_mean5_top2__monthly",
+      "passed": true
+    },
+    "ridge_l1_top2__monthly minus score_available__monthly": {
+      "candidate": "ridge_l1_top2__monthly",
+      "cases": {
+        "10-0": {
+          "differences": {
+            "annual_turnover": 8.536677926934862,
+            "cagr": -0.020893437296982675,
+            "max_drawdown": 0.021319519225040162,
+            "sharpe": -0.3852193026887124
+          },
+          "passed": false
+        },
+        "5-0": {
+          "differences": {
+            "annual_turnover": 8.53442173939076,
+            "cagr": -0.016561654049779495,
+            "max_drawdown": 0.018334120840480472,
+            "sharpe": -0.3039415747189913
+          },
+          "passed": false
+        },
+        "5-1": {
+          "differences": {
+            "annual_turnover": 8.537143075400607,
+            "cagr": -0.018191366539689335,
+            "max_drawdown": 0.020714045015868043,
+            "sharpe": -0.3336304495799367
+          },
+          "passed": false
+        }
+      },
+      "chronology": {
+        "2023": {
+          "cagr": -0.03147037859138635,
+          "max_drawdown": 0.011085755739642433,
+          "sharpe": -0.4747031037471564
+        },
+        "2024": {
+          "cagr": -0.0221145362964692,
+          "max_drawdown": 0.0077504126789569305,
+          "sharpe": -0.487303253465847
+        },
+        "2025": {
+          "cagr": -0.014764028115055172,
+          "max_drawdown": -0.012604571226981776,
+          "sharpe": 0.013641777748246486
+        },
+        "2026": {
+          "cagr": 0.0038744164250952284,
+          "max_drawdown": 0.018334120840480472,
+          "sharpe": -0.024058334300744444
+        },
+        "early": {
+          "cagr": -0.026860050438627603,
+          "max_drawdown": 0.011085755739642433,
+          "sharpe": -0.4461762218412354
+        },
+        "later": {
+          "cagr": -0.005564053747601383,
+          "max_drawdown": 0.018334120840480472,
+          "sharpe": -0.1368796785165256
+        }
+      },
+      "control": "score_available__monthly",
+      "passed": false
+    }
+  },
+  "linear_incremental_guard": {
+    "candidate": "ridge_l1_top2__monthly",
+    "cases": {
+      "10-0": {
+        "differences": {
+          "annual_turnover": 8.536677926934862,
+          "cagr": -0.020893437296982675,
+          "max_drawdown": 0.021319519225040162,
+          "sharpe": -0.3852193026887124
+        },
+        "passed": false
+      },
+      "5-0": {
+        "differences": {
+          "annual_turnover": 8.53442173939076,
+          "cagr": -0.016561654049779495,
+          "max_drawdown": 0.018334120840480472,
+          "sharpe": -0.3039415747189913
+        },
+        "passed": false
+      },
+      "5-1": {
+        "differences": {
+          "annual_turnover": 8.537143075400607,
+          "cagr": -0.018191366539689335,
+          "max_drawdown": 0.020714045015868043,
+          "sharpe": -0.3336304495799367
+        },
+        "passed": false
+      }
+    },
+    "chronology": {
+      "2023": {
+        "cagr": -0.03147037859138635,
+        "max_drawdown": 0.011085755739642433,
+        "sharpe": -0.4747031037471564
+      },
+      "2024": {
+        "cagr": -0.0221145362964692,
+        "max_drawdown": 0.0077504126789569305,
+        "sharpe": -0.487303253465847
+      },
+      "2025": {
+        "cagr": -0.014764028115055172,
+        "max_drawdown": -0.012604571226981776,
+        "sharpe": 0.013641777748246486
+      },
+      "2026": {
+        "cagr": 0.0038744164250952284,
+        "max_drawdown": 0.018334120840480472,
+        "sharpe": -0.024058334300744444
+      },
+      "early": {
+        "cagr": -0.026860050438627603,
+        "max_drawdown": 0.011085755739642433,
+        "sharpe": -0.4461762218412354
+      },
+      "later": {
+        "cagr": -0.005564053747601383,
+        "max_drawdown": 0.018334120840480472,
+        "sharpe": -0.1368796785165256
+      }
+    },
+    "control": "score_available__monthly",
+    "passed": false
+  },
+  "linear_vs_mean_guard": {
+    "candidate": "ridge_l1_top2__monthly",
+    "cases": {
+      "10-0": {
+        "differences": {
+          "annual_turnover": -0.4458696723440614,
+          "cagr": 0.002876047125553116,
+          "max_drawdown": 0.0034847645867951416,
+          "sharpe": 0.081208457218092
+        },
+        "passed": true
+      },
+      "5-0": {
+        "differences": {
+          "annual_turnover": -0.4451698302743843,
+          "cagr": 0.0026391602933837355,
+          "max_drawdown": 0.002466732167038632,
+          "sharpe": 0.08152398420339668
+        },
+        "passed": true
+      },
+      "5-1": {
+        "differences": {
+          "annual_turnover": -0.44254659127217977,
+          "cagr": 0.004634981911221914,
+          "max_drawdown": 0.008167035356230423,
+          "sharpe": 0.12010784388629236
+        },
+        "passed": true
+      }
+    },
+    "chronology": {
+      "2023": {
+        "cagr": 0.002999555742933424,
+        "max_drawdown": 3.399022847894173e-05,
+        "sharpe": 0.05392027800702276
+      },
+      "2024": {
+        "cagr": 0.011184255215768824,
+        "max_drawdown": -0.004718350590172671,
+        "sharpe": 0.20888676474106393
+      },
+      "2025": {
+        "cagr": -0.03545941447452994,
+        "max_drawdown": -0.0051432967238181915,
+        "sharpe": -0.26947229652054094
+      },
+      "2026": {
+        "cagr": 0.031285884853353485,
+        "max_drawdown": 0.002466732167038632,
+        "sharpe": 0.5765476837879362
+      },
+      "early": {
+        "cagr": 0.0070352720248811895,
+        "max_drawdown": 3.399022847894173e-05,
+        "sharpe": 0.13261353583960567
+      },
+      "later": {
+        "cagr": -0.0021251568152760303,
+        "max_drawdown": 0.002466732167038632,
+        "sharpe": 0.032629351203393275
+      }
+    },
+    "control": "rank_mean5_top2__monthly",
+    "passed": true
+  },
+  "overfit": {
+    "linear": {
+      "evaluation_sharpe_gap": 0.2699147791849825,
+      "hindsight_evaluation_winner": {
+        "cell": "ridge_l1_top_half__quarterly",
+        "evaluation_cagr": 0.061219283279894565,
+        "evaluation_drawdown": 0.04925212931848488,
+        "evaluation_rank": 11,
+        "evaluation_sharpe": 1.127917460023906,
+        "evaluation_turnover": 3.5351819667359,
+        "model": "ridge_l1_top_half",
+        "timing": "quarterly",
+        "training_cagr": -0.016065752845838555,
+        "training_drawdown": 0.13457625852189992,
+        "training_rank": 32,
+        "training_sharpe": -0.23635153467542025,
+        "training_turnover": 3.7892604923023896
+      },
+      "training_selected": {
+        "cell": "ridge_l1_top2__monthly",
+        "evaluation_cagr": 0.044683820698642185,
+        "evaluation_drawdown": 0.06555684912152926,
+        "evaluation_rank": 46,
+        "evaluation_sharpe": 0.8580026808389234,
+        "evaluation_turnover": 10.540882926647308,
+        "model": "ridge_l1_top2",
+        "timing": "monthly",
+        "training_cagr": 0.0047655071994821,
+        "training_drawdown": 0.11514975219723933,
+        "training_rank": 4,
+        "training_sharpe": 0.11090832356902387,
+        "training_turnover": 8.10923624650878
+      }
+    },
+    "rank": {
+      "evaluation_sharpe_gap": 0.316124586388811,
+      "hindsight_evaluation_winner": {
+        "cell": "rank_skip12_1_top_half__monthly",
+        "evaluation_cagr": 0.06785357129063496,
+        "evaluation_drawdown": 0.04848398690572431,
+        "evaluation_rank": 1,
+        "evaluation_sharpe": 1.2948817270197912,
+        "evaluation_turnover": 4.887761689461946,
+        "model": "rank_skip12_1_top_half",
+        "timing": "monthly",
+        "training_cagr": -0.006578001898692842,
+        "training_drawdown": 0.1648398855686547,
+        "training_rank": 16,
+        "training_sharpe": -0.04658594857986669,
+        "training_turnover": 3.8557371161170764
+      },
+      "training_selected": {
+        "cell": "rank_mean5_top2__quarterly",
+        "evaluation_cagr": 0.05675098312804372,
+        "evaluation_drawdown": 0.04979026001807074,
+        "evaluation_rank": 30,
+        "evaluation_sharpe": 0.9787571406309802,
+        "evaluation_turnover": 4.462309467815107,
+        "model": "rank_mean5_top2",
+        "timing": "quarterly",
+        "training_cagr": 0.02032699371231561,
+        "training_drawdown": 0.1273383846239563,
+        "training_rank": 1,
+        "training_sharpe": 0.3384323111872466,
+        "training_turnover": 4.839235040597845
+      }
+    }
+  },
+  "rank_incremental_guard": {
+    "candidate": "rank_mean5_top2__quarterly",
+    "cases": {
+      "10-0": {
+        "differences": {
+          "annual_turnover": 3.1292662043399924,
+          "cagr": -0.008817699127573464,
+          "max_drawdown": 0.001354807138058689,
+          "sharpe": -0.2364371950482862
+        },
+        "passed": false
+      },
+      "5-0": {
+        "differences": {
+          "annual_turnover": 3.128165077180598,
+          "cagr": -0.007182905396473149,
+          "max_drawdown": 0.000912386089200079,
+          "sharpe": -0.21050823511037475
+        },
+        "passed": false
+      },
+      "5-1": {
+        "differences": {
+          "annual_turnover": 3.1248863766147323,
+          "cagr": -0.007677574673087273,
+          "max_drawdown": 0.0025072839871606023,
+          "sharpe": -0.22052965440685046
+        },
+        "passed": false
+      }
+    },
+    "chronology": {
+      "2023": {
+        "cagr": -0.012693209518776838,
+        "max_drawdown": 0.00030108190347744035,
+        "sharpe": -0.19216373045677893
+      },
+      "2024": {
+        "cagr": -0.009477642267208486,
+        "max_drawdown": 0.01922263372235189,
+        "sharpe": -0.42406548025232527
+      },
+      "2025": {
+        "cagr": 0.01959661352854547,
+        "max_drawdown": -0.006483533507967376,
+        "sharpe": 0.17941134457397667
+      },
+      "2026": {
+        "cagr": -0.025907436825804098,
+        "max_drawdown": 0.007984388918081287,
+        "sharpe": -0.5483381534988258
+      },
+      "early": {
+        "cagr": -0.011113352903837637,
+        "max_drawdown": 0.00030108190347744035,
+        "sharpe": -0.2512186959940431
+      },
+      "later": {
+        "cagr": -0.0029473018937740125,
+        "max_drawdown": 0.005129994565824747,
+        "sharpe": -0.12480531220424029
+      }
+    },
+    "control": "score_available__quarterly",
+    "passed": false
+  },
+  "report_source_sha256": "5a16c8d0ae9eebe384302281bb1cf0ba5cc2678b6c7a80a63a5c0f845b119ad4",
+  "sample_claim": "Previously inspected historical development; no fresh holdout or prospective alpha claim.",
+  "secondary_duration_context": {
+    "all_guard_cases_passed": false,
+    "changed_primary_verdict": false,
+    "classification": "Explicit post-result matched context diagnostic; reuse only, no new fit, policy, cell or primary verdict change.",
+    "primary": {
+      "annual_turnover": 2.5555315014628723,
+      "cagr": 0.006018906735704377,
+      "fees_usd": 6398.43,
+      "max_drawdown": -0.005364161019394076,
+      "mean_exposure": 0.024122332721284057,
+      "sharpe": 0.012015595567243631
+    },
+    "sha256": "848a694a58ab808e7557c953df7eb1cce89fba6bfd3bef925c6699d678cd478d",
+    "source": "prior-duration-context.json"
+  },
+  "selected": {
+    "baseline": "unfiltered__monthly",
+    "linear": "ridge_l1_top2__monthly",
+    "rank": "rank_mean5_top2__quarterly"
+  },
+  "selected_primary": {
+    "baseline": {
+      "annual_turnover": 2.0064611872565474,
+      "cagr": 0.06124547474842168,
+      "calmar": 1.2969490958657812,
+      "cumulative": 0.26036815466485796,
+      "end": "2026-11-30",
+      "fees_usd": 4179.23,
+      "max_drawdown": 0.04722272828104879,
+      "mean_exposure": 0.9799458428417563,
+      "sessions": 981,
+      "sharpe": 1.1619442555579147,
+      "start": "2023-01-03",
+      "volatility": 0.05234218257082958
+    },
+    "linear": {
+      "annual_turnover": 10.540882926647308,
+      "cagr": 0.044683820698642185,
+      "calmar": 0.6816041542174691,
+      "cumulative": 0.18551043709365445,
+      "end": "2026-11-30",
+      "fees_usd": 22912.65,
+      "max_drawdown": 0.06555684912152926,
+      "mean_exposure": 0.9749943227740323,
+      "sessions": 981,
+      "sharpe": 0.8580026808389234,
+      "start": "2023-01-03",
+      "volatility": 0.05256254689370438
+    },
+    "rank": {
+      "annual_turnover": 4.462309467815107,
+      "cagr": 0.05675098312804372,
+      "calmar": 1.1398008989598905,
+      "cumulative": 0.23971581870100445,
+      "end": "2026-11-30",
+      "fees_usd": 10312.85,
+      "max_drawdown": 0.04979026001807074,
+      "mean_exposure": 0.9803583549468526,
+      "sessions": 981,
+      "sharpe": 0.9787571406309802,
+      "start": "2023-01-03",
+      "volatility": 0.05812804319733984
+    }
+  },
+  "training_eligibility": {
+    "linear": true,
+    "rank": true
+  },
+  "validation": "passed"
+}

@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "completed_at": "2026-12-02T16:09:44.787402+00:00",
+  "html_sha256": "2aeaf9eeb28dd59e69295ec7da6d3ff686dd85c96e379b40d467ea56d99ec9e3",
+  "detail_path": "research\\macro-budget-duration-20261202-v1\\qa\\final-qa.json",
+  "detail_sha256": "7f648d4fe3f01410318824f3308ede81dbd8ca3888d0f96f6255b2c011456f3d",
+  "renderer_sha256": "7a52f90966d4f6d8731b10750fb0181657de0ac9906e8e4d8ecde52bb909d130",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "document_width": 1440
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "document_width": 390
+    }
+  ],
+  "local_links": 40,
+  "missing_links": 0,
+  "broken_images": 0,
+  "uncontrolled_overflow": 0,
+  "browser_errors": 0,
+  "visual_review": "passed",
+  "weakest_symbol": "WEAT",
+  "weakest_image_sha256": "e627fdc874151982ab93bc105dccce073de1febe93ff9802cf6f262636f2491a",
+  "report_artifacts_verified": 68,
+  "sealed_research_sources_verified": 8,
+  "sealed_runtime_sources_verified": 212,
+  "native_validation_status": "passed",
+  "native_cases": 4,
+  "screenshots": {
+    "final-desktop-top.png": "35fd19a7178c765eb36edac86bca03e81b833dbb648d9935a2c51925c7ed5b96",
+    "final-desktop-comparison.png": "b889bcca5d0a65933bcea698b640661ded1f859e3b5cb4fe0067eaa065a539f9",
+    "final-desktop-group-risk.png": "bbe40ec41bf900112d38ca1c7a96d5c929fecb2ea92a3466ccb65faffcd430fd",
+    "final-desktop-footer.png": "f1d090a097c8701a1c294582e142715a79a7df49f48567e0b99d1b4fd5cfa58e",
+    "final-desktop-weakest.png": "838c913768acb5f65de927ff85fa125bffece0bd0b3b3401ae4d3e023a7bc230",
+    "final-mobile-top.png": "dc3e49d4011ff1f44f90cd53daa225688e3789355a32c3313fd0f57f7ed76eef",
+    "final-mobile-comparison.png": "ddc2d21278c0abce026632f38368781d48a9cca63b8fcd8588fe15acbc44fd1a",
+    "final-mobile-group-risk.png": "476b9370b0d39249be089291c9cc6ae2449d5e5fb6e3afce894ec2534d796022",
+    "final-mobile-footer.png": "3830bd30c712677e855fc34575cb139d77c877fc09b80bc16e3bc145ea8f26d6",
+    "../weakest-evaluation.png": "e627fdc874151982ab93bc105dccce073de1febe93ff9802cf6f262636f2491a"
+  },
+  "source_hashes": {
+    "research\\macro-budget-duration-20261202-v1\\qa\\render-qa.cjs": "7a52f90966d4f6d8731b10750fb0181657de0ac9906e8e4d8ecde52bb909d130",
+    "scripts\\report_macro_budget_duration.py": "51610d2afe07985932d57d6ad1ed9f623c0598052537c48f18c5f7cfb93fa343",
+    "research\\macro-budget-duration-20261202-v1\\protocol.json": "d5d928d7e7065f69f4b56ea14ff80776a0d0b683baaccf0de081ef4bbc0733d1",
+    "research\\macro-budget-duration-20261202-v1\\implementation-seal.json": "1ba8f30c8583c6f2299a58704aea2729dc02ec459c94dc2ad0a23229c5454550",
+    "research\\macro-budget-duration-20261202-v1\\native-validation.json": "e08345398fb8055d7b316af9d0ca098674a7f48e6551f73c428ea6c07b8472d3",
+    "research\\macro-budget-duration-20261202-v1\\report-manifest.json": "88bf27854540834eb94accc128b3e57638d083f2c17add583f292a5b747d1463",
+    "research\\macro-budget-duration-20261202-v1\\evidence-assessment.json": "1b10bee8ab81d83b4455a0fafdc619e90009292b6c2e1e8bd26920ff8b8e9476"
+  }
+}

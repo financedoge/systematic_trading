@@ -1,0 +1,131 @@
+{
+  "artifacts": [
+    {
+      "path": "research\\macro-budget-duration-20261202-v1\\protocol.json",
+      "roles": [
+        "protocol",
+        "strategy_recipe"
+      ],
+      "sha256": "d5d928d7e7065f69f4b56ea14ff80776a0d0b683baaccf0de081ef4bbc0733d1"
+    },
+    {
+      "path": "research\\macro-budget-duration-20261202-v1\\input-receipt.json",
+      "roles": [
+        "published_input_verification"
+      ],
+      "sha256": "c81036a4f844ca8ed8a5ae2f61d5eac6b97112f650af2ef43000c568fd0e9166"
+    },
+    {
+      "path": "research\\macro-budget-duration-20261202-v1\\selection.json",
+      "roles": [
+        "selection"
+      ],
+      "sha256": "f07fd0c250e6e41432140c42b314f633be0e54df1e9296451224be8acddc617b"
+    },
+    {
+      "path": "research\\macro-budget-duration-20261202-v1\\grid-results.json",
+      "roles": [
+        "net_results",
+        "cost_delay",
+        "chronology"
+      ],
+      "sha256": "a6e691ecf47a8bca9cd731e02a3c971bb6570660a50d585c99a78dd17d1923bf"
+    },
+    {
+      "path": "research\\macro-budget-duration-20261202-v1\\controls.json",
+      "roles": [
+        "matched_controls"
+      ],
+      "sha256": "d7505f27df514fef1b642b2752ed5825dd37b23c5953cd2a9926f496e31a739c"
+    },
+    {
+      "path": "research\\macro-budget-duration-20261202-v1\\uncertainty.json",
+      "roles": [
+        "uncertainty"
+      ],
+      "sha256": "1ef91f30f78fb3e26aaeb5d8141972a8ba8f87057e46039202390a1149bf00ae"
+    },
+    {
+      "path": "research\\macro-budget-duration-20261202-v1\\risk-summary.json",
+      "roles": [
+        "decay_stability"
+      ],
+      "sha256": "9b13250277694faec143e51ed9f28076344af66f0127f77783792dcf18aaa5f0"
+    },
+    {
+      "path": "research\\macro-budget-duration-20261202-v1\\weakest.json",
+      "roles": [
+        "weakest_inspections"
+      ],
+      "sha256": "273489a6c3ba213eb27858b6cd780eb8cb19c7f396a9990cc484538a3b6db088"
+    },
+    {
+      "path": "research\\macro-budget-duration-20261202-v1\\native-validation.json",
+      "roles": [
+        "independent_validation"
+      ],
+      "sha256": "e08345398fb8055d7b316af9d0ca098674a7f48e6551f73c428ea6c07b8472d3"
+    }
+  ],
+  "candidate_id": "duration_2pct__monthly",
+  "coverage_gaps": [
+    "No prospective observations or monitored app-owned composite.",
+    "Foreign bond monetary units unresolved; incomplete held risk reported separately.",
+    "Seven groups are budget conventions, not independent economic factors; first-order norm excludes convexity/spread/currency risks."
+  ],
+  "decay": [
+    {
+      "cadence_and_delay_interpretation": "Same daily target tape across four timings;5/10/20bp and next-open/one extra session. Cap applies theoretical target, actual held exposure may drift.",
+      "half_life_sessions": null,
+      "horizons": [
+        21,
+        63
+      ],
+      "method_uncertainty_and_caveats": "No predictive alpha lifetime asserted. Quarterly/monthly/threshold timing, input-age/readiness, annual and two-era net outcomes, neighboring caps and paired block bootstrap assess stability.",
+      "signal": "Strategic economic risk budgets and dated bond sensitivity",
+      "status": "not_applicable"
+    }
+  ],
+  "fixed_and_dynamic_evaluated": true,
+  "inputs": {
+    "activity_basis": "audited_raw",
+    "full_supported_pool": true,
+    "historical_availability": "reconstructed_or_unknown",
+    "historical_membership": "retrospective_or_unknown",
+    "limitations_and_missing_policy": "Full52 supported candidates,51 risky. Published adjusted/raw histories; independently qualified SEC filing batches. Current-cohort taxonomy, retrospective historical source capture and unresolved foreign DV01 units disclosed. Missing mappings inadmissible; missing duration parks bond target cash.",
+    "price_basis": "dividend_split_adjusted",
+    "publication_batch": "27d339516a853caf1f2c620c97dab95ad29f5dc6d0ee60595864c8734855287b"
+  },
+  "net_verdict": "not_established",
+  "operator_disposition": "Finite research only; no promotion, allocation, tracking or broker authorization.",
+  "policy_sha256": "6335fdb51082f56eabea53b75be5c30b42fdcc4edf972a18dcb819614a9dac58",
+  "policy_version": "research-evidence-v1",
+  "preregistered_net_rule": "{'cagr_sacrifice': 0.005, 'comparator': 'Same-model monthly', 'duration_threshold_selection': False, 'max_drawdown_increase': 0.02, 'primary_sharpe_increment': 0.05, 'rule': 'Highest guarded calibration Sharpe, lower turnover, stable identifier; else monthly.', 'strict_stress_cases': ['10-0', '5-1']}",
+  "prospective_plan_or_gap": "Future tracking requires separately governed registered app-owned inputs, model and portfolio version, plus prospective evidence under existing controls.",
+  "purpose": "retain_research",
+  "sample": {
+    "claim": "retrospective_development",
+    "label_boundary_and_overlap": "No predictive labels fitted this round. Completed-close63-return covariance and historically public age-gated filings; continuous account across split. Bootstrap conditional on fixed choices.",
+    "observations_captured_after_freeze": false,
+    "prior_search_and_multiplicity": "24 cells, six cost/delay cases; three main choices and three diagnostics. Earlier SOTA and macro studies inspected this history. Lifetime search count unknown.",
+    "recipe_frozen_at": "2026-12-02T15:47:04.860577+00:00",
+    "selection_basis": "training_only",
+    "trial_count": 24,
+    "windows": [
+      {
+        "end": "2022-12-31",
+        "prior_use": "previously_inspected",
+        "role": "calibration",
+        "start": "2020-01-02"
+      },
+      {
+        "end": "2026-11-30",
+        "prior_use": "previously_inspected",
+        "role": "evaluation",
+        "start": "2023-01-03"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "study_id": "macro-budget-duration-20261202-v1"
+}

@@ -1,0 +1,156 @@
+{
+  "cases": [
+    {
+      "bundle_manifest_sha256": "9d814eac7935da7a9d49c5bc5e349193c002039f16bc00c4520db6ca81f23d91",
+      "case": "strategic__monthly__c5d0",
+      "comparison": {
+        "exact_fills_fees": true,
+        "fills": 3413,
+        "final_nav_usd": "1143735.29",
+        "final_positions": {
+          "AGG": 915,
+          "CORN": 1530,
+          "CPER": 1012,
+          "DBA": 1279,
+          "DBC": 737,
+          "EEM": 43,
+          "EFA": 33,
+          "EMB": 506,
+          "EWA": 94,
+          "EWC": 52,
+          "EWG": 73,
+          "EWH": 189,
+          "EWJ": 35,
+          "EWT": 24,
+          "EWU": 94,
+          "EWY": 9,
+          "GLD": 41,
+          "HYG": 1040,
+          "IAT": 60,
+          "IBB": 12,
+          "IEF": 551,
+          "INDA": 83,
+          "ITA": 52,
+          "IWM": 11,
+          "LQD": 426,
+          "MBB": 762,
+          "MCHI": 92,
+          "MDY": 5,
+          "PPLT": 776,
+          "SHY": 2539,
+          "SLV": 194,
+          "SOXX": 11,
+          "SPY": 5,
+          "TIP": 1996,
+          "TLT": 356,
+          "USO": 88,
+          "VGK": 40,
+          "WEAT": 864,
+          "XLB": 65,
+          "XLC": 50,
+          "XLE": 243,
+          "XLI": 22,
+          "XLK": 15,
+          "XLP": 105,
+          "XLU": 145,
+          "XLV": 31,
+          "XLY": 29
+        },
+        "max_cash_difference_usd": "0",
+        "max_nav_difference_usd": "0.00",
+        "observations": 1737
+      },
+      "input_result_sha256": "0c24bbd98286e840a8e27fe46a8f0b3bfa5044fc704d685b97ec8c61272c6c50",
+      "previous_attempt": {
+        "error": "AppContainer profile creation failed: 80070057",
+        "path": "D:\\projects\\systematic_trading\\var\\research\\macro-weather-20261202-v1\\native\\strategic__monthly__c5d0\\run.json",
+        "resolution": "Identical sealed bundle retried with approved outer-sandbox escalation; native AppContainer isolation retained.",
+        "sha256": "7e9cebfa63235db7ffec33ba9366189b57fb66a8240dd6fd04a8126eac59e7d8",
+        "status": "failed"
+      },
+      "run_receipt": "D:\\projects\\systematic_trading\\var\\research\\macro-weather-20261202-v1\\native\\strategic__monthly__c5d0__attempt2\\run.json",
+      "run_receipt_sha256": "a8262a86463b3362ca9cb64cb381bfa7024ddd350e6e57e55ca3c1aab7321928",
+      "status": "succeeded"
+    },
+    {
+      "bundle_manifest_sha256": "2a9326871143c53db12312f1e5953f1a70e6c3b46fad5efda61d1f1fdf4d0fee",
+      "case": "momentum__monthly__c5d0",
+      "comparison": {
+        "exact_fills_fees": true,
+        "fills": 1034,
+        "final_nav_usd": "1186201.62",
+        "final_positions": {
+          "DBC": 1831,
+          "IBB": 98,
+          "SHY": 6233,
+          "USO": 160,
+          "XLV": 176
+        },
+        "max_cash_difference_usd": "0",
+        "max_nav_difference_usd": "0.00",
+        "observations": 1737
+      },
+      "input_result_sha256": "cec5857e8a98e46dc8fad3a8bea08a0c2ced876e5ef0d5d61e6a85ee16538cab",
+      "previous_attempt": null,
+      "run_receipt": "D:\\projects\\systematic_trading\\var\\research\\macro-weather-20261202-v1\\native\\momentum__monthly__c5d0\\run.json",
+      "run_receipt_sha256": "991bb4684915873f0ee2449bdc712cd0c132b5c35ac48fe1b7e5d5d7704ebff8",
+      "status": "succeeded"
+    },
+    {
+      "bundle_manifest_sha256": "ccb646a2da0a5f83ed17315752cfaf04b1fdbbc5a3ec7c0550221fa9489b2dfa",
+      "case": "macro__monthly__c5d0",
+      "comparison": {
+        "exact_fills_fees": true,
+        "fills": 1036,
+        "final_nav_usd": "1163519.8",
+        "final_positions": {
+          "DBC": 1689,
+          "IBB": 81,
+          "SHY": 6424,
+          "USO": 149,
+          "XLV": 145
+        },
+        "max_cash_difference_usd": "0",
+        "max_nav_difference_usd": "0.00",
+        "observations": 1737
+      },
+      "input_result_sha256": "1a773dfb6d1629e642d057429a9c8825164b052db15167a2e6e734ec249bf604",
+      "previous_attempt": null,
+      "run_receipt": "D:\\projects\\systematic_trading\\var\\research\\macro-weather-20261202-v1\\native\\macro__monthly__c5d0\\run.json",
+      "run_receipt_sha256": "6fb1ae20af02b26d733662ecf140cc1091d6c0ae21b22110f1a3a5faff262d6f",
+      "status": "succeeded"
+    },
+    {
+      "bundle_manifest_sha256": "2e85af2086bbeebe447c9cd42b9d4183e7fa21789c09003a6b356124338189b8",
+      "case": "macro__monthly__c20d1",
+      "comparison": {
+        "exact_fills_fees": true,
+        "fills": 1036,
+        "final_nav_usd": "1089656.48",
+        "final_positions": {
+          "DBC": 1638,
+          "IBB": 77,
+          "SHY": 6016,
+          "USO": 149,
+          "XLV": 136
+        },
+        "max_cash_difference_usd": "0",
+        "max_nav_difference_usd": "0.00",
+        "observations": 1737
+      },
+      "input_result_sha256": "624bbc50a1919fd258b58be5b72164c15fc1fd8185ad8c5d75e61d63fdfe931f",
+      "previous_attempt": null,
+      "run_receipt": "D:\\projects\\systematic_trading\\var\\research\\macro-weather-20261202-v1\\native\\macro__monthly__c20d1\\run.json",
+      "run_receipt_sha256": "acf5ffdc90695c0e6cb6a7a110ce32c042ee309ff1d0971c3053fe28a7445bd4",
+      "status": "succeeded"
+    }
+  ],
+  "completed_at": "2026-12-01T16:31:58.554861+00:00",
+  "grid_sha256": "379bcc0a04f985fe0e7c07673f77f0c1b27566b73b1fc78b1d322d9476ab55c8",
+  "implementation_seal_sha256": "b69664b4ca86fe617ac438cf50e8f87999484aa643fa8316f1378e17e394b534",
+  "retention": "Four bounded native bundles and outputs are disposable after compact verified receipts/findings are retained and normal dependency retirement preflight passes.",
+  "reused_comparison_helper_sha256": "fa6311de4022a7c2659415218ae4d8adf1f4433f4e14dc95dcede01db5085c63",
+  "scope": "Original frozen targets passed unchanged to the standard app and independent native engines; exact fills, fees, cash, NAV and final positions. Accounting validation, not independent signal derivation.",
+  "status": "passed",
+  "validator_sha256": "47b5a4f2a2fa8f1e35e3e7dc4ecc9bb318ac8f70e7029e517cd8615555813f15"
+}

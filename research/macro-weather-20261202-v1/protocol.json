@@ -1,0 +1,380 @@
+{
+  "arms": [
+    "strategic",
+    "momentum",
+    "macro"
+  ],
+  "calibration": [
+    "2020-01-02",
+    "2022-12-31"
+  ],
+  "calibration_scenarios": [
+    [
+      5,
+      0
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      5,
+      1
+    ]
+  ],
+  "cells": {
+    "macro__0.10": {
+      "arm": "macro",
+      "timing": "0.10"
+    },
+    "macro__0.20": {
+      "arm": "macro",
+      "timing": "0.20"
+    },
+    "macro__monthly": {
+      "arm": "macro",
+      "timing": "monthly"
+    },
+    "momentum__0.10": {
+      "arm": "momentum",
+      "timing": "0.10"
+    },
+    "momentum__0.20": {
+      "arm": "momentum",
+      "timing": "0.20"
+    },
+    "momentum__monthly": {
+      "arm": "momentum",
+      "timing": "monthly"
+    },
+    "strategic__0.10": {
+      "arm": "strategic",
+      "timing": "0.10"
+    },
+    "strategic__0.20": {
+      "arm": "strategic",
+      "timing": "0.20"
+    },
+    "strategic__monthly": {
+      "arm": "strategic",
+      "timing": "monthly"
+    }
+  },
+  "components": {
+    "inflation_pressure": {
+      "availability": "archive_daily before2026-10-10; actual first_seen from that decision date.",
+      "cadence": "Monthly decision states; no daily historical release reconstruction.",
+      "definition": "(CPI_t/CPI_t-3)^4-1 minus ((CPI_t-3/CPI_t-6)^4-1), within the exact same vintage.",
+      "fit": "No fitting or labels in feature construction.",
+      "id": "cpi-seven-month-pressure-research-v1",
+      "kind": "signal",
+      "missing": "Unavailable on any missing, stale, untimely or inconsistent required observation; never fill.",
+      "monitor": {
+        "before_tracking": "Register immutable signal/provider and demand-linked monitor before any composite tracking.",
+        "effectiveness": "insufficient; forward calibration and net contribution not measured",
+        "fields": [
+          "value",
+          "source_endpoints",
+          "decision_cutoff",
+          "availability_policy",
+          "missing_reasons",
+          "published_hashes"
+        ],
+        "status": "research-only prepared, not registered for tracking"
+      },
+      "provider": "scripts/prepare_macro_weather_study.py:inflation_pressure",
+      "series": [
+        "CPIAUCSL",
+        "CPILFESL"
+      ],
+      "units": "annualized decimal rate difference; composite is equal mean of headline/core",
+      "upstream_catalog": {
+        "batch": "52921b3bd788ce37bbd11f1ed7a606494fe898de255554387600b9e35943f4a6",
+        "root": "D:\\projects\\systematic_trading\\var\\governance\\economic-catalogs\\16761f41d4ab5333014548039935327ee2b91debf05cac2ef89dc8065d02730e"
+      },
+      "window": "All seven consecutive monthly levels required; paired sources must have identical endpoint and vintage."
+    },
+    "portfolio": {
+      "actual_risk": "Final capped weights against current 63-return asset covariance.",
+      "cap_excess": "Cash, no redistribution",
+      "cash_reference": "BIL",
+      "covariance_annualization": 252,
+      "covariance_ddof": 1,
+      "covariance_diagonal_floor": 1e-10,
+      "covariance_diagonal_shrinkage": 0.1,
+      "covariance_rows": 63,
+      "early_exit": "None",
+      "empty_momentum_group": "Use unfiltered basket covariance; retain its entire capital in cash.",
+      "final_name_cap": 0.45,
+      "gross_ceiling": 0.98,
+      "groups": {
+        "credit": [
+          "HYG",
+          "LQD",
+          "IBND",
+          "EMB",
+          "LEMB"
+        ],
+        "equities": [
+          "EEM",
+          "EFA",
+          "EWA",
+          "EWC",
+          "EWG",
+          "EWH",
+          "EWJ",
+          "EWT",
+          "EWU",
+          "EWY",
+          "IAT",
+          "IBB",
+          "INDA",
+          "ITA",
+          "IWM",
+          "MCHI",
+          "MDY",
+          "SOXX",
+          "SPY",
+          "VGK",
+          "XLB",
+          "XLC",
+          "XLE",
+          "XLI",
+          "XLK",
+          "XLP",
+          "XLU",
+          "XLV",
+          "XLY"
+        ],
+        "inflation_linked": [
+          "TIP"
+        ],
+        "mixed_securitized": [
+          "AGG",
+          "MBB"
+        ],
+        "nominal_sovereign": [
+          "IEF",
+          "TLT",
+          "SHY",
+          "IGOV"
+        ],
+        "other_commodities": [
+          "CORN",
+          "CPER",
+          "DBA",
+          "DBB",
+          "DBC",
+          "USO",
+          "WEAT"
+        ],
+        "precious_metals": [
+          "GLD",
+          "SLV",
+          "PPLT"
+        ]
+      },
+      "macro_cadence": "Retain latest scheduled monthly forecast, even if unready.",
+      "macro_group_scores": "Current admitted-member mean of frozen monthly active expectations; insufficient members contribute zero.",
+      "macro_tilt": "Average seven-group tied ranks mapped to [0.75,1.25], normalized as risk quotas.",
+      "missing_group": "Reserve 1/7 nominal cash; available group allocator scaled by available_count/7.",
+      "momentum_minimum": 0.0,
+      "momentum_sessions": 126,
+      "momentum_tie_break": "Ticker ascending",
+      "momentum_width": 2,
+      "portfolio_start": "2020-01-02",
+      "provider": "scripts/macro_weather_portfolio.py",
+      "response_boundary": "Entry admission at prior close; end open precedes current known close.",
+      "response_labels": "Adjacent monthly open-to-next-open less observed BIL; next causal state zone.",
+      "response_minimum_rows": 24,
+      "response_ridge": "Changes between interval endpoint states; complete subset, training-only scale.",
+      "response_ridge_alpha": 1.0,
+      "response_zone_pseudocount": 12,
+      "version": "macro-weather-hierarchical-portfolios-v1",
+      "weighted_erc": "Positive coordinate descent; actual risk-fraction tolerance 1e-10."
+    },
+    "state_and_forecast": {
+      "classifier": {
+        "C": 1.0,
+        "max_iter": 1000,
+        "random_state": 0,
+        "solver": "lbfgs"
+      },
+      "forecast_features": [
+        "growth_score",
+        "inflation_acceleration",
+        "delta_growth_one_month",
+        "delta_inflation_one_month",
+        "NFCICREDIT_change"
+      ],
+      "growth_inputs": [
+        "ICSA",
+        "PERMIT",
+        "AWHMAN",
+        "NEWORDER"
+      ],
+      "growth_mapping": "Equal mean of signed standardized features; positive means stronger growth.",
+      "growth_minimum_complete_rows": 12,
+      "growth_signs": [
+        -1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "growth_standardization": "Prior rows only, population standard deviation; zero variance abstains.",
+      "growth_window_calendar_months": 36,
+      "inflation_mapping": "Prepared paired seven-month CPI acceleration; positive means strengthening pressure.",
+      "interpretation": "Operational economic states, not official recession or deflation labels; calibration unproven.",
+      "joint_probability": "Product of two marginal model probabilities; conditional independence assumed.",
+      "label_rule": "Next state known_through <= current known_through; no gap-stretched labels.",
+      "minimum_rows_each_class": 5,
+      "minimum_training_rows": 36,
+      "missing": "Unready model and null model probabilities; never fill or invent a probability.",
+      "monitoring_contract": "Availability, original state normalization, matured labels, probabilities, Brier/transition evidence and forecast parameters; no inferred NAV health.",
+      "provider": "scripts/macro_weather_models.py",
+      "training": "Expanding, exact adjacent-month labels, both axes complete.",
+      "version": "macro-weather-causal-state-logistic-v1"
+    }
+  },
+  "composite_inputs": {
+    "activity-raw-v1": "29c24b0ad948a89d39d1c280a05f4da684b15a412f609d9744dee8b48862b4e8",
+    "economic-context-v1": "f755c1c4cfd9f086a2a5a39336d101e8e809110919c0d4e4fa3c5f2e22c8b060",
+    "financial-context-v1": "31a2713fa803ffb82bd2da91be568d69b5780c140c36e28bc717e4d37ccd9e82",
+    "m1-selection-v1": "6d69d9d053b30906da639e2913717043bd1aab3627136a7cbe223d2d53250f2f",
+    "prices-adjusted-v1": "95820f8d59b4b1a0dde448f7d99f1956d29a1a2fe1cd91144b4a28516ab6b17c",
+    "risk-parity-volatility-v1": "b81f75c98a6de9879087fb4c000c17e151b59aa4ac2a0ff5712534db7f0c9918"
+  },
+  "economic_pin": {
+    "batch": "52921b3bd788ce37bbd11f1ed7a606494fe898de255554387600b9e35943f4a6",
+    "root": "D:\\projects\\systematic_trading\\var\\governance\\economic-catalogs\\16761f41d4ab5333014548039935327ee2b91debf05cac2ef89dc8065d02730e"
+  },
+  "end": "2026-11-30",
+  "evaluation": [
+    "2023-01-03",
+    "2026-11-30"
+  ],
+  "execution_contract": "Next open or one extra session; target frozen at original decision; size with actual cash/quantities and last completed close before execution; whole adjusted units.",
+  "frozen_at": "2026-12-01T16:26:05.341957+00:00",
+  "headline": [
+    "strategic__monthly",
+    "momentum__monthly",
+    "macro__monthly"
+  ],
+  "hypothesis_document": "docs/macro-weather-research-20261202.md",
+  "hypothesis_document_sha256": "476cbd2aee3c665779c0ab1a5df64728f263bde73454ee1eb8149c26ede06f13",
+  "initial_cash_usd": 1000000,
+  "input_receipt_sha256": "0f1c1475920a93943d7dabc7d5c0d3a7132305ebcc435b6c4546b6337128d81a",
+  "limitations": [
+    "All price histories are audited reconstructed adjusted vintages, not certified historical dissemination.",
+    "Current-cohort membership is retrospective; supported pool is not a historical security-master reconstruction.",
+    "Historical macro inputs use exact ALFRED daily archives; actual first capture is not backdated.",
+    "The new pressure signal preserves missing October2025 CPI; it is unavailable Jan-Jun2026. Original13-row context remains unavailable throughDec2026.",
+    "No historical intraday release timing or consensus surprise data; US indicators do not describe every foreign economy.",
+    "December1 macro decision state has no executable price observation in this November30 price batch.",
+    "Dynamic allocation may retain declared monthly forecasts; it cannot claim unobserved historical daily macro updates.",
+    "Input preparation confers no monitoring, allocation, promotion or broker authority."
+  ],
+  "no_phase1_overlay": true,
+  "price_pin": {
+    "batch": "27d339516a853caf1f2c620c97dab95ad29f5dc6d0ee60595864c8734855287b",
+    "root": "D:\\projects\\systematic_trading\\var\\governance\\listed-2026-11-30-b72b20a92a03"
+  },
+  "promotion_eligible": false,
+  "reuse_reviews": [
+    {
+      "decision": "Reuse GovernedInputs and existing full-pool admission; no source archives read as prices.",
+      "inputs": [
+        "prices-adjusted-v1",
+        "activity-raw-v1"
+      ]
+    },
+    {
+      "decision": "Reuse verified EconomicInputs and original feature providers, preserving13-row CPI readiness and explicit historical availability.",
+      "inputs": [
+        "economic-context-v1",
+        "financial-context-v1"
+      ]
+    },
+    {
+      "decision": "Inspected for later construction; no momentum targets, risk sizing, model or returns computed in this preparation.",
+      "inputs": [
+        "m1-selection-v1",
+        "risk-parity-volatility-v1"
+      ]
+    },
+    {
+      "decision": "New seven-contiguous-month inflation-pressure signal; old CPI13-row provider is incompatible with this shorter acceleration definition and remains unchanged.",
+      "inputs": [
+        "economic-context-v1"
+      ]
+    },
+    {
+      "decision": "Reuse adjusted-history momentum semantics; the new within-group top-two construction uses positive126-session price returns without volume or financial-rank blending. Do not reuse the M1 trained selection as if it were this distinct signal.",
+      "inspected_assets": [
+        "m1-selection-v1"
+      ]
+    },
+    {
+      "decision": "Existing inverse-volatility provider is incompatible with full-covariance seven-group risk budgeting. Use the new isolated portfolio provider with the phase1 63-return/10%-diagonal-shrink covariance contract; preserve existing asset pins.",
+      "inspected_assets": [
+        "risk-parity-volatility-v1"
+      ]
+    },
+    {
+      "decision": "The existing economic return-ridge recipe is incompatible with next-sign logistic forecasts and shrunk conditional returns. New separately governed research state, forecast and response providers reuse original-vintage inputs, not its frozen fit.",
+      "inspected_assets": [
+        "economic-ridge-v1"
+      ],
+      "inspected_pins": {
+        "economic-ridge-v1": "faf9bbf9b8de8f36aeb518ee21504e1dc159cd7ab634907a0212e7b531649402"
+      }
+    }
+  ],
+  "sample_claim": "Previously inspected history; retrospective development evidence.",
+  "scenarios": [
+    [
+      5,
+      0
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      20,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      20,
+      1
+    ]
+  ],
+  "schema_version": 1,
+  "selection": {
+    "cagr_sacrifice": 0.005,
+    "comparison": "Same-arm monthly",
+    "max_drawdown_increase": 0.02,
+    "primary_sharpe_increment": 0.05,
+    "rule": "Training-only guarded highest primary Sharpe, lower turnover, then timing; else monthly.",
+    "stress_cases": [
+      "10-0",
+      "5-1"
+    ]
+  },
+  "start": "2020-01-02",
+  "study": "macro-weather-20261202-v1",
+  "timing_contract": "Monthly plus strict L1 threshold from latest theoretical target to last adopted target, including residual cash.",
+  "timings": [
+    "monthly",
+    "0.10",
+    "0.20"
+  ]
+}

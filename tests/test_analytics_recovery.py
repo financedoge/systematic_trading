@@ -77,6 +77,7 @@ def test_resume_wakes_every_lane_and_requires_fresh_success_before_clearing(tmp_
     worker._watchdog_last_tick = now-timedelta(minutes=23)
     worker._watchdog_tick(now=now)
     assert any(e.event_type == 'analytics_host_interruption' for e in events)
+    assert next(e for e in events if e.event_type == 'analytics_host_interruption').status == 'warning'
     assert all(wake.is_set() for wake in (worker._wake, worker._operations_wake, worker._archive_wake))
     assert '1380 seconds' in worker.status()['errors']['host-interruption']
     worker._complete_interruption_refresh('research', now-timedelta(seconds=1), {})
@@ -88,6 +89,69 @@ def test_resume_wakes_every_lane_and_requires_fresh_success_before_clearing(tmp_
     worker._complete_interruption_refresh('archives', now, {})
     assert 'host-interruption' not in worker.status()['errors']
     assert worker.status()['interruption']['recovered_at']
+    assert set(worker.status()['interruption']['verified_lanes']) == {'research', 'operations', 'archives'}
+
+
+def recovering_state():
+    return dict(errors={'host-interruption': 'Monitoring paused for 7008 seconds'},
+        interruption=dict(detected_at=datetime.now(UTC).isoformat(), pending_lanes=['research']),
+        research_job='listed-daily-recorder', research_running=True, research_stale=False,
+        operations_running=True, operations_stale=False, archives_running=True, archives_stale=False,
+        watchdog_running=True, watchdog_stale=False, strategy_stale=False)
+
+
+def test_resume_banner_explains_automatic_verification_without_claiming_readiness():
+    state = recovering_state()
+    readiness = calculation_readiness(state)
+    assert readiness['severity'] == 'warning'
+    assert readiness['heading'] == 'Verifying calculations after resume'
+    assert 'research (listed-daily-recorder)' in readiness['message']
+    assert 'Verified after resume: operations, archives' in readiness['message']
+    assert 'No manual refresh is needed' in readiness['message']
+    assert 'Allocation and order checks remain enforced' in readiness['message']
+    assert state['errors']  # Reporting does not clear the verification requirement.
+    state['deferred'] = {'tracked-strategies': 'Waiting for artifact lock'}
+    assert 'Waiting for artifact lock' in calculation_readiness(state)['message']
+
+
+@pytest.mark.parametrize('change', [
+    {'errors': {'host-interruption': 'Pause', 'tracked-strategies': 'Invalid inputs'}},
+    {'errors': {'host-interruption': 'Pause', 'archives_worker': 'Connection lost'}},
+    {'interruption': {}}, {'interruption': {'pending_lanes': ['unknown']}},
+    {'interruption': {'pending_lanes': ['research'], 'recovered_at': 'already recovered'}},
+    {'strategy_stale': True, 'strategy_freshness_message': 'Inputs are stale'},
+    *({name+'_running': value} for name in ('research', 'operations', 'archives', 'watchdog')
+      for value in (False, None)),
+    *({name+'_stale': True} for name in ('research', 'operations', 'archives', 'watchdog')),
+])
+def test_resume_banner_never_downgrades_failure_stall_or_unknown_worker_state(change):
+    state = dict(recovering_state(), **change)
+    assert calculation_readiness(state)['severity'] == 'error'
+
+
+def test_recovery_timestamp_is_stable_and_a_new_pause_requires_new_verification(tmp_path, monkeypatch):
+    worker, _ = service(tmp_path)
+    monkeypatch.setattr(worker, '_check_readiness', lambda: None)
+    worker._market_data_checked_at = datetime.now(UTC)
+    first = datetime.now(UTC)
+    worker._watchdog_last_tick = first-timedelta(minutes=2)
+    worker._watchdog_tick(now=first)
+    worker._complete_interruption_refresh('all', first, {})
+    original = dict(worker.status()['interruption'])
+    class Later(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return first+timedelta(seconds=10)
+    monkeypatch.setattr(module, 'datetime', Later)
+    worker._complete_interruption_refresh('research', first, {})
+    assert worker.status()['interruption'] == original
+    second = first+timedelta(minutes=2)
+    worker._market_data_checked_at = second
+    worker._watchdog_tick(now=second)
+    worker._complete_interruption_refresh('all', first, {})
+    state = worker.status()['interruption']
+    assert 'recovered_at' not in state and not state['verified_lanes']
+    assert state['pending_lanes'] == ['research', 'operations', 'archives']
 
 
 def test_an_unrelated_failure_cannot_erase_an_unretried_archive_error(tmp_path, monkeypatch):

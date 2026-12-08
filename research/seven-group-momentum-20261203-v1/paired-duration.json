@@ -1,0 +1,375 @@
+{
+  "adoption_dates": "Uncapped selected policy preserved",
+  "cap": 0.02,
+  "completed_at": "2026-12-02T16:54:04.469016+00:00",
+  "results": {
+    "rank_mean5_top2__quarterly": {
+      "10-0": {
+        "evaluation": {
+          "annual_turnover": 3.632609011528582,
+          "cagr": 0.06538685722840065,
+          "calmar": 1.6558144649827806,
+          "cumulative": 0.27962325890490747,
+          "end": "2026-11-30",
+          "fees_usd": 17088.370000000003,
+          "max_drawdown": 0.039489241464671365,
+          "mean_exposure": 0.8246443358816784,
+          "sessions": 981,
+          "sharpe": 1.2142997278566596,
+          "start": "2023-01-03",
+          "volatility": 0.053337027691810944
+        },
+        "fills": 389,
+        "path": "var\\research\\seven-group-momentum-20261203-v1\\duration\\rank_mean5_top2__quarterly__c10d0.json.gz",
+        "same_original_adoption_dates": true,
+        "sha256": "5ccc93e949cfa5f5421a7ed40dca7f83f6cb47d887273a6bd0fffdbc8d00aba2"
+      },
+      "10-1": {
+        "evaluation": {
+          "annual_turnover": 3.6340278233865972,
+          "cagr": 0.06677946885940567,
+          "calmar": 1.6666867011402797,
+          "cumulative": 0.2861469635564047,
+          "end": "2026-11-30",
+          "fees_usd": 17388.92,
+          "max_drawdown": 0.04006719968049055,
+          "mean_exposure": 0.8247160845174382,
+          "sessions": 981,
+          "sharpe": 1.242042740435488,
+          "start": "2023-01-03",
+          "volatility": 0.053191340459797024
+        },
+        "fills": 390,
+        "path": "var\\research\\seven-group-momentum-20261203-v1\\duration\\rank_mean5_top2__quarterly__c10d1.json.gz",
+        "same_original_adoption_dates": true,
+        "sha256": "593ced411291d5d01c24e75b3b31b5f8d58ae4477aa4fe1dc4c47aabaf2ebbfc"
+      },
+      "20-0": {
+        "evaluation": {
+          "annual_turnover": 3.6341109556601148,
+          "cagr": 0.061590261529439694,
+          "calmar": 1.5175896730529839,
+          "cumulative": 0.2619629491481772,
+          "end": "2026-11-30",
+          "fees_usd": 33641.31,
+          "max_drawdown": 0.040584265050734425,
+          "mean_exposure": 0.8253735973276372,
+          "sessions": 981,
+          "sharpe": 1.1449578931477618,
+          "start": "2023-01-03",
+          "volatility": 0.053453998644813976
+        },
+        "fills": 389,
+        "path": "var\\research\\seven-group-momentum-20261203-v1\\duration\\rank_mean5_top2__quarterly__c20d0.json.gz",
+        "same_original_adoption_dates": true,
+        "sha256": "be46ed660922b905102f1f56566629ad2c2bd72508bef5fb98b9d3852020cb57"
+      },
+      "20-1": {
+        "evaluation": {
+          "annual_turnover": 3.6352912849227774,
+          "cagr": 0.06296791751369901,
+          "calmar": 1.5303467287208377,
+          "cumulative": 0.26835020087268346,
+          "end": "2026-11-30",
+          "fees_usd": 34228.15,
+          "max_drawdown": 0.04114617709303803,
+          "mean_exposure": 0.825368816118389,
+          "sessions": 981,
+          "sharpe": 1.173079538536646,
+          "start": "2023-01-03",
+          "volatility": 0.05326993822291112
+        },
+        "fills": 390,
+        "path": "var\\research\\seven-group-momentum-20261203-v1\\duration\\rank_mean5_top2__quarterly__c20d1.json.gz",
+        "same_original_adoption_dates": true,
+        "sha256": "932ee0cbd65420382cd74bc033e8afb738e48ffb2e28cee6bfd9c95f72e010d7"
+      },
+      "5-0": {
+        "evaluation": {
+          "annual_turnover": 3.631519014063361,
+          "cagr": 0.06730169067946323,
+          "calmar": 1.7271824720589357,
+          "cumulative": 0.288599677649511,
+          "end": "2026-11-30",
+          "fees_usd": 8611.07,
+          "max_drawdown": 0.03896617280931203,
+          "mean_exposure": 0.824270031268649,
+          "sessions": 981,
+          "sharpe": 1.2486910480813203,
+          "start": "2023-01-03",
+          "volatility": 0.05330508762661366
+        },
+        "fills": 389,
+        "path": "var\\research\\seven-group-momentum-20261203-v1\\duration\\rank_mean5_top2__quarterly__c5d0.json.gz",
+        "same_original_adoption_dates": true,
+        "sha256": "307a2fb6e7862bb88c1001ff19f4276046ef42721977e3023899d32341b49d24"
+      },
+      "5-1": {
+        "evaluation": {
+          "annual_turnover": 3.6328752813887935,
+          "cagr": 0.0687049971529885,
+          "calmar": 1.7373751117493026,
+          "cumulative": 0.29520779356311255,
+          "end": "2026-11-30",
+          "fees_usd": 8762.689999999999,
+          "max_drawdown": 0.03954528684586245,
+          "mean_exposure": 0.8243571379196467,
+          "sessions": 981,
+          "sharpe": 1.2763040805084898,
+          "start": "2023-01-03",
+          "volatility": 0.05317614899939807
+        },
+        "fills": 390,
+        "path": "var\\research\\seven-group-momentum-20261203-v1\\duration\\rank_mean5_top2__quarterly__c5d1.json.gz",
+        "same_original_adoption_dates": true,
+        "sha256": "d866ed5fe2a3018d2f897a690cbd8942e4215d3a73ec4efb58f91f2c1ca81e24"
+      }
+    },
+    "ridge_l1_top2__monthly": {
+      "10-0": {
+        "evaluation": {
+          "annual_turnover": 7.930188693147335,
+          "cagr": 0.046346028147742135,
+          "calmar": 0.8194514403208051,
+          "cumulative": 0.19287036490068465,
+          "end": "2026-11-30",
+          "fees_usd": 35197.32,
+          "max_drawdown": 0.05655738200862548,
+          "mean_exposure": 0.7620994524453404,
+          "sessions": 981,
+          "sharpe": 0.9896339043112425,
+          "start": "2023-01-03",
+          "volatility": 0.046893010737741506
+        },
+        "fills": 1101,
+        "path": "var\\research\\seven-group-momentum-20261203-v1\\duration\\ridge_l1_top2__monthly__c10d0.json.gz",
+        "same_original_adoption_dates": true,
+        "sha256": "6744ef9428b0827e2ba0f2449c39f1a7c1a3f0febb978bdde8eb750b19bb90a7"
+      },
+      "10-1": {
+        "evaluation": {
+          "annual_turnover": 7.939849515236644,
+          "cagr": 0.04688572190474183,
+          "calmar": 0.7958618764714845,
+          "cumulative": 0.1952673082563039,
+          "end": "2026-11-30",
+          "fees_usd": 35805.12,
+          "max_drawdown": 0.05891188319336682,
+          "mean_exposure": 0.7624479725341907,
+          "sessions": 981,
+          "sharpe": 1.0009089046604271,
+          "start": "2023-01-03",
+          "volatility": 0.04687939150227651
+        },
+        "fills": 1103,
+        "path": "var\\research\\seven-group-momentum-20261203-v1\\duration\\ridge_l1_top2__monthly__c10d1.json.gz",
+        "same_original_adoption_dates": true,
+        "sha256": "2740db418ec22d2f9f87685c287999bf58f3b2b5355927330f3015e84334e0c4"
+      },
+      "20-0": {
+        "evaluation": {
+          "annual_turnover": 7.93285991754911,
+          "cagr": 0.038103280296312825,
+          "calmar": 0.6260545829867714,
+          "cumulative": 0.15670388200368346,
+          "end": "2026-11-30",
+          "fees_usd": 68053.70999999999,
+          "max_drawdown": 0.06086255309326272,
+          "mean_exposure": 0.7625967511937913,
+          "sessions": 981,
+          "sharpe": 0.8155933263036376,
+          "start": "2023-01-03",
+          "volatility": 0.047219864574323665
+        },
+        "fills": 1102,
+        "path": "var\\research\\seven-group-momentum-20261203-v1\\duration\\ridge_l1_top2__monthly__c20d0.json.gz",
+        "same_original_adoption_dates": true,
+        "sha256": "ccf42b6d5d54402227e6d9a77bfe2aacc9f3b7a19a7fe65e4323cea1b8886ee6"
+      },
+      "20-1": {
+        "evaluation": {
+          "annual_turnover": 7.942572929035289,
+          "cagr": 0.038647990673452925,
+          "calmar": 0.6118274615199527,
+          "cumulative": 0.1590684148099426,
+          "end": "2026-11-30",
+          "fees_usd": 69231.89,
+          "max_drawdown": 0.0631681202694635,
+          "mean_exposure": 0.7629541550679754,
+          "sessions": 981,
+          "sharpe": 0.828708043901002,
+          "start": "2023-01-03",
+          "volatility": 0.047098746567970536
+        },
+        "fills": 1103,
+        "path": "var\\research\\seven-group-momentum-20261203-v1\\duration\\ridge_l1_top2__monthly__c20d1.json.gz",
+        "same_original_adoption_dates": true,
+        "sha256": "e46a9196385997db847af60c817e697400589691a10bd5f39dc4665772c0e531"
+      },
+      "5-0": {
+        "evaluation": {
+          "annual_turnover": 7.928795453345772,
+          "cagr": 0.05048563348810031,
+          "calmar": 0.9282704083171914,
+          "cumulative": 0.2113472872964257,
+          "end": "2026-11-30",
+          "fees_usd": 17898.370000000003,
+          "max_drawdown": 0.0543867746248885,
+          "mean_exposure": 0.7618412329143844,
+          "sessions": 981,
+          "sharpe": 1.0764418841578451,
+          "start": "2023-01-03",
+          "volatility": 0.04677497965090935
+        },
+        "fills": 1101,
+        "path": "var\\research\\seven-group-momentum-20261203-v1\\duration\\ridge_l1_top2__monthly__c5d0.json.gz",
+        "same_original_adoption_dates": true,
+        "sha256": "f1099703b3bc3c85e173ab617d0f93127abff312c6ba19c401800cbd1de2d344"
+      },
+      "5-1": {
+        "evaluation": {
+          "annual_turnover": 7.938824686338986,
+          "cagr": 0.051058805060747,
+          "calmar": 0.9000851100396664,
+          "cumulative": 0.21392227046446255,
+          "end": "2026-11-30",
+          "fees_usd": 18210.059999999998,
+          "max_drawdown": 0.05672664117118531,
+          "mean_exposure": 0.7621971855325917,
+          "sessions": 981,
+          "sharpe": 1.0872015961254944,
+          "start": "2023-01-03",
+          "volatility": 0.04681561914542745
+        },
+        "fills": 1103,
+        "path": "var\\research\\seven-group-momentum-20261203-v1\\duration\\ridge_l1_top2__monthly__c5d1.json.gz",
+        "same_original_adoption_dates": true,
+        "sha256": "304500a9968b2202029052ccc88eb2971880f03d8e00d2d5e81044bb01a12745"
+      }
+    },
+    "unfiltered__monthly": {
+      "10-0": {
+        "evaluation": {
+          "annual_turnover": 1.6427462293196011,
+          "cagr": 0.056281641658192605,
+          "calmar": 1.289028462924076,
+          "cumulative": 0.2375737772494364,
+          "end": "2026-11-30",
+          "fees_usd": 6983.02,
+          "max_drawdown": 0.04366206276820406,
+          "mean_exposure": 0.7973835443194136,
+          "sessions": 981,
+          "sharpe": 1.1664192448601323,
+          "start": "2023-01-03",
+          "volatility": 0.04793167937802498
+        },
+        "fills": 3359,
+        "path": "var\\research\\seven-group-momentum-20261203-v1\\duration\\unfiltered__monthly__c10d0.json.gz",
+        "same_original_adoption_dates": true,
+        "sha256": "9ce67ba12ac7e510ca4b3cf2fcbd5d0ea660bc7f99b42d4b0996d7aa7d0e2d21"
+      },
+      "10-1": {
+        "evaluation": {
+          "annual_turnover": 1.6472210462559878,
+          "cagr": 0.057771312038674916,
+          "calmar": 1.3183954180210555,
+          "cumulative": 0.2443820322714807,
+          "end": "2026-11-30",
+          "fees_usd": 7026.080000000001,
+          "max_drawdown": 0.043819412028442195,
+          "mean_exposure": 0.7974196193434053,
+          "sessions": 981,
+          "sharpe": 1.1951549553895273,
+          "start": "2023-01-03",
+          "volatility": 0.04795980650495836
+        },
+        "fills": 3364,
+        "path": "var\\research\\seven-group-momentum-20261203-v1\\duration\\unfiltered__monthly__c10d1.json.gz",
+        "same_original_adoption_dates": true,
+        "sha256": "53b5667897d9386b1bf4b832781e406e6b6abbf4921acae596c61e6e68d1db57"
+      },
+      "20-0": {
+        "evaluation": {
+          "annual_turnover": 1.6427892749040447,
+          "cagr": 0.05455581424128342,
+          "calmar": 1.2377045184260074,
+          "cumulative": 0.22972086608061026,
+          "end": "2026-11-30",
+          "fees_usd": 13841.94,
+          "max_drawdown": 0.04407822176383602,
+          "mean_exposure": 0.7975607536907982,
+          "sessions": 981,
+          "sharpe": 1.1313208517021998,
+          "start": "2023-01-03",
+          "volatility": 0.04797485384476316
+        },
+        "fills": 3358,
+        "path": "var\\research\\seven-group-momentum-20261203-v1\\duration\\unfiltered__monthly__c20d0.json.gz",
+        "same_original_adoption_dates": true,
+        "sha256": "11969256fa76374741f12577596a812fee9981ce818ceee01c614e3ad031668e"
+      },
+      "20-1": {
+        "evaluation": {
+          "annual_turnover": 1.6467125878971671,
+          "cagr": 0.05609222927112545,
+          "calmar": 1.2717144124854678,
+          "cumulative": 0.23671009187692293,
+          "end": "2026-11-30",
+          "fees_usd": 13923.87,
+          "max_drawdown": 0.044107567485609844,
+          "mean_exposure": 0.7975715523739584,
+          "sessions": 981,
+          "sharpe": 1.1618397550587785,
+          "start": "2023-01-03",
+          "volatility": 0.04796771397797277
+        },
+        "fills": 3355,
+        "path": "var\\research\\seven-group-momentum-20261203-v1\\duration\\unfiltered__monthly__c20d1.json.gz",
+        "same_original_adoption_dates": true,
+        "sha256": "cf31c3f6567dece8c6a578ef64ecffa11f74e91938e0ea5966e1781939958c95"
+      },
+      "5-0": {
+        "evaluation": {
+          "annual_turnover": 1.6428782173349012,
+          "cagr": 0.05711267775295514,
+          "calmar": 1.3109589660397802,
+          "cumulative": 0.24136844630660192,
+          "end": "2026-11-30",
+          "fees_usd": 3507.5300000000007,
+          "max_drawdown": 0.04356557240344783,
+          "mean_exposure": 0.7973211343466597,
+          "sessions": 981,
+          "sharpe": 1.1832019422023474,
+          "start": "2023-01-03",
+          "volatility": 0.04791599544736049
+        },
+        "fills": 3375,
+        "path": "var\\research\\seven-group-momentum-20261203-v1\\duration\\unfiltered__monthly__c5d0.json.gz",
+        "same_original_adoption_dates": true,
+        "sha256": "8c45f7ef3259ec8425959e277629df970ccc7672cfae58a8fdc3a53389e2b302"
+      },
+      "5-1": {
+        "evaluation": {
+          "annual_turnover": 1.6476972370776939,
+          "cagr": 0.05863832659304924,
+          "calmar": 1.3432519530149365,
+          "cumulative": 0.24835734825330857,
+          "end": "2026-11-30",
+          "fees_usd": 3530.6000000000004,
+          "max_drawdown": 0.04365400434478073,
+          "mean_exposure": 0.7973888035862694,
+          "sessions": 981,
+          "sharpe": 1.2123710924907674,
+          "start": "2023-01-03",
+          "volatility": 0.04795450201497484
+        },
+        "fills": 3360,
+        "path": "var\\research\\seven-group-momentum-20261203-v1\\duration\\unfiltered__monthly__c5d1.json.gz",
+        "same_original_adoption_dates": true,
+        "sha256": "5ec8102184761ea0541f312069b63a66193a4e7434ed755a3a652779828cc1be"
+      }
+    }
+  },
+  "selection_sha256": "d54bc13cd33bda49fab55b0b87cedc84768a526f9aec543e01b4cbff9e42dc81",
+  "threshold_selected": false
+}

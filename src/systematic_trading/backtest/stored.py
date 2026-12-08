@@ -14,6 +14,7 @@ from systematic_trading.domain.portfolio import AllocationTarget, CashBalance
 from systematic_trading.portfolio.beta import BetaInstrumentState, RiskParityBetaSleeve
 from systematic_trading.backtest.engine import BacktestResult, DailyBacktestEngine
 from systematic_trading.signals.base import SignalContext, TargetOverlay, apply_target_overlays
+from systematic_trading.signals.workspace import FeatureWorkspace
 if TYPE_CHECKING:
     from systematic_trading.storage.interfaces import MarketDataStore
 
@@ -263,6 +264,7 @@ def _target_schedule(
     min_weight_delta: Decimal = Decimal("0"),
     min_total_weight_delta: Decimal = Decimal("0"),
     force_on_asset_change: bool = False,
+    feature_workspace: FeatureWorkspace | None = None,
 ) -> dict[date, list[AllocationTarget]]:
     sleeve = RiskParityBetaSleeve(name=sleeve_name, max_weight=max_weight)
     schedule: dict[date, list[AllocationTarget]] = {}
@@ -277,7 +279,10 @@ def _target_schedule(
             if history_end < lookback_bars + 1:
                 break
             lookback = bars[history_end - lookback_bars - 1 : history_end]
-            volatility = realized_volatility_from_bars(lookback)
+            volatility = (realized_volatility_from_bars(lookback) if feature_workspace is None else
+                feature_workspace.get(provider=realized_volatility_from_bars, as_of=trade_date,
+                    windows=(lookback,), parameters=(252,),
+                    calculate=lambda: realized_volatility_from_bars(lookback)))
             if volatility <= Decimal("0"):
                 break
             states.append(BetaInstrumentState(instrument=instrument, realized_volatility=volatility))
@@ -292,6 +297,7 @@ def _target_schedule(
                 instruments=instruments,
                 bars_by_symbol=bars_by_symbol,
                 trade_dates=trade_dates,
+                feature_workspace=feature_workspace,
             )
             targets = apply_target_overlays(targets, target_overlays, context)
             schedule[trade_date] = targets

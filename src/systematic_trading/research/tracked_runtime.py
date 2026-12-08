@@ -29,7 +29,9 @@ from systematic_trading.research.strategy_catalog import (
 )
 from systematic_trading.research.rolling_tracking import definition_training_spec, prepare_model_schedule
 from systematic_trading.research.tracked_inputs import load_tracked_inputs
-from systematic_trading.research.compute import available_resources, parallel_results, frozen_input, prepare_in_process
+from systematic_trading.research.compute import (
+    CalculationProgress, available_resources, parallel_results, frozen_input, prepare_in_process,
+)
 
 SOURCE = "tracked-strategies/calculations"
 
@@ -218,47 +220,59 @@ class CalculationDeferred(RuntimeError):
     """
 
 
-def _record_calculation_failure(settings, exc):
-    state = settings.data_dir / "run/strategy-compute.json"
-    if state.exists():
-        compute = json.loads(state.read_text(encoding="utf8"))
-        if compute.get("phase") != "complete":
-            compute.update(phase="failed", error=str(exc), updated_at=datetime.now(UTC).isoformat())
-            temporary = state.with_suffix(".tmp")
-            temporary.write_text(encode(compute), encoding="utf8")
-            temporary.replace(state)
-
-
 def refresh_tracked_strategies(settings, store, analytics):
     from systematic_trading.runtime_io import LockUnavailable, exclusive_lock
+    # A second caller must not overwrite the active calculator's receipt while
+    # waiting for the shared backup/retention lock. This lock owns telemetry only.
+    entered = False
+    try:
+        with exclusive_lock(settings.data_dir / 'run/strategy-compute.lock'):
+            entered = True
+            return _refresh_with_progress(settings, store, analytics)
+    except LockUnavailable as exc:
+        if entered:
+            raise
+        raise CalculationDeferred('Another strategy calculation is running; its progress is retained.') from exc
+
+
+def _refresh_with_progress(settings, store, analytics):
+    from systematic_trading.runtime_io import LockUnavailable, exclusive_lock
+    progress = CalculationProgress(settings.data_dir / 'run/strategy-compute.json')
     entered = False
     try:
         with exclusive_lock(settings.data_dir / "run/research-retention.lock"):
             entered = True
-            return _refresh_tracked_strategies(settings, store, analytics)
+            return _refresh_tracked_strategies(settings, store, analytics, progress=progress)
     except LockUnavailable as exc:
         if entered:
             # A native-run output lock is already owned by another process: that
             # is a real stuck or concurrent calculation, so report it as failure.
-            _record_calculation_failure(settings, exc)
+            progress.fail(exc)
             raise
         # Backup/retention currently owns the artifact lock. Wait for the next
         # refresh instead of raising an operator-visible calculation error.
-        raise CalculationDeferred(
+        deferred = CalculationDeferred(
             "Tracked calculation is waiting for the backup/retention artifact lock; "
-            "the last complete results are retained and the next refresh retries") from exc
+            "the last complete results are retained and the next refresh retries")
+        progress.fail(deferred, waiting=True)
+        raise deferred from exc
     except Exception as exc:
-        _record_calculation_failure(settings, exc)
+        progress.fail(exc)
         raise
 
 
-def _refresh_tracked_strategies(settings, store, analytics):
+def _refresh_tracked_strategies(settings, store, analytics, *, progress=None):
+    progress = progress or CalculationProgress(settings.data_dir / 'run/strategy-compute.json')
+    compute = progress.data
     from systematic_trading.research.strategy_lifecycle import effective_config
     from systematic_trading.research.usd_monitored import USD_KEYS
     config = effective_config(settings,store)
     if config.get("schema_version") != 2:
+        progress.finish('disabled', message='Tracked calculation requires monitoring schema version 2.')
         return False
     p = config["calculation"]
+    from systematic_trading.research.usd_monitored import feature_reuse_enabled
+    feature_reuse_enabled(p)  # Validate the rollback switch before preparing any inputs/jobs.
     keys = list(dict.fromkeys(config["monitored_strategy_ids"]))
     from systematic_trading.research.strategy_dependencies import calculation_plan
     from systematic_trading.portfolio.strategy_allocation import sota_definition
@@ -286,6 +300,23 @@ def _refresh_tracked_strategies(settings, store, analytics):
     sota = selected_sota
     risk = replace(risk_parity_definition(), universe_key="multi_asset")
     all_definitions = {d.key: d for d in [risk, *definitions]} if definitions else {}
+    def queue_row(key, label, members):
+        return dict(key=key, label=label, strategy_keys=[d.key for d in members],
+            strategy_names=[getattr(d, 'name', d.key) for d in members],
+            dependency_only=all(d.key not in keys for d in members))
+    queue = [queue_row(d.key, getattr(d, 'name', d.key), [d]) for d in all_definitions.values()]
+    for key, label, members in (
+            ('usd', 'USD strategy family', usd_definitions),
+            ('m1', 'M1 / FR25 strategy family', m1_definitions),
+            ('conditional', 'Conditional FR25 strategy', conditional_definitions),
+            ('broadtrend', 'BroadTrend strategy', broadtrend_definitions)):
+        if members:
+            queue.append(queue_row(key, label, members))
+    if not broadtrend_definitions and 'broadtrend-signals-v1' in asset_plan['jobs']:
+        queue.append(dict(key='broadtrend', label='Shared BroadTrend signals',
+            strategy_keys=[], strategy_names=[], dependency_only=True))
+    progress.queue(queue)
+    progress('loading_inputs')
     has_usd = any(a.startswith('usd-ridge-') for a in asset_plan['jobs'])
     if definitions:
         inputs = load_tracked_inputs(settings, analytics, config)
@@ -340,6 +371,7 @@ def _refresh_tracked_strategies(settings, store, analytics):
         selected_sota.to_dict(),(fx_publication or {}).get('version')]))
     current = analytics.latest(SOURCE)
     if current and current["version"] == revision:
+        progress.finish('unchanged', revision=revision, message='Inputs and code are unchanged; current publication retained.')
         return False
     def validate_publication():
         if analytics.latest("governance/catalog")["version"] != inputs["provenance"]["batch"]:
@@ -375,30 +407,21 @@ def _refresh_tracked_strategies(settings, store, analytics):
     reuse = reusable_publication(analytics, SOURCE, current, numerical_key, inputs['provenance'], keys)
     if reuse is not None:
         observations, documents, prior, receipt = reuse
+        progress('validating_reuse', revision=revision)
         validate_publication()
+        progress('publishing')
         published = analytics.publish(SOURCE, revision, observations, documents,
             provenance=dict(prior, inputs=inputs['provenance'], numerical_revision=numerical_key, reuse=receipt))
-        from systematic_trading.runtime_io import atomic_json
-        atomic_json(settings.data_dir/'run/strategy-compute.json', dict(
-            revision=revision, phase='complete', reused=True, reuse=receipt,
-            started_at=receipt['revalidated_at'], updated_at=datetime.now(UTC).isoformat()))
+        progress.finish('reused', reused=True, reuse=receipt)
         return published
+    progress('preparing_models', revision=revision)
     if has_usd:
         usd_models = prepare_usd_schedule(inputs['latest_bars'], snapshots)
     root = settings.data_dir / "tracked_strategies" / revision
     from systematic_trading.storage.artifact_budget import admit
     storage_budget=admit(settings)
     resources = available_resources(max(1,len(all_definitions)), p.get("engine", "lean"))
-    compute = dict(revision=revision, resources=resources, storage_budget=storage_budget, phase="preparing_models", completed=[], prepared=[],
-        started_at=datetime.now(UTC).isoformat())
-    compute_path = settings.data_dir / "run" / "strategy-compute.json"
-    def progress(phase):
-        compute.update(phase=phase, updated_at=datetime.now(UTC).isoformat())
-        compute_path.parent.mkdir(parents=True, exist_ok=True)
-        temporary = compute_path.with_suffix(".tmp")
-        temporary.write_text(encode(compute), encoding="utf8")
-        temporary.replace(compute_path)
-    progress("preparing_models")
+    progress("preparing_models", resources=resources, storage_budget=storage_budget)
     schedules, model_receipts = {}, {}
     for definition in all_definitions.values():
         recipe = definition_training_spec(definition)
@@ -437,10 +460,10 @@ def _refresh_tracked_strategies(settings, store, analytics):
     def prepare(key):
         prepare_in_process(preparation / (key+".json"))
     for key, _ in parallel_results(jobs, prepare, resources["preparation_workers"]):
-        compute["prepared"].append(key)
-        progress("preparing_bundles")
+        progress.append('prepared', key)
     compute["preparation_wall_seconds"] = perf_counter()-started
     def calculate(key):
+        progress.job(key, 'running')
         if effective_config(settings,store)!=config:
             raise ValueError('Monitoring changed during calculation; discard this batch and replay the current membership')
         bundle, output = jobs[key]
@@ -457,8 +480,8 @@ def _refresh_tracked_strategies(settings, store, analytics):
         economics[key], receipts[key], quotes_by_key[key] = economic, receipt, quotes
         results[key] = report_result(economic, quotes, p["initial_cash_cnh"], anchor)
         (root / (key + ".json")).write_text(encode(results[key]), encoding="utf8")
-        compute["completed"].append(key)
-        progress("running_backtests")
+        progress.append('completed', key)
+        progress.job(key, 'completed')
     compute["backtest_wall_seconds"] = perf_counter()-started
     progress("building_reports")
     urth = buy_hold_benchmark(inputs["urth"], inputs["fx"], sessions, p["initial_cash_cnh"], anchor, p["transaction_cost_bps"]) if definitions else []
@@ -562,12 +585,14 @@ def _refresh_tracked_strategies(settings, store, analytics):
     prepared_usd=None
     if usd_definitions:
         progress('replaying_usd_strategies')
+        progress.job('usd', 'running')
         from systematic_trading.research.usd_monitored import calculate as calculate_usd
         defer_usd=selected_sota.universe_key!='multi_asset'
         if defer_usd and not any(d.key==selected_sota.key for d in m1_definitions):
             raise ValueError('Current SOTA must be calculated by its own monitored family')
         usd_result=calculate_usd(settings,analytics,config,usd_definitions,
-            selected_sota,root,_LOADED_CODE_HASHES,economic_inputs=inputs.get('economic'),defer_reports=defer_usd)
+            selected_sota,root,_LOADED_CODE_HASHES,economic_inputs=inputs.get('economic'),defer_reports=defer_usd,
+            progress=lambda message: progress.job('usd', 'running', message=message))
         if defer_usd:
             prepared_usd=usd_result;usd_provenance=prepared_usd['inputs']['provenance']
         else:
@@ -575,16 +600,21 @@ def _refresh_tracked_strategies(settings, store, analytics):
             documents.extend(usd_documents);observations.extend(usd_observations)
         if usd_provenance['usd'] != inputs['provenance']['usd']:
             raise ValueError('USD publication changed during calculation')
+        progress.job('usd', 'completed', message='Replay finished; cross-pool reports pending.' if defer_usd else 'Replay and reports complete.')
     if m1_definitions:
         progress('replaying_m1_14')
+        progress.job('m1', 'running')
         from systematic_trading.research.m1_monitoring import calculate as calculate_m1
         candidate_documents,candidate_observations,candidate_provenance = calculate_m1(
-            settings,analytics,config,m1_definitions,selected_sota,root,_LOADED_CODE_HASHES,m1_inputs)
+            settings,analytics,config,m1_definitions,selected_sota,root,_LOADED_CODE_HASHES,m1_inputs,
+            progress=lambda message: progress.job('m1', 'running', message=message))
         documents.extend(candidate_documents);observations.extend(candidate_observations)
         if candidate_provenance['usd'] != inputs['provenance']['usd']:
             raise ValueError('Candidate USD publication changed during calculation')
+        progress.job('m1', 'completed', message='Replay and reports complete.')
     if conditional_definitions:
         progress("replaying_fr25_conditional")
+        progress.job('conditional', 'running')
         from systematic_trading.research.fr25_lifecycle_monitoring import calculate_monitored
         cond_documents, cond_observations, cond_provenance = calculate_monitored(
             settings, analytics, config, conditional_definitions, selected_sota, root,
@@ -593,12 +623,16 @@ def _refresh_tracked_strategies(settings, store, analytics):
         observations.extend(cond_observations)
         if cond_provenance.get("manifest_sha256") != inputs["provenance"]["fr25_conditional"]["manifest_sha256"]:
             raise ValueError("Conditional candidate provenance changed")
+        progress.job('conditional', 'completed')
     if prepared_usd is not None:
+        progress('building_cross_pool_reports')
         from systematic_trading.research.usd_monitored import complete_cross_pool_reports
         usd_documents,usd_observations,_=complete_cross_pool_reports(prepared_usd,root/'m1_14',m1_inputs)
         documents.extend(usd_documents);observations.extend(usd_observations)
+        progress.job('usd', 'completed', message='Replay and cross-pool reports complete.')
     if broadtrend_inputs is not None:
         progress('replaying_broadtrend')
+        progress.job('broadtrend', 'running')
         if broadtrend_definitions:
             from systematic_trading.research.broadtrend_monitoring import calculate as calculate_broadtrend
             bt_documents, bt_observations, _ = calculate_broadtrend(settings, config, root, broadtrend_inputs, documents)
@@ -608,6 +642,8 @@ def _refresh_tracked_strategies(settings, store, analytics):
             signal_data = broadtrend.signal_history(broadtrend_inputs, cost_bp=float(p['transaction_cost_bps']))
             asset_doc, asset_rows = broadtrend_publication(signal_data, broadtrend_inputs['provenance'], cost_bp=float(p['transaction_cost_bps']))
             documents.append(asset_doc); observations.extend(asset_rows)
+        progress.job('broadtrend', 'completed')
+    progress('validating_publication')
     documents, observations, archive_keys = retain_archived_reports(
         documents, observations, published_strategies(analytics), keys, dependency_plan['dependency_only'])
     from systematic_trading.research.strategy_asset_monitoring import retain_idle_assets
@@ -621,11 +657,12 @@ def _refresh_tracked_strategies(settings, store, analytics):
         payload=encode(dict(plan=dependency_plan, registry=load_registry()))))
     documents.append(dict(point_key='strategy-assets', media_type='application/json',
         payload=encode(dict(plan=asset_plan, registry=asset_registry()))))
+    progress('publishing')
     published = analytics.publish(SOURCE, revision, observations, documents,
         provenance=dict(owner="application", inputs=inputs["provenance"], config=config, numerical_revision=numerical_key,
                         native_runs={k: r["run_id"] for k, r in receipts.items()}, model_training=model_receipts,
                         compute=compute))
-    progress("complete")
+    progress.finish('published')
     (root / "compute.json").write_text(encode(compute), encoding="utf8")
     from systematic_trading.runtime_io import atomic_json
     atomic_json(settings.data_dir/'run/research-retention.pending.json',dict(

@@ -1,0 +1,104 @@
+{
+  "input_hashes": {
+    "research/p424-data-gates-20261122-v1/returns/protocol.json": "7c130eaf80d8ff4bfc2ba8a19b56d0ec3d95031f582c431539bbe27475f134d7",
+    "research/p424-data-gates-20261122-v1/semantics/capture.json": "6d76b5e20075fa5201ca95f57267e60042b9a391703de728c00b1b80c9795791",
+    "scripts/p424_bounded_source_gate.py": "85f8aab052114ccfff4add9648020f488ce02bb6555ccf25f95c240a9ccddc4e",
+    "scripts/prepare_p424_assembled_diagnostic.py": "f5ac177f01c76e26d5f8a761bc427c62be30e2c9a78f9f53297f959f93ec41bc"
+  },
+  "max_queries": 19,
+  "private_parameters": "D:\\projects\\systematic_trading\\var\\research\\p424-data-gates-20261122-v1\\assembled-parameters.json",
+  "private_parameters_sha256": "c4aab9a3543d5b6a90522b76b02a1a80d704a346c99da210c573e9ceebb56abf",
+  "purpose": "Same diagnostic anchors, vendor assembled daily price/factor reconciliation and price-status reference. North American assembled schema has no QUNIT; no imputation. No current identity fields selected; no publication or return computation.",
+  "queries": [
+    {
+      "max_rows": 2000,
+      "name": "global-assembled-00",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.trfd,p.prcstd,p.qunit FROM requests k JOIN comp_global_daily.g_secd p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 2001"
+    },
+    {
+      "max_rows": 2000,
+      "name": "global-assembled-01",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.trfd,p.prcstd,p.qunit FROM requests k JOIN comp_global_daily.g_secd p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 2001"
+    },
+    {
+      "max_rows": 2000,
+      "name": "global-assembled-02",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.trfd,p.prcstd,p.qunit FROM requests k JOIN comp_global_daily.g_secd p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 2001"
+    },
+    {
+      "max_rows": 2000,
+      "name": "global-assembled-03",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.trfd,p.prcstd,p.qunit FROM requests k JOIN comp_global_daily.g_secd p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 2001"
+    },
+    {
+      "max_rows": 2000,
+      "name": "global-assembled-04",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.trfd,p.prcstd,p.qunit FROM requests k JOIN comp_global_daily.g_secd p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 2001"
+    },
+    {
+      "max_rows": 2000,
+      "name": "global-assembled-05",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.trfd,p.prcstd,p.qunit FROM requests k JOIN comp_global_daily.g_secd p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 2001"
+    },
+    {
+      "max_rows": 2000,
+      "name": "global-assembled-06",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.trfd,p.prcstd,p.qunit FROM requests k JOIN comp_global_daily.g_secd p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 2001"
+    },
+    {
+      "max_rows": 2000,
+      "name": "global-assembled-07",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.trfd,p.prcstd,p.qunit FROM requests k JOIN comp_global_daily.g_secd p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 2001"
+    },
+    {
+      "max_rows": 100,
+      "name": "global-price-status",
+      "sql": "SELECT prcstdcd,prcstddesc FROM comp_global_daily.r_prc_stat ORDER BY prcstdcd LIMIT 101"
+    },
+    {
+      "max_rows": 2000,
+      "name": "counterpart-assembled-00",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.trfd,p.prcstd FROM requests k JOIN comp_na_daily_all.secd p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 2001"
+    },
+    {
+      "max_rows": 2000,
+      "name": "counterpart-assembled-01",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.trfd,p.prcstd FROM requests k JOIN comp_na_daily_all.secd p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 2001"
+    },
+    {
+      "max_rows": 2000,
+      "name": "counterpart-assembled-02",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.trfd,p.prcstd FROM requests k JOIN comp_na_daily_all.secd p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 2001"
+    },
+    {
+      "max_rows": 2000,
+      "name": "counterpart-assembled-03",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.trfd,p.prcstd FROM requests k JOIN comp_na_daily_all.secd p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 2001"
+    },
+    {
+      "max_rows": 2000,
+      "name": "counterpart-assembled-04",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.trfd,p.prcstd FROM requests k JOIN comp_na_daily_all.secd p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 2001"
+    },
+    {
+      "max_rows": 2000,
+      "name": "counterpart-assembled-05",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.trfd,p.prcstd FROM requests k JOIN comp_na_daily_all.secd p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 2001"
+    },
+    {
+      "max_rows": 2000,
+      "name": "counterpart-assembled-06",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.trfd,p.prcstd FROM requests k JOIN comp_na_daily_all.secd p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 2001"
+    },
+    {
+      "max_rows": 2000,
+      "name": "counterpart-assembled-07",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.trfd,p.prcstd FROM requests k JOIN comp_na_daily_all.secd p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 2001"
+    },
+    {
+      "max_rows": 100,
+      "name": "counterpart-price-status",
+      "sql": "SELECT prcstdcd,prcstddesc FROM comp_na_daily_all.r_prc_stat ORDER BY prcstdcd LIMIT 101"
+    }
+  ]
+}

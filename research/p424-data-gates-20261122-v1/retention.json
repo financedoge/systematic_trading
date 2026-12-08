@@ -1,0 +1,7 @@
+{
+  "archive_bytes": 1903621,
+  "backup_scope": "No additional NAS generations created; local archive retention does not claim disaster-recovery verification.",
+  "generated_outputs": "Compact aggregate diagnostics, recipes and hashes only; no model fits or strategy backtest artifacts.",
+  "licensed_rows_in_git": false,
+  "wrds_source_copies": "Retain all captured source archives, including failed receipts and explicit recovery, with exact private SQL parameters and schemas. Sole retained WRDS sources are not disposable."
+}

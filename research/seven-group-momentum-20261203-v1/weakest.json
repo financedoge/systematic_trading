@@ -1,0 +1,98 @@
+[
+  {
+    "chart": "weakest-calibration.png",
+    "era": "calibration",
+    "invested_sessions": 21,
+    "invested_sleeve_return": -0.15684081005601846,
+    "net_pnl": -4684.130000000001,
+    "opening_nav_pp": -0.4684130000000001,
+    "policy": "ridge_l1_top2__monthly",
+    "share_net": -0.3260848075429058,
+    "share_positive": 0.0,
+    "symbol": "SOXX"
+  },
+  {
+    "chart": "weakest-evaluation.png",
+    "era": "evaluation",
+    "invested_sessions": 301,
+    "invested_sleeve_return": -0.2875137620136377,
+    "net_pnl": -32466.419999999984,
+    "opening_nav_pp": -3.2006652123837567,
+    "policy": "ridge_l1_top2__monthly",
+    "share_net": -0.17253289154657692,
+    "share_positive": 0.0,
+    "symbol": "TLT"
+  },
+  {
+    "chart": "weakest-early.png",
+    "era": "early",
+    "invested_sessions": 192,
+    "invested_sleeve_return": -0.2238253598245232,
+    "net_pnl": -20289.979999999996,
+    "opening_nav_pp": -2.0002646779645614,
+    "policy": "ridge_l1_top2__monthly",
+    "share_net": -0.32956153654116654,
+    "share_positive": 0.0,
+    "symbol": "TLT"
+  },
+  {
+    "chart": "weakest-later.png",
+    "era": "later",
+    "invested_sessions": 66,
+    "invested_sleeve_return": -0.20443359399385277,
+    "net_pnl": -3548.709999999999,
+    "opening_nav_pp": -0.3298268053998054,
+    "policy": "ridge_l1_top2__monthly",
+    "share_net": -0.028028967370794383,
+    "share_positive": 0.0,
+    "symbol": "EWY"
+  },
+  {
+    "chart": "weakest-2023.png",
+    "era": "2023",
+    "invested_sessions": 83,
+    "invested_sleeve_return": -0.11205410046970654,
+    "net_pnl": -9387.049999999996,
+    "opening_nav_pp": -0.9254116832686494,
+    "policy": "ridge_l1_top2__monthly",
+    "share_net": -0.9808163499866874,
+    "share_positive": 0.0,
+    "symbol": "TLT"
+  },
+  {
+    "chart": "weakest-2024.png",
+    "era": "2024",
+    "invested_sessions": 109,
+    "invested_sleeve_return": -0.1258762041853468,
+    "net_pnl": -10902.929999999995,
+    "opening_nav_pp": -1.0648064217253699,
+    "policy": "ridge_l1_top2__monthly",
+    "share_net": -0.20968810257108517,
+    "share_positive": 0.0,
+    "symbol": "TLT"
+  },
+  {
+    "chart": "weakest-2025.png",
+    "era": "2025",
+    "invested_sessions": 66,
+    "invested_sleeve_return": -0.07041332903396565,
+    "net_pnl": -1626.009999999995,
+    "opening_nav_pp": -0.15112581299912814,
+    "policy": "ridge_l1_top2__monthly",
+    "share_net": -0.017305819732578782,
+    "share_positive": 0.0,
+    "symbol": "IAT"
+  },
+  {
+    "chart": "weakest-2026.png",
+    "era": "2026",
+    "invested_sessions": 44,
+    "invested_sleeve_return": -0.25569031609167614,
+    "net_pnl": -4349.979999999999,
+    "opening_nav_pp": -0.3718285147042526,
+    "policy": "ridge_l1_top2__monthly",
+    "share_net": -0.13322552735347046,
+    "share_positive": 0.0,
+    "symbol": "SLV"
+  }
+]

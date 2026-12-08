@@ -125,6 +125,26 @@ def calculation_readiness(state):
     if state is None:
         return dict(severity='error', heading='Strategy calculation unavailable',
             message='Calculation worker is unavailable. Start the analytics service; strategy freshness cannot be verified.')
+    interruption = state.get('interruption') or {}
+    pending = interruption.get('pending_lanes') or []
+    lanes = ('research', 'operations', 'archives')
+    # A detected pause is not evidence that a calculation failed. Keep health
+    # degraded until every lane verifies after resume, while real errors/stalls
+    # and unknown worker state continue through the existing error path.
+    if (set(state.get('errors', {})) == {'host-interruption'} and pending
+            and set(pending) <= set(lanes) and not interruption.get('recovered_at')
+            and all(state.get(name+'_running') is True and not state.get(name+'_stale')
+                    for name in (*lanes, 'watchdog')) and not state.get('strategy_stale')):
+        waiting = [name + (f" ({state[name+'_job']})" if state.get(name+'_job') else '') for name in pending]
+        verified = [name for name in lanes if name not in pending]
+        messages = ['Monitoring resumed after a pause. Post-resume verification is running automatically.',
+                    'Awaiting successful refresh: '+', '.join(waiting)+'.']
+        if verified:
+            messages.append('Verified after resume: '+', '.join(verified)+'.')
+        messages.extend(f'{name}: {message}' for name, message in sorted((state.get('deferred') or {}).items()))
+        messages.append('Last complete results are retained. No manual refresh is needed while workers are progressing. '
+                        'Allocation and order checks remain enforced.')
+        return dict(severity='warning', heading='Verifying calculations after resume', message='\n'.join(messages))
     issues = [f'{name}: {error}' for name, error in state.get('errors', {}).items()]
     worker_error = False
     for lane in ('research', 'operations', 'archives', 'watchdog'):

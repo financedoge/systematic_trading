@@ -1,5 +1,232 @@
 # Research State
 
+## Within-group momentum and fitting audit — completed December 3, 2026
+
+Completed `seven-group-momentum-20261203-v1` on the full supported 52-fund pool,
+with BIL excluded from risky selection. Five factors: R21, R63, R126, skip12–1
+and R21−R252; six fixed rank recipes and a partially pooled 40-coefficient ridge
+at penalties 0.001/0.01/0.1. Top-two/top-half widths and monthly/quarterly/two
+quarterly target-change triggers produce 80 cells, 240 calibration and 480 later
+cost/delay cases. Eighteen paired 2% bond-sensitivity diagnostics preserve each
+selected policy's original uncapped adoption dates. No macro-state predictor
+or registered SOTA recipe was changed.
+
+Model warmup extends to 2012 using the same published audited history batch;
+dated exposure/missingness contracts remain binding. Rolling 60-calendar-month
+fits use monthly 21-session open-to-open relative labels with an additional
+21-session embargo. Pooled readiness does not mean sufficient history in every
+group: first replay fit has 57 origins overall but only five energy and two each
+industrial/food contrasts. All 423 ready fits and daily inference were independently
+verified. R21−R252 and skip12–1 ranks correlate approximately −0.99; the mean-five
+blend largely cancels them. Learned forecast error is slightly worse than the
+zero-relative-return benchmark despite positive in-sample R².
+
+Training-selected policies: mean-five/top-two/quarterly and ridge lambda 0.1/
+top-two/monthly. Later 2023–November 2026, 5 bp/next open, net CAGR/Sharpe/maxDD:
+unfiltered monthly 6.12%/1.162/4.72%; selected rank 5.68%/0.979/4.98%; selected
+linear 4.47%/0.858/6.56%. Both lose to their matched-cadence unfiltered controls
+in all six friction scenarios and both evaluation eras. Linear improves the
+fixed mean-five at the same monthly cadence (4.20%/0.776), but that is improvement
+within a weak overlay, not evidence for replacing the baseline. Current SOTA,
+cash, BIL, URTH, simple controls and all ETF buy-and-hold remain report context.
+
+Credit has the clearest positive learned ranking evidence (later mean rank IC
+0.144 over 45 origins); rates −0.102, equity 0.003 and PM −0.007. Industrial/food
+positive IC estimates use only 16/14 multi-member origins, with conflicting
+two-member diagnostics. Both selected policies retain both energy candidates;
+whole-fund carry-through also weakens industrial/food filtering. Do not infer
+seven independent selection successes or causal economic-factor alpha.
+
+Paired capped rank/quarterly returns 6.73%/1.249/3.90%. Post-result context reuses
+the prior already-frozen capped quarterly control, verifies identical calendar,
+inputs and cap mathematics, and finds 6.13%/1.237/4.43%: only +0.012 Sharpe at
+5 bp, negative incremental Sharpe at 10 bp and with extra delay. This diagnostic
+does not amend selection or the primary negative verdict. The hindsight rank
+winner is skip12–1/top-half/monthly, later 6.79%/1.295 versus training −0.66%/
+−0.047; it is a non-tradable hindsight example, not a newly validated choice.
+
+Weakest selected-linear ETF is TLT, −28.75% net invested-sleeve cumulative proxy
+and −3.20 opening-NAV percentage points. Calibration SOXX; early TLT; later EWY;
+annual cases TLT/TLT/IAT/SLV. Exact dated price/volume, feature/rank/state, targets,
+adopted/held weights, fills and trade outcomes are retained. No stop overlay.
+Winner/mixed-fund withholding and paired block-bootstrap intervals also limit
+claims. History remains reused development evidence, not a fresh holdout.
+
+The numerical-only entropy refinement preserves the original failure, protocol,
+model/score seal and parent successes; unchanged certificates pass. Independent
+allocation checks cover 34,760 targets with maximum group-risk discrepancy
+3.33e−16. Four native Windows accounting cases pass, including 20 bp/extra-delay.
+Retain the report, rank table, recipes, validation and compact findings; generated
+bulk outputs receive closure classification for normal guarded retirement. No
+deployed calculation service, registry, monitoring or execution authority changed.
+[Report](../research/seven-group-momentum-20261203-v1/index.html).
+
+## Seven economic budgets and bond sensitivity — completed December 3, 2026
+
+Completed `macro-budget-duration-20261202-v1` under the operator's autonomous
+authorization. Full52 supported ETF pool; seven requested groups are rates,
+credit, equity, precious metals/inflation-linked bonds, industrial, energy and
+food commodities. Mixed-fund exposure uses90 qualified dated SEC reports
+(AGG28, DBC31, DBA31); agency MBS is rates with prepayment/option residuals,
+corporate/nonagency securitized exposure is credit. Equity sector ETFs remain
+equity and cotton remains industrial. Group quotas are budget conventions,
+not independent factor betas; equal quotas can be infeasible in the admitted
+liquid pool and actual post-cap contributions are reported.
+
+Published254 qualified USD key-rate observations across nine bond ETFs, with
+continuous eligible coverage February2020–November2026. IGOV/LEMB/IBND units
+remain unresolved, explicitly missing. Historical public dates, revisions and
+180/120-day report/publication ages are enforced. The duration adjustment is
+a noncancelling bond-ETF first-order100bp sensitivity norm, not issuer effective
+duration or total portfolio rate risk. Missing-duration bond targets park cash;
+the matched availability-only arm separates that effect from the2%NAV cap.
+
+Frozen24cells: six tapes × monthly/quarterly/quarterly+0.10/quarterly+0.20 L1
+policies;72training cases and144later cost/delay cases. All training selectors
+retain monthly. Original entropy initialization failed on a forced-zero profile
+before any written targets or outcomes; preserved v1 source/seal/failure and
+introduced independently reviewed v2 numerical support handling. No strategy
+parameter, input or frozen objective changed. Exact original strategic baseline
+and all10,422 independently computed group-risk identities pass.63focused tests,
+Ruff and four native accounting cases pass, including20bp/one-extra-session.
+
+2023–November2026 monthly,5bp/next-open, USD net CAGR/Sharpe/maxDD:
+old strategic5.61%/1.142/4.76%; seven groups6.12%/1.162/4.72%; matched duration
+availability6.14%/1.180/4.66%;2%cap5.71%/1.183/4.36%. Sharpe uses zero risk-free
+rate. Seven-group return improves in all six aggregate friction cases, but
+the0.020 primary Sharpe increase fails the predeclared0.05 guard; primary early-
+era Sharpe declines slightly. Duration cap reduces drawdown but loses0.43pp
+annual return versus matched availability for only0.003 Sharpe improvement.
+Neither declared cross-model performance advantage is established; paired
+bootstrap intervals include zero. Results remain development on reused history.
+
+Quarterly seven-group evaluation CAGR/Sharpe6.39%/1.189 versus monthly6.12%/1.162,
+but calibration CAGR−2.93% versus−2.42% and Sharpe−0.430 versus−0.369 explain why
+it was not selected. Do not choose quarterly retrospectively. The2%cap reduces
+calibration drawdown to11.86% versus14.70% for seven groups, illustrating a risk
+tradeoff rather than a universal performance gain. Evaluation mean cash is20.27%
+with the cap, including16.65%theoretical cap cash and1.65%missing-duration cash.
+Actual held norm exceeds the2%target on395/981evaluation sessions, maximum2.0734%;
+there is no emergency breach override. Cash earns zero in the ledger; BIL is a
+separate benchmark. Commodity collateral DV01 and equity rate exposure are not
+included in the bond cap.
+
+DBA is the leading contributor; withholding it lowers seven-group CAGR to4.99%.
+This is ETF dependence, not evidence of a causal agriculture theme. Weakest
+selected2%policy ETF in evaluation is WEAT(−8.08%invested-sleeve proxy,
+−0.133NAVpp); training TLT; early/later EWH/WEAT; annual EWH/EWY/USO/SLV.
+Exact price/volume, input/cap states, virtual/adopted/held targets, fills and
+trade outcomes are retained. Current SOTA, runtime calculation sources,
+registries, tracking, promotion and broker authority remain unchanged.
+
+[Report](../research/macro-budget-duration-20261202-v1/index.html),
+[weakest inspection](../research/macro-budget-duration-20261202-v1/weakest-evaluation.png),
+[protocol](macro-budget-duration-research-20261202.md).
+Retain the seven-group/data infrastructure for further declared research and
+duration as an explicit risk-policy candidate. A future test should separate
+cash yield/reallocation and between-rebalance risk response from macro forecast
+improvement. No new macro predictor, quarterly forecast horizon or geopolitical
+shock rule was tested here. Preserve this verdict; further choices require a
+new frozen study, with sample reuse and prospective limitations disclosed.
+
+## Macro-conditioned all-weather first round — December 2, 2026
+
+Completed the second authorized study after the SOTA budget experiment. Frozen
+full52 supported ETF histories (51 risky plus BIL), dated admission, original
+macro vintages and separate causal states, next-month logistic forecasts and
+shrunk conditional asset returns. Seven-group covariance risk allocation,
+within-group positive126-session top-two momentum and bounded macro risk-budget
+tilts form three controlled arms. Calibration2020-22 selected monthly for every
+arm; all54 later cost/delay cases were evaluated without changing the selection.
+
+2023-Nov2026 at5bp/next-open: strategic CAGR5.61%, Sharpe1.142, maxDD4.76%;
+momentum4.11%,0.937,3.84%; macro3.70%,0.847,3.84%. BIL returned4.53%; matched
+SOTA14.19% with11.00%DD. These are different risk exposures, not interchangeable
+return targets. Neither momentum nor macro passes the declared incremental
+guards. Macro loses return and Sharpe in all six aggregate cost/delay cases and
+both evaluation eras; dynamic rebuilding also loses versus monthly in every arm.
+Keep the current SOTA and retain this version as a negative research result.
+
+Forecast diagnostics are distinct:37 matched evaluation labels, Brier0.482
+versus persistence0.919 and frequency0.755, accuracy67.6% versus54.1%/24.3%.
+Only four2026 labels qualify; persistence performed better in calibration and
+2026. No probability calibration or tradable macro alpha is established. Macro
+tilts first differ from momentum in October2021; unready growth/CPI/delta inputs
+abstain November2025-July2026. Inflation direction is acceleration, growth is
+relative activity; these are not official recession/deflation labels. Current
+ETF membership and previously inspected histories remain retrospective.
+
+Four independent native accounting cases pass all1,737 daily NAV/cash rows
+exactly. Unit/causal tests, hash/cutoff audits, annual attribution, winner stress,
+uncertainty and weakest inspections are retained. The macro policy's weakest
+overall invested-sleeve proxy is TLT(-23.46%, -1.21NAVpp); annual weakest cases
+are SLV/TLT/USO/PPLT. No new app registration, authority or active recipe change.
+[Report](../research/macro-weather-20261202-v1/index.html) and
+[TLT inspection](../research/macro-weather-20261202-v1/weakest-evaluation.png).
+
+## SOTA budget reconstruction and section 5.2 — December 2, 2026
+
+Completed the operator-requested current-SOTA study before macro all-weather
+research. Transactional SOTA is FR25 original14, role revision7. Preserved all
+signals/recipes and pinned its complete audited November30 publication. Tested
+parent final sizing/capped covariance ERC; monthly/fixed21/two dynamic timings;
+scheduled holdings, momentum20 exits latched in cash and retained-budget reentry;
+Treasury exemptions and uniform gating; six cost/delay cases per cell.
+
+No candidate passed the preregistered 2018-20 training guards. Original SOTA
+remains the selection; later results are diagnostic and cannot replace it.
+2021-Nov2026 at5bp/next-open: SOTA CAGR12.01%, Sharpe1.089, DD11.00%; paper-style
+restoration6.59%,0.827,8.01%; matched latch6.48%,0.946,7.31%; monthly ERC11.39%,
+1.067,10.28%. Restoration annual turnover24.07 versus7.88 original; exposure
+58.78% versus86.88%. Lower drawdown comes with substantial lost return, and
+restoration adds little return over latch while worsening Sharpe/turnover.
+
+Exact saved-app baseline906fills/2743NAV and four native accounting cases pass.
+All40cells/240later cases, controls, yearly/era attribution, winner withholding,
+conditional uncertainty and weakest charts are retained. Training-selected
+policy's weakest invested-sleeve proxy is TLT in overall evaluation; this metric
+is explicitly distinct from contribution and exact time-weighted returns.
+Generic evidence review flags absent broader-pool confirmation, consistent with
+this operator-authorized14-member scope. No new monitoring, allocation or
+execution authority. [Report](../research/sota-budget-20261201-v1/index.html).
+
+The separately authorized full52 macro study is now complete above. It kept
+scheduled holdings because phase1 training selected no daily exit overlay.
+
+## P4.24 remaining data gates — 2026-11-22 (bounded checks complete; study gated)
+
+Counterpart evidence fills 97 of 112 missing anchor requests; combined coverage
+is 217/232. All 96 ambiguous-case contexts have one raw currency match, which
+is not listing admission. Retained 2,307 price rows, 283 factors, 244 dividends
+and one split. Assembled prices agree exactly, but 1,034 finite factor comparisons
+differ and 665 USD assembled factors are missing. Explicit smaller-batch recovery
+preserved the failed receipts. The GBP FX route covers 13 currencies on 202 dates
+with exact cross-feed agreement. A vendor manual documents conversion direction,
+not current fixing time or historical availability. U.S. capture retains 68
+distributions, eight delistings and 56 daily rows; all four selected terminal
+returns already appear in daily total returns. All 51 focused tests pass.
+
+Not ready for strategy discovery: full-cohort listing rules, readable U.S. 2026
+coverage (monthly/quarterly aliases previously denied), factor/tax/terminal
+semantics, FX timing and full audited publication remain required. No reduced
+universe, historical backfill, return calculation or publication. All WRDS rows
+remain locally reusable and outside Git. Next: resolve those input contracts and
+source access before full-history capture/publication; preserve the 29-fund scope.
+[Findings](../research/p424-data-gates-20261122-v1/report.md).
+
+## P4.24 issue/listing diagnostic — 2026-11-22 (complete)
+
+Completed 32 deterministic cases / 58 issue pairs / 232 date requests with six
+retained read-only queries. Current global descriptors cover 33 pairs; 112 date
+requests have no observation. Raw SEC currency matches one observed issue in
+80/96 ambiguous-case contexts, but missing competing-feed evidence prevents
+listing admission. Corrected conditional SEC currency parsing in a versioned
+audit; preserved the initial result and all original source receipts. 23 focused
+tests pass. Next: counterpart-feed metadata and matched currency/unit/status
+projection, plus documented primary-issue semantics. No prices, returns,
+publication, allocation or strategy change.
+[Findings](../research/p424-listing-cases-20261122-v1/report.md).
+
 ## P4.24 global historical identifier capture — 2026-11-22 (complete)
 
 Captured 4,339 distinct source records for 3,527/3,559 frozen foreign ISINs

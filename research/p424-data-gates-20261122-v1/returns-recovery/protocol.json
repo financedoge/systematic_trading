@@ -1,0 +1,68 @@
+{
+  "input_hashes": {
+    "research/p424-data-gates-20261122-v1/returns/capture.json": "09e6bb8292c84b8bd03de1bcb8be587da4813af8fa84cb3f7471c004f2ee3616",
+    "research/p424-data-gates-20261122-v1/returns/protocol.json": "7c130eaf80d8ff4bfc2ba8a19b56d0ec3d95031f582c431539bbe27475f134d7",
+    "scripts/p424_bounded_source_gate.py": "85f8aab052114ccfff4add9648020f488ce02bb6555ccf25f95c240a9ccddc4e"
+  },
+  "max_queries": 12,
+  "private_parameters": "D:\\projects\\systematic_trading\\var\\research\\p424-data-gates-20261122-v1\\returns-recovery-parameters.json",
+  "private_parameters_sha256": "3ce57492d3534898792420eabab374ec40ec64e63447fba8ba383b9d023af4f8",
+  "purpose": "Explicit recovery of failed transport queries only; original retained. Same anchors/columns/date windows, price requests partitioned into <=32 anchors to bound work; no substitution or coverage inference from failure.",
+  "queries": [
+    {
+      "max_rows": 10000,
+      "name": "counterpart-price-00",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.qunit,p.prcstd,p.cshtrd FROM requests k JOIN comp_na_daily_all.sec_dprc p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 10001"
+    },
+    {
+      "max_rows": 10000,
+      "name": "counterpart-price-01",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.qunit,p.prcstd,p.cshtrd FROM requests k JOIN comp_na_daily_all.sec_dprc p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 10001"
+    },
+    {
+      "max_rows": 10000,
+      "name": "counterpart-price-02",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.qunit,p.prcstd,p.cshtrd FROM requests k JOIN comp_na_daily_all.sec_dprc p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 10001"
+    },
+    {
+      "max_rows": 10000,
+      "name": "counterpart-price-03",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.qunit,p.prcstd,p.cshtrd FROM requests k JOIN comp_na_daily_all.sec_dprc p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 10001"
+    },
+    {
+      "max_rows": 10000,
+      "name": "counterpart-price-04",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.qunit,p.prcstd,p.cshtrd FROM requests k JOIN comp_na_daily_all.sec_dprc p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 10001"
+    },
+    {
+      "max_rows": 10000,
+      "name": "counterpart-price-05",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.qunit,p.prcstd,p.cshtrd FROM requests k JOIN comp_na_daily_all.sec_dprc p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 10001"
+    },
+    {
+      "max_rows": 10000,
+      "name": "counterpart-price-06",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.qunit,p.prcstd,p.cshtrd FROM requests k JOIN comp_na_daily_all.sec_dprc p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 10001"
+    },
+    {
+      "max_rows": 10000,
+      "name": "counterpart-price-07",
+      "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.anchor_date,p.gvkey,p.iid,p.datadate,p.curcdd,p.prccd,p.ajexdi,p.qunit,p.prcstd,p.cshtrd FROM requests k JOIN comp_na_daily_all.sec_dprc p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-14 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate LIMIT 10001"
+    },
+    {
+      "max_rows": 10000,
+      "name": "counterpart-factor",
+      "sql": "SELECT p.gvkey,p.iid,p.datadate,p.thrudate,p.trfd,p.carryfwd FROM comp_na_daily_all.sec_dtrt p JOIN unnest(%s::text[],%s::text[]) AS k(gvkey,iid) ON p.gvkey=k.gvkey AND p.iid=k.iid WHERE p.datadate<=%s AND (p.thrudate>=%s OR p.thrudate IS NULL) ORDER BY p.gvkey,p.iid,p.datadate,p.thrudate LIMIT 10001"
+    },
+    {
+      "max_rows": 10000,
+      "name": "counterpart-dividend",
+      "sql": "SELECT p.gvkey,p.iid,p.datadate,p.curcddv,p.div,p.divgross,p.divnet,p.cheqv,p.anncdate,p.paydate FROM comp_na_daily_all.sec_divid p JOIN unnest(%s::text[],%s::text[]) AS k(gvkey,iid) ON p.gvkey=k.gvkey AND p.iid=k.iid WHERE p.datadate BETWEEN %s AND %s ORDER BY p.gvkey,p.iid,p.datadate LIMIT 10001"
+    },
+    {
+      "max_rows": 1000,
+      "name": "global-split",
+      "sql": "SELECT p.gvkey,p.iid,p.datadate,p.split,p.splitf FROM comp_global_daily.g_sec_split p JOIN unnest(%s::text[],%s::text[]) AS k(gvkey,iid) ON p.gvkey=k.gvkey AND p.iid=k.iid WHERE p.datadate BETWEEN %s AND %s ORDER BY p.gvkey,p.iid,p.datadate LIMIT 1001"
+    }
+  ]
+}

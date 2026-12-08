@@ -1,0 +1,545 @@
+{
+  "active_input_pins_sha256": "7acc8e49b54b2e323d435fb74f476f1a5a62d89f3c93e02085049ee065b1466d",
+  "duplicated_inputs": false,
+  "model_input_receipt_sha256": "5d8538ae27ba6f409c292e113aec5bf1d7631f885b60d88826c5cc2f4dfba538",
+  "new_fits": false,
+  "new_portfolio_outcomes": false,
+  "new_targets": false,
+  "parent_price_pin": {
+    "batch": "27d339516a853caf1f2c620c97dab95ad29f5dc6d0ee60595864c8734855287b",
+    "root": "D:\\projects\\systematic_trading\\var\\governance\\listed-2026-11-30-b72b20a92a03"
+  },
+  "prepared_at": "2026-12-02T16:37:39.717045+00:00",
+  "reused_cadence": {
+    "distance": "Full target L1, including residual cash, versus last adopted target.",
+    "execution": "Next session open or one extra session, frozen original target, size at prior execution close.",
+    "initial": "Adopt at the completed close immediately preceding the common replay start.",
+    "policies": {
+      "monthly": {
+        "base": "monthly",
+        "threshold": null
+      },
+      "quarterly": {
+        "base": "quarterly",
+        "threshold": null
+      },
+      "quarterly_l1_0.10": {
+        "base": "quarterly",
+        "threshold": 0.1
+      },
+      "quarterly_l1_0.20": {
+        "base": "quarterly",
+        "threshold": 0.2
+      }
+    },
+    "quarterly": "Mandatory adoption for first eligible execution session in January, April, July and October.",
+    "signal_horizon": "Unchanged by execution cadence; no three-month forecasting or response label conversion.",
+    "terminal": "Retain a pending terminal decision using the next supported US equity session.",
+    "theoretical_target": "Same completed-close daily target tape across every timing policy.",
+    "trigger": "Strictly exceeds threshold; numerical equality tolerance 1e-12.",
+    "version": "macro-budget-duration-cadence-v1"
+  },
+  "runtime_mutation": false,
+  "selector_contract": {
+    "allocation": "Unchanged macro-budget-duration-core-v2 projection, maximum entropy and weighted ERC over selected whole ETF rows.",
+    "baseline": "Exact saved unfiltered seven_sleeves targets; never recomputed through selection.",
+    "candidates": "Published price/liquidity admission AND qualified mapping AND group-specific score readiness; BIL/URTH excluded.",
+    "carry_through": "A union winner may retain exposure in another group where it lost or had no ready score; explicitly audited.",
+    "groups": [
+      "rate",
+      "credit",
+      "equity",
+      "precious_metals_inflation_linked",
+      "industrial_commodities",
+      "energy_commodities",
+      "food_commodities"
+    ],
+    "membership": "Every strictly positive qualified exposure fraction; no fitted membership cutoff or fractional sleeve trades.",
+    "missing": "No score imputation or old-score fallback here. No ready candidates means no group winner; report group coverage and cash.",
+    "monitoring": "Per-group score/rank/readiness/selection counts, union carry-through, pre/post-selection group coverage, projection errors, concentration, cash and turnover.",
+    "positivity": "Pure cross-sectional ordering; no absolute-positive-momentum gate.",
+    "projection_cache": "Bounded LRU keyed by exact unique exposure profiles and counts; no rounding. Parent v2 solves canonical rows once, asset budgets remapped to original ETF order; no source monkeypatch.",
+    "scores": "One finite scalar per ETF/group; higher is better; upstream fixed factors or frozen causal model.",
+    "status": "reviewed_pre_outcome",
+    "ties": "Descending exact score, then ascending lexical ticker; fixed width, no rank jitter.",
+    "union": "Keep whole ETF if selected in any group, preserving its entire original exposure row.",
+    "version": "seven-group-momentum-portfolio-v1",
+    "widths": {
+      "top2": "min(2, ready candidate count)",
+      "top_half": "ceil(ready candidate count / 2), minimum1 when any candidate"
+    }
+  },
+  "surface": {
+    "calibration_cases": 240,
+    "cells": {
+      "rank_mean5_top2__monthly": {
+        "model": "rank_mean5_top2",
+        "timing": "monthly"
+      },
+      "rank_mean5_top2__quarterly": {
+        "model": "rank_mean5_top2",
+        "timing": "quarterly"
+      },
+      "rank_mean5_top2__quarterly_l1_0.10": {
+        "model": "rank_mean5_top2",
+        "timing": "quarterly_l1_0.10"
+      },
+      "rank_mean5_top2__quarterly_l1_0.20": {
+        "model": "rank_mean5_top2",
+        "timing": "quarterly_l1_0.20"
+      },
+      "rank_mean5_top_half__monthly": {
+        "model": "rank_mean5_top_half",
+        "timing": "monthly"
+      },
+      "rank_mean5_top_half__quarterly": {
+        "model": "rank_mean5_top_half",
+        "timing": "quarterly"
+      },
+      "rank_mean5_top_half__quarterly_l1_0.10": {
+        "model": "rank_mean5_top_half",
+        "timing": "quarterly_l1_0.10"
+      },
+      "rank_mean5_top_half__quarterly_l1_0.20": {
+        "model": "rank_mean5_top_half",
+        "timing": "quarterly_l1_0.20"
+      },
+      "rank_r126_top2__monthly": {
+        "model": "rank_r126_top2",
+        "timing": "monthly"
+      },
+      "rank_r126_top2__quarterly": {
+        "model": "rank_r126_top2",
+        "timing": "quarterly"
+      },
+      "rank_r126_top2__quarterly_l1_0.10": {
+        "model": "rank_r126_top2",
+        "timing": "quarterly_l1_0.10"
+      },
+      "rank_r126_top2__quarterly_l1_0.20": {
+        "model": "rank_r126_top2",
+        "timing": "quarterly_l1_0.20"
+      },
+      "rank_r126_top_half__monthly": {
+        "model": "rank_r126_top_half",
+        "timing": "monthly"
+      },
+      "rank_r126_top_half__quarterly": {
+        "model": "rank_r126_top_half",
+        "timing": "quarterly"
+      },
+      "rank_r126_top_half__quarterly_l1_0.10": {
+        "model": "rank_r126_top_half",
+        "timing": "quarterly_l1_0.10"
+      },
+      "rank_r126_top_half__quarterly_l1_0.20": {
+        "model": "rank_r126_top_half",
+        "timing": "quarterly_l1_0.20"
+      },
+      "rank_r21_top2__monthly": {
+        "model": "rank_r21_top2",
+        "timing": "monthly"
+      },
+      "rank_r21_top2__quarterly": {
+        "model": "rank_r21_top2",
+        "timing": "quarterly"
+      },
+      "rank_r21_top2__quarterly_l1_0.10": {
+        "model": "rank_r21_top2",
+        "timing": "quarterly_l1_0.10"
+      },
+      "rank_r21_top2__quarterly_l1_0.20": {
+        "model": "rank_r21_top2",
+        "timing": "quarterly_l1_0.20"
+      },
+      "rank_r21_top_half__monthly": {
+        "model": "rank_r21_top_half",
+        "timing": "monthly"
+      },
+      "rank_r21_top_half__quarterly": {
+        "model": "rank_r21_top_half",
+        "timing": "quarterly"
+      },
+      "rank_r21_top_half__quarterly_l1_0.10": {
+        "model": "rank_r21_top_half",
+        "timing": "quarterly_l1_0.10"
+      },
+      "rank_r21_top_half__quarterly_l1_0.20": {
+        "model": "rank_r21_top_half",
+        "timing": "quarterly_l1_0.20"
+      },
+      "rank_r63_top2__monthly": {
+        "model": "rank_r63_top2",
+        "timing": "monthly"
+      },
+      "rank_r63_top2__quarterly": {
+        "model": "rank_r63_top2",
+        "timing": "quarterly"
+      },
+      "rank_r63_top2__quarterly_l1_0.10": {
+        "model": "rank_r63_top2",
+        "timing": "quarterly_l1_0.10"
+      },
+      "rank_r63_top2__quarterly_l1_0.20": {
+        "model": "rank_r63_top2",
+        "timing": "quarterly_l1_0.20"
+      },
+      "rank_r63_top_half__monthly": {
+        "model": "rank_r63_top_half",
+        "timing": "monthly"
+      },
+      "rank_r63_top_half__quarterly": {
+        "model": "rank_r63_top_half",
+        "timing": "quarterly"
+      },
+      "rank_r63_top_half__quarterly_l1_0.10": {
+        "model": "rank_r63_top_half",
+        "timing": "quarterly_l1_0.10"
+      },
+      "rank_r63_top_half__quarterly_l1_0.20": {
+        "model": "rank_r63_top_half",
+        "timing": "quarterly_l1_0.20"
+      },
+      "rank_short_minus_long_top2__monthly": {
+        "model": "rank_short_minus_long_top2",
+        "timing": "monthly"
+      },
+      "rank_short_minus_long_top2__quarterly": {
+        "model": "rank_short_minus_long_top2",
+        "timing": "quarterly"
+      },
+      "rank_short_minus_long_top2__quarterly_l1_0.10": {
+        "model": "rank_short_minus_long_top2",
+        "timing": "quarterly_l1_0.10"
+      },
+      "rank_short_minus_long_top2__quarterly_l1_0.20": {
+        "model": "rank_short_minus_long_top2",
+        "timing": "quarterly_l1_0.20"
+      },
+      "rank_short_minus_long_top_half__monthly": {
+        "model": "rank_short_minus_long_top_half",
+        "timing": "monthly"
+      },
+      "rank_short_minus_long_top_half__quarterly": {
+        "model": "rank_short_minus_long_top_half",
+        "timing": "quarterly"
+      },
+      "rank_short_minus_long_top_half__quarterly_l1_0.10": {
+        "model": "rank_short_minus_long_top_half",
+        "timing": "quarterly_l1_0.10"
+      },
+      "rank_short_minus_long_top_half__quarterly_l1_0.20": {
+        "model": "rank_short_minus_long_top_half",
+        "timing": "quarterly_l1_0.20"
+      },
+      "rank_skip12_1_top2__monthly": {
+        "model": "rank_skip12_1_top2",
+        "timing": "monthly"
+      },
+      "rank_skip12_1_top2__quarterly": {
+        "model": "rank_skip12_1_top2",
+        "timing": "quarterly"
+      },
+      "rank_skip12_1_top2__quarterly_l1_0.10": {
+        "model": "rank_skip12_1_top2",
+        "timing": "quarterly_l1_0.10"
+      },
+      "rank_skip12_1_top2__quarterly_l1_0.20": {
+        "model": "rank_skip12_1_top2",
+        "timing": "quarterly_l1_0.20"
+      },
+      "rank_skip12_1_top_half__monthly": {
+        "model": "rank_skip12_1_top_half",
+        "timing": "monthly"
+      },
+      "rank_skip12_1_top_half__quarterly": {
+        "model": "rank_skip12_1_top_half",
+        "timing": "quarterly"
+      },
+      "rank_skip12_1_top_half__quarterly_l1_0.10": {
+        "model": "rank_skip12_1_top_half",
+        "timing": "quarterly_l1_0.10"
+      },
+      "rank_skip12_1_top_half__quarterly_l1_0.20": {
+        "model": "rank_skip12_1_top_half",
+        "timing": "quarterly_l1_0.20"
+      },
+      "ridge_l001_top2__monthly": {
+        "model": "ridge_l001_top2",
+        "timing": "monthly"
+      },
+      "ridge_l001_top2__quarterly": {
+        "model": "ridge_l001_top2",
+        "timing": "quarterly"
+      },
+      "ridge_l001_top2__quarterly_l1_0.10": {
+        "model": "ridge_l001_top2",
+        "timing": "quarterly_l1_0.10"
+      },
+      "ridge_l001_top2__quarterly_l1_0.20": {
+        "model": "ridge_l001_top2",
+        "timing": "quarterly_l1_0.20"
+      },
+      "ridge_l001_top_half__monthly": {
+        "model": "ridge_l001_top_half",
+        "timing": "monthly"
+      },
+      "ridge_l001_top_half__quarterly": {
+        "model": "ridge_l001_top_half",
+        "timing": "quarterly"
+      },
+      "ridge_l001_top_half__quarterly_l1_0.10": {
+        "model": "ridge_l001_top_half",
+        "timing": "quarterly_l1_0.10"
+      },
+      "ridge_l001_top_half__quarterly_l1_0.20": {
+        "model": "ridge_l001_top_half",
+        "timing": "quarterly_l1_0.20"
+      },
+      "ridge_l01_top2__monthly": {
+        "model": "ridge_l01_top2",
+        "timing": "monthly"
+      },
+      "ridge_l01_top2__quarterly": {
+        "model": "ridge_l01_top2",
+        "timing": "quarterly"
+      },
+      "ridge_l01_top2__quarterly_l1_0.10": {
+        "model": "ridge_l01_top2",
+        "timing": "quarterly_l1_0.10"
+      },
+      "ridge_l01_top2__quarterly_l1_0.20": {
+        "model": "ridge_l01_top2",
+        "timing": "quarterly_l1_0.20"
+      },
+      "ridge_l01_top_half__monthly": {
+        "model": "ridge_l01_top_half",
+        "timing": "monthly"
+      },
+      "ridge_l01_top_half__quarterly": {
+        "model": "ridge_l01_top_half",
+        "timing": "quarterly"
+      },
+      "ridge_l01_top_half__quarterly_l1_0.10": {
+        "model": "ridge_l01_top_half",
+        "timing": "quarterly_l1_0.10"
+      },
+      "ridge_l01_top_half__quarterly_l1_0.20": {
+        "model": "ridge_l01_top_half",
+        "timing": "quarterly_l1_0.20"
+      },
+      "ridge_l1_top2__monthly": {
+        "model": "ridge_l1_top2",
+        "timing": "monthly"
+      },
+      "ridge_l1_top2__quarterly": {
+        "model": "ridge_l1_top2",
+        "timing": "quarterly"
+      },
+      "ridge_l1_top2__quarterly_l1_0.10": {
+        "model": "ridge_l1_top2",
+        "timing": "quarterly_l1_0.10"
+      },
+      "ridge_l1_top2__quarterly_l1_0.20": {
+        "model": "ridge_l1_top2",
+        "timing": "quarterly_l1_0.20"
+      },
+      "ridge_l1_top_half__monthly": {
+        "model": "ridge_l1_top_half",
+        "timing": "monthly"
+      },
+      "ridge_l1_top_half__quarterly": {
+        "model": "ridge_l1_top_half",
+        "timing": "quarterly"
+      },
+      "ridge_l1_top_half__quarterly_l1_0.10": {
+        "model": "ridge_l1_top_half",
+        "timing": "quarterly_l1_0.10"
+      },
+      "ridge_l1_top_half__quarterly_l1_0.20": {
+        "model": "ridge_l1_top_half",
+        "timing": "quarterly_l1_0.20"
+      },
+      "score_available__monthly": {
+        "model": "score_available",
+        "timing": "monthly"
+      },
+      "score_available__quarterly": {
+        "model": "score_available",
+        "timing": "quarterly"
+      },
+      "score_available__quarterly_l1_0.10": {
+        "model": "score_available",
+        "timing": "quarterly_l1_0.10"
+      },
+      "score_available__quarterly_l1_0.20": {
+        "model": "score_available",
+        "timing": "quarterly_l1_0.20"
+      },
+      "unfiltered__monthly": {
+        "model": "unfiltered",
+        "timing": "monthly"
+      },
+      "unfiltered__quarterly": {
+        "model": "unfiltered",
+        "timing": "quarterly"
+      },
+      "unfiltered__quarterly_l1_0.10": {
+        "model": "unfiltered",
+        "timing": "quarterly_l1_0.10"
+      },
+      "unfiltered__quarterly_l1_0.20": {
+        "model": "unfiltered",
+        "timing": "quarterly_l1_0.20"
+      }
+    },
+    "duration_threshold_search": false,
+    "evaluation_cases": 480,
+    "models": {
+      "rank_mean5_top2": {
+        "family": "rank",
+        "kind": "selected",
+        "score": "rank_mean5",
+        "width": "top2"
+      },
+      "rank_mean5_top_half": {
+        "family": "rank",
+        "kind": "selected",
+        "score": "rank_mean5",
+        "width": "top_half"
+      },
+      "rank_r126_top2": {
+        "family": "rank",
+        "kind": "selected",
+        "score": "rank_r126",
+        "width": "top2"
+      },
+      "rank_r126_top_half": {
+        "family": "rank",
+        "kind": "selected",
+        "score": "rank_r126",
+        "width": "top_half"
+      },
+      "rank_r21_top2": {
+        "family": "rank",
+        "kind": "selected",
+        "score": "rank_r21",
+        "width": "top2"
+      },
+      "rank_r21_top_half": {
+        "family": "rank",
+        "kind": "selected",
+        "score": "rank_r21",
+        "width": "top_half"
+      },
+      "rank_r63_top2": {
+        "family": "rank",
+        "kind": "selected",
+        "score": "rank_r63",
+        "width": "top2"
+      },
+      "rank_r63_top_half": {
+        "family": "rank",
+        "kind": "selected",
+        "score": "rank_r63",
+        "width": "top_half"
+      },
+      "rank_short_minus_long_top2": {
+        "family": "rank",
+        "kind": "selected",
+        "score": "rank_short_minus_long",
+        "width": "top2"
+      },
+      "rank_short_minus_long_top_half": {
+        "family": "rank",
+        "kind": "selected",
+        "score": "rank_short_minus_long",
+        "width": "top_half"
+      },
+      "rank_skip12_1_top2": {
+        "family": "rank",
+        "kind": "selected",
+        "score": "rank_skip12_1",
+        "width": "top2"
+      },
+      "rank_skip12_1_top_half": {
+        "family": "rank",
+        "kind": "selected",
+        "score": "rank_skip12_1",
+        "width": "top_half"
+      },
+      "ridge_l001_top2": {
+        "family": "linear",
+        "kind": "selected",
+        "score": "ridge_l001",
+        "width": "top2"
+      },
+      "ridge_l001_top_half": {
+        "family": "linear",
+        "kind": "selected",
+        "score": "ridge_l001",
+        "width": "top_half"
+      },
+      "ridge_l01_top2": {
+        "family": "linear",
+        "kind": "selected",
+        "score": "ridge_l01",
+        "width": "top2"
+      },
+      "ridge_l01_top_half": {
+        "family": "linear",
+        "kind": "selected",
+        "score": "ridge_l01",
+        "width": "top_half"
+      },
+      "ridge_l1_top2": {
+        "family": "linear",
+        "kind": "selected",
+        "score": "ridge_l1",
+        "width": "top2"
+      },
+      "ridge_l1_top_half": {
+        "family": "linear",
+        "kind": "selected",
+        "score": "ridge_l1",
+        "width": "top_half"
+      },
+      "score_available": {
+        "family": "control",
+        "kind": "availability_control",
+        "score": null,
+        "width": null
+      },
+      "unfiltered": {
+        "family": "control",
+        "kind": "saved_control",
+        "parent_model": "seven_sleeves",
+        "score": null,
+        "width": null
+      }
+    },
+    "paired_duration": {
+      "cap": 0.02,
+      "cases": 18,
+      "policies": "three training-selected headlines, same original adoption indices"
+    },
+    "timings": {
+      "monthly": {
+        "base": "monthly",
+        "threshold": null
+      },
+      "quarterly": {
+        "base": "quarterly",
+        "threshold": null
+      },
+      "quarterly_l1_0.10": {
+        "base": "quarterly",
+        "threshold": 0.1
+      },
+      "quarterly_l1_0.20": {
+        "base": "quarterly",
+        "threshold": 0.2
+      }
+    }
+  }
+}

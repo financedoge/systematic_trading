@@ -86,6 +86,7 @@ def worker(request_path,output):
     before=time.perf_counter()
     file_process_map(replay_bundle,[str(bundle) for bundle in bundles],directory=output/'replay-pool',workers=replay_workers)
     write_json(output/'preparation.json',dict(workers=workers,replay_workers=replay_workers,
+        feature_reuse_enabled=usd.feature_reuse_enabled(data),
         decisions=len(decisions_days),bundles=len(bundles),input_bytes=input_bytes,
         targets_wall_seconds=target_seconds,replay_wall_seconds=time.perf_counter()-before,
         elapsed_seconds=time.perf_counter()-started,transport='files',aggregate_memory_limit_bytes=None,

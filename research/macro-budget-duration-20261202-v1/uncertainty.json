@@ -1,0 +1,64 @@
+{
+  "block_sessions": 20,
+  "caveat": "Conditional on frozen choices and reused historical sample; no lifetime-search adjustment or fresh holdout claim.",
+  "circular": true,
+  "comparisons": {
+    "duration_2pct__monthly minus availability_only__monthly": {
+      "annualized_mean_return_difference_95": [
+        -0.010763370916032602,
+        0.0025028462209876544
+      ],
+      "sharpe_difference_95": [
+        -0.11068731885867697,
+        0.12830946275584762
+      ]
+    },
+    "duration_2pct__quarterly minus duration_2pct__monthly": {
+      "annualized_mean_return_difference_95": [
+        -0.0038621296910368607,
+        0.01206499918241776
+      ],
+      "sharpe_difference_95": [
+        -0.11048197989143356,
+        0.22210368936315866
+      ]
+    },
+    "old_strategic__quarterly minus old_strategic__monthly": {
+      "annualized_mean_return_difference_95": [
+        -0.0008127688792098848,
+        0.010246788527452793
+      ],
+      "sharpe_difference_95": [
+        -0.029822187078003375,
+        0.1920529308952324
+      ]
+    },
+    "seven_sleeves__monthly minus old_strategic__monthly": {
+      "annualized_mean_return_difference_95": [
+        -0.012849346574124804,
+        0.022391824867294505
+      ],
+      "sharpe_difference_95": [
+        -0.32950753301862334,
+        0.3902156025282837
+      ]
+    },
+    "seven_sleeves__quarterly minus seven_sleeves__monthly": {
+      "annualized_mean_return_difference_95": [
+        -0.0053004304500701765,
+        0.010801852883037198
+      ],
+      "sharpe_difference_95": [
+        -0.12737209048473172,
+        0.1854293428399501
+      ]
+    }
+  },
+  "draws": 2000,
+  "paired": true,
+  "seed": 20261202,
+  "window": [
+    "2023-01-03",
+    "2026-11-30"
+  ]
+}

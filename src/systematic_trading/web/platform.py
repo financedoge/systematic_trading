@@ -7,6 +7,7 @@ from systematic_trading.presentation.templates import load_template
 from systematic_trading.chart_navigation import with_chart_navigation
 from systematic_trading.web.shell import with_app_shell
 from systematic_trading.web.backup_panel import BACKUP_PANEL_HTML
+from systematic_trading.web.calculation_progress_panel import CALCULATION_PROGRESS_HTML
 from systematic_trading.storage.backup_status import backup_status
 from pathlib import Path
 
@@ -30,7 +31,7 @@ def platform_health_portal() -> HTMLResponse:
 @lru_cache(maxsize=1)
 def _platform_health_portal_html() -> str:
     page = _PLATFORM_HTML.replace(
-        '    <div class="layout">', BACKUP_PANEL_HTML + '\n    <div class="layout">', 1
+        '    <div class="layout">', BACKUP_PANEL_HTML + CALCULATION_PROGRESS_HTML + '\n    <div class="layout">', 1
     )
     return with_app_shell(page, "system")
 

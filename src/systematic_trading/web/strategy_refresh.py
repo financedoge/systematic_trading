@@ -58,10 +58,10 @@ _POLL_SCRIPT = """<script>
       }
       const messages=[label,status.strategy_freshness_message];
       const job=status.research_job;
-      if(job==='tracked-strategies'){
-        const count=(status.compute?.completed||[]).length;
-        const total=status.compute?.resources?.jobs;
-        messages.push('Calculating strategies'+(total?` (${count}/${total} runs complete)`:'')+'; showing the last complete report.');
+      if(status.progress?.summary){
+        messages.push(status.progress.summary);
+      } else if(job==='tracked-strategies'){
+        messages.push('Calculating strategies; showing the last complete report.');
       } else if(job==='strategy-fx'){
         messages.push('Checking observed FX for daily valuations.');
       } else if(job==='governed-publication'){

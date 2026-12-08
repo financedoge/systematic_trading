@@ -1,0 +1,846 @@
+{
+  "arms": {
+    "baseline": {
+      "eligible_for_incremental_claim": false,
+      "selected": "unfiltered__monthly"
+    },
+    "linear": {
+      "comparisons": {
+        "ridge_l001_top2__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "ridge_l001_top2__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "ridge_l001_top2__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "ridge_l001_top2__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "ridge_l001_top_half__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "ridge_l001_top_half__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "ridge_l001_top_half__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "ridge_l001_top_half__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "ridge_l01_top2__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "ridge_l01_top2__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "ridge_l01_top2__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "ridge_l01_top2__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "ridge_l01_top_half__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "ridge_l01_top_half__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "ridge_l01_top_half__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "ridge_l01_top_half__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "ridge_l1_top2__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "ridge_l1_top2__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "ridge_l1_top2__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "ridge_l1_top2__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "ridge_l1_top_half__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "ridge_l1_top_half__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "ridge_l1_top_half__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": true,
+          "stress_guards": false
+        },
+        "ridge_l1_top_half__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": true,
+          "stress_guards": false
+        }
+      },
+      "eligible": [
+        "ridge_l1_top2__monthly",
+        "ridge_l001_top2__quarterly",
+        "ridge_l1_top_half__monthly",
+        "ridge_l01_top2__quarterly",
+        "ridge_l01_top2__monthly",
+        "ridge_l001_top2__monthly",
+        "ridge_l001_top_half__quarterly",
+        "ridge_l01_top_half__quarterly",
+        "ridge_l1_top_half__quarterly",
+        "ridge_l1_top2__quarterly",
+        "ridge_l01_top_half__monthly"
+      ],
+      "eligible_for_incremental_claim": true,
+      "operational_decision": "retain baseline",
+      "raw_best_training": "ridge_l1_top2__monthly",
+      "selected": "ridge_l1_top2__monthly"
+    },
+    "rank": {
+      "comparisons": {
+        "rank_mean5_top2__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_mean5_top2__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_mean5_top2__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_mean5_top2__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_mean5_top_half__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_mean5_top_half__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_mean5_top_half__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_mean5_top_half__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_r126_top2__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_r126_top2__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_r126_top2__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_r126_top2__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": true,
+          "stress_guards": false
+        },
+        "rank_r126_top_half__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_r126_top_half__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_r126_top_half__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_r126_top_half__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_r21_top2__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_r21_top2__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_r21_top2__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_r21_top2__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_r21_top_half__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_r21_top_half__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_r21_top_half__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_r21_top_half__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_r63_top2__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_r63_top2__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_r63_top2__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_r63_top2__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_r63_top_half__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_r63_top_half__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_r63_top_half__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_r63_top_half__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_short_minus_long_top2__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_short_minus_long_top2__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_short_minus_long_top2__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_short_minus_long_top2__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_short_minus_long_top_half__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_short_minus_long_top_half__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_short_minus_long_top_half__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_short_minus_long_top_half__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_skip12_1_top2__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_skip12_1_top2__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_skip12_1_top2__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_skip12_1_top2__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_skip12_1_top_half__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_skip12_1_top_half__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_skip12_1_top_half__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_skip12_1_top_half__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": true,
+          "stress_guards": true
+        }
+      },
+      "eligible": [
+        "rank_mean5_top2__quarterly",
+        "rank_r21_top2__quarterly",
+        "rank_mean5_top_half__quarterly",
+        "rank_r63_top2__quarterly",
+        "rank_skip12_1_top2__monthly",
+        "rank_r126_top2__monthly",
+        "rank_skip12_1_top2__quarterly_l1_0.10",
+        "rank_mean5_top2__monthly",
+        "rank_r63_top_half__quarterly",
+        "rank_r126_top2__quarterly",
+        "rank_skip12_1_top2__quarterly_l1_0.20",
+        "rank_skip12_1_top_half__quarterly_l1_0.10",
+        "rank_skip12_1_top_half__monthly",
+        "rank_skip12_1_top_half__quarterly_l1_0.20",
+        "rank_r126_top_half__quarterly",
+        "rank_r63_top2__monthly",
+        "rank_r126_top_half__monthly",
+        "rank_r126_top2__quarterly_l1_0.10",
+        "rank_mean5_top_half__monthly",
+        "rank_r21_top_half__monthly",
+        "rank_r21_top_half__quarterly",
+        "rank_r63_top_half__monthly"
+      ],
+      "eligible_for_incremental_claim": true,
+      "operational_decision": "retain baseline",
+      "raw_best_training": "rank_mean5_top2__quarterly",
+      "selected": "rank_mean5_top2__quarterly"
+    }
+  },
+  "calibration_sha256": "0090888ed92a731e4cb97f9c2c7c3c92721876122253ff62311dd845ef99191e",
+  "families": {
+    "linear": {
+      "comparisons": {
+        "ridge_l001_top2__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "ridge_l001_top2__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "ridge_l001_top2__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "ridge_l001_top2__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "ridge_l001_top_half__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "ridge_l001_top_half__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "ridge_l001_top_half__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "ridge_l001_top_half__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "ridge_l01_top2__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "ridge_l01_top2__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "ridge_l01_top2__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "ridge_l01_top2__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "ridge_l01_top_half__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "ridge_l01_top_half__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "ridge_l01_top_half__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "ridge_l01_top_half__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "ridge_l1_top2__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "ridge_l1_top2__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "ridge_l1_top2__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "ridge_l1_top2__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "ridge_l1_top_half__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "ridge_l1_top_half__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "ridge_l1_top_half__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": true,
+          "stress_guards": false
+        },
+        "ridge_l1_top_half__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": true,
+          "stress_guards": false
+        }
+      },
+      "eligible": [
+        "ridge_l1_top2__monthly",
+        "ridge_l001_top2__quarterly",
+        "ridge_l1_top_half__monthly",
+        "ridge_l01_top2__quarterly",
+        "ridge_l01_top2__monthly",
+        "ridge_l001_top2__monthly",
+        "ridge_l001_top_half__quarterly",
+        "ridge_l01_top_half__quarterly",
+        "ridge_l1_top_half__quarterly",
+        "ridge_l1_top2__quarterly",
+        "ridge_l01_top_half__monthly"
+      ],
+      "eligible_for_incremental_claim": true,
+      "operational_decision": "retain baseline",
+      "raw_best_training": "ridge_l1_top2__monthly",
+      "selected": "ridge_l1_top2__monthly"
+    },
+    "rank": {
+      "comparisons": {
+        "rank_mean5_top2__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_mean5_top2__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_mean5_top2__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_mean5_top2__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_mean5_top_half__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_mean5_top_half__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_mean5_top_half__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_mean5_top_half__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_r126_top2__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_r126_top2__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_r126_top2__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_r126_top2__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": true,
+          "stress_guards": false
+        },
+        "rank_r126_top_half__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_r126_top_half__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_r126_top_half__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_r126_top_half__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_r21_top2__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_r21_top2__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_r21_top2__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_r21_top2__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_r21_top_half__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_r21_top_half__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_r21_top_half__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_r21_top_half__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_r63_top2__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_r63_top2__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_r63_top2__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_r63_top2__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_r63_top_half__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_r63_top_half__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_r63_top_half__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_r63_top_half__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_short_minus_long_top2__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_short_minus_long_top2__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_short_minus_long_top2__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_short_minus_long_top2__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_short_minus_long_top_half__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_short_minus_long_top_half__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_short_minus_long_top_half__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_short_minus_long_top_half__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_skip12_1_top2__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_skip12_1_top2__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_skip12_1_top2__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_skip12_1_top2__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_skip12_1_top_half__monthly": {
+          "control": "score_available__monthly",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_skip12_1_top_half__quarterly": {
+          "control": "score_available__quarterly",
+          "primary_guard": false,
+          "stress_guards": false
+        },
+        "rank_skip12_1_top_half__quarterly_l1_0.10": {
+          "control": "score_available__quarterly_l1_0.10",
+          "primary_guard": true,
+          "stress_guards": true
+        },
+        "rank_skip12_1_top_half__quarterly_l1_0.20": {
+          "control": "score_available__quarterly_l1_0.20",
+          "primary_guard": true,
+          "stress_guards": true
+        }
+      },
+      "eligible": [
+        "rank_mean5_top2__quarterly",
+        "rank_r21_top2__quarterly",
+        "rank_mean5_top_half__quarterly",
+        "rank_r63_top2__quarterly",
+        "rank_skip12_1_top2__monthly",
+        "rank_r126_top2__monthly",
+        "rank_skip12_1_top2__quarterly_l1_0.10",
+        "rank_mean5_top2__monthly",
+        "rank_r63_top_half__quarterly",
+        "rank_r126_top2__quarterly",
+        "rank_skip12_1_top2__quarterly_l1_0.20",
+        "rank_skip12_1_top_half__quarterly_l1_0.10",
+        "rank_skip12_1_top_half__monthly",
+        "rank_skip12_1_top_half__quarterly_l1_0.20",
+        "rank_r126_top_half__quarterly",
+        "rank_r63_top2__monthly",
+        "rank_r126_top_half__monthly",
+        "rank_r126_top2__quarterly_l1_0.10",
+        "rank_mean5_top_half__monthly",
+        "rank_r21_top_half__monthly",
+        "rank_r21_top_half__quarterly",
+        "rank_r63_top_half__monthly"
+      ],
+      "eligible_for_incremental_claim": true,
+      "operational_decision": "retain baseline",
+      "raw_best_training": "rank_mean5_top2__quarterly",
+      "selected": "rank_mean5_top2__quarterly"
+    }
+  },
+  "headline": [
+    "unfiltered__monthly",
+    "rank_mean5_top2__quarterly",
+    "ridge_l1_top2__monthly"
+  ],
+  "operational_decision": "retain incumbent; research candidates only",
+  "protocol_sha256": "b31d1ed96209e146d866c5f0bd26576400c7ed2a68205a774176218d670cd7ce",
+  "selected_at": "2026-12-02T16:52:48.292535+00:00",
+  "weakest_policy": "ridge_l1_top2__monthly"
+}

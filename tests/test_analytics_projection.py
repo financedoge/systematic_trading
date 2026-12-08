@@ -258,10 +258,22 @@ def test_deferred_strategy_calculation_is_waiting_not_an_error(tmp_path, monkeyp
     alerts = [json.loads(line) for line in alerts_path.read_text().splitlines()] if alerts_path.exists() else []
     assert not any(event['event_type'] == 'analytics_tracked-strategies' for event in alerts)
     assert "publish_strategies" in calls  # Serving is not blocked by a waiting calculation.
+    # An interrupted service must still complete actual post-resume work. A
+    # deferred calculation is neither an error nor successful verification.
+    from datetime import UTC, datetime, timedelta
+    service._status['interruption'] = dict(detected_at=(datetime.now(UTC)-timedelta(seconds=1)).isoformat(),
+        pending_lanes=['research'], verified_lanes={})
+    service._lane_errors['watchdog'] = {'host-interruption': 'Monitoring paused'}
+    status = service.refresh('research')
+    assert status['interruption']['pending_lanes'] == ['research']
+    assert not status['interruption']['verified_lanes']
+    assert 'host-interruption' in status['errors']
     # A later successful refresh clears the waiting marker.
     monkeypatch.setattr(module, "refresh_tracked_strategies", lambda *args: False)
-    status = service.refresh()
+    status = service.refresh('research')
     assert status["deferred"] == {} and status["errors"] == {}
+    assert status['interruption']['pending_lanes'] == []
+    assert status['interruption']['recovered_at']
 
 
 def test_file_import_is_idempotent_and_removed_rows_disappear(tmp_path):

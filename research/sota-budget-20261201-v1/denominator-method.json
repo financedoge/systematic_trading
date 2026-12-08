@@ -1,0 +1,9 @@
+{
+  "declared_at": "2026-12-01T16:10:08.639961+00:00",
+  "criterion": "Lowest net cumulative capital-weighted daily invested-sleeve return among exposed risky ETFs",
+  "daily_return": "actual net per-symbol contribution / (previous-close held market value + executed buy notional)",
+  "compounding": "Product of (1 + daily_return) minus one over the declared window; no-capital days have zero return",
+  "limitations": "Capital-weighted daily invested-sleeve proxy, not an exact time-weighted return; same-day buys treated as start-of-day capital. Actual fill fees included in contribution; sale proceeds are not new capital.",
+  "eligibility": "Require positive invested denominator on at least one day; exclude CASH and BIL; alphabetical tie break",
+  "declaration_scope": "Denominator resolved before inspecting study outcomes; no candidate selection or performance tuning"
+}

@@ -1,0 +1,89 @@
+{
+  "comparisons": {
+    "parent__restore__treasury_exempt__monthly": {
+      "21": {
+        "sharpe_difference_95": [
+          -0.6181938946038463,
+          0.05615748508094129
+        ],
+        "annualized_mean_return_difference_95": [
+          -0.08542972522614814,
+          -0.01894771072970777
+        ],
+        "draws": 2000,
+        "seed": 20261223
+      },
+      "63": {
+        "sharpe_difference_95": [
+          -0.5327126057187316,
+          -0.02340280575261342
+        ],
+        "annualized_mean_return_difference_95": [
+          -0.07721697144694849,
+          -0.027658417281263267
+        ],
+        "draws": 2000,
+        "seed": 20261265
+      },
+      "126": {
+        "sharpe_difference_95": [
+          -0.5000241389946162,
+          -0.06530144646483887
+        ],
+        "annualized_mean_return_difference_95": [
+          -0.07389710288282063,
+          -0.029994067500589902
+        ],
+        "draws": 2000,
+        "seed": 20261328
+      }
+    },
+    "parent__latch__treasury_exempt__monthly": {
+      "21": {
+        "sharpe_difference_95": [
+          -0.6144228007298865,
+          0.25459696501403983
+        ],
+        "annualized_mean_return_difference_95": [
+          -0.09922335343573553,
+          -0.01201320103541586
+        ],
+        "draws": 2000,
+        "seed": 20261223
+      },
+      "63": {
+        "sharpe_difference_95": [
+          -0.5396749742153504,
+          0.21162749903321904
+        ],
+        "annualized_mean_return_difference_95": [
+          -0.08923887239529404,
+          -0.020677494598369567
+        ],
+        "draws": 2000,
+        "seed": 20261265
+      },
+      "126": {
+        "sharpe_difference_95": [
+          -0.5260912478547557,
+          0.23423168989251927
+        ],
+        "annualized_mean_return_difference_95": [
+          -0.0905208259875136,
+          -0.018896550632709428
+        ],
+        "draws": 2000,
+        "seed": 20261328
+      }
+    }
+  },
+  "baseline": "parent__scheduled__treasury_exempt__monthly",
+  "window": [
+    "2021-01-04",
+    "2026-11-30"
+  ],
+  "paired": true,
+  "circular_blocks": true,
+  "selection_corrected": false,
+  "interpretation": "Conditional on fixed training selections. Diagnostic cells remain diagnostic. Not lifetime-search-adjusted, not an untouched holdout test."
+}

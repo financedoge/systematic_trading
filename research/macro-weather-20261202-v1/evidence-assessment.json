@@ -1,0 +1,38 @@
+{
+  "authority": {
+    "allocation": false,
+    "execution": false,
+    "monitoring": false,
+    "promotion": false
+  },
+  "candidate_id": "macro__monthly",
+  "dossier_fingerprint": "fb239acbcb46b522b5f140e75666b7e830a6905655916eeabe9f3d35d06568af",
+  "evidence_gaps": [
+    "No prospective data or app-owned monitored composite; short evaluation sample and uncertain conditional state responses."
+  ],
+  "integrity_and_claim_issues": [],
+  "net_verdict": "not_established",
+  "policy_sha256": "6335fdb51082f56eabea53b75be5c30b42fdcc4edf972a18dcb819614a9dac58",
+  "policy_version": "research-evidence-v1",
+  "purpose": "retain_research",
+  "requested_stage": "ready_for_human_review",
+  "schema_version": 1,
+  "status": "research_evidence_reviewable",
+  "study_id": "macro-weather-20261202-v1",
+  "validator_sha256": "7a69022bead50b35a7f8590f9de96e1864180836063f1c4a0a65dd0c770619bf",
+  "verified_artifacts": [
+    "research\\macro-weather-20261202-v1\\protocol.json",
+    "research\\macro-weather-20261202-v1\\input-receipt.json",
+    "research\\macro-weather-20261202-v1\\selection.json",
+    "research\\macro-weather-20261202-v1\\grid-results.json",
+    "research\\macro-weather-20261202-v1\\controls.json",
+    "research\\macro-weather-20261202-v1\\uncertainty.json",
+    "research\\macro-weather-20261202-v1\\forecast-diagnostics.json",
+    "research\\macro-weather-20261202-v1\\weakest.json",
+    "research\\macro-weather-20261202-v1\\native-validation.json"
+  ],
+  "warnings": [
+    "Chronological separation is not a claim of untouched or prospective validation",
+    "Checklist verifies supplied file integrity and declarations; reviewer must assess scientific adequacy and provenance"
+  ]
+}

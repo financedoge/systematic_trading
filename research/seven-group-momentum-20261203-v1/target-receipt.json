@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "var\\research\\seven-group-momentum-20261203-v1\\target-audit.json.gz": "8eceef165d3f7e54e59782598043f024f45f57e2ab2bfedc2902535fbed8cd5d",
+    "var\\research\\seven-group-momentum-20261203-v1\\targets.npz": "f88eb1e612c58d23e3a1bf071c90e57a764893dadae3ada7b7e8f6d083b8a51f"
+  },
+  "cache": {
+    "entries": 2048,
+    "hits": 28993,
+    "misses": 2291,
+    "polished_geometries": 4
+  },
+  "completed_at": "2026-12-02T16:50:22.705143+00:00",
+  "decisions": 2077,
+  "elapsed_seconds": 119.48592919996008,
+  "exact_unfiltered_target": true,
+  "implementation_seal_sha256": "1273c2f362e3723baaa1f714ae720e3a83d276a48db4126b02d929088df0d4a5",
+  "models": [
+    "unfiltered",
+    "score_available",
+    "rank_r21_top2",
+    "rank_r21_top_half",
+    "rank_r63_top2",
+    "rank_r63_top_half",
+    "rank_r126_top2",
+    "rank_r126_top_half",
+    "rank_skip12_1_top2",
+    "rank_skip12_1_top_half",
+    "rank_short_minus_long_top2",
+    "rank_short_minus_long_top_half",
+    "rank_mean5_top2",
+    "rank_mean5_top_half",
+    "ridge_l001_top2",
+    "ridge_l001_top_half",
+    "ridge_l01_top2",
+    "ridge_l01_top_half",
+    "ridge_l1_top2",
+    "ridge_l1_top_half"
+  ],
+  "portfolio_outcomes": false,
+  "score_receipt_sha256": "57cb3e4f6868d9da4c147b24a3fca32acf4306980529e563443b2bd323ebc2c1",
+  "symbols": 52
+}

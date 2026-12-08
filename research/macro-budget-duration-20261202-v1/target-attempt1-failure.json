@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-02T15:48:24.059996+00:00",
+  "exception": "ValueError: Maximum-entropy allocation did not converge: Inequality constraints incompatible",
+  "implementation_seal_sha256": "1ba8f30c8583c6f2299a58704aea2729dc02ec459c94dc2ad0a23229c5454550",
+  "performance_calculated": false,
+  "protocol_sha256": "d5d928d7e7065f69f4b56ea14ff80776a0d0b683baaccf0de081ef4bbc0733d1",
+  "source_changed": false,
+  "stage": "targets",
+  "status": "failed",
+  "target_receipt_exists": false
+}

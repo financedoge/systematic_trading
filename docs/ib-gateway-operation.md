@@ -37,6 +37,46 @@ Use a separate unused client ID for manual probes. Do not operate a second TWS/G
 
 The receiving PC's local policy uses `D:/systematic_trading_runtime/market-data/hot` for raw writes. The recorder, catalog/replay CLIs and audit API now honor the same `ST_MARKET_DATA_STORAGE_POLICY_PATH`; an explicit CLI `--storage-policy` still takes precedence. Keep the policy file local to each PC and configure existing writable disks. The NAS path in that policy is only a destination: PostgreSQL/SQLite snapshots do not back up raw intraday files.
 
+## Mobile sessions and login recovery
+
+The operator confirmed on December 1, 2026 that Gateway uses the Paper toggle
+with the same username used for live trading on the phone. IBKR documents that
+starting a mobile trading session can terminate an existing desktop session for
+the same username. This is a plausible interruption path, not proof that a
+session collision caused the reported wrong-password message. See the
+[IBKR session-handoff FAQ](https://www.interactivebrokers.com/support/faq/content/start-trading-session-mobile-device-41574413).
+
+The local `C:/Jts/ibgateway/1050/launcher.log` records the following December 1
+timeline, in **Asia/Shanghai**:
+
+- **08:00:10:** daily restart restored the session and authenticated successfully;
+  `jts.ini` also recorded `AutoRestart=1`.
+- **22:08:59:** login attempts were temporarily blocked, with a further
+  **2 minutes 41 seconds** to wait.
+- **22:13:54:** password authentication succeeded after a full relaunch.
+
+Both the relaunch and cooldown had occurred before success, so these records do
+not establish which resolved the failure or prove that the password was wrong.
+The encrypted session logs were not decoded; the initiating disconnect remains
+unconfirmed. Do not interpret a launcher message alone as proof that daily Auto
+Restart was disabled when the same log shows a successful daily session restore.
+
+For recovery, end any competing mobile **trading** session, wait out the displayed
+cooldown without repeated login attempts, then fully exit and relaunch Gateway
+in Paper mode if its existing login remains stuck. Retain IB Key/two-factor
+authentication. Daily Auto Restart does not remove the weekly manual
+authentication requirement. See [IBKR restart guidance](https://www.interactivebrokers.com/support/faq/content/29091366)
+and [restart considerations](https://www.ibkrguides.com/traderworkstation/auto-restart-considerations.htm).
+After login, verify API health and fresh matched reconciliation before routing;
+do not clear fills, approval records or broker guards to restore readiness.
+
+A separate paper login is an option only if the account actually exposes separate
+paper credentials under Client Portal → Settings → Account Configuration → Paper
+Trading Account; do not assume every Paper-toggle account has them. See
+[Manage Paper Trading Account](https://www.ibkrguides.com/clientportal/papertradingaccount.htm).
+Separate credentials also do not guarantee shared live market data on two
+devices: [IBKR documents additional subscription/sharing restrictions](https://www.interactivebrokers.com/support/faq/content/live-paper-accounts-open-different-23298934).
+
 ## Startup and validation
 
 Use the normal `scripts/stop_local_platform.ps1 -KeepInfrastructure` and `scripts/start_local_platform.ps1` for a coordinated restart. The `ib_tws_api` state/service identifier and probe filename are retained for compatibility and cover both TWS and Gateway.

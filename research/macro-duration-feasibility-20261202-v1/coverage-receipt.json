@@ -1,0 +1,406 @@
+{
+  "by_symbol": {
+    "AGG": {
+      "first_ready_close": "2020-01-29",
+      "latest": {
+        "accession": "0001410368-26-108090",
+        "as_of": "2026-08-31",
+        "available_at": "2026-10-24T03:59:59.999999+00:00",
+        "curve_stress100bp_norm": {
+          "USD_reported_fund_rate": "0.05764646082331648642957574533"
+        },
+        "monetary_unit_verified": true,
+        "normalization_version": "nport-usd-keyrate-norm-v1",
+        "public_date": "2026-10-23",
+        "publication_age_days": 38,
+        "ready": true,
+        "reason": "ready",
+        "report_age_days": 91,
+        "source_sha256": "0427598f22aad70995fa2c1b7c1d29620bdf2c43b7e5b7b6eebec80ddc0eb28e",
+        "stress100bp_norm": 0.05764646082331649
+      },
+      "ready_closes_2020_plus": 1719,
+      "ready_closes_from_feb3_2020": 1716,
+      "total_closes_2020_plus": 1737,
+      "total_closes_from_feb3_2020": 1716
+    },
+    "EMB": {
+      "first_ready_close": "2019-12-26",
+      "latest": {
+        "accession": "0001410368-26-099861",
+        "as_of": "2026-07-31",
+        "available_at": "2026-09-26T03:59:59.999999+00:00",
+        "curve_stress100bp_norm": {
+          "USD_reported_fund_rate": "0.05976319549315123098906975638"
+        },
+        "monetary_unit_verified": true,
+        "normalization_version": "nport-usd-keyrate-norm-v1",
+        "public_date": "2026-09-25",
+        "publication_age_days": 66,
+        "ready": true,
+        "reason": "ready",
+        "report_age_days": 122,
+        "source_sha256": "c3587b6af092b71e0a934c04c53a668e95bcf43e0b31a06eec8e1717abd5075c",
+        "stress100bp_norm": 0.05976319549315123
+      },
+      "ready_closes_2020_plus": 1737,
+      "ready_closes_from_feb3_2020": 1716,
+      "total_closes_2020_plus": 1737,
+      "total_closes_from_feb3_2020": 1716
+    },
+    "HYG": {
+      "first_ready_close": "2020-01-29",
+      "latest": {
+        "accession": "0001410368-26-108075",
+        "as_of": "2026-08-31",
+        "available_at": "2026-10-24T03:59:59.999999+00:00",
+        "curve_stress100bp_norm": {
+          "USD_reported_fund_rate": "0.01736200852939666937216029308"
+        },
+        "monetary_unit_verified": true,
+        "normalization_version": "nport-usd-keyrate-norm-v1",
+        "public_date": "2026-10-23",
+        "publication_age_days": 38,
+        "ready": true,
+        "reason": "ready",
+        "report_age_days": 91,
+        "source_sha256": "540407aa395d78a30feb2f2edb8732ec804fe5898a219bfb7633b7aadeeaab2f",
+        "stress100bp_norm": 0.01736200852939667
+      },
+      "ready_closes_2020_plus": 1719,
+      "ready_closes_from_feb3_2020": 1716,
+      "total_closes_2020_plus": 1737,
+      "total_closes_from_feb3_2020": 1716
+    },
+    "IBND": {
+      "first_ready_close": null,
+      "latest": {
+        "accession": "0001410368-26-089192",
+        "as_of": "2026-06-30",
+        "available_at": "2026-08-29T03:59:59.999999+00:00",
+        "curve_stress100bp_norm": {},
+        "monetary_unit_verified": false,
+        "normalization_version": "nport-usd-keyrate-norm-v1",
+        "public_date": "2026-08-28",
+        "publication_age_days": 94,
+        "ready": false,
+        "reason": "known_filing_source_unavailable_or_units_unqualified",
+        "report_age_days": 153,
+        "source_sha256": "23c144f4f5a4cedfddb1cd0bdc0174516e436ddbd85ae0043eb9ec4c4ac528a9",
+        "stress100bp_norm": null
+      },
+      "ready_closes_2020_plus": 0,
+      "ready_closes_from_feb3_2020": 0,
+      "total_closes_2020_plus": 1737,
+      "total_closes_from_feb3_2020": 1716
+    },
+    "IEF": {
+      "first_ready_close": "2020-01-29",
+      "latest": {
+        "accession": "0002071691-26-024228",
+        "as_of": "2026-08-31",
+        "available_at": "2026-10-23T03:59:59.999999+00:00",
+        "curve_stress100bp_norm": {
+          "USD_reported_fund_rate": "0.06992955041581492578806705374"
+        },
+        "monetary_unit_verified": true,
+        "normalization_version": "nport-usd-keyrate-norm-v1",
+        "public_date": "2026-10-22",
+        "publication_age_days": 39,
+        "ready": true,
+        "reason": "ready",
+        "report_age_days": 91,
+        "source_sha256": "f37cdf4892627eaedf21893223a00c007c4ea7c78f8cb67b83edb391bda6e76b",
+        "stress100bp_norm": 0.06992955041581493
+      },
+      "ready_closes_2020_plus": 1719,
+      "ready_closes_from_feb3_2020": 1716,
+      "total_closes_2020_plus": 1737,
+      "total_closes_from_feb3_2020": 1716
+    },
+    "IGOV": {
+      "first_ready_close": null,
+      "latest": {
+        "accession": "0001410368-26-099839",
+        "as_of": "2026-07-31",
+        "available_at": "2026-09-26T03:59:59.999999+00:00",
+        "curve_stress100bp_norm": {},
+        "monetary_unit_verified": false,
+        "normalization_version": "nport-usd-keyrate-norm-v1",
+        "public_date": "2026-09-25",
+        "publication_age_days": 66,
+        "ready": false,
+        "reason": "known_filing_source_unavailable_or_units_unqualified",
+        "report_age_days": 122,
+        "source_sha256": "23c144f4f5a4cedfddb1cd0bdc0174516e436ddbd85ae0043eb9ec4c4ac528a9",
+        "stress100bp_norm": null
+      },
+      "ready_closes_2020_plus": 0,
+      "ready_closes_from_feb3_2020": 0,
+      "total_closes_2020_plus": 1737,
+      "total_closes_from_feb3_2020": 1716
+    },
+    "LEMB": {
+      "first_ready_close": null,
+      "latest": {
+        "accession": "0001410368-26-099855",
+        "as_of": "2026-07-31",
+        "available_at": "2026-09-26T03:59:59.999999+00:00",
+        "curve_stress100bp_norm": {},
+        "monetary_unit_verified": false,
+        "normalization_version": "nport-usd-keyrate-norm-v1",
+        "public_date": "2026-09-25",
+        "publication_age_days": 66,
+        "ready": false,
+        "reason": "known_filing_source_unavailable_or_units_unqualified",
+        "report_age_days": 122,
+        "source_sha256": "23c144f4f5a4cedfddb1cd0bdc0174516e436ddbd85ae0043eb9ec4c4ac528a9",
+        "stress100bp_norm": null
+      },
+      "ready_closes_2020_plus": 0,
+      "ready_closes_from_feb3_2020": 0,
+      "total_closes_2020_plus": 1737,
+      "total_closes_from_feb3_2020": 1716
+    },
+    "LQD": {
+      "first_ready_close": "2020-01-29",
+      "latest": {
+        "accession": "0001410368-26-108086",
+        "as_of": "2026-08-31",
+        "available_at": "2026-10-24T03:59:59.999999+00:00",
+        "curve_stress100bp_norm": {
+          "USD_reported_fund_rate": "0.07746475477320201268431965054"
+        },
+        "monetary_unit_verified": true,
+        "normalization_version": "nport-usd-keyrate-norm-v1",
+        "public_date": "2026-10-23",
+        "publication_age_days": 38,
+        "ready": true,
+        "reason": "ready",
+        "report_age_days": 91,
+        "source_sha256": "4a0ad4d6274fef8d4e2a5ade269c0cfaa55bad26cec4c0174362bd4f86c4a1d3",
+        "stress100bp_norm": 0.07746475477320201
+      },
+      "ready_closes_2020_plus": 1719,
+      "ready_closes_from_feb3_2020": 1716,
+      "total_closes_2020_plus": 1737,
+      "total_closes_from_feb3_2020": 1716
+    },
+    "MBB": {
+      "first_ready_close": "2020-01-29",
+      "latest": {
+        "accession": "0001410368-26-108088",
+        "as_of": "2026-08-31",
+        "available_at": "2026-10-24T03:59:59.999999+00:00",
+        "curve_stress100bp_norm": {
+          "USD_reported_fund_rate": "0.05710539523960659393138728632"
+        },
+        "monetary_unit_verified": true,
+        "normalization_version": "nport-usd-keyrate-norm-v1",
+        "public_date": "2026-10-23",
+        "publication_age_days": 38,
+        "ready": true,
+        "reason": "ready",
+        "report_age_days": 91,
+        "source_sha256": "12528c12b74a3e1101c2e6c4c27e7b67632e150f0a2ce3c0a13dd5b337ba9709",
+        "stress100bp_norm": 0.057105395239606595
+      },
+      "ready_closes_2020_plus": 1719,
+      "ready_closes_from_feb3_2020": 1716,
+      "total_closes_2020_plus": 1737,
+      "total_closes_from_feb3_2020": 1716
+    },
+    "SHY": {
+      "first_ready_close": "2020-01-29",
+      "latest": {
+        "accession": "0002071691-26-024219",
+        "as_of": "2026-08-31",
+        "available_at": "2026-10-23T03:59:59.999999+00:00",
+        "curve_stress100bp_norm": {
+          "USD_reported_fund_rate": "0.01842837987350908364750731119"
+        },
+        "monetary_unit_verified": true,
+        "normalization_version": "nport-usd-keyrate-norm-v1",
+        "public_date": "2026-10-22",
+        "publication_age_days": 39,
+        "ready": true,
+        "reason": "ready",
+        "report_age_days": 91,
+        "source_sha256": "42afa71af2c7dfd135201e626b3377ca1958ca608977118e2b57ce62fe33fba1",
+        "stress100bp_norm": 0.018428379873509083
+      },
+      "ready_closes_2020_plus": 1719,
+      "ready_closes_from_feb3_2020": 1716,
+      "total_closes_2020_plus": 1737,
+      "total_closes_from_feb3_2020": 1716
+    },
+    "TIP": {
+      "first_ready_close": "2019-12-26",
+      "latest": {
+        "accession": "0002071691-26-023019",
+        "as_of": "2026-07-31",
+        "available_at": "2026-09-26T03:59:59.999999+00:00",
+        "curve_stress100bp_norm": {
+          "USD_reported_fund_rate": "0.06319950990344793247498107838"
+        },
+        "monetary_unit_verified": true,
+        "normalization_version": "nport-usd-keyrate-norm-v1",
+        "public_date": "2026-09-25",
+        "publication_age_days": 66,
+        "ready": true,
+        "reason": "ready",
+        "report_age_days": 122,
+        "source_sha256": "0fbe0f6f5cd32473210aad0beb4d8d6205614cdd440f9f4186e2c9e58af28650",
+        "stress100bp_norm": 0.06319950990344793
+      },
+      "ready_closes_2020_plus": 1737,
+      "ready_closes_from_feb3_2020": 1716,
+      "total_closes_2020_plus": 1737,
+      "total_closes_from_feb3_2020": 1716
+    },
+    "TLT": {
+      "first_ready_close": "2020-01-29",
+      "latest": {
+        "accession": "0002071691-26-024225",
+        "as_of": "2026-08-31",
+        "available_at": "2026-10-23T03:59:59.999999+00:00",
+        "curve_stress100bp_norm": {
+          "USD_reported_fund_rate": "0.1508466300911287157462775923"
+        },
+        "monetary_unit_verified": true,
+        "normalization_version": "nport-usd-keyrate-norm-v1",
+        "public_date": "2026-10-22",
+        "publication_age_days": 39,
+        "ready": true,
+        "reason": "ready",
+        "report_age_days": 91,
+        "source_sha256": "96faf09ee6d2eb8056cb591b770d799f84b20b1ba9f8f8f781fccd0167ad8a3a",
+        "stress100bp_norm": 0.15084663009112873
+      },
+      "ready_closes_2020_plus": 1719,
+      "ready_closes_from_feb3_2020": 1716,
+      "total_closes_2020_plus": 1737,
+      "total_closes_from_feb3_2020": 1716
+    }
+  },
+  "price_calendar_artifact": "var\\research\\macro-weather-20261202-v1\\inputs.npz",
+  "price_calendar_sha256": "52dfa47e5875a43272bb7ad9cc71088c6dc38e78b024a0d79c1a0cd5cfdba470",
+  "publication": {
+    "audit": {
+      "by_symbol": {
+        "AGG": {
+          "captured": 28,
+          "expected": 28,
+          "published": 28,
+          "qualified": 28
+        },
+        "EMB": {
+          "captured": 29,
+          "expected": 29,
+          "published": 29,
+          "qualified": 29
+        },
+        "HYG": {
+          "captured": 28,
+          "expected": 28,
+          "published": 28,
+          "qualified": 28
+        },
+        "IBND": {
+          "captured": 1,
+          "expected": 28,
+          "published": 28,
+          "qualified": 0
+        },
+        "IEF": {
+          "captured": 28,
+          "expected": 28,
+          "published": 28,
+          "qualified": 28
+        },
+        "IGOV": {
+          "captured": 1,
+          "expected": 28,
+          "published": 28,
+          "qualified": 0
+        },
+        "LEMB": {
+          "captured": 1,
+          "expected": 29,
+          "published": 29,
+          "qualified": 0
+        },
+        "LQD": {
+          "captured": 28,
+          "expected": 28,
+          "published": 28,
+          "qualified": 28
+        },
+        "MBB": {
+          "captured": 28,
+          "expected": 28,
+          "published": 28,
+          "qualified": 28
+        },
+        "SHY": {
+          "captured": 29,
+          "expected": 29,
+          "published": 29,
+          "qualified": 29
+        },
+        "TIP": {
+          "captured": 28,
+          "expected": 28,
+          "published": 28,
+          "qualified": 28
+        },
+        "TLT": {
+          "captured": 28,
+          "expected": 28,
+          "published": 28,
+          "qualified": 28
+        }
+      },
+      "captured_filings": 257,
+      "checks": [
+        "exact source hashes",
+        "SEC series and CIK identity",
+        "USD NAV balance",
+        "XML versus bulk all tenors",
+        "independent public index date",
+        "original acceptance timestamp"
+      ],
+      "current_inventory_sha256": "b6acd1de2fa44ee4ef4b5bea18c55230ddefbd2acda5eddad5e9f963b35eb3ae",
+      "errors": [],
+      "expected_source_filings": 339,
+      "limitation": "Bulk inventory ends 2026Q3, supplemented by seven verified August2026 reports public in October. Every known unavailable or unqualified filing is explicit. Current supported fund cohort is not a historical security master.",
+      "published_filings": 339,
+      "qualified_usd_filings": 254,
+      "source_inventory_sha256": "23c144f4f5a4cedfddb1cd0bdc0174516e436ddbd85ae0043eb9ec4c4ac528a9",
+      "unavailable_markers": 82
+    },
+    "batch_id": "6866386fa3e2343e19186f541b6fc6d76ad699d9760f559537b82e398670a447",
+    "contract": {
+      "acquisition_public_cutoff": "2026-11-30",
+      "asset_id": "sec-nport-usd-keyrate-risk-v1",
+      "availability": "End of evidenced public filing date in America/New_York; strictly before decision close.",
+      "cadence": "Latest observed public filing, historically quarterly; no synthetic monthly observations.",
+      "currency_policy": "Only vectors whose every reported currency is USD qualify; foreign units unresolved remain missing.",
+      "curve_identity": "USD_reported_fund_rate; SEC currency field does not establish a Treasury/real-yield curve.",
+      "formula": "100 * sum(abs(reported USD key-rate DV01)) / reported USD NAV",
+      "max_publication_age_days": 120,
+      "max_report_age_days": 180,
+      "meaning": "Non-cancelling adverse +/-100bp tenor sensitivity norm; not issuer duration or directional parallel loss.",
+      "missingness": "No backfill, forward fill beyond age gates, FX guess, current-duration substitution or synthetic scalar.",
+      "monitoring": "Publication/source hashes, identity/accounting/risk reconciliation, availability, report/publication age, missingness.",
+      "normalization_version": "nport-usd-keyrate-norm-v1",
+      "selection": "Latest report date publicly available, then latest acceptance timestamp; never backfill an amendment."
+    },
+    "files": {
+      "observations.json.gz": "df3a56dde65fe02eada7d8945d863f539559fece5a587ac31c9190ff183c7a8e"
+    },
+    "manifest_sha256": "e539118e12498b7e9633d1bbeb64354c0df4da30f59f832ee7a1538d9ef350da",
+    "publication": "D:\\projects\\systematic_trading\\var\\governance\\macro-duration-20261202-v1"
+  },
+  "status": "coverage only; no returns or strategy outcomes"
+}

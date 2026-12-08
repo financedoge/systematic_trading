@@ -1,0 +1,641 @@
+{
+  "macro__0.10": {
+    "10-0": {
+      "adoptions": 290,
+      "fills": 2793,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\macro__0.10__c10d0.json.gz",
+      "pending": 1,
+      "sha256": "5f825512adbcf22e2005b86f810ee733c918ceb6b2f7e5a7cd90c59b2d4486aa",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 25.63702499316764,
+          "cagr": -0.02197169645995889,
+          "calmar": -0.2231676907911297,
+          "cumulative": -0.06447743000000006,
+          "end": "2022-12-30",
+          "fees_usd": 76009.6,
+          "max_drawdown": 0.09845375189423344,
+          "mean_exposure": 0.599832599948305,
+          "sessions": 756,
+          "sharpe": -0.5060073033584385,
+          "start": "2020-01-02",
+          "volatility": 0.042144543177806706
+        }
+      }
+    },
+    "5-0": {
+      "adoptions": 290,
+      "fills": 2795,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\macro__0.10__c5d0.json.gz",
+      "pending": 1,
+      "sha256": "3f235d09a69e19bd3c7d218bc78c6138c46dd74505874e7354150a193134de07",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 25.63429489718003,
+          "cagr": -0.009346246858186524,
+          "calmar": -0.1323286145593817,
+          "cumulative": -0.02777750000000001,
+          "end": "2022-12-30",
+          "fees_usd": 38729.6,
+          "max_drawdown": 0.07062906907403954,
+          "mean_exposure": 0.5997481437563009,
+          "sessions": 756,
+          "sharpe": -0.20251304058555,
+          "start": "2020-01-02",
+          "volatility": 0.04200156405926071
+        }
+      }
+    },
+    "5-1": {
+      "adoptions": 290,
+      "fills": 2780,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\macro__0.10__c5d1.json.gz",
+      "pending": 2,
+      "sha256": "b3a06dd5039dc6bb2e5d97f1e46287eb25a11be6e94d03f965ceca6ea936a800",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 25.63272551475059,
+          "cagr": -0.013906548965199717,
+          "calmar": -0.16289815573893923,
+          "cumulative": -0.04114216000000004,
+          "end": "2022-12-30",
+          "fees_usd": 38185.3,
+          "max_drawdown": 0.08536959121554677,
+          "mean_exposure": 0.5993013234915797,
+          "sessions": 756,
+          "sharpe": -0.30014182326521743,
+          "start": "2020-01-02",
+          "volatility": 0.043495750500163716
+        }
+      }
+    }
+  },
+  "macro__0.20": {
+    "10-0": {
+      "adoptions": 192,
+      "fills": 1977,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\macro__0.20__c10d0.json.gz",
+      "pending": 1,
+      "sha256": "b17a8101f240e12e25e999fe3c3a49b1228678e287538dd694951f1762cd6595",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 22.77954395074565,
+          "cagr": -0.017923195032276906,
+          "calmar": -0.20309406603942615,
+          "cumulative": -0.05281161999999995,
+          "end": "2022-12-30",
+          "fees_usd": 67754.02,
+          "max_drawdown": 0.08825070757506781,
+          "mean_exposure": 0.599572458219525,
+          "sessions": 756,
+          "sharpe": -0.4048341945120289,
+          "start": "2020-01-02",
+          "volatility": 0.0424423435130537
+        }
+      }
+    },
+    "5-0": {
+      "adoptions": 192,
+      "fills": 1980,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\macro__0.20__c5d0.json.gz",
+      "pending": 1,
+      "sha256": "75cbafd3ef2249b17dbb7116cf6e0f9c843dd7c05adab30a569cf039123e2d53",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 22.77711643266922,
+          "cagr": -0.006667672378138367,
+          "calmar": -0.09276196913179094,
+          "cumulative": -0.019869939999999975,
+          "end": "2022-12-30",
+          "fees_usd": 34449.43,
+          "max_drawdown": 0.07187937514204035,
+          "mean_exposure": 0.5994675166916273,
+          "sessions": 756,
+          "sharpe": -0.13698329568202783,
+          "start": "2020-01-02",
+          "volatility": 0.042292258683516215
+        }
+      }
+    },
+    "5-1": {
+      "adoptions": 192,
+      "fills": 1970,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\macro__0.20__c5d1.json.gz",
+      "pending": 1,
+      "sha256": "78ea8755feb2a902bad449778340be23da67d958a0a26c0783a23b34501d71c1",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 22.798469970296676,
+          "cagr": -0.010257384190529906,
+          "calmar": -0.12291497277239986,
+          "cumulative": -0.030457589999999923,
+          "end": "2022-12-30",
+          "fees_usd": 34290.41,
+          "max_drawdown": 0.08345105530408714,
+          "mean_exposure": 0.5989488558462072,
+          "sessions": 756,
+          "sharpe": -0.21386435648663485,
+          "start": "2020-01-02",
+          "volatility": 0.043725816740168684
+        }
+      }
+    }
+  },
+  "macro__monthly": {
+    "10-0": {
+      "adoptions": 37,
+      "fills": 390,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\macro__monthly__c10d0.json.gz",
+      "pending": 1,
+      "sha256": "5cdbcb4b2ada72b747120e1d7de11f7bf57bcd7ce6c33d80de8ce81852d0ae43",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 4.781465695637737,
+          "cagr": 0.0009006685526165015,
+          "calmar": 0.00934184423135487,
+          "cumulative": 0.00270444000000003,
+          "end": "2022-12-30",
+          "fees_usd": 14716.32,
+          "max_drawdown": 0.09641228544504166,
+          "mean_exposure": 0.6082705146468507,
+          "sessions": 756,
+          "sharpe": 0.042967518293513154,
+          "start": "2020-01-02",
+          "volatility": 0.049344410555461446
+        }
+      }
+    },
+    "5-0": {
+      "adoptions": 37,
+      "fills": 391,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\macro__monthly__c5d0.json.gz",
+      "pending": 1,
+      "sha256": "1d78decf144b6d653b735410fdc47113417a22ff68cd97017031189fb025cadf",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 4.781116828584367,
+          "cagr": 0.0033140052371232187,
+          "calmar": 0.034381650528661316,
+          "cumulative": 0.009975000000000067,
+          "end": "2022-12-30",
+          "fees_usd": 7383.299999999999,
+          "max_drawdown": 0.096388776750569,
+          "mean_exposure": 0.6081388329658787,
+          "sessions": 756,
+          "sharpe": 0.09177486943619194,
+          "start": "2020-01-02",
+          "volatility": 0.049342336654403296
+        }
+      }
+    },
+    "5-1": {
+      "adoptions": 37,
+      "fills": 391,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\macro__monthly__c5d1.json.gz",
+      "pending": 1,
+      "sha256": "4d7085d2877abb3acff265663a5890cda1100d81a168504ca056dc2efdb9c0bb",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 4.782463284129766,
+          "cagr": 0.0019236837346539026,
+          "calmar": 0.02001720149527671,
+          "cumulative": 0.005782160000000092,
+          "end": "2022-12-30",
+          "fees_usd": 7367.0599999999995,
+          "max_drawdown": 0.09610153223005813,
+          "mean_exposure": 0.6076584041417812,
+          "sessions": 756,
+          "sharpe": 0.0637199737198405,
+          "start": "2020-01-02",
+          "volatility": 0.04916892889539941
+        }
+      }
+    }
+  },
+  "momentum__0.10": {
+    "10-0": {
+      "adoptions": 291,
+      "fills": 2778,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\momentum__0.10__c10d0.json.gz",
+      "pending": 1,
+      "sha256": "24d06155c8ad2965188a24d9ce71b95f20f2d62a3785d6ddac836d4c30ea4239",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 25.39431864415101,
+          "cagr": -0.021136159815079214,
+          "calmar": -0.22667487780938908,
+          "cumulative": -0.06207770999999995,
+          "end": "2022-12-30",
+          "fees_usd": 75327.48000000001,
+          "max_drawdown": 0.09324438605345853,
+          "mean_exposure": 0.5980889423753529,
+          "sessions": 756,
+          "sharpe": -0.49461014611167575,
+          "start": "2020-01-02",
+          "volatility": 0.04144830246112389
+        }
+      }
+    },
+    "5-0": {
+      "adoptions": 291,
+      "fills": 2779,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\momentum__0.10__c5d0.json.gz",
+      "pending": 1,
+      "sha256": "51199f20ec8a2473e901363bf3fc9f81459f2be00f875fcfd20b97845cd7cb7e",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 25.391128249998427,
+          "cagr": -0.008617467431753734,
+          "calmar": -0.12201020832824731,
+          "cumulative": -0.025630260000000016,
+          "end": "2022-12-30",
+          "fees_usd": 38374.61,
+          "max_drawdown": 0.07062906907403954,
+          "mean_exposure": 0.5979985608331354,
+          "sessions": 756,
+          "sharpe": -0.18888676851026406,
+          "start": "2020-01-02",
+          "volatility": 0.04129468739219629
+        }
+      }
+    },
+    "5-1": {
+      "adoptions": 291,
+      "fills": 2767,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\momentum__0.10__c5d1.json.gz",
+      "pending": 1,
+      "sha256": "14a4e09eb0ab762a1cf6a2e952c5bd09f0c50958e829803c9f05e792f89e74be",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 25.421206916181806,
+          "cagr": -0.011873939058170913,
+          "calmar": -0.1390886249904935,
+          "cumulative": -0.03520052000000007,
+          "end": "2022-12-30",
+          "fees_usd": 37884.05,
+          "max_drawdown": 0.08536959121554677,
+          "mean_exposure": 0.5975481927685788,
+          "sessions": 756,
+          "sharpe": -0.25767266810393874,
+          "start": "2020-01-02",
+          "volatility": 0.042791780476463176
+        }
+      }
+    }
+  },
+  "momentum__0.20": {
+    "10-0": {
+      "adoptions": 194,
+      "fills": 1979,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\momentum__0.20__c10d0.json.gz",
+      "pending": 1,
+      "sha256": "4ce005fcf1fe4c12a04931bad42b36964de5f1c194277d6b77d95c46e553f23a",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 22.73972746145078,
+          "cagr": -0.01825328173742391,
+          "calmar": -0.20785393876055416,
+          "cumulative": -0.05376638,
+          "end": "2022-12-30",
+          "fees_usd": 67623.06,
+          "max_drawdown": 0.08781782941554706,
+          "mean_exposure": 0.5951135186944871,
+          "sessions": 756,
+          "sharpe": -0.4216108332056415,
+          "start": "2020-01-02",
+          "volatility": 0.04163172197295748
+        }
+      }
+    },
+    "5-0": {
+      "adoptions": 194,
+      "fills": 1982,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\momentum__0.20__c5d0.json.gz",
+      "pending": 1,
+      "sha256": "7a9f5bd4f13c9bafce9b8536fb71ffac2bab8629f552babe31885fc0a75095ca",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 22.7374896518302,
+          "cagr": -0.007026519674340537,
+          "calmar": -0.09775432327361609,
+          "cumulative": -0.020931790000000006,
+          "end": "2022-12-30",
+          "fees_usd": 34381.98,
+          "max_drawdown": 0.07187937514204035,
+          "mean_exposure": 0.5950100515669197,
+          "sessions": 756,
+          "sharpe": -0.1492156572875397,
+          "start": "2020-01-02",
+          "volatility": 0.041476108766963234
+        }
+      }
+    },
+    "5-1": {
+      "adoptions": 194,
+      "fills": 1966,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\momentum__0.20__c5d1.json.gz",
+      "pending": 1,
+      "sha256": "687df7c7e346207cd0bd3e5980da0cd6dba3a0e45e3bd320234253255141bbc8",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 22.759950006531014,
+          "cagr": -0.010951930233568663,
+          "calmar": -0.13123776797861866,
+          "cumulative": -0.03249727000000002,
+          "end": "2022-12-30",
+          "fees_usd": 34211.89,
+          "max_drawdown": 0.08345105530408714,
+          "mean_exposure": 0.5944983795593207,
+          "sessions": 756,
+          "sharpe": -0.23472764919594372,
+          "start": "2020-01-02",
+          "volatility": 0.042969711258398914
+        }
+      }
+    }
+  },
+  "momentum__monthly": {
+    "10-0": {
+      "adoptions": 37,
+      "fills": 390,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\momentum__monthly__c10d0.json.gz",
+      "pending": 1,
+      "sha256": "2a0e5f2c702ff6e78316c092b7ae26c484fd4fa68e31098d698406d24f533857",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 4.753211071634889,
+          "cagr": 0.002291893212569507,
+          "calmar": 0.02377179632232622,
+          "cumulative": 0.00689144999999991,
+          "end": "2022-12-30",
+          "fees_usd": 14627.830000000002,
+          "max_drawdown": 0.09641228544504166,
+          "mean_exposure": 0.6065526949601948,
+          "sessions": 756,
+          "sharpe": 0.07142563405996442,
+          "start": "2020-01-02",
+          "volatility": 0.04866134768667182
+        }
+      }
+    },
+    "5-0": {
+      "adoptions": 37,
+      "fills": 390,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\momentum__monthly__c5d0.json.gz",
+      "pending": 1,
+      "sha256": "13d814177533251eb25540e8c49d748e8ef23ef80d7cd57eadc8bf3bbc249b9e",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 4.752572668670127,
+          "cagr": 0.0046906104397042014,
+          "calmar": 0.048663450225562815,
+          "cumulative": 0.014137939999999904,
+          "end": "2022-12-30",
+          "fees_usd": 7338.29,
+          "max_drawdown": 0.096388776750569,
+          "mean_exposure": 0.6064203510130621,
+          "sessions": 756,
+          "sharpe": 0.12055161900771091,
+          "start": "2020-01-02",
+          "volatility": 0.04865951683892332
+        }
+      }
+    },
+    "5-1": {
+      "adoptions": 37,
+      "fills": 391,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\momentum__monthly__c5d1.json.gz",
+      "pending": 1,
+      "sha256": "83ab493793569f784e0191550bd45c15c5b5cfc441810479b1905126c32b6476",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 4.754802658838972,
+          "cagr": 0.0034639968705314494,
+          "calmar": 0.036045178366552605,
+          "cumulative": 0.010428029999999922,
+          "end": "2022-12-30",
+          "fees_usd": 7324.02,
+          "max_drawdown": 0.09610153223005813,
+          "mean_exposure": 0.6059423390053695,
+          "sessions": 756,
+          "sharpe": 0.09558687674673325,
+          "start": "2020-01-02",
+          "volatility": 0.048511276853283866
+        }
+      }
+    }
+  },
+  "strategic__0.10": {
+    "10-0": {
+      "adoptions": 82,
+      "fills": 3205,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\strategic__0.10__c10d0.json.gz",
+      "pending": 1,
+      "sha256": "25406c5dce60bf0410a8035e2af41b48ffc271ecc3f6906d2a84dcdac1fed060",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 3.0165490563736035,
+          "cagr": -0.027112360154590287,
+          "calmar": -0.1881385051518591,
+          "cumulative": -0.07915177000000007,
+          "end": "2022-12-30",
+          "fees_usd": 8951.89,
+          "max_drawdown": 0.1441085126763716,
+          "mean_exposure": 0.9796954284239209,
+          "sessions": 756,
+          "sharpe": -0.45860336756876824,
+          "start": "2020-01-02",
+          "volatility": 0.05645530710921479
+        }
+      }
+    },
+    "5-0": {
+      "adoptions": 82,
+      "fills": 3209,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\strategic__0.10__c5d0.json.gz",
+      "pending": 1,
+      "sha256": "d001dfe6276564d89d04c595d873705cc404f6d72236025b53d6ceccc5893768",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 3.016907929076339,
+          "cagr": -0.02564917550936896,
+          "calmar": -0.1791039428990912,
+          "cumulative": -0.07499076000000005,
+          "end": "2022-12-30",
+          "fees_usd": 4486.42,
+          "max_drawdown": 0.14320832413957485,
+          "mean_exposure": 0.9796062974062864,
+          "sessions": 756,
+          "sharpe": -0.4321667710324409,
+          "start": "2020-01-02",
+          "volatility": 0.0564345071548272
+        }
+      }
+    },
+    "5-1": {
+      "adoptions": 82,
+      "fills": 3164,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\strategic__0.10__c5d1.json.gz",
+      "pending": 2,
+      "sha256": "453bf68a7d15d56c26b7891b4a56e6755d56f53c1eb6d0bedebfd7f15e1369be",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 2.9674422978377386,
+          "cagr": -0.0270585162156175,
+          "calmar": -0.18989711054706976,
+          "cumulative": -0.07899886999999994,
+          "end": "2022-12-30",
+          "fees_usd": 4398.5599999999995,
+          "max_drawdown": 0.14249040513394495,
+          "mean_exposure": 0.9783036606468817,
+          "sessions": 756,
+          "sharpe": -0.4559347837340413,
+          "start": "2020-01-02",
+          "volatility": 0.056641464541707875
+        }
+      }
+    }
+  },
+  "strategic__0.20": {
+    "10-0": {
+      "adoptions": 47,
+      "fills": 1844,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\strategic__0.20__c10d0.json.gz",
+      "pending": 1,
+      "sha256": "fea4758268a73aa42aa8bae78b299f4357497609636392070f998ab52d40e2a2",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 2.2004376601856417,
+          "cagr": -0.028852613636708435,
+          "calmar": -0.19637612160018947,
+          "cumulative": -0.08408443999999993,
+          "end": "2022-12-30",
+          "fees_usd": 6522.67,
+          "max_drawdown": 0.14692526464826872,
+          "mean_exposure": 0.9794850714590775,
+          "sessions": 756,
+          "sharpe": -0.4827145948792805,
+          "start": "2020-01-02",
+          "volatility": 0.05724930456804383
+        }
+      }
+    },
+    "5-0": {
+      "adoptions": 47,
+      "fills": 1848,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\strategic__0.20__c5d0.json.gz",
+      "pending": 1,
+      "sha256": "6dd47499083480a2fd4e8cc058c6e0199a4077e2da682ddbfbe25e51e7317ea5",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 2.2005839693723144,
+          "cagr": -0.02775875181602072,
+          "calmar": -0.1898584455632012,
+          "cumulative": -0.080986,
+          "end": "2022-12-30",
+          "fees_usd": 3266.8300000000004,
+          "max_drawdown": 0.14620762186099445,
+          "mean_exposure": 0.9794390591367178,
+          "sessions": 756,
+          "sharpe": -0.46302826707244965,
+          "start": "2020-01-02",
+          "volatility": 0.05725207847789599
+        }
+      }
+    },
+    "5-1": {
+      "adoptions": 47,
+      "fills": 1845,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\strategic__0.20__c5d1.json.gz",
+      "pending": 1,
+      "sha256": "1f57cf88dfeb5a215757f2e406c1000d543b01c59296f9a90f8fb3a4fc93b512",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 2.2084155452363494,
+          "cagr": -0.02695810209827232,
+          "calmar": -0.1850344599589986,
+          "cumulative": -0.07871368000000001,
+          "end": "2022-12-30",
+          "fees_usd": 3277.85,
+          "max_drawdown": 0.1456923326835764,
+          "mean_exposure": 0.9780785593919404,
+          "sessions": 756,
+          "sharpe": -0.45126236626905686,
+          "start": "2020-01-02",
+          "volatility": 0.05695932981951231
+        }
+      }
+    }
+  },
+  "strategic__monthly": {
+    "10-0": {
+      "adoptions": 37,
+      "fills": 1474,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\strategic__monthly__c10d0.json.gz",
+      "pending": 1,
+      "sha256": "6d30c3ba4424bc7a12c43512a1d6206e393a3f43ae8b580afd980d5dfcce5de9",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 1.9143127175188173,
+          "cagr": -0.026677306808209345,
+          "calmar": -0.18488317234928608,
+          "cumulative": -0.07791587,
+          "end": "2022-12-30",
+          "fees_usd": 5697.0599999999995,
+          "max_drawdown": 0.14429277943051455,
+          "mean_exposure": 0.9797597289827396,
+          "sessions": 756,
+          "sharpe": -0.43294631060768346,
+          "start": "2020-01-02",
+          "volatility": 0.058496567498512425
+        }
+      }
+    },
+    "5-0": {
+      "adoptions": 37,
+      "fills": 1480,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\strategic__monthly__c5d0.json.gz",
+      "pending": 1,
+      "sha256": "e6caa0af7b82595afbd115713c8fbdf0af2e97eb85774bd2bf4cb110c4097779",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 1.9142736936677158,
+          "cagr": -0.02577339789067401,
+          "calmar": -0.17950625713491986,
+          "cumulative": -0.07534450999999998,
+          "end": "2022-12-30",
+          "fees_usd": 2852.3,
+          "max_drawdown": 0.14357938437378426,
+          "mean_exposure": 0.9796495611489375,
+          "sessions": 756,
+          "sharpe": -0.41706665821655803,
+          "start": "2020-01-02",
+          "volatility": 0.05849816353638054
+        }
+      }
+    },
+    "5-1": {
+      "adoptions": 37,
+      "fills": 1482,
+      "path": "var\\research\\macro-weather-20261202-v1\\calibration\\strategic__monthly__c5d1.json.gz",
+      "pending": 1,
+      "sha256": "59e1b588f102d597d21b2fcefbd415fe423e815dcc304774fb7c972f468eff8d",
+      "windows": {
+        "calibration": {
+          "annual_turnover": 1.917352893588709,
+          "cagr": -0.025264615312265426,
+          "calmar": -0.17782601202159765,
+          "cumulative": -0.07389506999999995,
+          "end": "2022-12-30",
+          "fees_usd": 2858.75,
+          "max_drawdown": 0.14207491370383396,
+          "mean_exposure": 0.9783032250463871,
+          "sessions": 756,
+          "sharpe": -0.4085136998531673,
+          "start": "2020-01-02",
+          "volatility": 0.05845194668763437
+        }
+      }
+    }
+  }
+}

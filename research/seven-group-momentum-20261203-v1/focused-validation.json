@@ -1,0 +1,67 @@
+{
+  "historical_test_events": [
+    {
+      "event": "Original prefreeze focused suite",
+      "passed": 46,
+      "source": "Root and driver recorded event; not rerun or backdated here"
+    },
+    {
+      "event": "Pre-amendment core/numerical suite",
+      "passed": 56,
+      "source": "Driver recorded original46 plus10numerical/review tests; not backdated"
+    },
+    {
+      "event": "Postamendment combined73test suite",
+      "evidence": {
+        "event": "Combined73tests across10files passed after v2 mathematical reviews and before amended target run.",
+        "exact_execution_timestamp_not_reconstructed": true,
+        "executed_by": "root agent",
+        "reported_at": "2026-12-02T16:49:33.478214+00:00"
+      },
+      "passed": 73
+    }
+  ],
+  "pytest_count": 75,
+  "pytest_evidence": {
+    "event": "Final75focusedtests across10files passed after report/native completion.",
+    "exact_execution_timestamp_not_reconstructed": true,
+    "exec_session_id": 60323,
+    "executed_by": "root agent",
+    "reported_at": "2026-12-02T17:06:32.872922+00:00"
+  },
+  "pytest_exit_code": 0,
+  "recorded_at": "2026-12-02T17:06:32.872922+00:00",
+  "ruff_checked_at": "2026-12-02T17:06:32.872922+00:00",
+  "ruff_exit_code": 0,
+  "ruff_status": "passed",
+  "scope": "Full model input/provider, factor/label/embargo/fallback, selected wholeETF union, allocation/cache, causal replay, numerical amendment certificates, independent artifact checker, model/report and closure checks. Synthetic tests only; no research refits by validator.",
+  "sources": {
+    "scripts\\close_seven_group_momentum.py": "a9a421b8d6d04975817c371d163af90b803c0c5cf595eab6cafa71fe4dcb00ce",
+    "scripts\\diagnose_seven_group_projection.py": "eb9a410e810135e95290efffc073c2f245a029ec67912d4143edc4c3f6315f84",
+    "scripts\\prepare_seven_group_momentum.py": "bfee2c31a844d4fd350d2dd74a50f464338cbd7331a5a849b465e7e289ae89c8",
+    "scripts\\report_seven_group_momentum.py": "5a16c8d0ae9eebe384302281bb1cf0ba5cc2678b6c7a80a63a5c0f845b119ad4",
+    "scripts\\report_seven_group_momentum_models.py": "58baa745c2667e77dadb7533a072968f9bfda56c7748a501449cab4c025667b1",
+    "scripts\\research_seven_group_momentum.py": "1844c0eef49cdd62f8fe8cd0a321cca257dae232082a8551616a7a9cf67e099d",
+    "scripts\\research_seven_group_momentum_v2.py": "9a6a5a475cbe7e5f1a960e9ba4cd1e3b6fe73fc1dbb6f45c0f73194a1a43bf65",
+    "scripts\\seven_group_momentum_models.py": "a9dbcd7d0d777fa682722c37dd45be68b484cc2a90b9f37d2381ba5320d87fe6",
+    "scripts\\seven_group_momentum_portfolio.py": "adb29d64de6ea65135daa09308b77551ecc4cd204cd8cd9b58d451650fa0e4eb",
+    "scripts\\seven_group_momentum_portfolio_v2.py": "038cad8699c6725d46fbf3fb275727696f51c6728ce40814d01448557357bfa8",
+    "scripts\\seven_group_momentum_projection_v2.py": "d419034d4e3b49f0d2724d60ac9d32983839aff28c2121c932751949fc32cc63",
+    "scripts\\validate_seven_group_entropy.py": "50a43661698fb3c6346accac2d1803c0b2e9e856adefa4f78aee1f8893b4e836",
+    "scripts\\validate_seven_group_momentum.py": "526dd88816079db8ee6929f805202e4940970ce643585e3c294962194674bcd4",
+    "scripts\\validate_seven_group_momentum_artifacts.py": "1e9165884c8e59fe12ac02f3aebbe0cec251db19acf107fae11add0b37b7d9f6"
+  },
+  "status": "passed",
+  "tests": {
+    "tests\\test_close_seven_group_momentum.py": "6c433ead4478a1ce750cfac66b153a62dbdf7276589a13a1c7606767745b2904",
+    "tests\\test_prepare_seven_group_momentum.py": "db597a230b916585d5cda61473937fd988a9f5ac30bab0f3d567bbacd4a34074",
+    "tests\\test_seven_group_entropy_review.py": "42f4ee23a270ffe66274ab546581af7d291253f411ed0b5dd4edd25212115ac4",
+    "tests\\test_seven_group_momentum_artifacts.py": "5a1c471729056023e2687610b7a32a084d7458efcb2d900db5ea7fa4cf7c5a59",
+    "tests\\test_seven_group_momentum_driver.py": "20e7e93919391ba3cb997809d2a198e910299f4bc41921d8eeada6b193090273",
+    "tests\\test_seven_group_momentum_model_report.py": "0db1d3043150b46d5f78a3e810088cba6c9d9da0783675353cad4eec7c81c5c3",
+    "tests\\test_seven_group_momentum_models.py": "ff439e8d182704e0cffd944106e3b670a754dc3dd1a54409b1b74575f2713448",
+    "tests\\test_seven_group_momentum_numerics_v2.py": "de8d25a2068d282cc2a9204e14cd6a448ce983148e94c6fc23280c1609f2b335",
+    "tests\\test_seven_group_momentum_portfolio.py": "ab9de08e363e808173d665b6e2f1393600150bb4df9a3a2b4811e55fe87d906c",
+    "tests\\test_seven_group_momentum_report.py": "acd168957dd59f84631a94c9963bf1789d7620e8497f67f37a3d4e4f3626a490"
+  }
+}

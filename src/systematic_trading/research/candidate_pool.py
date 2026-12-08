@@ -78,7 +78,16 @@ def audited_bar(row, *, raw=False):
         **{k:str(row[prefix+k]) for k in ('open','high','low','close')},volume=int(volume))
 
 
-def audited_activity_features(adjusted, raw, spec):
+def audited_activity_features(adjusted, raw, spec, *, feature_workspace=None):
+    if feature_workspace is not None:
+        return feature_workspace.get(provider=_audited_activity_features, as_of=feature_workspace.as_of,
+            windows=(*adjusted.values(), *raw.values()),
+            parameters=(tuple(adjusted), tuple(raw), spec.model_dump_json()),
+            calculate=lambda: _audited_activity_features(adjusted, raw, spec))
+    return _audited_activity_features(adjusted, raw, spec)
+
+
+def _audited_activity_features(adjusted, raw, spec):
     if spec.hurst_min is not None:
         raise ValueError('This finite contract does not register a Hurst variant')
     if set(adjusted)!=set(raw) or any([r.trade_date for r in adjusted[s]] != [r.trade_date for r in raw[s]] for s in adjusted):
@@ -105,4 +114,6 @@ class AuditedActivity:
         if self.raw is None:
             raise ValueError('Audited raw activity histories must be explicitly bound')
         raw={s:[r for r in rows if r.trade_date<context.as_of] for s,rows in self.raw.items()}
-        return apply_concentration_targets(list(targets),audited_activity_features(context.bars_by_symbol,raw,self.spec),self.spec,self.state)
+        features = audited_activity_features(context.bars_by_symbol,raw,self.spec,
+            feature_workspace=getattr(context,'feature_workspace',None))
+        return apply_concentration_targets(list(targets),features,self.spec,self.state)

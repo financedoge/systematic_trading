@@ -1,0 +1,21 @@
+{
+  "input_hashes": {
+    "scripts/p424_bounded_source_gate.py": "85f8aab052114ccfff4add9648020f488ce02bb6555ccf25f95c240a9ccddc4e"
+  },
+  "max_queries": 3,
+  "private_parameters": "D:\\projects\\systematic_trading\\var\\research\\p424-data-gates-20261122-v1\\semantics-parameters.json",
+  "private_parameters_sha256": "b423edb5b8a1e26855f7197e8966070a1d81851a4fad56066537ccf8d109b1d3",
+  "purpose": "Catalog-only vendor reference, FX and composite-view semantics discovery; no FX or return admission.",
+  "queries": [
+    {
+      "max_rows": 100,
+      "name": "source-relations",
+      "sql": "SELECT n.nspname AS schema,c.relname AS name,c.relkind AS kind,CASE WHEN c.relkind IN ('v','m') THEN pg_get_viewdef(c.oid,true) ELSE NULL END AS view_definition FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname=ANY(%s) AND c.relname=ANY(%s) ORDER BY n.nspname,c.relname LIMIT 101"
+    },
+    {
+      "max_rows": 1000,
+      "name": "source-columns",
+      "sql": "SELECT n.nspname AS schema,c.relname AS table_name,a.attname AS name,format_type(a.atttypid,a.atttypmod) AS type,col_description(c.oid,a.attnum) AS description FROM pg_attribute a JOIN pg_class c ON c.oid=a.attrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname=ANY(%s) AND c.relname=ANY(%s) AND a.attnum>0 AND NOT a.attisdropped ORDER BY n.nspname,c.relname,a.attnum LIMIT 1001"
+    }
+  ]
+}

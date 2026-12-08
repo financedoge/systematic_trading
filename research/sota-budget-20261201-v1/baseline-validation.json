@@ -1,0 +1,28 @@
+{
+  "completed_at": "2026-12-01T16:09:21.905443+00:00",
+  "status": "passed",
+  "case": "parent__scheduled__treasury_exempt__monthly",
+  "comparison": {
+    "exact_fills_fees": true,
+    "fills": 906,
+    "observations": 2743,
+    "max_nav_difference_usd": "0.00",
+    "max_cash_difference_usd": "0",
+    "final_positions": {
+      "XLE": 7952,
+      "EWJ": 3836,
+      "SPY": 792,
+      "VGK": 4777,
+      "DBC": 11826,
+      "XLB": 14112
+    },
+    "final_nav_usd": "2968259.31"
+  },
+  "protocol_sha256": "f68e0e2ed202c47e38267a7839164479db260bc5f41da49238a9b894cc902db0",
+  "implementation_seal_sha256": "d2ffc0d48d013e8c9f3b0faab93f983ddbe25d933e795a6b8c983ed5e649f1db",
+  "validator_sha256": "fa6311de4022a7c2659415218ae4d8adf1f4433f4e14dc95dcede01db5085c63",
+  "parent_oracle": "D:\\projects\\systematic_trading\\var\\tracked_strategies\\7f6f8fe2e79493404876bdb13b50c7628bb77618ee77d4fa5e553174da238a2c\\m1_14\\python\\research_fr25_14_v1.json",
+  "parent_oracle_sha256": "6effdfadcd01f4eab109f5ccae8d160ea2b07f6bd0823bec4c7a4df8cf45c50b",
+  "result": "D:\\projects\\systematic_trading\\var\\research\\sota-budget-20261201-v1\\validation\\baseline.json.gz",
+  "result_sha256": "45a801722df83b87f0021575efd9a5f859c94a20ba42adf23ad927e8f17f442a"
+}

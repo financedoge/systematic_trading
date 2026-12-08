@@ -1,0 +1,506 @@
+{
+  "2019q4": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\zip-2019q4-8000000.gz",
+      "body_sha256": "b992931fdd1b4d527a3b137ceb76cca9b2b6559b953612deeed9cd1137f925b8",
+      "metadata": {
+        "bytes": 8000000,
+        "content_range": "bytes 0-7999999/240007320",
+        "prefix": 8000000,
+        "retrieved_at": "2026-12-02T15:25:46.766801+00:00",
+        "sha256": "9c3538166c1155e03cb7426613acb0ae79fc5c25d4d5146427716ea0b752d196",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2019q4_nport.zip"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\zip-2019q4-8000000.json",
+      "receipt_sha256": "7e41fe32748d137aa882bd4b4d2d6ffe1839c47d2e3a2c498e8363cf04eb15d3"
+    },
+    "reused": true
+  },
+  "2020q1": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\zip-2020q1-8000000.gz",
+      "body_sha256": "c69625eb4a1d6306915cfafa22a936c0c41770d43d2e6a8f62e86a596c0252f2",
+      "metadata": {
+        "bytes": 8000000,
+        "content_range": "bytes 0-7999999/340462382",
+        "prefix": 8000000,
+        "retrieved_at": "2026-12-02T15:25:50.605405+00:00",
+        "sha256": "ae195d18e9ef28ffdab9c1ad20d194212d4e077e42427ca7c16b5ebf2688e42e",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2020q1_nport.zip"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\zip-2020q1-8000000.json",
+      "receipt_sha256": "8459af7270960aa13d30bf76134a4dd2f9b432979e812bac8d19beefd5654737"
+    },
+    "reused": true
+  },
+  "2020q2": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\zip-2020q2-4500000.gz",
+      "body_sha256": "99eab94cbd6aaaa52848b0c724ce5dce5ea6d8611563c217143d4b0a5ab2f655",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/332888140",
+        "prefix": 4500000,
+        "retrieved_at": "2026-12-02T15:29:47.870802+00:00",
+        "sha256": "1307378f1fb6f8d87d072ae2497d9ba3191914741828f42d7bbe5671546d37de",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2020q2_nport.zip"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\zip-2020q2-4500000.json",
+      "receipt_sha256": "4902106076ad140a7639f2b977409228106710a99b04c1491b426652d508f28c"
+    },
+    "reused": false
+  },
+  "2020q3": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\zip-2020q3-4500000.gz",
+      "body_sha256": "1f05ec9f4095dd601f7c563664686321c18b2aa7b233aa2e4f0c849ad736ba5d",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/371068711",
+        "prefix": 4500000,
+        "retrieved_at": "2026-12-02T15:29:50.525254+00:00",
+        "sha256": "21903184f196b3b792b41d8ea8b7e1d5b164a448fba0a28e264dd7a340779410",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2020q3_nport.zip"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\zip-2020q3-4500000.json",
+      "receipt_sha256": "a3ca5160d828784fd81bd92359f41e42afe7aff5883a2df853dcc1c54e27c901"
+    },
+    "reused": false
+  },
+  "2020q4": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\zip-2020q4-4500000.gz",
+      "body_sha256": "026792d310dab5cc6f51de7267a2bfb3f3e51923bf1d406a2ea8f9836514ea61",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/359205250",
+        "prefix": 4500000,
+        "retrieved_at": "2026-12-02T15:29:53.497662+00:00",
+        "sha256": "a7b30d26addc97ea479d5b8c0da6890ae903f0687f0cb5f158fd7ec1eaa8cc4e",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2020q4_nport.zip"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\zip-2020q4-4500000.json",
+      "receipt_sha256": "3fcabb3616d53eb258e1567147b48a84afecc2db54ae0c3d44a810dff73ddf58"
+    },
+    "reused": false
+  },
+  "2021q1": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\zip-2021q1-4500000.gz",
+      "body_sha256": "10bf9d85e6b8ca1ceef1528ea8a85130a72919a8348f13bc27a4969f81bc7038",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/342516796",
+        "prefix": 4500000,
+        "retrieved_at": "2026-12-02T15:29:56.225300+00:00",
+        "sha256": "4e338175d0b04999efd45d914e608a1685ddfea6a9003fc83c1cc09ba557583e",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2021q1_nport.zip"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\zip-2021q1-4500000.json",
+      "receipt_sha256": "91982412154cea8b86250fd1f368daca36786a3d5845dd1c68c294cb778fad1b"
+    },
+    "reused": false
+  },
+  "2021q2": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\zip-2021q2-4500000.gz",
+      "body_sha256": "4f2899e619bf2f127c893651c823287e9c18fb8f59a3f7eba1339c9e8ddb92ff",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/358497137",
+        "prefix": 4500000,
+        "retrieved_at": "2026-12-02T15:29:58.808620+00:00",
+        "sha256": "37fa7351b0b3ed88856f4fb2f7ae2c1074a4dea7e6f7cd650a7a883ce3266fe7",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2021q2_nport.zip"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\zip-2021q2-4500000.json",
+      "receipt_sha256": "f5450ae33971b007ee224d1bb144c5daa807edfada8e0aab4481dbae5ba59a77"
+    },
+    "reused": false
+  },
+  "2021q3": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\zip-2021q3-4500000.gz",
+      "body_sha256": "9f04aead2e4a046120ee18b274f6ae18dce6d287e2877619c5af82ead5b4d047",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/380417219",
+        "prefix": 4500000,
+        "retrieved_at": "2026-12-02T15:30:01.445089+00:00",
+        "sha256": "94f480fde0b54b84847dca1386adb7476c57551e4745343510f59df522fb31c0",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2021q3_nport.zip"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\zip-2021q3-4500000.json",
+      "receipt_sha256": "596361c7b1d9690ab9227096e9a5d42a07ade8afab6f33e5b54e4830da161f67"
+    },
+    "reused": false
+  },
+  "2021q4": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\zip-2021q4-4500000.gz",
+      "body_sha256": "7b11e7dc6b37875733691edf7f8e05dbe639bad9bd3dfe0486c504eb6449ebd9",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/374616598",
+        "prefix": 4500000,
+        "retrieved_at": "2026-12-02T15:30:04.181216+00:00",
+        "sha256": "804a84be809285b63dcf6194360febdb8feb99e7c753e9f48248be9ccf5354b9",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2021q4_nport.zip"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\zip-2021q4-4500000.json",
+      "receipt_sha256": "8c0d5454c4d6b961aa78d5ab209ce155672f1c095b67c35bf39e9ff065cb864a"
+    },
+    "reused": false
+  },
+  "2022q1": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\zip-2022q1-4500000.gz",
+      "body_sha256": "2438988874e6267e453d8c29ef44e995db4a18ced543fa43513538637319d787",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/482447144",
+        "prefix": 4500000,
+        "retrieved_at": "2026-12-02T15:30:06.882166+00:00",
+        "sha256": "4a6642c7bfbbc2bf8ee658bfc1ea0cbf4761f2e3e3d8a35f08dc17f51a26cacd",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2022q1_nport.zip"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\zip-2022q1-4500000.json",
+      "receipt_sha256": "78ae839f61aac0aa29c9e9952910d83e9b014141fd20e08fcb50801f75d15323"
+    },
+    "reused": false
+  },
+  "2022q2": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\zip-2022q2-4500000.gz",
+      "body_sha256": "4694518abac9b1d76b2666c5f4562f0f53466940eda61b99d84cc235bcf79272",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/432741571",
+        "prefix": 4500000,
+        "retrieved_at": "2026-12-02T15:30:09.609059+00:00",
+        "sha256": "caf7880e2ea8f178a745ca10ec254b8315bad29958822cb061205ac460943c2c",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2022q2_nport.zip"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\zip-2022q2-4500000.json",
+      "receipt_sha256": "d4e947cf28bb8b728b78aa4202d836231e976c4e8c0a8f6b67ba0f0f917cf2c1"
+    },
+    "reused": false
+  },
+  "2022q3": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\zip-2022q3-4500000.gz",
+      "body_sha256": "168b01f7a69a3d3d46f057d060407a31b8187dd7273e4d1af58d89d4883ad3b9",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/724385184",
+        "prefix": 4500000,
+        "retrieved_at": "2026-12-02T15:30:12.433155+00:00",
+        "sha256": "ecae5a25488e3d09f0be4fea2ecdedbd2e445dd6dcf7aa1bff26f2e2d21ae07e",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2022q3_nport.zip"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\zip-2022q3-4500000.json",
+      "receipt_sha256": "2a96279ed5a812fcb9b7fb31f70a2903dc2bd6230992f6f8e3407b384e5723f1"
+    },
+    "reused": false
+  },
+  "2022q4": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\zip-2022q4-4500000.gz",
+      "body_sha256": "d4584d7c89105c79753f4122a41ad4cb14398e6f0338b12f403aafaff1826f07",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/422189888",
+        "prefix": 4500000,
+        "retrieved_at": "2026-12-02T15:30:14.988547+00:00",
+        "sha256": "9825b4f7d78098217b2685ad93da5fc456c5364902f098c07e73e5f692f4b43a",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2022q4_nport.zip"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\zip-2022q4-4500000.json",
+      "receipt_sha256": "a73cbe0633701fb0b91701c7c1ad967071f0b076ca6fe05e01e254154e34d7ae"
+    },
+    "reused": false
+  },
+  "2023q1": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\zip-2023q1-4500000.gz",
+      "body_sha256": "f843d8b0bfc1bd71aca00b622ee524ea8ade2e1d90854c506e38bc7104657fb4",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/480447687",
+        "prefix": 4500000,
+        "retrieved_at": "2026-12-02T15:30:17.760573+00:00",
+        "sha256": "d1adab6a1424a601c600941706c662f5c84245de39164e371bf65279167ea65a",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2023q1_nport.zip"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\zip-2023q1-4500000.json",
+      "receipt_sha256": "421ea430051289e94eb71af24ee434c2acd3ff3b91a9315d541705611aaab336"
+    },
+    "reused": false
+  },
+  "2023q2": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\zip-2023q2-4500000.gz",
+      "body_sha256": "3c8778f1e23ef09538234bdf43a2356fe9ec004ed943b1737623cd0512eb05ce",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/427953767",
+        "prefix": 4500000,
+        "retrieved_at": "2026-12-02T15:30:20.615265+00:00",
+        "sha256": "33bd29fce3a5a898e6e3f809e4659246cd5c6528465b5d3912cfa2cf6d425184",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2023q2_nport.zip"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\zip-2023q2-4500000.json",
+      "receipt_sha256": "6b19e794666c2ad0f9ceb925bca73c1d86afd6fa2ec4c9c4f7899ce84911ef88"
+    },
+    "reused": false
+  },
+  "2023q3": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\zip-2023q3-4500000.gz",
+      "body_sha256": "d7c3b85bd5897a4f510d1297d68f06b2071c482a12e12e5f11597d9adf48f4bb",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/457209257",
+        "prefix": 4500000,
+        "retrieved_at": "2026-12-02T15:30:23.392045+00:00",
+        "sha256": "e1cda39e4ba4f147671a84c13ad5bd7535b41e21c5c73705c3255db5b3095851",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2023q3_nport.zip"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\zip-2023q3-4500000.json",
+      "receipt_sha256": "e22999e70c189a5525e7b4fa2025a90c80a4071c6e88c67a54b3414b45bb9af6"
+    },
+    "reused": false
+  },
+  "2023q4": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\zip-2023q4-4500000.gz",
+      "body_sha256": "4f12b5549a8f370f44cb210d8035e839c31306d60421d06c1e9c01150a88d76e",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/420320703",
+        "prefix": 4500000,
+        "retrieved_at": "2026-12-02T15:30:26.195173+00:00",
+        "sha256": "ca46aa6279aa0aeffd08e13cbdf9599bd5b97d7b0bf02c7b11ea2eaf4c5159fa",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2023q4_nport.zip"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\zip-2023q4-4500000.json",
+      "receipt_sha256": "565c94c76fa2c1710a35652b75fc032d5dc25956f869e451e99f6f8751463e85"
+    },
+    "reused": false
+  },
+  "2024q1": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\zip-2024q1-4500000.gz",
+      "body_sha256": "4283f64cdd0221f19cd856fcfd519a31e984128ac350a7b2109a5d7a658c9248",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/446989787",
+        "prefix": 4500000,
+        "retrieved_at": "2026-12-02T15:30:29.040986+00:00",
+        "sha256": "b8010623e514ed86f9af250182915810617039ec7cb59e1e166e0fc61ac9d750",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2024q1_nport.zip"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\zip-2024q1-4500000.json",
+      "receipt_sha256": "c862b654dc5225f9c80c0f94c9332fab927923822f4ba753e94624d31043165f"
+    },
+    "reused": false
+  },
+  "2024q2": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\zip-2024q2-4500000.gz",
+      "body_sha256": "24c5be261a3637d1f44390b866ef6547673c2050a79c3018111ec5db763f1672",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/506739574",
+        "prefix": 4500000,
+        "retrieved_at": "2026-12-02T15:30:31.751291+00:00",
+        "sha256": "1f2ea548ba7763e6e783a18cdd1596f03a0d4c40cb54b94a8658a4639aa2cfc2",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2024q2_nport.zip"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\zip-2024q2-4500000.json",
+      "receipt_sha256": "a3fa43ca78367cea88ffb04e2503cff911ec22155b973cbd0ab74af86a13d018"
+    },
+    "reused": false
+  },
+  "2024q3": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\zip-2024q3-4500000.gz",
+      "body_sha256": "33c4d5f90dc9940c36c17a43d3c72bd83db83922094a7d6aa04e0371e5aa5586",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/478076657",
+        "prefix": 4500000,
+        "retrieved_at": "2026-12-02T15:30:34.491553+00:00",
+        "sha256": "a5ca1e002f9d251c14964e477dcf817d3f0cecc108986e819fad893e267ee31d",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2024q3_nport.zip"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\zip-2024q3-4500000.json",
+      "receipt_sha256": "a2f686b08052990da58c63025a36afae73d83af84b095ebc1256c7543fb2064c"
+    },
+    "reused": false
+  },
+  "2024q4": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\zip-2024q4-4500000.gz",
+      "body_sha256": "268db577f124bbb150b6520252d652b10035084880d08576caec8683fa98df13",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/406008057",
+        "prefix": 4500000,
+        "retrieved_at": "2026-12-02T15:30:37.355461+00:00",
+        "sha256": "d12cfd36c0f415ce13c00981cd2b71c8836e7f79a10a37d1827293b745435b87",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2024q4_nport.zip"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\zip-2024q4-4500000.json",
+      "receipt_sha256": "b8b141b86041c52a282dbc0c86fee1865f1eb44eda45304d257ddc39d875fb6f"
+    },
+    "reused": false
+  },
+  "2025q1": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\zip-2025q1-4500000.gz",
+      "body_sha256": "08d13e200037ccc044ff6daa16d1a9eef7b2c08482dcaa52658c5b20fc0dc98b",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/462120659",
+        "prefix": 4500000,
+        "retrieved_at": "2026-12-02T15:30:40.086788+00:00",
+        "sha256": "476857b9ea2be1082d4319aa20f7149285dc82cc7ace2fa4cbc594ff8b43224d",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2025q1_nport.zip"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\zip-2025q1-4500000.json",
+      "receipt_sha256": "9a573bc811e03db614732d7db210234bf367cd7f187a7049e78040dafd0cd353"
+    },
+    "reused": false
+  },
+  "2025q2": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\p421-quarter-20261104-v1\\zip-2025q2-4500000.gz",
+      "body_sha256": "7208fc039563ad5381058644dc2558168eb9370d1f0bafe986e3182b65373037",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/435156377",
+        "prefix": 4500000,
+        "retrieved_at": "2026-11-04T14:42:15.650912+00:00",
+        "sha256": "6f24ee052ae5b86cce4862aa1979ab34cbf0b52c13e85e0eabd204a63346ec33",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2025q2_nport.zip"
+      },
+      "receipt": "var\\research\\p421-quarter-20261104-v1\\zip-2025q2-4500000.json",
+      "receipt_sha256": "02ef56faebd220fb57505b38df67337f7bb432e8f8256c0fb679b72a65f647b5"
+    },
+    "reused": true
+  },
+  "2025q3": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\p421-quarter-20261104-v1\\zip-2025q3-4500000.gz",
+      "body_sha256": "ec44ac511ca13c5bed9b4d2e764d6b57b7ad4cfafbcf2c740556b395fdf2a2d8",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/468940747",
+        "prefix": 4500000,
+        "retrieved_at": "2026-11-04T14:44:26.547777+00:00",
+        "sha256": "58a8370e0c6b9e2652333cbf2ad4f50e25d81f36c0af1ad74d505c6107a3fcd6",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2025q3_nport.zip"
+      },
+      "receipt": "var\\research\\p421-quarter-20261104-v1\\zip-2025q3-4500000.json",
+      "receipt_sha256": "cbf084c2370042fbdc13aec66e4012e73ce915830b5393e7e8f81e05f593516f"
+    },
+    "reused": true
+  },
+  "2025q4": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\p421-quarter-20261104-v1\\zip-2025q4-4500000.gz",
+      "body_sha256": "7782b69eb190b64a3e44012a7b935b9705a03c533b51304a176eb812afa6bb7d",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/417802295",
+        "prefix": 4500000,
+        "retrieved_at": "2026-11-04T14:45:34.550515+00:00",
+        "sha256": "a5498ab25a09fcf96475249386a1fb04b34393cf90b538165ea48bf58a8e395b",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2025q4_nport.zip"
+      },
+      "receipt": "var\\research\\p421-quarter-20261104-v1\\zip-2025q4-4500000.json",
+      "receipt_sha256": "8cd7f30acc0c49218e51b6203ceaa0db32ba57d28627e21dfb0dac15e55ea1ea"
+    },
+    "reused": true
+  },
+  "2026q1": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\p421-quarter-20261104-v1\\zip-2026q1-4500000.gz",
+      "body_sha256": "24e4545a8624e5ea26fc3511f64ca0d89967f727bf34633032b1758ec3016f5b",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/463076167",
+        "prefix": 4500000,
+        "retrieved_at": "2026-11-04T14:46:18.140104+00:00",
+        "sha256": "fe86086c1b1b5f13916de9371edd92c3c8312253387f518cbbe3c031040887db",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2026q1_nport.zip"
+      },
+      "receipt": "var\\research\\p421-quarter-20261104-v1\\zip-2026q1-4500000.json",
+      "receipt_sha256": "89135e9ae30bdab9746ad800302a1a08759e2315ea9e0978d541a92260662cbe"
+    },
+    "reused": true
+  },
+  "2026q2": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\p421-quarter-20261104-v1\\zip-2026q2-4500000.gz",
+      "body_sha256": "1cce18413ca0b186eb7d6923e3145c0fa49d2c3ef553af6bde67b9f0fef77aad",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/440699889",
+        "prefix": 4500000,
+        "retrieved_at": "2026-11-04T14:46:45.156136+00:00",
+        "sha256": "b0745ae44023d69076543130739fb2ab25f052e98cee2d2724d91efa88f8aba3",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2026q2_nport.zip"
+      },
+      "receipt": "var\\research\\p421-quarter-20261104-v1\\zip-2026q2-4500000.json",
+      "receipt_sha256": "c3840062d9d319bacc7166aae089b8e1335c623145dcd0c73c9423037c312677"
+    },
+    "reused": true
+  },
+  "2026q3": {
+    "ready": true,
+    "reference": {
+      "body": "var\\research\\p421-quarter-20261104-v1\\zip-2026q3-4500000.gz",
+      "body_sha256": "dae4c7d7a70507a5556379eb8028dade02f9624b127fe7eaf6474bbe14c49e59",
+      "metadata": {
+        "bytes": 4500000,
+        "content_range": "bytes 0-4499999/462371568",
+        "prefix": 4500000,
+        "retrieved_at": "2026-11-04T14:48:16.235032+00:00",
+        "sha256": "8f11b22a7c9a6bef75506eda5ab538c506db4000a0b660d2a0818451ac58958f",
+        "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2026q3_nport.zip"
+      },
+      "receipt": "var\\research\\p421-quarter-20261104-v1\\zip-2026q3-4500000.json",
+      "receipt_sha256": "6a38d037554c7ccfd370f05c509dcb8632e3c589ffe9f71c440d0ab82c5fbde2"
+    },
+    "reused": true
+  }
+}

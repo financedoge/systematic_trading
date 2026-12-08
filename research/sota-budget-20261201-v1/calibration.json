@@ -1,0 +1,2602 @@
+{
+  "parent__scheduled__treasury_exempt__monthly": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__scheduled__treasury_exempt__monthly__c5d0.json.gz",
+      "sha256": "2abc9ce30f55ecfd3266f3e5183696bf3b1a60c0b1ee20020c8ea7158879f5a9",
+      "fills": 431,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.15954983288742186,
+          "cagr": 0.05058163780428293,
+          "sharpe": 0.5390234933698245,
+          "max_drawdown": 0.1983020289445,
+          "calmar": 0.25507372805771705,
+          "volatility": 0.10104279032639694,
+          "fees_usd": 16820.260000000002,
+          "annual_turnover": 8.688310397858224,
+          "mean_exposure": 0.9058334167183739
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__scheduled__treasury_exempt__monthly__c10d0.json.gz",
+      "sha256": "7694634507ba6bca5e7a930c3eb0bf6689f191b3c36ec18e585b00a6ebe35d2b",
+      "fills": 430,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.14455013145676676,
+          "cagr": 0.04603192600487982,
+          "sharpe": 0.4960039087841563,
+          "max_drawdown": 0.20641476999229758,
+          "calmar": 0.22300693892494958,
+          "volatility": 0.10105809394622003,
+          "fees_usd": 33113.380000000005,
+          "annual_turnover": 8.69005543707587,
+          "mean_exposure": 0.9061621828608433
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__scheduled__treasury_exempt__monthly__c5d1.json.gz",
+      "sha256": "6764d9d71bdcab8fe5fd1577b56e34d9e58aaa60584627cfdcdce66c49112046",
+      "fills": 431,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.16639192112301315,
+          "cagr": 0.05264395542389977,
+          "sharpe": 0.554278627509955,
+          "max_drawdown": 0.1880963391272812,
+          "calmar": 0.279877618395734,
+          "volatility": 0.10197071053182967,
+          "fees_usd": 16466.96,
+          "annual_turnover": 8.695924395460494,
+          "mean_exposure": 0.9060004867569672
+        }
+      }
+    }
+  },
+  "parent__scheduled__treasury_exempt__fixed21": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__scheduled__treasury_exempt__fixed21__c5d0.json.gz",
+      "sha256": "c9830f614353049bd72ff3fbae23e8ad7f38a9cb568cae8183a0dd6a347ff6de",
+      "fills": 430,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.06867205980136748,
+          "cagr": 0.022385822199588956,
+          "sharpe": 0.26085705596296327,
+          "max_drawdown": 0.25403725550925493,
+          "calmar": 0.08812023321033481,
+          "volatility": 0.10678018800082405,
+          "fees_usd": 16670.63,
+          "annual_turnover": 8.80480309403353,
+          "mean_exposure": 0.8639250194580934
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__scheduled__treasury_exempt__fixed21__c10d0.json.gz",
+      "sha256": "cea755b62c9a4dbf4a39c4da8bf7075e6d0f3e8d1a8bb38c471dfacd201cf3ee",
+      "fills": 430,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.054646459098123046,
+          "cagr": 0.017893402834399108,
+          "sharpe": 0.2195551281027648,
+          "max_drawdown": 0.2615829856224279,
+          "calmar": 0.06840430692318294,
+          "volatility": 0.10683654964589044,
+          "fees_usd": 32848.16,
+          "annual_turnover": 8.805981026608876,
+          "mean_exposure": 0.8642452778924926
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__scheduled__treasury_exempt__fixed21__c5d1.json.gz",
+      "sha256": "6908feddc5bd903bd2b95ce51cda3f47e849b5e93679cac2ac8c0cbe6ea5c04f",
+      "fills": 430,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.044281886278384475,
+          "cagr": 0.014547959314089809,
+          "sharpe": 0.18626985056352466,
+          "max_drawdown": 0.2820837267827494,
+          "calmar": 0.05157319594438752,
+          "volatility": 0.11036988879703336,
+          "fees_usd": 16478.9,
+          "annual_turnover": 8.801433859316964,
+          "mean_exposure": 0.8638799817625756
+        }
+      }
+    }
+  },
+  "parent__scheduled__treasury_exempt__0.10": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__scheduled__treasury_exempt__0.10__c5d0.json.gz",
+      "sha256": "6211a5f7242a817c57f2ac2e8952106065417fb82da83bbdfa3bc2a562224614",
+      "fills": 4814,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.09311020406338333,
+          "cagr": 0.03012038812245632,
+          "sharpe": 0.37575926051625375,
+          "max_drawdown": 0.13575014693383525,
+          "calmar": 0.2218810719750972,
+          "volatility": 0.08971878199924271,
+          "fees_usd": 104349.79999999999,
+          "annual_turnover": 58.38202942605341,
+          "mean_exposure": 0.8917905965640399
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__scheduled__treasury_exempt__0.10__c10d0.json.gz",
+      "sha256": "54eac29b4585457c5724a3e0632b78375163d4311dd0f980ea6577de08823c74",
+      "fills": 4813,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.0014009506484138345,
+          "cagr": 0.0004667656454053759,
+          "sharpe": 0.050207883001343274,
+          "max_drawdown": 0.1772600800340809,
+          "calmar": 0.002633224837287861,
+          "volatility": 0.0897709091888282,
+          "fees_usd": 186584.65,
+          "annual_turnover": 58.38280140277607,
+          "mean_exposure": 0.891967989224921
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__scheduled__treasury_exempt__0.10__c5d1.json.gz",
+      "sha256": "c4043f84bb40eadc0093b9dfd1d4a8e7d2b2ca6f066e0ee9dda802a33938e7ea",
+      "fills": 4807,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.0010210510607524537,
+          "cagr": -0.000340466257701455,
+          "sharpe": 0.04306102845023165,
+          "max_drawdown": 0.1914921204779666,
+          "calmar": -0.0017779648418517022,
+          "volatility": 0.09315592475475433,
+          "fees_usd": 100376.85999999999,
+          "annual_turnover": 58.11608778856249,
+          "mean_exposure": 0.892068458339157
+        }
+      }
+    }
+  },
+  "parent__scheduled__treasury_exempt__0.20": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__scheduled__treasury_exempt__0.20__c5d0.json.gz",
+      "sha256": "e95ac476e7dcadc06a6c1c81ecdfab3078cb9d462f5f0247db9002fddafa20e6",
+      "fills": 4298,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.08980719913296165,
+          "cagr": 0.029081784229020524,
+          "sharpe": 0.3634262974677851,
+          "max_drawdown": 0.13608401363575828,
+          "calmar": 0.2137046332779445,
+          "volatility": 0.09007741691910197,
+          "fees_usd": 99775.5,
+          "annual_turnover": 55.996642609342075,
+          "mean_exposure": 0.8906496312274124
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__scheduled__treasury_exempt__0.20__c10d0.json.gz",
+      "sha256": "834586613f98e1d56de4a577b6195c5bf5da1eb1ed71890a7fa25e3d1d85056e",
+      "fills": 4300,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.001980065583873758,
+          "cagr": 0.0006595867110097409,
+          "sharpe": 0.052510686834962274,
+          "max_drawdown": 0.18198783646711925,
+          "calmar": 0.0036243450321412664,
+          "volatility": 0.09013318257919269,
+          "fees_usd": 178990.54,
+          "annual_turnover": 55.99983758088329,
+          "mean_exposure": 0.8908556527485478
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__scheduled__treasury_exempt__0.20__c5d1.json.gz",
+      "sha256": "18d9c41d1a9a981a38a71d0d98f96c5a21d8c60ca629e868b4a9ab3c947a1878",
+      "fills": 4292,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.014124952996540263,
+          "cagr": -0.0047306615346607295,
+          "sharpe": -0.00327261700096647,
+          "max_drawdown": 0.20174190864678165,
+          "calmar": -0.023449076924038494,
+          "volatility": 0.09401651749007274,
+          "fees_usd": 96463.56,
+          "annual_turnover": 55.738032214493025,
+          "mean_exposure": 0.8911383925737412
+        }
+      }
+    }
+  },
+  "parent__latch__treasury_exempt__monthly": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__latch__treasury_exempt__monthly__c5d0.json.gz",
+      "sha256": "3fbf820bcbc4fa21a4df27b87b40f1d3d43a3d0d2cd9f4df0d38009719c47e10",
+      "fills": 433,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.08133300978414226,
+          "cagr": 0.026407508285090753,
+          "sharpe": 0.482266635483482,
+          "max_drawdown": 0.0933405027530102,
+          "calmar": 0.282915856527665,
+          "volatility": 0.057485480202615416,
+          "fees_usd": 19738.31,
+          "annual_turnover": 11.602004105517253,
+          "mean_exposure": 0.5201670081044807
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__latch__treasury_exempt__monthly__c10d0.json.gz",
+      "sha256": "ccfae2174f3ce71eb7029ebd5d5f37b65da3736239888fca2e1191ef99a13d4a",
+      "fills": 433,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.06267120275509908,
+          "cagr": 0.020468579641663487,
+          "sharpe": 0.38100043365201725,
+          "max_drawdown": 0.09779785341457337,
+          "calmar": 0.20929477413880904,
+          "volatility": 0.0575409257406154,
+          "fees_usd": 38613.770000000004,
+          "annual_turnover": 11.604287853218608,
+          "mean_exposure": 0.520375509011529
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__latch__treasury_exempt__monthly__c5d1.json.gz",
+      "sha256": "1a1f2915215218296bd653a2293aa831dd61db038953b49bf4a5fbe40fff85a8",
+      "fills": 433,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.06817200303286874,
+          "cagr": 0.02222633120371076,
+          "sharpe": 0.3978582951461121,
+          "max_drawdown": 0.09766041802650816,
+          "calmar": 0.22758791793905514,
+          "volatility": 0.05976227593121639,
+          "fees_usd": 19421.910000000003,
+          "annual_turnover": 11.60718169685743,
+          "mean_exposure": 0.520269478411324
+        }
+      }
+    }
+  },
+  "parent__latch__treasury_exempt__fixed21": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__latch__treasury_exempt__fixed21__c5d0.json.gz",
+      "sha256": "f7c2b94ef21e1b364ee32c533df5c930ab2d282487a6730a5501358be27fd1f3",
+      "fills": 431,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.017362100248207057,
+          "cagr": -0.005821187217343593,
+          "sharpe": -0.07178079021837691,
+          "max_drawdown": 0.12714431869130394,
+          "calmar": -0.04578409226036251,
+          "volatility": 0.05788968561827329,
+          "fees_usd": 18941.42,
+          "annual_turnover": 11.362322181884908,
+          "mean_exposure": 0.48793261445662456
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__latch__treasury_exempt__fixed21__c10d0.json.gz",
+      "sha256": "a4ac4742f25c81760e08b493682860408994e5d8e281e881f5fe52ac2e03fd6a",
+      "fills": 431,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.034020144286763365,
+          "cagr": -0.011471131810510848,
+          "sharpe": -0.16969051197057725,
+          "max_drawdown": 0.1379028895146347,
+          "calmar": -0.08318267913663618,
+          "volatility": 0.05802537637249677,
+          "fees_usd": 37092.21,
+          "annual_turnover": 11.364859056033737,
+          "mean_exposure": 0.4881421497590386
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__latch__treasury_exempt__fixed21__c5d1.json.gz",
+      "sha256": "b27ce8fe3110235f00ce28360059754e29f1d266360e7b413fe2de883f7bf1e2",
+      "fills": 431,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.05141460497669237,
+          "cagr": -0.017440608139953073,
+          "sharpe": -0.2594639697777794,
+          "max_drawdown": 0.16512393853477014,
+          "calmar": -0.10562131871800408,
+          "volatility": 0.06068162078353822,
+          "fees_usd": 18537.510000000002,
+          "annual_turnover": 11.379269088092629,
+          "mean_exposure": 0.48858897649450783
+        }
+      }
+    }
+  },
+  "parent__latch__treasury_exempt__0.10": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__latch__treasury_exempt__0.10__c5d0.json.gz",
+      "sha256": "6248b7d5a31b3131a9f632ec6932742fa021b1c906010f33eaccc510e1ca0e56",
+      "fills": 4072,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.06790287462483291,
+          "cagr": 0.022140473229370183,
+          "sharpe": 0.33444657108829523,
+          "max_drawdown": 0.10982121953027368,
+          "calmar": 0.20160469282775417,
+          "volatility": 0.07360176670603319,
+          "fees_usd": 95944.63,
+          "annual_turnover": 55.35834876068062,
+          "mean_exposure": 0.7269093106899516
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__latch__treasury_exempt__0.10__c10d0.json.gz",
+      "sha256": "40c5ed42eb88b970052e3a28756a762d13aa14b13ee002c4350562b41a832885",
+      "fills": 4071,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.017257058582063944,
+          "cagr": -0.005785763358744034,
+          "sharpe": -0.041830759359360606,
+          "max_drawdown": 0.14513112595002875,
+          "calmar": -0.03986576498232485,
+          "volatility": 0.07366443269117647,
+          "fees_usd": 172463.5,
+          "annual_turnover": 55.36157314078491,
+          "mean_exposure": 0.7270400808531354
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__latch__treasury_exempt__0.10__c5d1.json.gz",
+      "sha256": "120e5eca16a5e88fd8f521630388bf7d23ba0ef675329176ea5bd0e679fbe0b1",
+      "fills": 4068,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.018676146247619818,
+          "cagr": -0.006264544652561876,
+          "sharpe": -0.04417759092620735,
+          "max_drawdown": 0.15969611999745303,
+          "calmar": -0.039227907682802744,
+          "volatility": 0.07623516709453497,
+          "fees_usd": 89358.75,
+          "annual_turnover": 55.10931402219166,
+          "mean_exposure": 0.7271118349673039
+        }
+      }
+    }
+  },
+  "parent__latch__treasury_exempt__0.20": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__latch__treasury_exempt__0.20__c5d0.json.gz",
+      "sha256": "c235446a20455f9a3a05c3b09023632c3f6339279cba575c53ca00974082b49a",
+      "fills": 3642,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.06534570081249158,
+          "cagr": 0.021323957046411435,
+          "sharpe": 0.3249689891723196,
+          "max_drawdown": 0.10599862609134347,
+          "calmar": 0.20117201356964462,
+          "volatility": 0.07319797230537144,
+          "fees_usd": 91348.39,
+          "annual_turnover": 52.957762478146556,
+          "mean_exposure": 0.7137690527684097
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__latch__treasury_exempt__0.20__c10d0.json.gz",
+      "sha256": "db374926e4fdc5adf4095232f85dc8e189741f2e2c92b6a1d3dea53bb7c835f0",
+      "fills": 3643,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.016041234640491564,
+          "cagr": -0.005375927015617954,
+          "sharpe": -0.036838187958129716,
+          "max_drawdown": 0.14409168204890266,
+          "calmar": -0.03730907252365505,
+          "volatility": 0.07326182358572092,
+          "fees_usd": 164724.11,
+          "annual_turnover": 52.96089769213203,
+          "mean_exposure": 0.7139232450024315
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__latch__treasury_exempt__0.20__c5d1.json.gz",
+      "sha256": "fc6740e3f64bd82c512805bdaa2ec9183660044b40947cf35b0c1ce26b6af04c",
+      "fills": 3637,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.012516252313948595,
+          "cagr": -0.004189612443862956,
+          "sharpe": -0.01790472250765951,
+          "max_drawdown": 0.16353657431975843,
+          "calmar": -0.025618810111988313,
+          "volatility": 0.07535369852891072,
+          "fees_usd": 85750.15,
+          "annual_turnover": 52.70569153979801,
+          "mean_exposure": 0.7140448280881646
+        }
+      }
+    }
+  },
+  "parent__latch__uniform__monthly": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__latch__uniform__monthly__c5d0.json.gz",
+      "sha256": "a7f0ba0b2ca71ae63e7bf879a013cc7f04973574485200ef7b809b264d27bd12",
+      "fills": 424,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.024179999041179068,
+          "cagr": 0.007995894940417081,
+          "sharpe": 0.17348839936878507,
+          "max_drawdown": 0.11373408936586471,
+          "calmar": 0.07030341549309409,
+          "volatility": 0.05449777523358808,
+          "fees_usd": 19574.399999999998,
+          "annual_turnover": 12.109014219061207,
+          "mean_exposure": 0.4210949855245533
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__latch__uniform__monthly__c10d0.json.gz",
+      "sha256": "8930baf3d7f34c9961dbf9c633971f2932535486538af0487c9051a5df9193a9",
+      "fills": 424,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.005741237728442483,
+          "cagr": 0.0019100951231307839,
+          "sharpe": 0.062360358193423865,
+          "max_drawdown": 0.12488699581825613,
+          "calmar": 0.015294587804085555,
+          "volatility": 0.05454341568037959,
+          "fees_usd": 38276.51,
+          "annual_turnover": 12.110805361601825,
+          "mean_exposure": 0.4212681155637632
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__latch__uniform__monthly__c5d1.json.gz",
+      "sha256": "f249b7f07a00cb624b2e14661014254d3eac77b17c21832b2fe6aefd8daaa494",
+      "fills": 424,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.019660975401604164,
+          "cagr": 0.0065111711036036635,
+          "sharpe": 0.1426257174039634,
+          "max_drawdown": 0.1165547917614077,
+          "calmar": 0.05586360719456554,
+          "volatility": 0.05691639807401391,
+          "fees_usd": 19323.57,
+          "annual_turnover": 12.111069556579174,
+          "mean_exposure": 0.4208707661629893
+        }
+      }
+    }
+  },
+  "parent__latch__uniform__fixed21": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__latch__uniform__fixed21__c5d0.json.gz",
+      "sha256": "f315db85052c9ed07c91246139a36926b3f347018d0033faab84f1e05d625ea7",
+      "fills": 431,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.05298438443183562,
+          "cagr": -0.017982907989595343,
+          "sharpe": -0.2971469196245474,
+          "max_drawdown": 0.14609610428461306,
+          "calmar": -0.12308957913458418,
+          "volatility": 0.05580088433022316,
+          "fees_usd": 19477.87,
+          "annual_turnover": 12.240487897083355,
+          "mean_exposure": 0.40950823813051285
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__latch__uniform__fixed21__c10d0.json.gz",
+      "sha256": "751bdf9c77f516dfa08ae5027dc6a87c0f50904a831d6f9500aca1fbd09044f3",
+      "fills": 431,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.07027401282128187,
+          "cagr": -0.023995866951402767,
+          "sharpe": -0.40633160563020443,
+          "max_drawdown": 0.15845207557204222,
+          "calmar": -0.15143927187304496,
+          "volatility": 0.055906020525703565,
+          "fees_usd": 38116.96,
+          "annual_turnover": 12.242691054403545,
+          "mean_exposure": 0.4096972161880189
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__latch__uniform__fixed21__c5d1.json.gz",
+      "sha256": "e366249f8331df9a814eb7643751350750ac2806b6b00b374c5b6b768ece7a60",
+      "fills": 431,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.07602877912404382,
+          "cagr": -0.02601377487448553,
+          "sharpe": -0.41866020597668113,
+          "max_drawdown": 0.1788916487615535,
+          "calmar": -0.14541637384738712,
+          "volatility": 0.05880437039425684,
+          "fees_usd": 19122.440000000002,
+          "annual_turnover": 12.257323279513102,
+          "mean_exposure": 0.4101271356577933
+        }
+      }
+    }
+  },
+  "parent__latch__uniform__0.10": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__latch__uniform__0.10__c5d0.json.gz",
+      "sha256": "f21b0552960889d2f92ed0983b27f7ff84823b73de60229261d585dab26b3169",
+      "fills": 3951,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.038846926820198746,
+          "cagr": 0.01278482723168306,
+          "sharpe": 0.2101430962878475,
+          "max_drawdown": 0.11006315269665212,
+          "calmar": 0.11615901342495295,
+          "volatility": 0.07326115399018088,
+          "fees_usd": 91906.86000000002,
+          "annual_turnover": 54.3006035280197,
+          "mean_exposure": 0.6823971530273533
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__latch__uniform__0.10__c10d0.json.gz",
+      "sha256": "d42841794556bc2a0b18668cd2e4bc27762b6d141c377d405da98b828ef0392a",
+      "fills": 3952,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.04248797038828178,
+          "cagr": -0.014368110670265333,
+          "sharpe": -0.16062790625811857,
+          "max_drawdown": 0.16707789500899173,
+          "calmar": -0.08599647888484635,
+          "volatility": 0.07331446760477711,
+          "fees_usd": 165609.24,
+          "annual_turnover": 54.30274074800576,
+          "mean_exposure": 0.6825175856752734
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__latch__uniform__0.10__c5d1.json.gz",
+      "sha256": "4f24462e5bcb5ed1efe5f9291117f26e1d1b56c76a609b51e893946b9e9d0712",
+      "fills": 3948,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.054005932213851415,
+          "cagr": -0.018336136346106646,
+          "sharpe": -0.20677743522508318,
+          "max_drawdown": 0.1845112676340669,
+          "calmar": -0.0993767837662462,
+          "volatility": 0.0756182516317424,
+          "fees_usd": 85080.06999999999,
+          "annual_turnover": 54.05364897388544,
+          "mean_exposure": 0.6826096866591388
+        }
+      }
+    }
+  },
+  "parent__latch__uniform__0.20": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__latch__uniform__0.20__c5d0.json.gz",
+      "sha256": "90f9726047343872392e4eab9f65e00310c9643c971ccd7a0d5a84004551a689",
+      "fills": 3537,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.028286531382420543,
+          "cagr": 0.009341311976725164,
+          "sharpe": 0.16460071840053897,
+          "max_drawdown": 0.11847505396821534,
+          "calmar": 0.07884623525245463,
+          "volatility": 0.07250460361756869,
+          "fees_usd": 85977.61,
+          "annual_turnover": 51.39014206300546,
+          "mean_exposure": 0.6553970632204522
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__latch__uniform__0.20__c10d0.json.gz",
+      "sha256": "4b65c92de73c234d13e994cefb258c4378e601da5e47c8cd82d6afeeb3e56028",
+      "fills": 3538,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.04803481772598961,
+          "cagr": -0.016275046070801213,
+          "sharpe": -0.18972748568970146,
+          "max_drawdown": 0.17192174148429762,
+          "calmar": -0.09466543283176133,
+          "volatility": 0.07256436783606626,
+          "fees_usd": 155485.25,
+          "annual_turnover": 51.39476093071562,
+          "mean_exposure": 0.6555456477743715
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__latch__uniform__0.20__c5d1.json.gz",
+      "sha256": "922a7e61b03fc6ed4d291ff706e729dc02be421e66c7b930b1ffe26a55213c8e",
+      "fills": 3531,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.04301218577029242,
+          "cagr": -0.0145480136204027,
+          "sharpe": -0.1596059868771979,
+          "max_drawdown": 0.18666083722167648,
+          "calmar": -0.07793822119808468,
+          "volatility": 0.07440803927177717,
+          "fees_usd": 80586.93,
+          "annual_turnover": 51.129253386496714,
+          "mean_exposure": 0.6555415655912509
+        }
+      }
+    }
+  },
+  "parent__restore__treasury_exempt__monthly": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__restore__treasury_exempt__monthly__c5d0.json.gz",
+      "sha256": "7a2f10e8079a323c6a0338f1ff1289a1d68e3eabb70b15167f345dbeb14a7d38",
+      "fills": 814,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.13713728602566344,
+          "cagr": 0.04376877375792243,
+          "sharpe": 0.6520955881258887,
+          "max_drawdown": 0.09595863402051263,
+          "calmar": 0.45612126730113917,
+          "volatility": 0.06939874728283776,
+          "fees_usd": 36295.979999999996,
+          "annual_turnover": 20.522288946424336,
+          "mean_exposure": 0.6914685427165191
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__restore__treasury_exempt__monthly__c10d0.json.gz",
+      "sha256": "9d20b290ceb444a09dd8992a2e4691a7811ed6ff95344aa8c2379ca92cd798c0",
+      "fills": 814,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.10268120802488623,
+          "cagr": 0.03311814939629487,
+          "sharpe": 0.504375829416167,
+          "max_drawdown": 0.10388693341562494,
+          "calmar": 0.3187903262463015,
+          "volatility": 0.06938438693251701,
+          "fees_usd": 69795.51000000001,
+          "annual_turnover": 20.52501995523438,
+          "mean_exposure": 0.6917604522118793
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__restore__treasury_exempt__monthly__c5d1.json.gz",
+      "sha256": "e587bdeac4543fef66b4afd4c8a32e540472c1d8467e8484ba8808c44b785b7b",
+      "fills": 813,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.05515587786903087,
+          "cagr": 0.01805726518407269,
+          "sharpe": 0.28808912949693105,
+          "max_drawdown": 0.11124610793143908,
+          "calmar": 0.16231817471943716,
+          "volatility": 0.07086838090524276,
+          "fees_usd": 34693.32,
+          "annual_turnover": 20.597637217774302,
+          "mean_exposure": 0.6927401161894439
+        }
+      }
+    }
+  },
+  "parent__restore__treasury_exempt__fixed21": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__restore__treasury_exempt__fixed21__c5d0.json.gz",
+      "sha256": "fdbc7b959e8c71245698afe19aeedc2d80752b4be14a09df8c85e8dc5f2ed20d",
+      "fills": 812,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.057795653296722316,
+          "cagr": 0.018905545702695647,
+          "sharpe": 0.299371928710495,
+          "max_drawdown": 0.11563038436784878,
+          "calmar": 0.16349980851531584,
+          "volatility": 0.07100552023750557,
+          "fees_usd": 35000.35,
+          "annual_turnover": 20.323919101637475,
+          "mean_exposure": 0.6472585691059634
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__restore__treasury_exempt__fixed21__c10d0.json.gz",
+      "sha256": "936c12c98bb604b343385e12ca78cbb747fa89dab2a53bc3c61102544378fe17",
+      "fills": 812,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.02597266255885211,
+          "cagr": 0.008583664084414133,
+          "sharpe": 0.1558545132628961,
+          "max_drawdown": 0.1406216873695123,
+          "calmar": 0.061040826951953696,
+          "volatility": 0.07110198980990472,
+          "fees_usd": 67369.85999999999,
+          "annual_turnover": 20.32830384129952,
+          "mean_exposure": 0.6475532329319384
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__restore__treasury_exempt__fixed21__c5d1.json.gz",
+      "sha256": "18e445f2ad1c39741ea5af985a02120c8f7dc522231179d4e10171f0d66a2478",
+      "fills": 811,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.03360345901559414,
+          "cagr": -0.011329014903787349,
+          "sharpe": -0.11955325226289552,
+          "max_drawdown": 0.17796499955440703,
+          "calmar": -0.06365866845814179,
+          "volatility": 0.07296432647487079,
+          "fees_usd": 33456.630000000005,
+          "annual_turnover": 20.398293763980075,
+          "mean_exposure": 0.6485341698395489
+        }
+      }
+    }
+  },
+  "parent__restore__treasury_exempt__0.10": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__restore__treasury_exempt__0.10__c5d0.json.gz",
+      "sha256": "143518af98ca71873c947d0cf71595800eb15b80cd864f7ef9e8a9a9bc23ab6a",
+      "fills": 4205,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.06286149883951264,
+          "cagr": 0.020529488912607308,
+          "sharpe": 0.3079622587098733,
+          "max_drawdown": 0.12480986286793472,
+          "calmar": 0.16448611063959115,
+          "volatility": 0.07519563082979011,
+          "fees_usd": 99523.76000000001,
+          "annual_turnover": 57.7868739134359,
+          "mean_exposure": 0.7420131720618008
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__restore__treasury_exempt__0.10__c10d0.json.gz",
+      "sha256": "3a6a9f0080883662b2e401b562806dd9885ca9e813740460a384b853d1ce3a4b",
+      "fills": 4205,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.025430229013292505,
+          "cagr": -0.008549630877428771,
+          "sharpe": -0.07639585157639162,
+          "max_drawdown": 0.15376469079124033,
+          "calmar": -0.05560204253287405,
+          "volatility": 0.07523613687676814,
+          "fees_usd": 178126.59999999998,
+          "annual_turnover": 57.789960209905814,
+          "mean_exposure": 0.7421627664176592
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__restore__treasury_exempt__0.10__c5d1.json.gz",
+      "sha256": "a3fddbb34412fa31efd468a908a49dc82b9241fc4ea7413ff89c90776ff2ca8e",
+      "fills": 4203,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.05836418662759901,
+          "cagr": -0.01984598652245484,
+          "sharpe": -0.21911067205611282,
+          "max_drawdown": 0.18701158229891246,
+          "calmar": -0.10612169726864158,
+          "volatility": 0.07766837221572527,
+          "fees_usd": 91983.3,
+          "annual_turnover": 57.566105708908964,
+          "mean_exposure": 0.742343762517928
+        }
+      }
+    }
+  },
+  "parent__restore__treasury_exempt__0.20": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__restore__treasury_exempt__0.20__c5d0.json.gz",
+      "sha256": "6107a355cf7e0f522f71006f16a09e15348f801863620f3ca443873d810dc205",
+      "fills": 3798,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.06706445850753906,
+          "cagr": 0.02187290725558433,
+          "sharpe": 0.32586181559723776,
+          "max_drawdown": 0.121903655725352,
+          "calmar": 0.17942782048196995,
+          "volatility": 0.07507462332045449,
+          "fees_usd": 96583.48,
+          "annual_turnover": 56.06850686382476,
+          "mean_exposure": 0.7395725416755443
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__restore__treasury_exempt__0.20__c10d0.json.gz",
+      "sha256": "0c95af46ef6f3eec91deaf0d734d0207df1265148f6f00139c10324c3d0b12c4",
+      "fills": 3796,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.01903284386219395,
+          "cagr": -0.006384962263672689,
+          "sharpe": -0.0476034500744798,
+          "max_drawdown": 0.15084044926681095,
+          "calmar": -0.042329244540890903,
+          "volatility": 0.07511694484110869,
+          "fees_usd": 173273.78,
+          "annual_turnover": 56.072591621417445,
+          "mean_exposure": 0.7397385672796398
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__restore__treasury_exempt__0.20__c5d1.json.gz",
+      "sha256": "155f3da495bfdd525558c89ce9d4f152b113607973a8d37cfbfbecc598a2b74b",
+      "fills": 3791,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.05914296481879311,
+          "cagr": -0.020116272582258232,
+          "sharpe": -0.22296907283748194,
+          "max_drawdown": 0.18624218787252467,
+          "calmar": -0.10801136311836616,
+          "volatility": 0.0775894594848438,
+          "fees_usd": 89341.84,
+          "annual_turnover": 55.84983233213313,
+          "mean_exposure": 0.7400730419077797
+        }
+      }
+    }
+  },
+  "parent__restore__uniform__monthly": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__restore__uniform__monthly__c5d0.json.gz",
+      "sha256": "d438a33c8e97484cd4ce177cca2d5d40613fc17defda2f35b09afc88e969a0ed",
+      "fills": 861,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.10815005009577239,
+          "cagr": 0.03482327961970433,
+          "sharpe": 0.5343935596598949,
+          "max_drawdown": 0.09510773551835594,
+          "calmar": 0.36614560771435234,
+          "volatility": 0.06845359479219898,
+          "fees_usd": 40552.99,
+          "annual_turnover": 23.492217097305765,
+          "mean_exposure": 0.6440230791654679
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__restore__uniform__monthly__c10d0.json.gz",
+      "sha256": "e96a094c9f95fe6d2b0817e54387a282c9d7e7b266a1eb6f3f19f2fa49b373de",
+      "fills": 862,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.0697989910798924,
+          "cagr": 0.022745069859208655,
+          "sharpe": 0.36288714356120627,
+          "max_drawdown": 0.10386177936802021,
+          "calmar": 0.2189936471106909,
+          "volatility": 0.06844896353015363,
+          "fees_usd": 77719.24,
+          "annual_turnover": 23.496075443131517,
+          "mean_exposure": 0.6443088447749639
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__restore__uniform__monthly__c5d1.json.gz",
+      "sha256": "6195c661289ec4f754034c318fdb0e6744be11b0f93cc795ad68414b6e537706",
+      "fills": 861,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.02471875931623213,
+          "cagr": 0.008172612883434294,
+          "sharpe": 0.1515290764751662,
+          "max_drawdown": 0.1284406728070231,
+          "calmar": 0.06362947736744819,
+          "volatility": 0.06989323565980421,
+          "fees_usd": 38804.850000000006,
+          "annual_turnover": 23.570051662001333,
+          "mean_exposure": 0.6452808730974539
+        }
+      }
+    }
+  },
+  "parent__restore__uniform__fixed21": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__restore__uniform__fixed21__c5d0.json.gz",
+      "sha256": "edac9ca845c5776f650fbcb098918fbe3096d41b16522e91ab369b294a868238",
+      "fills": 860,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.03146295180824499,
+          "cagr": 0.01037954294462784,
+          "sharpe": 0.18263271539180395,
+          "max_drawdown": 0.13765147536659028,
+          "calmar": 0.07540451649345041,
+          "volatility": 0.06999061338972522,
+          "fees_usd": 39861.87,
+          "annual_turnover": 23.625295178388196,
+          "mean_exposure": 0.5949876353131163
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__restore__uniform__fixed21__c10d0.json.gz",
+      "sha256": "bf17e299c352320cb17e418a2c63d36ae0abce1251145d3967cbd436224300f5",
+      "fills": 860,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.004473538778998032,
+          "cagr": -0.0014934087524665074,
+          "sharpe": 0.013803621029255137,
+          "max_drawdown": 0.16612826719818108,
+          "calmar": -0.008989492141544823,
+          "volatility": 0.07006392987291662,
+          "fees_usd": 76490.81,
+          "annual_turnover": 23.629734332295836,
+          "mean_exposure": 0.5952643255107257
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__restore__uniform__fixed21__c5d1.json.gz",
+      "sha256": "0125551dd95915335c546c08a5b69eca773d0833e38170cfa10424c5b1ceecb6",
+      "fills": 859,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.0558981281891795,
+          "cagr": -0.018991087690565345,
+          "sharpe": -0.2301420599190178,
+          "max_drawdown": 0.19692859786715067,
+          "calmar": -0.09643641348310852,
+          "volatility": 0.07200623326723032,
+          "fees_usd": 38000.07,
+          "annual_turnover": 23.701058257068013,
+          "mean_exposure": 0.5962329926217402
+        }
+      }
+    }
+  },
+  "parent__restore__uniform__0.10": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__restore__uniform__0.10__c5d0.json.gz",
+      "sha256": "7c45ff9ed50520bb8107296af22132504e211c78719c66fbd317302dba6a66a4",
+      "fills": 4108,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.044102607082349365,
+          "cagr": 0.014489897803274587,
+          "sharpe": 0.22949485383120952,
+          "max_drawdown": 0.12554607239318727,
+          "calmar": 0.11541498293865288,
+          "volatility": 0.07496588135264161,
+          "fees_usd": 97541.2,
+          "annual_turnover": 57.49441989954778,
+          "mean_exposure": 0.7030847236480349
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__restore__uniform__0.10__c10d0.json.gz",
+      "sha256": "71353db0cf618106c106185be95222c7a9f671b4a519530974112aa9190072f5",
+      "fills": 4108,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.04220049707741613,
+          "cagr": -0.01426948196638489,
+          "sharpe": -0.1539832305758312,
+          "max_drawdown": 0.168320032174884,
+          "calmar": -0.08477589851907194,
+          "volatility": 0.07500950257926807,
+          "fees_usd": 174894.72999999998,
+          "annual_turnover": 57.49632685267983,
+          "mean_exposure": 0.7032066761302186
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__restore__uniform__0.10__c5d1.json.gz",
+      "sha256": "688698c251d8728f20dc3960f1f929bc4f36692b617b2a57895b0ab1d2958b83",
+      "fills": 4104,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.07938908140359258,
+          "cagr": -0.02719594148745519,
+          "sharpe": -0.31871386270429247,
+          "max_drawdown": 0.20516609152387533,
+          "calmar": -0.13255573221411385,
+          "volatility": 0.07713892540609361,
+          "fees_usd": 89700.84,
+          "annual_turnover": 57.26902693445849,
+          "mean_exposure": 0.7033392582763255
+        }
+      }
+    }
+  },
+  "parent__restore__uniform__0.20": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__restore__uniform__0.20__c5d0.json.gz",
+      "sha256": "b8279951cb1b7ed08608877bed3a80e4f6395d117bfaa11f2bb64e9ae341c4d8",
+      "fills": 3722,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.04881045145363694,
+          "cagr": 0.016012385489023062,
+          "sharpe": 0.24983656692978828,
+          "max_drawdown": 0.12278249513222061,
+          "calmar": 0.13041260866852256,
+          "volatility": 0.0748215956716474,
+          "fees_usd": 94756.69,
+          "annual_turnover": 55.849814153539825,
+          "mean_exposure": 0.700586185910954
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__restore__uniform__0.20__c10d0.json.gz",
+      "sha256": "3ae5368eb44c026a30bebe89a6992a954af37c9f54733af1f9a9634a45d0545b",
+      "fills": 3721,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.035512612570875124,
+          "cagr": -0.011980496626977644,
+          "sharpe": -0.12343299435314138,
+          "max_drawdown": 0.16537401270165475,
+          "calmar": -0.07244485654823665,
+          "volatility": 0.07486978813933438,
+          "fees_usd": 170285.2,
+          "annual_turnover": 55.85378393735464,
+          "mean_exposure": 0.7007410739299181
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\parent__restore__uniform__0.20__c5d1.json.gz",
+      "sha256": "e779acea4ccee1f8c821889d84f56607eb63a400bb7d7d1859201d74ca340756",
+      "fills": 3716,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.07924600596362796,
+          "cagr": -0.027145548443697765,
+          "sharpe": -0.3185599568279984,
+          "max_drawdown": 0.20362755345603545,
+          "calmar": -0.1333098000883199,
+          "volatility": 0.07703848481897486,
+          "fees_usd": 87219.48,
+          "annual_turnover": 55.62566269788554,
+          "mean_exposure": 0.7010850053898
+        }
+      }
+    }
+  },
+  "erc__scheduled__treasury_exempt__monthly": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__scheduled__treasury_exempt__monthly__c5d0.json.gz",
+      "sha256": "46602df6cd8777961de19e4f30f5f8c033804a8972b0b37aa983d651270833f7",
+      "fills": 430,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.1443170355789951,
+          "cagr": 0.04596091053850326,
+          "sharpe": 0.5090747701847095,
+          "max_drawdown": 0.1989946942612627,
+          "calmar": 0.23096550744293007,
+          "volatility": 0.09766953179010715,
+          "fees_usd": 16861.91,
+          "annual_turnover": 8.845160832992706,
+          "mean_exposure": 0.9059068667553101
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__scheduled__treasury_exempt__monthly__c10d0.json.gz",
+      "sha256": "2f1b108abacb664b00fd6ca705e5821421f1f98f03ee36374e82aa2b175f4a2e",
+      "fills": 430,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.12924707145487302,
+          "cagr": 0.041349047958846974,
+          "sharpe": 0.4637504110324313,
+          "max_drawdown": 0.20738119414708223,
+          "calmar": 0.19938668078804067,
+          "volatility": 0.09768918256818243,
+          "fees_usd": 33188.19,
+          "annual_turnover": 8.846680957940519,
+          "mean_exposure": 0.9062329734844519
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__scheduled__treasury_exempt__monthly__c5d1.json.gz",
+      "sha256": "3e2a3116ff7ecd85ba9341606a485d6dd1c8b56891231abe44afc04eac635d7a",
+      "fills": 431,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.16701324693862585,
+          "cagr": 0.05283083336602856,
+          "sharpe": 0.5706899491266995,
+          "max_drawdown": 0.1861595446578529,
+          "calmar": 0.2837933099972264,
+          "volatility": 0.09879086368188902,
+          "fees_usd": 16645.11,
+          "annual_turnover": 8.846429488775692,
+          "mean_exposure": 0.9056604553297553
+        }
+      }
+    }
+  },
+  "erc__scheduled__treasury_exempt__fixed21": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__scheduled__treasury_exempt__fixed21__c5d0.json.gz",
+      "sha256": "d8d6d94a972b5f83a0bf971c3ba12ea5f55c6c68ba36b91c5b509005f264878a",
+      "fills": 429,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.10128780266874116,
+          "cagr": 0.03268279868238988,
+          "sharpe": 0.3696166087371238,
+          "max_drawdown": 0.2246060752235327,
+          "calmar": 0.1455116414365162,
+          "volatility": 0.1007914879990935,
+          "fees_usd": 17216.07,
+          "annual_turnover": 9.238254843131253,
+          "mean_exposure": 0.8636519847900053
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__scheduled__treasury_exempt__fixed21__c10d0.json.gz",
+      "sha256": "bd5f3ae983b51eb0074d5e90ddb9634ca36ce280b0d77a11b21f70ec93ac1cf2",
+      "fills": 429,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.08609546002034829,
+          "cagr": 0.027912149887399762,
+          "sharpe": 0.3235892825985908,
+          "max_drawdown": 0.2330900419229418,
+          "calmar": 0.11974835843320734,
+          "volatility": 0.10082931054041103,
+          "fees_usd": 33912.399999999994,
+          "annual_turnover": 9.239981890661742,
+          "mean_exposure": 0.8639916732234838
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__scheduled__treasury_exempt__fixed21__c5d1.json.gz",
+      "sha256": "ae613c194bc8be7c9a6c144ad06b43c0ebdf7793af90948ba34d630dcc721efc",
+      "fills": 430,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.07846203597653556,
+          "cagr": 0.02549832155632492,
+          "sharpe": 0.2955782421208003,
+          "max_drawdown": 0.2488909340307719,
+          "calmar": 0.10244777157360183,
+          "volatility": 0.10329869341220503,
+          "fees_usd": 17121.49,
+          "annual_turnover": 9.24707064390219,
+          "mean_exposure": 0.86406718286325
+        }
+      }
+    }
+  },
+  "erc__scheduled__treasury_exempt__0.10": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__scheduled__treasury_exempt__0.10__c5d0.json.gz",
+      "sha256": "6005f69d65f96430aaffe59383ee2deccc21af5eb585f38f713d67869c6fe610",
+      "fills": 4414,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.10567892577883597,
+          "cagr": 0.0340535041654666,
+          "sharpe": 0.4298747008758632,
+          "max_drawdown": 0.1377009304792861,
+          "calmar": 0.2473004651961241,
+          "volatility": 0.08665838315944782,
+          "fees_usd": 111684.53,
+          "annual_turnover": 62.771844533625504,
+          "mean_exposure": 0.8920608648421975
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__scheduled__treasury_exempt__0.10__c10d0.json.gz",
+      "sha256": "87cca4986aefb11ca965914c505d62e857ffe0a740ee5ff55efab750f2d9234a",
+      "fills": 4416,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.00631711016340919,
+          "cagr": 0.002101284896915301,
+          "sharpe": 0.06766589822267677,
+          "max_drawdown": 0.17105198691487777,
+          "calmar": 0.012284481079784143,
+          "volatility": 0.08669242726819486,
+          "fees_usd": 198484.98,
+          "annual_turnover": 62.77654339232882,
+          "mean_exposure": 0.8922842339737521
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__scheduled__treasury_exempt__0.10__c5d1.json.gz",
+      "sha256": "1ac36c6c969be651bc675b7bf6c98eae18f75cdcd0189328d461db13ab5179b4",
+      "fills": 4404,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.027466940823526853,
+          "cagr": 0.009073077243067607,
+          "sharpe": 0.14618423642084274,
+          "max_drawdown": 0.1750181394979794,
+          "calmar": 0.051840782156025354,
+          "volatility": 0.08886511745997289,
+          "fees_usd": 111560.67,
+          "annual_turnover": 62.53884025113462,
+          "mean_exposure": 0.8923951887851266
+        }
+      }
+    }
+  },
+  "erc__scheduled__treasury_exempt__0.20": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__scheduled__treasury_exempt__0.20__c5d0.json.gz",
+      "sha256": "1fe89d17a54146302544ad07c6fd8df80b3baa86477feb8c87d3552f6b5192bb",
+      "fills": 4316,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.10389207534054323,
+          "cagr": 0.033496170825353166,
+          "sharpe": 0.4233461150918818,
+          "max_drawdown": 0.13638376064382463,
+          "calmar": 0.24560234053694027,
+          "volatility": 0.08673722653566153,
+          "fees_usd": 110546.18000000001,
+          "annual_turnover": 62.263959829528346,
+          "mean_exposure": 0.8914434096862597
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__scheduled__treasury_exempt__0.20__c10d0.json.gz",
+      "sha256": "4c1a7ff851c1c792d4dae0bcfee242adbc7dcfa15de71d619458fe6bfd6767fa",
+      "fills": 4318,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.005425117406619773,
+          "cagr": 0.0018051120786466424,
+          "sharpe": 0.06427918522027427,
+          "max_drawdown": 0.1707390903867676,
+          "calmar": 0.010572342130660313,
+          "volatility": 0.08678184967287486,
+          "fees_usd": 196554.72999999998,
+          "annual_turnover": 62.26923709786157,
+          "mean_exposure": 0.8916767502768924
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__scheduled__treasury_exempt__0.20__c5d1.json.gz",
+      "sha256": "269336b338e9796cdcc3b168ef494f41d1133f1b9c0eb5377e1ff9703206d52c",
+      "fills": 4307,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.028692523253344815,
+          "cagr": 0.009474131781359807,
+          "sharpe": 0.15055977071240897,
+          "max_drawdown": 0.17692833002861952,
+          "calmar": 0.05354785058914699,
+          "volatility": 0.08900347776741523,
+          "fees_usd": 110272.37,
+          "annual_turnover": 62.026440918675895,
+          "mean_exposure": 0.8918292864643564
+        }
+      }
+    }
+  },
+  "erc__latch__treasury_exempt__monthly": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__latch__treasury_exempt__monthly__c5d0.json.gz",
+      "sha256": "5cc4e6c047aa4043331813d651b683e73c19f6b6f46fa08ab4d90a0c4836b5ad",
+      "fills": 432,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.08230667915201395,
+          "cagr": 0.02671548671897428,
+          "sharpe": 0.5153482285202315,
+          "max_drawdown": 0.09347253154243784,
+          "calmar": 0.28581109635235535,
+          "volatility": 0.053996456617063586,
+          "fees_usd": 19627.58,
+          "annual_turnover": 11.522035848004236,
+          "mean_exposure": 0.5141427452506045
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__latch__treasury_exempt__monthly__c10d0.json.gz",
+      "sha256": "0683c95285ac332408f52fceadb3a7fd760e78b33e4eaa537b955b28f8f82f44",
+      "fills": 433,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.06375712799612576,
+          "cagr": 0.020816061011344367,
+          "sharpe": 0.4081442262303789,
+          "max_drawdown": 0.09787185566829326,
+          "calmar": 0.2126868941965711,
+          "volatility": 0.05406894598529252,
+          "fees_usd": 38399.43,
+          "annual_turnover": 11.5243218756487,
+          "mean_exposure": 0.5143397402282182
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__latch__treasury_exempt__monthly__c5d1.json.gz",
+      "sha256": "ef594317dbba44a41699b4a791b8261460cb8c8fd9dd7f1b9c9847520e5528ee",
+      "fills": 433,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.07868845894047882,
+          "cagr": 0.0255700842807014,
+          "sharpe": 0.4792078616922188,
+          "max_drawdown": 0.10378745190359728,
+          "calmar": 0.24636970858916654,
+          "volatility": 0.055970571257760136,
+          "fees_usd": 19368.2,
+          "annual_turnover": 11.52473319362978,
+          "mean_exposure": 0.514049569986901
+        }
+      }
+    }
+  },
+  "erc__latch__treasury_exempt__fixed21": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__latch__treasury_exempt__fixed21__c5d0.json.gz",
+      "sha256": "c08780f90ab44d7356164d10c35f3666b18d0ec1a008a8257ac866e0b8c4c7a0",
+      "fills": 431,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.0019897195998415107,
+          "cagr": 0.000662800465100144,
+          "sharpe": 0.03945490856454139,
+          "max_drawdown": 0.1122167679219983,
+          "calmar": 0.005906429826608939,
+          "volatility": 0.054312139482726216,
+          "fees_usd": 18517.67,
+          "annual_turnover": 11.131839672699277,
+          "mean_exposure": 0.4880025289984294
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__latch__treasury_exempt__fixed21__c10d0.json.gz",
+      "sha256": "56ebadf669c409686fd652e42c10f882f456cd84fa54d693b8ca19a14a2b7db7",
+      "fills": 431,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.01466573090114276,
+          "cagr": -0.0049126717897912675,
+          "sharpe": -0.06314212697917365,
+          "max_drawdown": 0.12319015446693471,
+          "calmar": -0.039878769622858704,
+          "volatility": 0.05443882619418271,
+          "fees_usd": 36267.42,
+          "annual_turnover": 11.135164634368438,
+          "mean_exposure": 0.48822758911823355
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__latch__treasury_exempt__fixed21__c5d1.json.gz",
+      "sha256": "18ab139b77adeb73ba73af28acd69dfda89eac402059c06461910dccd85f538f",
+      "fills": 431,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.03960061359605349,
+          "cagr": -0.01337838762731991,
+          "sharpe": -0.20651217869036242,
+          "max_drawdown": 0.14997708388392572,
+          "calmar": -0.08920287873895501,
+          "volatility": 0.05724959838150938,
+          "fees_usd": 18035.72,
+          "annual_turnover": 11.155569790398483,
+          "mean_exposure": 0.4887399266464547
+        }
+      }
+    }
+  },
+  "erc__latch__treasury_exempt__0.10": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__latch__treasury_exempt__0.10__c5d0.json.gz",
+      "sha256": "c495452c4662b08e9b3fce45e89e16afd4894f578b4ec5d2586a22eb7589dba6",
+      "fills": 3722,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.07942060079262525,
+          "cagr": 0.025802061351336114,
+          "sharpe": 0.40052075487731825,
+          "max_drawdown": 0.10730052772119236,
+          "calmar": 0.24046537234541565,
+          "volatility": 0.06968180646110678,
+          "fees_usd": 99029.89000000001,
+          "annual_turnover": 57.285997776303795,
+          "mean_exposure": 0.7086612842793252
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__latch__treasury_exempt__0.10__c10d0.json.gz",
+      "sha256": "fb58e9a41bf2244d7af721e6282bde99d3d989a6528c7245209bbf324495aa07",
+      "fills": 3721,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.009492948986093652,
+          "cagr": -0.003174382369690365,
+          "sharpe": -0.010656819353083206,
+          "max_drawdown": 0.13744122259032776,
+          "calmar": -0.023096290253123503,
+          "volatility": 0.06972541701061596,
+          "fees_usd": 177279.13,
+          "annual_turnover": 57.29171627517622,
+          "mean_exposure": 0.7088264758155381
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__latch__treasury_exempt__0.10__c5d1.json.gz",
+      "sha256": "df269d831c59d42db6fb1d18120a6d438efb7ac1006d5c4ad9284378c11fb690",
+      "fills": 3713,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.025467917685041863,
+          "cagr": 0.008418240267974442,
+          "sharpe": 0.15419323257215908,
+          "max_drawdown": 0.12223702692582927,
+          "calmar": 0.0688681693238698,
+          "volatility": 0.07055686134982123,
+          "fees_usd": 95302.64,
+          "annual_turnover": 57.070723004422014,
+          "mean_exposure": 0.7088827588548129
+        }
+      }
+    }
+  },
+  "erc__latch__treasury_exempt__0.20": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__latch__treasury_exempt__0.20__c5d0.json.gz",
+      "sha256": "aebbb331ed7e7a3713e5ca99f0699aefa890013f222aff80a01457fe6711c57d",
+      "fills": 3641,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.07670994445401202,
+          "cagr": 0.024942672012125744,
+          "sharpe": 0.38857121369337344,
+          "max_drawdown": 0.1072262667013183,
+          "calmar": 0.23261718214627616,
+          "volatility": 0.06966442362970553,
+          "fees_usd": 97917.82,
+          "annual_turnover": 56.88509862476591,
+          "mean_exposure": 0.7056386625985559
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__latch__treasury_exempt__0.20__c10d0.json.gz",
+      "sha256": "e3d7fafe223d50787d357ef26edb5ddb2f2a9ed555b52ef63db01e90d9f49290",
+      "fills": 3641,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.011372840447166355,
+          "cagr": -0.003805409588969577,
+          "sharpe": -0.019758064889600406,
+          "max_drawdown": 0.13899654484257273,
+          "calmar": -0.02737772793762304,
+          "volatility": 0.06971023207978104,
+          "fees_usd": 175376.38,
+          "annual_turnover": 56.89048601393663,
+          "mean_exposure": 0.7058117030165354
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__latch__treasury_exempt__0.20__c5d1.json.gz",
+      "sha256": "07468e2c1e4b65b6a5ef6aad4b7037f2cc76b366ab8f8f6bbfaa130f4f0a65f2",
+      "fills": 3634,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.030330879705492864,
+          "cagr": 0.010009763558033846,
+          "sharpe": 0.17651822460601177,
+          "max_drawdown": 0.12093171782663892,
+          "calmar": 0.0827720281984524,
+          "volatility": 0.07057420134857403,
+          "fees_usd": 94380.09,
+          "annual_turnover": 56.66582388293241,
+          "mean_exposure": 0.7058763108700697
+        }
+      }
+    }
+  },
+  "erc__latch__uniform__monthly": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__latch__uniform__monthly__c5d0.json.gz",
+      "sha256": "698e165e9ecd35c62d555f51d9fca295f2064347b909f791ed40e749c29ca7d9",
+      "fills": 424,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.030740994651357934,
+          "cagr": 0.010143754544430061,
+          "sharpe": 0.22345418306373893,
+          "max_drawdown": 0.11250938935868104,
+          "calmar": 0.09015918228914808,
+          "volatility": 0.051003879768881544,
+          "fees_usd": 19627.399999999998,
+          "annual_turnover": 12.140556910214498,
+          "mean_exposure": 0.40518187216893
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__latch__uniform__monthly__c10d0.json.gz",
+      "sha256": "047094cf2c5de15ceae2c94cc88bb773be6f0449456ce708d1d1c5c9d1b1f1f0",
+      "fills": 424,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.012153741706761423,
+          "cagr": 0.00403494456063469,
+          "sharpe": 0.1044625636856054,
+          "max_drawdown": 0.12385200059938406,
+          "calmar": 0.032578759657554995,
+          "volatility": 0.051061816321066204,
+          "fees_usd": 38383.36,
+          "annual_turnover": 12.143004364813612,
+          "mean_exposure": 0.4053669684814572
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__latch__uniform__monthly__c5d1.json.gz",
+      "sha256": "6dca207009d88fca4208923f918a58e325dfd2bb5e312e6a947ed20e48b028fe",
+      "fills": 424,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.029116279247718202,
+          "cagr": 0.009612725831624092,
+          "sharpe": 0.20707235369349256,
+          "max_drawdown": 0.1143354453687655,
+          "calmar": 0.08407476614640559,
+          "volatility": 0.05301593236609072,
+          "fees_usd": 19343.39,
+          "annual_turnover": 12.142936474954311,
+          "mean_exposure": 0.4049087027209109
+        }
+      }
+    }
+  },
+  "erc__latch__uniform__fixed21": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__latch__uniform__fixed21__c5d0.json.gz",
+      "sha256": "4ca073477c1f6192cc6cf424f1d0107bd524ce5fdddda0ce5903cec5553b8e9e",
+      "fills": 431,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.04108025299345919,
+          "cagr": -0.013885327612932152,
+          "sharpe": -0.24434380697507443,
+          "max_drawdown": 0.1332261782450832,
+          "calmar": -0.10422371785962868,
+          "volatility": 0.05172385541932578,
+          "fees_usd": 19003.22,
+          "annual_turnover": 12.01300578141152,
+          "mean_exposure": 0.39781769314882
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__latch__uniform__fixed21__c10d0.json.gz",
+      "sha256": "d2356ba06b8fcf756960b5429895751034ebb1d863fa9827fc111f26540d99b8",
+      "fills": 431,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.058243062320147865,
+          "cagr": -0.019803962000041753,
+          "sharpe": -0.36002837047766634,
+          "max_drawdown": 0.14444130977781322,
+          "calmar": -0.1371073277478942,
+          "volatility": 0.05181091534344654,
+          "fees_usd": 37192.23,
+          "annual_turnover": 12.015921756169618,
+          "mean_exposure": 0.39798803300862834
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__latch__uniform__fixed21__c5d1.json.gz",
+      "sha256": "b4110c3ca944fcdc1a4f2e9dfbf81f720997a2ed5be4abb25f7c299ea7b20498",
+      "fills": 431,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.0707652506470059,
+          "cagr": -0.024167793813627547,
+          "sharpe": -0.41845101582204175,
+          "max_drawdown": 0.1654811234367648,
+          "calmar": -0.14604562328139362,
+          "volatility": 0.05484939838142964,
+          "fees_usd": 18564.08,
+          "annual_turnover": 12.036430373200117,
+          "mean_exposure": 0.3984624530546123
+        }
+      }
+    }
+  },
+  "erc__latch__uniform__0.10": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__latch__uniform__0.10__c5d0.json.gz",
+      "sha256": "c16914b20e57162cfdad580d69ea8d48c0b825e2248797acd743dd906e568511",
+      "fills": 3614,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.037422809893874476,
+          "cagr": 0.012321819141784873,
+          "sharpe": 0.21213762670806424,
+          "max_drawdown": 0.10678731201956293,
+          "calmar": 0.11538654647967517,
+          "volatility": 0.06896691119972605,
+          "fees_usd": 92214.21,
+          "annual_turnover": 55.0389511456277,
+          "mean_exposure": 0.6429205750927799
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__latch__uniform__0.10__c10d0.json.gz",
+      "sha256": "7f68ebe6be355ca9ab43fcc9d5d2e14de851d0092a8b712ea0192e203f4af6ae",
+      "fills": 3614,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.04481018770778977,
+          "cagr": -0.015165560806660539,
+          "sharpe": -0.18692037240401083,
+          "max_drawdown": 0.16819611352788943,
+          "calmar": -0.09016594074955163,
+          "volatility": 0.06898999447498981,
+          "fees_usd": 165757.72999999998,
+          "annual_turnover": 55.043276797412055,
+          "mean_exposure": 0.6430641484337848
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__latch__uniform__0.10__c5d1.json.gz",
+      "sha256": "9849896ca56b1a054aee24ca0beacf072067f90ed09bd00728a3d5c6c595f5de",
+      "fills": 3609,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.017623821344132207,
+          "cagr": -0.005909460043214021,
+          "sharpe": -0.05024098938997129,
+          "max_drawdown": 0.15547757273103624,
+          "calmar": -0.038008440313362195,
+          "volatility": 0.06960679880718446,
+          "fees_usd": 88202.72,
+          "annual_turnover": 54.818131371685446,
+          "mean_exposure": 0.6430461554423863
+        }
+      }
+    }
+  },
+  "erc__latch__uniform__0.20": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__latch__uniform__0.20__c5d0.json.gz",
+      "sha256": "0448f36c6ed27ead24ee7416ed70277b582a7b90ce10c253cdc10f6752b3299f",
+      "fills": 3542,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.03637864048427231,
+          "cagr": 0.011982070069657347,
+          "sharpe": 0.2073142824220586,
+          "max_drawdown": 0.10671637844430337,
+          "calmar": 0.11227957923919749,
+          "volatility": 0.06894503311554138,
+          "fees_usd": 90446.15,
+          "annual_turnover": 54.35927500802347,
+          "mean_exposure": 0.6400321851552939
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__latch__uniform__0.20__c10d0.json.gz",
+      "sha256": "ca32b8dbf220ff6faf0db4211b5a0ec2d54d37f8e0c56681f6d2db1f8eda63c4",
+      "fills": 3542,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.044824455724558065,
+          "cagr": -0.015170464440848241,
+          "sharpe": -0.18704608701915088,
+          "max_drawdown": 0.16813308201910526,
+          "calmar": -0.0902289083068399,
+          "volatility": 0.06897552931864995,
+          "fees_usd": 162687.95,
+          "annual_turnover": 54.36453352113559,
+          "mean_exposure": 0.6401884571004367
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__latch__uniform__0.20__c5d1.json.gz",
+      "sha256": "61c75e774621f2874a86df3fd6899fcd4147e4fa0f3467d364efec7165e3b7f1",
+      "fills": 3534,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.012105495774328623,
+          "cagr": -0.004051558213120421,
+          "sharpe": -0.023398689409621257,
+          "max_drawdown": 0.15424200695474177,
+          "calmar": -0.02626754081531916,
+          "volatility": 0.06962049145093577,
+          "fees_usd": 86626.97,
+          "annual_turnover": 54.13968695229164,
+          "mean_exposure": 0.6401644805225958
+        }
+      }
+    }
+  },
+  "erc__restore__treasury_exempt__monthly": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__restore__treasury_exempt__monthly__c5d0.json.gz",
+      "sha256": "f94d4abe15b668c5f43651f9408151f72686b5621182d69ab9bc7655267fd08b",
+      "fills": 813,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.13267665417962093,
+          "cagr": 0.04240219312697624,
+          "sharpe": 0.6645779809161467,
+          "max_drawdown": 0.09702681262332558,
+          "calmar": 0.4370152123989551,
+          "volatility": 0.06574957890539951,
+          "fees_usd": 36425.630000000005,
+          "annual_turnover": 20.77113894768122,
+          "mean_exposure": 0.6867504711714537
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__restore__treasury_exempt__monthly__c10d0.json.gz",
+      "sha256": "332e423c972288cee9df0212d9edf7d4caadd307c500f0eb47f52eb8b76eef24",
+      "fills": 813,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.09790909856756747,
+          "cagr": 0.03162564121643063,
+          "sharpe": 0.5064936611817024,
+          "max_drawdown": 0.10498592565799914,
+          "calmar": 0.3012369612232971,
+          "volatility": 0.06575097359553363,
+          "fees_usd": 70030.77,
+          "annual_turnover": 20.774526597776358,
+          "mean_exposure": 0.6870517097771307
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__restore__treasury_exempt__monthly__c5d1.json.gz",
+      "sha256": "2d626275eca31fef4fdb5f8c171691bbdebd8f705f694369d8381606628bd2eb",
+      "fills": 811,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.06655826841625445,
+          "cagr": 0.021711297601512358,
+          "sharpe": 0.3549720348722653,
+          "max_drawdown": 0.11659765847016257,
+          "calmar": 0.18620697779336878,
+          "volatility": 0.06681721327847119,
+          "fees_usd": 34927.22,
+          "annual_turnover": 20.81433429427381,
+          "mean_exposure": 0.6877724218909536
+        }
+      }
+    }
+  },
+  "erc__restore__treasury_exempt__fixed21": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__restore__treasury_exempt__fixed21__c5d0.json.gz",
+      "sha256": "95bf58b327f533ea94d1aa9a4997c8584a5cdeb8e4920b385fa996cd7ed03907",
+      "fills": 812,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.07750769368911614,
+          "cagr": 0.025195740904865538,
+          "sharpe": 0.4038261406881003,
+          "max_drawdown": 0.11178703530906986,
+          "calmar": 0.22539054582854007,
+          "volatility": 0.06723057160281566,
+          "fees_usd": 34627.78,
+          "annual_turnover": 20.422167200708767,
+          "mean_exposure": 0.6493564415723829
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__restore__treasury_exempt__fixed21__c10d0.json.gz",
+      "sha256": "26198c06a108ca06d34cc03e5e4486c5d676a3743580e7255480bd099de92a02",
+      "fills": 812,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.04487957040816237,
+          "cagr": 0.014741477805575665,
+          "sharpe": 0.2510976226583575,
+          "max_drawdown": 0.11938304850086434,
+          "calmar": 0.12348049401225447,
+          "volatility": 0.06732702337080963,
+          "fees_usd": 66591.07,
+          "annual_turnover": 20.42682739458593,
+          "mean_exposure": 0.6496678293287487
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__restore__treasury_exempt__fixed21__c5d1.json.gz",
+      "sha256": "d81979d2eadcc4e30331067a9bfd06f96ec20d1e3c99f1f20a8e73456ae09487",
+      "fills": 810,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.01612403208138502,
+          "cagr": -0.005403826097303499,
+          "sharpe": -0.043993156548212675,
+          "max_drawdown": 0.15910738409714797,
+          "calmar": -0.033963389744400704,
+          "volatility": 0.06896220926957282,
+          "fees_usd": 32995.69,
+          "annual_turnover": 20.46987900152381,
+          "mean_exposure": 0.6506362853216154
+        }
+      }
+    }
+  },
+  "erc__restore__treasury_exempt__0.10": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__restore__treasury_exempt__0.10__c5d0.json.gz",
+      "sha256": "edc874293c1441833c6cb362403969033479353058143d9da1817c5daf399a2f",
+      "fills": 3869,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.08039236770804958,
+          "cagr": 0.026109800988960874,
+          "sharpe": 0.395525963857311,
+          "max_drawdown": 0.12247313603889654,
+          "calmar": 0.21318798418510815,
+          "volatility": 0.07167767336965002,
+          "fees_usd": 103919.28,
+          "annual_turnover": 60.439096490853046,
+          "mean_exposure": 0.7345539195615851
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__restore__treasury_exempt__0.10__c10d0.json.gz",
+      "sha256": "9596cd09ee541a1b4b68eafcd74876729210f862b02bf5bddf28be6ebde92e85",
+      "fills": 3867,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.013282839304671112,
+          "cagr": -0.004447362816058287,
+          "sharpe": -0.02623652194294948,
+          "max_drawdown": 0.14317908248989875,
+          "calmar": -0.031061540126659543,
+          "volatility": 0.07169781943266723,
+          "fees_usd": 184947.95,
+          "annual_turnover": 60.44531283449127,
+          "mean_exposure": 0.7347279552849347
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__restore__treasury_exempt__0.10__c5d1.json.gz",
+      "sha256": "d58aa83648b69304bc9b3317cad2c3ffa85b6c562f69a3bf45fd97bca4ed86b1",
+      "fills": 3862,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.022861295978117147,
+          "cagr": -0.007679251952427912,
+          "sharpe": -0.06960956868294436,
+          "max_drawdown": 0.1481752220391298,
+          "calmar": -0.05182547963653458,
+          "volatility": 0.07268676588954374,
+          "fees_usd": 98742.1,
+          "annual_turnover": 60.265429621600276,
+          "mean_exposure": 0.7350614854707856
+        }
+      }
+    }
+  },
+  "erc__restore__treasury_exempt__0.20": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__restore__treasury_exempt__0.20__c5d0.json.gz",
+      "sha256": "7dabadfabb296e85c4fa70df0c5c86873c0b9b0e36fc1871f7d10b8159616ba5",
+      "fills": 3791,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.07932919490548551,
+          "cagr": 0.025773105386696527,
+          "sharpe": 0.3909535799010225,
+          "max_drawdown": 0.12240251983838302,
+          "calmar": 0.21056025170663675,
+          "volatility": 0.07167617997807643,
+          "fees_usd": 102963.20999999999,
+          "annual_turnover": 60.06993778095809,
+          "mean_exposure": 0.7331393892715361
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__restore__treasury_exempt__0.20__c10d0.json.gz",
+      "sha256": "486695ff5bede0778693b490a01e5d1adf9eb79e015ffc90a7efb6d574e223d9",
+      "fills": 3792,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.01370314014917362,
+          "cagr": -0.004588737689030786,
+          "sharpe": -0.028212106899451292,
+          "max_drawdown": 0.14346758154115535,
+          "calmar": -0.031984491825524035,
+          "volatility": 0.07170148659628875,
+          "fees_usd": 183318.26,
+          "annual_turnover": 60.073863031285555,
+          "mean_exposure": 0.7333226293044827
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__restore__treasury_exempt__0.20__c5d1.json.gz",
+      "sha256": "9f960350786862bc2cad234abe82a48056b59692f0c7b54677192361739b74be",
+      "fills": 3785,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.01971304077014968,
+          "cagr": -0.006614670989864124,
+          "sharpe": -0.05485538775198538,
+          "max_drawdown": 0.14550193898734465,
+          "calmar": -0.04546105045678773,
+          "volatility": 0.07268872199458916,
+          "fees_usd": 97843.83,
+          "annual_turnover": 59.893849101402054,
+          "mean_exposure": 0.7336838440087539
+        }
+      }
+    }
+  },
+  "erc__restore__uniform__monthly": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__restore__uniform__monthly__c5d0.json.gz",
+      "sha256": "d1f7b27908f29dc805e2add5ad10fab307c9207f4b77f657fee34d6bd4a85ebc",
+      "fills": 862,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.1081050622714983,
+          "cagr": 0.034809275776734205,
+          "sharpe": 0.5598666061864107,
+          "max_drawdown": 0.09311825926535422,
+          "calmar": 0.3738179391599239,
+          "volatility": 0.06488657541799175,
+          "fees_usd": 40786.3,
+          "annual_turnover": 23.914787321052604,
+          "mean_exposure": 0.6320882467655385
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__restore__uniform__monthly__c10d0.json.gz",
+      "sha256": "f3a19ac6a51cf614fbe3b9ee918c761421d390007ab7b28c592e2205c52b350f",
+      "fills": 862,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.06903275435102474,
+          "cagr": 0.022500833320028724,
+          "sharpe": 0.3753968857246078,
+          "max_drawdown": 0.1067708921292101,
+          "calmar": 0.21073939602189581,
+          "volatility": 0.06489521439436284,
+          "fees_usd": 78103.54,
+          "annual_turnover": 23.918972936025266,
+          "mean_exposure": 0.6323723540631152
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__restore__uniform__monthly__c5d1.json.gz",
+      "sha256": "94f1816440b88aa3f6b775bc79bfd74c5a75606e490d0bcc19a7c464896d35b8",
+      "fills": 860,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.034428781272969555,
+          "cagr": 0.011347018598754977,
+          "sharpe": 0.20442871734040613,
+          "max_drawdown": 0.12125185015822593,
+          "calmar": 0.09358223057172192,
+          "volatility": 0.06582329825555444,
+          "fees_usd": 39089.759999999995,
+          "annual_turnover": 23.96159533734982,
+          "mean_exposure": 0.6331391478428074
+        }
+      }
+    }
+  },
+  "erc__restore__uniform__fixed21": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__restore__uniform__fixed21__c5d0.json.gz",
+      "sha256": "1b20067c25bf2263c7bcfb5ee4a832c3f4428b0de467e5f1bea2aa063f37a416",
+      "fills": 860,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.041616806960007136,
+          "cagr": 0.013684158641115163,
+          "sharpe": 0.2390762172074745,
+          "max_drawdown": 0.12190324610485681,
+          "calmar": 0.11225425965560047,
+          "volatility": 0.06597655341311878,
+          "fees_usd": 39601.67,
+          "annual_turnover": 23.93546290451518,
+          "mean_exposure": 0.5891359520233773
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__restore__uniform__fixed21__c10d0.json.gz",
+      "sha256": "3c23cb2232156efd12bc0cd922b57981331da07204ce81e6e4a58d74620444e9",
+      "fills": 860,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.004867626234450917,
+          "cagr": 0.001619916531623966,
+          "sharpe": 0.05761164762981731,
+          "max_drawdown": 0.1511859082594994,
+          "calmar": 0.010714732280759259,
+          "volatility": 0.06604330934293995,
+          "fees_usd": 75908.48,
+          "annual_turnover": 23.94032318748336,
+          "mean_exposure": 0.589412372507371
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__restore__uniform__fixed21__c5d1.json.gz",
+      "sha256": "264ee083e160a94a5b34256bc24bababb57dabbffd612802107b01191c5b4299",
+      "fills": 859,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.046875762067961846,
+          "cagr": -0.015875966508975603,
+          "sharpe": -0.20245555897484446,
+          "max_drawdown": 0.18438599732916283,
+          "calmar": -0.08610180132406742,
+          "volatility": 0.06769193207956142,
+          "fees_usd": 37638.5,
+          "annual_turnover": 23.98476648141704,
+          "mean_exposure": 0.5903312553561122
+        }
+      }
+    }
+  },
+  "erc__restore__uniform__0.10": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__restore__uniform__0.10__c5d0.json.gz",
+      "sha256": "ac6def865a92b3bd6cda5e82892b86212a2d96223c5233b26cca1f97dac28756",
+      "fills": 3793,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.059708786996893304,
+          "cagr": 0.01951944138213535,
+          "sharpe": 0.3063120145215631,
+          "max_drawdown": 0.12291037936938254,
+          "calmar": 0.1588103582649727,
+          "volatility": 0.0714685233324038,
+          "fees_usd": 100316.79,
+          "annual_turnover": 59.39466622767756,
+          "mean_exposure": 0.6884101688879204
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__restore__uniform__0.10__c10d0.json.gz",
+      "sha256": "537e633bbed80119aa4d9f0e90bbc85f19dfe70b2365bf8f5103242874839850",
+      "fills": 3792,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.03067074080746346,
+          "cagr": -0.010329920092486122,
+          "sharpe": -0.10941786175428553,
+          "max_drawdown": 0.15827911980456277,
+          "calmar": -0.06526394704014735,
+          "volatility": 0.07148831823704574,
+          "fees_usd": 179072.97,
+          "annual_turnover": 59.398807760751545,
+          "mean_exposure": 0.6885738524670775
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__restore__uniform__0.10__c5d1.json.gz",
+      "sha256": "6d94e936ae74349a5df8fe192b839e6930487784822741b3a54d6919e6042132",
+      "fills": 3786,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.05373711781694357,
+          "cagr": -0.018243161701016586,
+          "sharpe": -0.21900622878937928,
+          "max_drawdown": 0.17509416546153578,
+          "calmar": -0.10419057455700427,
+          "volatility": 0.0721477821221451,
+          "fees_usd": 94383.82,
+          "annual_turnover": 59.22244415450401,
+          "mean_exposure": 0.6889505187095658
+        }
+      }
+    }
+  },
+  "erc__restore__uniform__0.20": {
+    "5-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__restore__uniform__0.20__c5d0.json.gz",
+      "sha256": "57fe6d9d3f2eb272d70d25cf5d9b346d95865399893e5ff468ae50af48b18809",
+      "fills": 3721,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": 0.05886746137316434,
+          "cagr": 0.01924956380336118,
+          "sharpe": 0.30267942516555985,
+          "max_drawdown": 0.12284837702095941,
+          "calmar": 0.1566936761409308,
+          "volatility": 0.07144629911938367,
+          "fees_usd": 99343.79,
+          "annual_turnover": 59.00002421055263,
+          "mean_exposure": 0.6872522288200283
+        }
+      }
+    },
+    "10-0": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__restore__uniform__0.20__c10d0.json.gz",
+      "sha256": "dcaff80f928361129c884ed4f57a72069271358cb7acb8ee2b4a242ee6628b23",
+      "fills": 3721,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.030836823408330938,
+          "cagr": -0.010386445904062902,
+          "sharpe": -0.11026765425201644,
+          "max_drawdown": 0.15835112820349773,
+          "calmar": -0.06559123399938922,
+          "volatility": 0.07146827006672885,
+          "fees_usd": 177408.98,
+          "annual_turnover": 59.004867349147794,
+          "mean_exposure": 0.6874175050764268
+        }
+      }
+    },
+    "5-1": {
+      "path": "var\\research\\sota-budget-20261201-v1\\calibration\\erc__restore__uniform__0.20__c5d1.json.gz",
+      "sha256": "f89db9856b8523f3db17fa5adb2184099c98796b9e279b17b7b914d4c5fbb1ce",
+      "fills": 3715,
+      "windows": {
+        "calibration": {
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "sessions": 756,
+          "cumulative": -0.04997598104943646,
+          "cagr": -0.016944142746316948,
+          "sharpe": -0.20066821308522945,
+          "max_drawdown": 0.17188409015956163,
+          "calmar": -0.0985788895911631,
+          "volatility": 0.07215102950848534,
+          "fees_usd": 93492.51999999999,
+          "annual_turnover": 58.831872192224075,
+          "mean_exposure": 0.6878016024026561
+        }
+      }
+    }
+  }
+}

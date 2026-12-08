@@ -1405,6 +1405,15 @@ def _volatility_ratio(
     fast_bars: int,
     slow_bars: int,
 ) -> Decimal | None:
+    workspace = getattr(context, "feature_workspace", None)
+    if workspace is not None:
+        return workspace.get(provider=_volatility_ratio_uncached, as_of=context.as_of,
+            windows=(context.bars_by_symbol.get(symbol, ()),), parameters=(symbol, fast_bars, slow_bars),
+            calculate=lambda: _volatility_ratio_uncached(symbol, context, fast_bars, slow_bars))
+    return _volatility_ratio_uncached(symbol, context, fast_bars, slow_bars)
+
+
+def _volatility_ratio_uncached(symbol, context, fast_bars, slow_bars):
     history = [bar for bar in context.bars_by_symbol.get(symbol, []) if bar.trade_date < context.as_of]
     if len(history) < slow_bars + 1:
         return None

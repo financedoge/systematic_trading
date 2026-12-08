@@ -1,0 +1,98 @@
+{
+  "backtests": 0,
+  "cases": [
+    {
+      "anchor_rows": 1,
+      "case_id": 0,
+      "delisting_flag_anchor_rows": 1,
+      "event_and_daily_return_equal": true,
+      "kind": "delisting",
+      "return_available_anchor_rows": 1,
+      "rows": 6
+    },
+    {
+      "anchor_rows": 1,
+      "case_id": 1,
+      "delisting_flag_anchor_rows": 1,
+      "event_and_daily_return_equal": true,
+      "kind": "delisting",
+      "return_available_anchor_rows": 1,
+      "rows": 6
+    },
+    {
+      "anchor_rows": 1,
+      "case_id": 2,
+      "delisting_flag_anchor_rows": 1,
+      "event_and_daily_return_equal": true,
+      "kind": "delisting",
+      "return_available_anchor_rows": 1,
+      "rows": 6
+    },
+    {
+      "anchor_rows": 1,
+      "case_id": 3,
+      "delisting_flag_anchor_rows": 1,
+      "event_and_daily_return_equal": true,
+      "kind": "delisting",
+      "return_available_anchor_rows": 1,
+      "rows": 5
+    },
+    {
+      "anchor_rows": 1,
+      "case_id": 4,
+      "delisting_flag_anchor_rows": 0,
+      "kind": "ordinary",
+      "return_available_anchor_rows": 1,
+      "rows": 11
+    },
+    {
+      "anchor_rows": 1,
+      "case_id": 5,
+      "delisting_flag_anchor_rows": 1,
+      "kind": "nonordinary",
+      "return_available_anchor_rows": 1,
+      "rows": 6
+    },
+    {
+      "anchor_rows": 1,
+      "case_id": 6,
+      "delisting_flag_anchor_rows": 0,
+      "kind": "adjustment",
+      "return_available_anchor_rows": 1,
+      "rows": 11
+    },
+    {
+      "anchor_rows": 1,
+      "case_id": 7,
+      "delisting_flag_anchor_rows": 1,
+      "kind": "security_payment",
+      "return_available_anchor_rows": 1,
+      "rows": 5
+    }
+  ],
+  "daily_rows": 56,
+  "delisting_rows": 8,
+  "distribution_rows": 68,
+  "limits": [
+    "Window ends2025-12-31; no2026 coverage inferred.",
+    "Diagnostic adjustment/security-payment cases are not proof of a clean split case.",
+    "Do not append event delisting returns or dividends to CIZ daily total returns a second time.",
+    "Event/daily equality is tested, not assumed; source capture does not audit full histories or establish point-in-time availability."
+  ],
+  "nonordinary_distribution_rows": 8,
+  "ordinary_distribution_rows": 60,
+  "price_flags": {
+    "DA": 6,
+    "TR": 50
+  },
+  "publications": 0,
+  "return_duration_flags": {
+    "D1": 40,
+    "D3": 8,
+    "D4": 2,
+    "DD": 6
+  },
+  "return_missing_flags": {
+    "NA": 56
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "arms": {
+    "macro": {
+      "eligible": [],
+      "fallback": true,
+      "selected": "macro__monthly"
+    },
+    "momentum": {
+      "eligible": [],
+      "fallback": true,
+      "selected": "momentum__monthly"
+    },
+    "strategic": {
+      "eligible": [],
+      "fallback": true,
+      "selected": "strategic__monthly"
+    }
+  },
+  "calibration_sha256": "01038abfd55ed4777cb1845eb565921f2948df1e7c2613928115ffc1cc129abb",
+  "headline": [
+    "strategic__monthly",
+    "momentum__monthly",
+    "macro__monthly"
+  ],
+  "protocol_sha256": "cce6af9db8576a2810b203aa826499963e8cc5926118b39f74a04705f821b6ec",
+  "selected_at": "2026-12-01T16:27:02.087675+00:00"
+}

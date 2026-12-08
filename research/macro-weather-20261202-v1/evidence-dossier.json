@@ -1,0 +1,131 @@
+{
+  "artifacts": [
+    {
+      "path": "research\\macro-weather-20261202-v1\\protocol.json",
+      "roles": [
+        "protocol",
+        "strategy_recipe"
+      ],
+      "sha256": "cce6af9db8576a2810b203aa826499963e8cc5926118b39f74a04705f821b6ec"
+    },
+    {
+      "path": "research\\macro-weather-20261202-v1\\input-receipt.json",
+      "roles": [
+        "published_input_verification"
+      ],
+      "sha256": "0f1c1475920a93943d7dabc7d5c0d3a7132305ebcc435b6c4546b6337128d81a"
+    },
+    {
+      "path": "research\\macro-weather-20261202-v1\\selection.json",
+      "roles": [
+        "selection"
+      ],
+      "sha256": "c1b5ff1a28d91c2349495265f8639aa93f24cb371aedee8f05e0524c1fe4e38a"
+    },
+    {
+      "path": "research\\macro-weather-20261202-v1\\grid-results.json",
+      "roles": [
+        "net_results",
+        "cost_delay",
+        "chronology"
+      ],
+      "sha256": "379bcc0a04f985fe0e7c07673f77f0c1b27566b73b1fc78b1d322d9476ab55c8"
+    },
+    {
+      "path": "research\\macro-weather-20261202-v1\\controls.json",
+      "roles": [
+        "matched_controls"
+      ],
+      "sha256": "481e81e13df420ab2553496e9c0477f442d9ddf56adc8c9a31600c7241668da1"
+    },
+    {
+      "path": "research\\macro-weather-20261202-v1\\uncertainty.json",
+      "roles": [
+        "uncertainty"
+      ],
+      "sha256": "ddd51d02c6659f6da17a0b84c4c2472877f23768e7532d8ca1a1ed5de99c5628"
+    },
+    {
+      "path": "research\\macro-weather-20261202-v1\\forecast-diagnostics.json",
+      "roles": [
+        "decay_stability"
+      ],
+      "sha256": "d0c372ac66ab028f70d7d68e68d53cb63d88724b88ba4fbcec53573a593a10c9"
+    },
+    {
+      "path": "research\\macro-weather-20261202-v1\\weakest.json",
+      "roles": [
+        "weakest_inspections"
+      ],
+      "sha256": "9b2c1aaba6b463ed633c2f6fe9d2152312f833837b91b10bf23da5d560345eaf"
+    },
+    {
+      "path": "research\\macro-weather-20261202-v1\\native-validation.json",
+      "roles": [
+        "independent_validation"
+      ],
+      "sha256": "c441578db6c96b1928b018d7112ae5a196590148c5cc6d8636378708f16d6e57"
+    }
+  ],
+  "candidate_id": "macro__monthly",
+  "coverage_gaps": [
+    "No prospective data or app-owned monitored composite; short evaluation sample and uncertain conditional state responses."
+  ],
+  "decay": [
+    {
+      "cadence_and_delay_interpretation": "Monthly versus full-target L1 0.10/0.20; next open versus one extra session, 5/10/20bp; no timing-selected macro signal refresh.",
+      "half_life_sessions": null,
+      "horizons": [
+        1,
+        21,
+        63,
+        126
+      ],
+      "method_uncertainty_and_caveats": "Monthly matured-label Brier/accuracy and fixed-threshold transitions, asset-response sample/episode counts, annual portfolio outcomes and paired block bootstrap. No exponential alpha half-life asserted.",
+      "signal": "Monthly economic transition forecast and conditional response allocation",
+      "status": "not_applicable"
+    }
+  ],
+  "fixed_and_dynamic_evaluated": true,
+  "inputs": {
+    "activity_basis": "audited_raw",
+    "full_supported_pool": true,
+    "historical_availability": "reconstructed_or_unknown",
+    "historical_membership": "retrospective_or_unknown",
+    "limitations_and_missing_policy": "Published 52-symbol pool including BIL benchmark, 51 risky candidates; BWX/XOP excluded for identity discrepancies. Dated liquidity/duplicate admission. Macro original-vintage archive until actual-first-seen cutover; missing observations remain missing.",
+    "price_basis": "dividend_split_adjusted",
+    "publication_batch": "27d339516a853caf1f2c620c97dab95ad29f5dc6d0ee60595864c8734855287b"
+  },
+  "net_verdict": "not_established",
+  "operator_disposition": "Finite research only; no strategy promotion, tracking, funding or broker authorization.",
+  "policy_sha256": "6335fdb51082f56eabea53b75be5c30b42fdcc4edf972a18dcb819614a9dac58",
+  "policy_version": "research-evidence-v1",
+  "preregistered_net_rule": "{'cagr_sacrifice': 0.005, 'comparison': 'Same-arm monthly', 'max_drawdown_increase': 0.02, 'primary_sharpe_increment': 0.05, 'rule': 'Training-only guarded highest primary Sharpe, lower turnover, then timing; else monthly.', 'stress_cases': ['10-0', '5-1']}",
+  "prospective_plan_or_gap": "A future tracked model requires a newly frozen registered app-owned implementation and prospective validation under normal promotion controls.",
+  "purpose": "retain_research",
+  "sample": {
+    "claim": "retrospective_development",
+    "label_boundary_and_overlap": "Forecast exact next-calendar-month labels mature before each fit cutoff. Asset response monthly open-to-open endpoints complete before fit. Continuous ledger across split; bootstrap conditional on fixed choices.",
+    "observations_captured_after_freeze": false,
+    "prior_search_and_multiplicity": "Nine cells, six cost/delay cases; prior research history and current SOTA have been inspected. Lifetime search count unknown.",
+    "recipe_frozen_at": "2026-12-01T16:26:05.341957+00:00",
+    "selection_basis": "training_only",
+    "trial_count": 9,
+    "windows": [
+      {
+        "end": "2022-12-31",
+        "prior_use": "previously_inspected",
+        "role": "calibration",
+        "start": "2020-01-02"
+      },
+      {
+        "end": "2026-11-30",
+        "prior_use": "previously_inspected",
+        "role": "evaluation",
+        "start": "2023-01-03"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "study_id": "macro-weather-20261202-v1"
+}

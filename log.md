@@ -1,5 +1,39 @@
 # Project Log
 
+## P4.24 remaining data gates — 2026-11-22 (bounded checks complete; study gated)
+
+Counterpart evidence fills 97 of 112 missing anchor requests; combined coverage
+is 217/232. All 96 ambiguous-case contexts have one raw currency match, which
+is not listing admission. Retained 2,307 price rows, 283 factors, 244 dividends
+and one split. Assembled prices agree exactly, but 1,034 finite factor comparisons
+differ and 665 USD assembled factors are missing. Explicit smaller-batch recovery
+preserved the failed receipts. The GBP FX route covers 13 currencies on 202 dates
+with exact cross-feed agreement. A vendor manual documents conversion direction,
+not current fixing time or historical availability. U.S. capture retains 68
+distributions, eight delistings and 56 daily rows; all four selected terminal
+returns already appear in daily total returns. All 51 focused tests pass.
+
+Not ready for strategy discovery: full-cohort listing rules, readable U.S. 2026
+coverage (monthly/quarterly aliases previously denied), factor/tax/terminal
+semantics, FX timing and full audited publication remain required. No reduced
+universe, historical backfill, return calculation or publication. All WRDS rows
+remain locally reusable and outside Git. Next: resolve those input contracts and
+source access before full-history capture/publication; preserve the 29-fund scope.
+[Findings](research/p424-data-gates-20261122-v1/report.md).
+
+## P4.24 issue/listing diagnostic — 2026-11-22 (complete)
+
+Completed 32 deterministic cases / 58 issue pairs / 232 date requests with six
+retained read-only queries. Current global descriptors cover 33 pairs; 112 date
+requests have no observation. Raw SEC currency matches one observed issue in
+80/96 ambiguous-case contexts, but missing competing-feed evidence prevents
+listing admission. Corrected conditional SEC currency parsing in a versioned
+audit; preserved the initial result and all original source receipts. 23 focused
+tests pass. Next: counterpart-feed metadata and matched currency/unit/status
+projection, plus documented primary-issue semantics. No prices, returns,
+publication, allocation or strategy change.
+[Findings](research/p424-listing-cases-20261122-v1/report.md).
+
 ## 2026-11-22 — Global identifier route repaired and full cohort captured
 
 Captured 4,339 distinct source records for 3,527/3,559 frozen foreign ISINs
@@ -347,6 +381,164 @@ heartbeats, quoting/Unicode, both output streams, progress cleanup, failed proce
 creation and detached output handles. No production launch, restart, broker
 connection or retention operation was performed. The requested Linux version was
 not found among tracked or local launcher files; asked the operator for its path.
+
+## 2026-11-19 — Analytics pause recovery status and verification fixes
+
+Investigated the operator-reported 7,008-second monitoring gap, detected at
+22:16:42 Shanghai time (14:16:42 UTC). The captured state had no failed
+calculation or database job: operations and archives had verified after resume,
+research was still completing its first full post-resume cycle, and strategy
+prices were current through November 18. A stack sample showed governed-history
+publication work in research, account serialization in operations and an idle
+archive worker. The gap does not by itself establish a database failure; no
+database restart or broker action was needed.
+
+Corrected the status banner to show **Verifying calculations after resume**,
+including the pending lane/job and already verified lanes, when the pause is the
+only issue and all workers/watchdog are running within their deadlines with
+current strategy inputs. It explains the automatic retry rather than asking for
+manual repair. Health remains degraded until verification finishes; real job
+errors, stopped/overdue workers, unknown worker state and stale data still use
+the error path. The pause notification is a warning. No approval, reconciliation,
+publication, strategy freshness or order guard changed.
+
+Also fixed two recovery-state defects: deferred jobs no longer count as a
+successful verification cycle, and later refreshes no longer overwrite the first
+recovery timestamp. Each lane records its post-resume success time; a new pause
+resets verification and pre-pause cycles remain ineligible. Shutdown cannot
+complete verification. The captured incident now renders the expected waiting
+banner in an isolated replay of the real status payload.
+
+96 focused analytics/recovery/control/runtime tests passed; the explicit legacy
+ClickHouse integration test was skipped. Ruff, whitespace checks and all 15
+unchanged executable pins passed. Read-only dependency impact was inspected
+before the shared service change. Restarted only the native operator and
+dispatcher; PostgreSQL, NATS and broker services remained running.
+
+New calculation `6feb70dbdadc1746d6d67419f7cc4fad011110a307c46d1302748abbe9da471c`
+completed at 22:40:12 Shanghai time. All nine native LEAN runs passed and their
+artifact manifests/parity receipts were rechecked; both family input manifests
+contain the exact deployed recovery-service source. Serving publication
+`450a56f93627cede00625f7ec360a18d382053f1e3e5a17a27bf4c911c295edc`
+is current through November 18. Research completed its first full startup cycle
+at 22:41:10, with successful post-restart operations and archive cycles as well.
+Final control status is OK, analytics errors are empty and all workers/watchdog
+are alive within their deadlines. The compute interval was 757.391 seconds on
+this live run; no performance improvement is claimed for this recovery fix.
+The separate intermittent HTTP timeout investigation remains open. Receipts are
+under `var/maintenance/analytics-resume-20261119/`.
+
+## 2026-11-18 — Shared-feature reuse deployed; intermittent status stall remains
+
+Implemented the operator-approved explicit `FeatureWorkspace` in USD/M1 target
+workers, sharing the four measured pure providers across variants for one
+verified input generation and decision date. Exact arithmetic, Decimal flags,
+raw/adjusted/PIT semantics and existing validation remain; copies protect mutable
+outputs and bounded admission falls back to normal calculation. All references
+clear at scope exit. `calculation.feature_reuse_enabled=false` is the rollback
+in a new immutable revision. Existing asset definitions and 15 executable pins
+were reviewed and retained; no fingerprints were regenerated.
+
+Matched 131-date/five-recipe A/B/B/A serial means were 29.483 seconds disabled
+and 13.564 enabled (54.0% less). All 655 saved targets, five complete economic
+outputs and five latest indicative targets exactly matched. Four-worker native
+preparation/replay took 19.317 versus 14.300 seconds in a single paired run.
+Workspace peaks were 43 results, 14,000 referenced bars and 141,582 counted
+result/key bytes, with no bypasses or residual references. 143 focused tests,
+Ruff and contract checks passed.
+
+Restarted the native operator and dispatcher through their normal scripts;
+infrastructure and broker remained running. The isolated-console helper safely
+refused a shared console before the normal verified service stop. New calculation
+`655b3fd4b823fc02b8f0d52920cd040e50ca2846a3662d21d8cc8bf0f2526916`
+passed all nine native LEAN runs and their artifact/parity checks. Serving
+`d3743a52cb55a0b2eb205edd9ed6b90261c94b294f498bd1084acf8c2a4cfb6e`
+has six current daily strategies through November 17 and the existing conditional
+historical-only report through October 12. Final analytics errors were empty.
+Full compute was 391.805 seconds, versus 397.608 in the earlier uncontrolled run;
+serial speedup does not imply a comparable full-refresh gain. Current parallel
+target stages total 14.118 seconds, only 3.6% of compute time.
+
+The complete deployment log caught three simultaneous 20-second timeouts among
+225 requests at 15:37:27.952 UTC, during M1 report assembly. Control/catalog/signals
+failed that round; analytics status still answered, the next round recovered,
+and post-publication checks passed 25/25 with maximum 1.613 seconds. Earlier
+progress updates had not yet inspected those completed log entries. The original
+intermittent status stall remains unresolved. Next: measure document-slot and
+SQL-pool waits plus serialization/CPU contention during refresh, then evaluate
+small verified serving views or report/calculation process isolation. A single
+document lane and shared process are candidates, not a proven root cause.
+
+Automatic approval review blocked deleting the two disposable native benchmark
+copies with only "blocked by policy". Their 301,198,042 bytes including worker receipts remain classified
+for retirement in the diagnostic receipt; compact findings/scripts are retained
+and no canonical input/reference publication was removed. See
+[implementation and full measurements](docs/shared-feature-implementation-20261118.md).
+
+## 2026-11-18 — Shared-feature duplication measured; bounded reuse trial
+
+Following the operator's request for further profiling, traced the verified
+120-date/five-recipe M1/14 workload. Technical vectors are requested 10,080 times
+for 1,680 distinct inputs (sixfold); trend ratios repeat eightfold, audited
+activity fourfold, and base portfolio volatility fivefold. FR25's selector and
+sizing stages share technical inputs; zero selection weight does not authorize
+removing existing XGBoost diagnostics/validation. Asset-pool demand deduplication
+does not yet prevent these repeated physical provider calls.
+
+Added diagnostic-only tracing and process-local reuse scripts with immutable
+window identities, per-decision cleanup, separate raw/adjusted/configuration
+keys, Decimal context/flags, and copied outputs. No application source, strategy
+definitions, broker authority or publication state changed. A/B/C/C/B/A means
+were 62.189 seconds original, 45.040 technical-only reuse and 28.927 four-provider
+reuse: 27.6% and 53.5% reductions in this serial target workload. All six timed
+legs plus exhaustive duplicate verification matched all 600 frozen decisions,
+including weights, rationales and known-through fields. Workstation conditions
+differed from the earlier Rust session; only same-session timings are compared.
+
+Broader reuse retains at most 43 results and about 2.30 MiB of bookkeeping per
+decision, referencing existing immutable bars and clearing on exit. No capacity
+bypass or retained entries after scope exit occurred. 86 focused tests passed,
+including 15 diagnostic cache-contract tests; Ruff and all 15 strategy pins
+passed. Dependency impact and existing technical/activity assets were reviewed.
+A short follow-up control investigated the slower absolute baseline: timing drift
+also occurred before any wrapper, provider call counts stayed identical and all
+hooks restored correctly. The matched-run result stands with the documented
+uncontrolled-workstation limitation; no power/load cause is claimed.
+
+Next: introduce a normal explicit feature workspace across consumers, preserve
+all existing provider/model diagnostics and native worker lineage, validate full
+portfolio/LEAN/latest-indicative results, then measure the parallel refresh.
+The retained M1/14 target stage was 9.90 seconds with 16 workers; a 53.5% serial
+gain is not a 53.5% platform gain. Immutable prepared histories and remaining
+refresh orchestration/report/model work are subsequent profiling candidates.
+Recipe and findings: `docs/shared-feature-profile-20261118.md`;
+compact disposable evidence: `var/maintenance/shared-feature-profile-20261118/`.
+
+## 2026-11-18 — Rust/PyO3 kernel tested; production migration deferred
+
+Operator approved trying Rust/PyO3 after the calculation profile. Built an opt-in
+native Windows relative-activity smoothing extension under `native/activity_kernel`
+without changing app imports, runtime environment or strategy definitions. Selected
+an existing float loop; did not replace Decimal EMA/MACD with float arithmetic.
+Dependency impact and governed activity/technical asset versions were inspected;
+all 15 executable pins remain unchanged. Local toolchain/artifacts are ignored and
+rebuildable; Rust and crate downloads were verified against official checksums.
+
+On verified publication `5ea96d8aad342a04b98607865ac5ef57aed58730854654401cca408924a7f086`,
+480 feature calls and all 600 decisions matched exactly. The 14-asset smoothing
+microbenchmark gained 11.8× including conversion, while full sampled serial target
+ABBA means were 28.106 seconds Python and 27.928 seconds Rust: 0.63%, smaller than
+run variation. Worker memory stayed about 413 MiB. This does not establish a full
+refresh gain, so retain the experiment rather than deploy it. 71 Python experiment
+tests, three Rust core tests and 54 related regressions passed; Ruff, formatting,
+Clippy and executable-contract checks passed. No broker or publication state was
+changed; existing paper/live controls and independent validation remain intact.
+
+Next: measure calculation-scoped sharing of identical technical features and
+instrument the full parallel refresh's preparation/validation/model-fit critical
+path before expanding the native boundary. Any deployed native component needs
+binary/toolchain identity in frozen worker lineage, exact replay/LEAN validation
+and a Python rollback. (Opt-in Rust/PyO3 experiment files were discarded on 2026-12-07.)
 
 ## 2026-11-18 — Profile-led optimizations deployed and verified
 
@@ -5803,3 +5995,532 @@ HTTP 200, dispatcher/recorder/recovery running, and watchdog reporting
 pass (8 skipped); Ruff, PowerShell parse and documentation checks pass. The
 watchdog still correctly reports the genuine pending strategy refresh and stale
 reconciliation state. No trading, approval, promotion or live-authority change.
+
+
+## 2026-11-24 — QIS formal-contract source archive (started)
+
+User-authorized QIS data reuse and storage, implemented by code in
+`D:/projects/qis_research/scripts/archive_qis_native.py`. Inspected the governed
+asset registry and native catalog first. Existing audited USO batch was exported
+with manifest, fragment and payload hashes; no Chinese formal-contract or named
+CBA bond-index publication was found in the inspected catalog.
+
+Append-only source namespace `qis-source-archive/ares-formal-contracts-v3` uses
+the existing native PostgreSQL/Parquet publication protocol; no schema migration,
+governed-price promotion, strategy registration, tracking or execution change.
+Original vendor quote fields remain separate from CFFEX patch1, official-priority
+patch2 and INE supplementary rows. Settlement is not adjusted close. Historical
+publication timestamps remain unknown. The raw archive preserves source bytes
+and metadata. Default CLI stages locally and publication pins the exact content
+version; duplicate keys and changed inputs fail closed.
+
+QIS plan/receipt: `D:/projects/qis_research/output/data_audit/qis_native_archive/`.
+QIS inventory/report: `D:/projects/qis_research/research/SYSTEMATIC_DATA_REUSE.md`.
+
+
+## 2026-11-24 — QIS formal-contract source archive (completed)
+
+User-authorized QIS data reuse and storage, implemented by code in
+`D:/projects/qis_research/scripts/archive_qis_native.py`. Inspected the governed
+asset registry and native catalog first. Existing audited USO batch was exported
+with manifest, fragment and payload hashes; no Chinese formal-contract or named
+CBA bond-index publication was found in the inspected catalog.
+
+Append-only source namespace `qis-source-archive/ares-formal-contracts-v3` uses
+the existing native PostgreSQL/Parquet publication protocol; no schema migration,
+governed-price promotion, strategy registration, tracking or execution change.
+Original vendor quote fields remain separate from CFFEX patch1, official-priority
+patch2 and INE supplementary rows. Settlement is not adjusted close. Historical
+publication timestamps remain unknown. The raw archive preserves source bytes
+and metadata. Default CLI stages locally and publication pins the exact content
+version; duplicate keys and changed inputs fail closed.
+
+QIS plan/receipt: `D:/projects/qis_research/output/data_audit/qis_native_archive/`.
+QIS inventory/report: `D:/projects/qis_research/research/SYSTEMATIC_DATA_REUSE.md`.
+
+
+## 2026-11-24 — QIS macro-wind source archive (started)
+
+User-authorized independent QIS macro and Wind source archival using existing
+NativeAnalyticsStore publication, with code only in the QIS repository.
+Raw namespaces `qis-macro-source-archive/china-macro-v1` and
+`qis-user-export-archive/wind-v1` remain outside governed prices and strategies.
+Macro: 1,950 source files / 54,600 records, including official ChinaBond
+monthly HTML/XLSX, original vendor CSVs, NBS/PBOC archive responses and a
+separate curated-release family. Wind: 17 files / 27,135 records, including
+five original user-supplied workbooks. No schema migration or existing price,
+strategy, tracking, allocation, or execution state changes.
+
+Raw availability is null. Curated article timestamps do not establish original
+release vintage. Wind import computed fields are labelled; original export bytes
+remain separate. Staging pins file hashes and logical records; existing raw
+archives cannot be overwritten. Full-row post-publication readback is required.
+
+Plans and receipts: `D:/projects/qis_research/output/data_audit/qis_macro_archive/`
+and `D:/projects/qis_research/output/data_audit/qis_wind_archive/`.
+Documentation: `D:/projects/qis_research/research/SYSTEMATIC_DATA_REUSE.md` and
+`D:/projects/qis_research/research/CHINABOND_CURVE_DATA.md`.
+
+
+## 2026-11-24 — QIS macro-wind source archive (completed)
+
+User-authorized independent QIS macro and Wind source archival using existing
+NativeAnalyticsStore publication, with code only in the QIS repository.
+Raw namespaces `qis-macro-source-archive/china-macro-v1` and
+`qis-user-export-archive/wind-v1` remain outside governed prices and strategies.
+Macro: 1,950 source files / 54,600 records, including official ChinaBond
+monthly HTML/XLSX, original vendor CSVs, NBS/PBOC archive responses and a
+separate curated-release family. Wind: 17 files / 27,135 records, including
+five original user-supplied workbooks. No schema migration or existing price,
+strategy, tracking, allocation, or execution state changes.
+
+Raw availability is null. Curated article timestamps do not establish original
+release vintage. Wind import computed fields are labelled; original export bytes
+remain separate. Staging pins file hashes and logical records; existing raw
+archives cannot be overwritten. Full-row post-publication readback is required.
+
+Plans and receipts: `D:/projects/qis_research/output/data_audit/qis_macro_archive/`
+and `D:/projects/qis_research/output/data_audit/qis_wind_archive/`.
+Documentation: `D:/projects/qis_research/research/SYSTEMATIC_DATA_REUSE.md` and
+`D:/projects/qis_research/research/CHINABOND_CURVE_DATA.md`.
+
+## 2026-12-01 — Explicit strategy calculation and service progress
+
+Implemented the requested backup-style progress view on Strategies and System.
+Application status now supplies detached research/account/archive step queues,
+active work, elapsed/update times and refresh requests. Tracked calculations
+publish atomic attempt and replay-group telemetry from preflight through final
+publication, including named family members/dependencies, model/signal/native
+validation/report activity, unchanged/reused results and explicit backup-lock
+waits/errors. A dedicated ownership lock protects concurrent telemetry writers.
+Old or interrupted receipts cannot masquerade as current work; damaged telemetry
+cannot break health/watchdog status. Service-health summaries and saved-report
+banners share the same progress semantics. No numerical recipe, pin, portfolio,
+monitoring membership, approval, reconciliation or paper/live guard was changed.
+
+Read docs/strategy-dependencies.md; ran contracts-only and read-only current
+impact inspection (var/strategy-progress-dependency-impact.json). All 15 strategy
+and 22 asset contracts validate. Focused progress, analytics, backup, resource,
+FX/publication and native regressions pass, including Windows AppContainer tests
+outside the restrictive sandbox. Ruff, diff whitespace and documentation checks
+pass. Broader existing checks expose two unrelated stale fixtures: navigation
+omits Strategy assets and handover uses object() without list_proposals. Composed
+page JavaScript and polling/render/security checks pass; browser visual inspection
+could not access the local preview. No live calculation or broker action was
+initiated for testing.
+
+Deployment requires restarting the operator service (loaded calculation hashes
+must match). Asked the operator before restart because this checkout also has
+pre-existing calculation edits; decision is pending. Current running service
+still exposes the earlier status schema and was in research-etf-recorder. See
+docs/strategy-calculation-progress.md for counts, failure and restart semantics.
+
+## 2026-12-01 — Progress update deployed; old calculation process restarted
+
+Operator reported the expected `Calculation source changed; restart the
+application before calculating the new version` guard. Verified PID 41496 was
+this checkout's operator and the database startup guard passed, then used the
+normal stop/start scripts. Operator PID 44940 and dispatcher PID 26032 started
+successfully at 07:22 Asia/Shanghai; PostgreSQL/Parquet/NATS configuration retained.
+No source files were modified after the new process started. The IB readiness
+probe passed; no order or allocation action was requested.
+
+Verified /strategies and /platform HTTP 200 with the new calculation progress
+panel and script. Inspected the live Strategies page and screenshot in Edge:
+step badges, elapsed time, count bar, prior receipt and freshness are visible.
+The independent status request reports research/watchdog running and no active
+calculation error. Queue advanced from audited publication through ETF source
+refresh to listed daily prices (2/11 completed). Tracked calculation is queued;
+the old complete receipt is correctly current=false. Prices and NAV through
+November 20 remain stale against November 30 until updated results publish.
+Restart success does not claim a new full calculation or publication has finished.
+Compact receipt: var/strategy-progress-deployment-20261201.json; startup log:
+var/log/strategy-progress-restart-20261201.log.
+
+## 2026-12-01 — Rebalance non-execution diagnosis (read-only)
+
+At 22:08–22:10 Asia/Shanghai the operator asked why the portfolio had not
+rebalanced. Live management status confirms the November 30 monthly decision
+and December 1 trade date. Application staging has been attempted repeatedly,
+but no November 30 proposal is stored. Recent failures first identify expired
+execution-contract evidence, then unresolved/stale IB reconciliation. The
+14-contract registry was captured October 13 and expired November 12 at 23:30
+Asia/Shanghai. IB execution reads reported broken Gateway/server connectivity
+and timed out; three consecutive failures opened the automatic 30-minute
+cooldown until December 1 22:20. Last matched reconciliation was 21:01:35,
+older than the enforced 180-second routing limit.
+
+The restarted strategy service has caught up: live analytics reports all 11
+refresh steps complete and strategies current through November 30, without
+calculation errors. Automatic paper approval remains enabled; this is not a
+manual-approval wait. Configured initial monthly TWAP window is December 1
+22:30–23:00 Shanghai, still ahead at inspection. Window timing alone does not
+explain the missing proposal; the staging blockers above do. Last displayed
+holdings/October 30 adopted targets have max absolute drift about 1.02 percentage
+points, below the 2-point housekeeping trigger, but that table is explicitly
+stale and does not establish current alignment or the new monthly target.
+
+Next prerequisites: restore successful IB execution/account reads and fresh
+matched reconciliation; refresh the expired reviewed paper what-if contract
+evidence, then allow the normal guarded staging/preflight path to retry. An old
+October drift-renewal policy message also retains a model/input mismatch; its
+continued applicability must be rechecked after current readiness succeeds.
+No broker calls, proposal writes, policy changes or orders were initiated by this
+diagnostic; existing background automation continues under its current policy.
+
+## 2026-12-01 — Paper execution evidence renewed; Gateway login investigation
+
+Operator relogged into Gateway and explicitly requested repair of the rebalance
+blocker. The fresh paper API probe succeeded at 22:16:39 Asia/Shanghai with the
+expected paper account and healthy farms. Renewed the existing 14 admitted ETF
+contracts using fresh IB identity qualification and hardcoded paper what-if
+permission previews: all 14 returned PreSubmitted without permission errors.
+Preserved account, conIds, instrument/fund/issuer/price evidence, calendar, lot
+size and admission state. Published a new immutable registry only after existing
+validators passed; no evidence lifetime was overridden. New version
+ea69706193f32a162997826ae02bfcbe329acd786c9df21481ae51b00ec80738 expires
+December 31 at 22:18 Shanghai. No executable test orders were submitted.
+Local recipe and receipts: var/maintenance/ib-readiness-20261201/.
+
+Fresh reconciliation at 22:18:54 matched all six paper positions with no breaks,
+unmatched fills or execution issues; normal scheduled reconciliation continued
+to match at 22:19 and 22:20. The connection circuit cleared through the existing
+recovery path. Existing automatic paper approval and allocation policy remain
+unchanged. Permission-preview and registry tests passed (7 tests). No runtime
+source changed during this repair, so the loaded calculation hashes remain
+valid. Live analytics at 22:21 confirmed 11/11 refresh steps and 3/3 replay groups
+complete, current retained publication, and an empty active error list.
+
+Operator confirmed the same username is used for Gateway (Paper selected) and
+the live mobile app. IB documents that another login with the same username can
+interrupt Gateway's session and automatic restart continuity. This is a likely
+contributor, not proof that the phone caused today's rejected password. Readable
+launcher logs show successful automatic session restoration at 08:00:10, a
+failed-login cooldown at 22:08:59 (2m41s), then a full relaunch at 22:13:42 and
+successful password authentication at 22:13:54. Both restart and cooldown expiry
+preceded success; the logs do not isolate which mattered. Detailed session logs
+are encrypted and no readable entry establishes the initiating logout cause.
+No Gateway settings or credentials were changed. See docs/ib-gateway-operation.md
+for official session guidance and account-specific separate-paper-login advice.
+
+The next normal attempt staged November 30 rebalance proposal f56c2cd18d1c with
+six orders at 22:22:40 Shanghai and completed EOD. This verifies that the current
+strategy-definition, model and audited-input guards passed; the October drift
+policy warning was historical. At 22:26 the stored proposal is pending with zero
+broker order records and the enabled automatic policy explicitly waits for the
+22:30 Shanghai TWAP start. Read-only inspection traced the generic working/uncertain
+alignment banner to a scan of all historical paper order records, including ten
+May 2026 partially-filled states. It is not evidence of submission or failure of
+this new proposal, whose broker record set is empty. Preserve those records and
+follow up the stale-state handling through reconciliation rather than clearing
+them to suppress the banner. No manual approval or submission was performed.
+Documentation links and diff whitespace checks pass.
+
+Source review confirms that historical-state warning belongs to residual
+alignment recovery. The monthly automatic-approval path runs independently and
+filters ordinary old working statuses against the current ledger baseline;
+uncertain actions/synchronization issues still block. Its current message remains
+the scheduled-start wait. Published FR25 November 30 targets exactly match the
+new proposal (all risky weights zero, cash one), with a ready financial input and
+matching current calculation revisions; this is the declared defensive-cash
+fallback, not a missing-target substitution.
+
+## 2026-12-01 — QIS macro paper and all-weather ETF feasibility review
+
+Operator proposed a growth/inflation regime strategy: learn asset sensitivities
+and conditional performance, estimate current/next regimes, select appropriate
+ETFs, apply cross-sectional momentum, then allocate by risk parity. This is a
+research hypothesis; no strategy implementation, performance run or promotion
+was requested or performed in this review.
+
+Reviewed QIS Research's CI_Macro_Strategy_Academic_20261125.pdf, its source and
+rendered relevant pages. Its regular budget reconstruction is portfolio
+allocation, not fiscal-budget reconstruction: every 21 input rows it selects
+the eligible pool and solves covariance-aware equal risk contribution using
+63 prior returns. Daily volatility scaling and momentum exits/re-entry are
+separate. Its China PMI/new-orders/TSF rule activated only six regular
+allocations (one in 2019, five in 2020); the paper does not establish macro
+incremental alpha or transferable ETF performance. Original first-vintage,
+same-close execution, zero financing and index/futures input limitations remain.
+
+Read-only asset-pool searches found reusable adjusted prices, economic and
+financial context, technical/momentum and realized-volatility providers. Existing
+risk-parity sizing is inverse volatility; covariance ERC, macro state/transition
+probabilities and conditional ETF exposure estimates need separately versioned
+contracts. The documented pool is 52 histories (51 risky plus BIL), subject to
+fresh dated eligibility and coverage checks. US economic archives primarily
+support historical monthly decisions; daily release transitions require exact
+vintage coverage, and China QIS source retention alone is not signal admission.
+
+Recommended next research design, not yet an approved frozen protocol: preserve
+a strategic diversified allocation, compare it with within-sleeve momentum and
+then a bounded probabilistic macro tilt. Define inflation level versus direction
+and growth weakness versus recession separately. Estimate sensitivities and
+conditional outcomes on chronological training only, shrink sparse-regime
+estimates, and keep state diagnosis separate from forward forecasting. Compare
+fixed monthly with predeclared dynamic target-change rebuilding including cash;
+use audited pinned inputs, next-session execution, cost/delay stress, return and
+drawdown guards, winner dependence and weakest-risky-ETF charts. Prior inspected
+history remains retrospective. No existing recipe or execution authority changed.
+
+## 2026-12-02 — Authorized autonomous SOTA budget study completed; macro study next
+
+Operator approved the proposed research plan, with current-SOTA regular budget
+reconstruction and virtual-versus-actual holdings first, then macro all-weather.
+They explicitly added the paper's section5.2 daily momentum exits/restoration.
+Routine implementation/research is authorized without repeated discussion;
+promotion, allocation and execution remain separate authorities.
+
+Pinned transactional FR25 original14 revision7 and its complete November30 app
+publication. The existing SOTA already reconstructs monthly; a shadow ledger alone
+cannot change returns. Froze 40cells combining final parent/capped covariance
+ERC sizing, monthly/fixed21/two cash-inclusive target-change schedules and
+scheduled/latching/restoring holdings with Treasury-exempt or uniform momentum20.
+No new candidate passed2018-20 training guards. All240 later cost/delay cases
+were completed without selecting an evaluation winner. App baseline906fills,
+2743NAV/cash rows match exactly; four native Windows LEAN accounting cases pass.
+
+2021-Nov2026 primary net CAGR/Sharpe/maxDD: original12.01%/1.089/11.00%; capped
+monthly ERC11.39%/1.067/10.28%; paper-style restoration6.59%/0.827/8.01%; matched
+exits held in cash until rebuild6.48%/0.946/7.31%. Reentry annual turnover24.07
+versus7.88 original; lower drawdown is accompanied by substantially lower returns.
+No overlay adoption is supported. Report, annual weakest charts, all controls,
+conditional uncertainty and winner stresses are under research/sota-budget-20261201-v1/.
+Generic evidence review retains a broader-pool scope flag because this experiment
+deliberately covers the operator-requested current14. No full-pool transfer claim.
+
+Windows raised transient OSError22 while updating the grid summary after237
+receipts. The valid summary remained readable; resuming the identical sealed
+runner completed the remaining3 receipts. No protocol/source/threshold changed.
+New code stays in isolated research scripts; the running app's broad calculation
+source hash is unchanged. Existing unrelated working-tree changes are preserved.
+
+The next study's inputs are independently verified: full52 histories with dated
+admission and132monthly macro records. Existing13-row CPI context is unavailable
+through2026 because October2025 is null. A separately versioned seven-month
+inflation-acceleration contract preserves that null and abstains January-June2026;
+it does not repair or reinterpret the existing provider. New causal state and
+logistic forecast assets and seven-group portfolio construction are being prepared
+under docs/macro-weather-research-20261202.md. Historical daily macro events are
+not supported; daily portfolio candidates will explicitly carry scheduled monthly
+forecasts. No strategies, approvals, broker state or source publication changed.
+
+## 2026-12-02 — Macro all-weather first round completed; both studies retained as research
+
+Followed the approved sequence through completion. Froze the macro protocol at
+2026-12-01T16:26:05Z (December2 locally), after the phase1 training-selected SOTA
+fallback. Used the separately pinned full52 supported histories and132 original
+monthly macro observations. New isolated providers define causal relative-growth
+and inflation-acceleration states, expanding next-sign logistic forecasts,
+completed-month conditional excess returns with shrinkage, descriptive ridge
+sensitivities and seven-group covariance risk allocation. Existing runtime,
+asset/strategy registrations and shared executable fingerprints remain unchanged.
+
+Twenty-seven calibration cases selected monthly timing for all three arms;
+all54 evaluation cost/delay cases completed without later selection changes.
+2023-Nov2026 primary CAGR/Sharpe/DD: strategic5.61%/1.142/4.76%; momentum
+4.11%/0.937/3.84%; macro3.70%/0.847/3.84%. BIL4.53%; matched SOTA14.19% CAGR,
+1.241Sharpe and11.00%DD. Macro loses CAGR0.33-0.42pp and Sharpe0.074-0.093
+against momentum across all six aggregate cost/delay cases and both eras.
+Momentum also loses versus strategic in those evaluations despite improving
+2020-22 calibration; dynamic timing loses versus monthly for all three arms.
+No incremental portfolio advantage established, no new execution authority.
+
+The state model has lower evaluation Brier(0.482) than persistence(0.919) and
+training frequency(0.755), on only37 matched matured labels. Calibration and
+2026 favor persistence; only four2026 labels qualify. Portfolio macro tilts begin
+October2021 after24 completed return labels. Forecasts abstain November2025-
+July2026: first stale growth inputs, then missing October2025 CPI and its rolling
+delta. No gaps were filled or ready earlier vintages silently reused. Historical
+archive dates are not actual capture; only November2/December1 decisions use
+first-seen policy. Current cohort membership, few regime episodes, overlapping
+groups, US macro applied to foreign assets and effect-size-insensitive rank tilts
+limit interpretation. These findings support diagnosis, not portfolio alpha.
+
+Four native Windows LEAN cases passed exact application fills/fees/holdings and
+all1,737 NAV/cash rows: strategic3,413fills, momentum1,034, macro1,036 and stressed
+macro1,036. Initial AppContainer creation failed with80070057 inside the outer
+sandbox; preserved failure and retried the unchanged bundle with authorized
+escalation, retaining native isolation. This validates accounting, not independent
+signal generation. Focused causal/portfolio/accounting tests and independent
+state/forecast/response/target/result hashes and cutoffs passed. Report charts,
+weakest inspections and linked artifacts verified. Weakest macro sleeve is TLT
+(-23.46% invested proxy; -1.21NAVpp); yearly SLV/TLT/USO/PPLT.
+
+Reports and compact recipes/findings remain in research/sota-budget-20261201-v1/
+and research/macro-weather-20261202-v1/. Current dependency preflight has no
+issues. Closure records classify generated grids, duplicate input arrays and
+native bundles for guarded retirement after review; no data was deleted. The
+running package's hard-coded retention registry is unchanged; process these
+explicit closure classifications during normal stopped-startup maintenance with
+fresh dependency/operational checks. Canonical audited histories, WRDS archives,
+monitored/paper/promotion evidence and the current SOTA publication stay protected.
+Further parameter changes require a new declared research round; do not silently
+retune on these inspected outcomes. Operator chart observations become explicit
+hypotheses for that next round.
+
+## 2026-12-02 — Operator macro follow-up: quarterly cadence, shocks and duration
+
+Operator asked whether prediction accuracy or monthly turnover explains the
+negative result; proposed quarterly all-weather allocation and longer history,
+and asked about between-rebalance geopolitical/oil shocks, headline versus core
+inflation, broad-class risk budgets and government-bond duration. These are new
+research hypotheses and clarification questions, not retrospective tuning of the
+completed protocol. No new candidate backtests or deployment changes in this review.
+
+Saved-path diagnosis: macro-minus-momentum primary annual turnover is only
+0.11184 higher, adding about 0.56 bp/year of fee drag at 5 bp versus a 40.55 bp/year
+CAGR deficit. This does not causally isolate the failure, but transaction costs
+alone are not a plausible main explanation. Quarterly was not tested; slower
+execution cadence and a three-month forecast/response horizon are separate tests.
+Prediction scores on 37 evaluation months exceed persistence, but calibration
+does not; label accuracy is not evidence of an asset-return or allocation edge.
+
+Current inflation averages headline/core three-month acceleration equally. The
+macro source updates monthly; existing dynamic controls only refresh price-based
+targets between monthly macro observations. A future shock overlay must have
+predeclared measurable triggers, availability and execution-delay tests across
+multiple events; no Iran-specific hindsight trade. Consider separate headline,
+core and energy/expectation channels rather than silently changing their blend.
+
+Current hierarchy has seven equal base group-risk quotas, including four bond
+categories (4/7 of intended group quotas before caps/parking); it has no separate
+top-level equity/bond/real-asset or shared rate-factor budget. Risk parity is the
+equal-budget special case of risk budgeting, not an additional multiplier applied
+afterward. Government bonds use historical covariance and momentum without explicit
+duration, key-rate or DV01 constraints; duration asset search found no governed
+provider. The October 26 note about explicit durations refers to regime dwell
+times, not bond interest-rate duration. Any bond-duration extension requires historically available inputs,
+including shared rate exposure in credit, aggregate and inflation-linked sleeves.
+
+Longer training should cover more distinct cycles using original-vintage macro
+snapshots and audited prices with dated inception/admission. A separate older
+asset-class study may use qualified index histories; it must not silently splice
+pre-inception proxies into the ETF return study. Proposed next comparisons should
+isolate quarterly cadence first, then the structural risk-budget/duration changes
+and bounded shock response. Completed findings, selections and closure records
+remain unchanged; no claim that quarterly or these extensions already improve results.
+
+
+## 2026-12-03 — Autonomous seven-budget, quarterly and bond-sensitivity round completed
+
+Operator specified rates, credit, equity, precious metals/inflation-linked bonds,
+industrial, energy and food commodities; securitized debt follows underlying
+rate/credit mandate, and duration must be explicit. Completed frozen
+macro-budget-duration-20261202-v1: full52 supported pool, six model tapes,
+four monthly/quarterly/target-change policies,72calibration and144evaluation
+cases. Training2020–22 retained monthly for every tape. No current SOTA,
+registered/shared service, paper/live authority or broker guard changed.
+
+New immutable local research publications:90dated mixed-fund reports
+(AGG28/DBC31/DBA31) and254qualified USD key-rate observations. All nine USD bond
+ETFs have continuous eligible coverage Feb3,2020–Nov30,2026. IGOV/LEMB/IBND units
+remain unresolved; explicit unready records prevent fallback to older data.
+Public filing evidence, revisions,180-day report and120-day public-age limits
+are enforced. Current-cohort static taxonomy remains retrospective. Agency MBS
+is rates with option/prepayment residual; corporate/nonagency debt is credit;
+DBA cotton is industrial and commodity collateral is not double counted.
+
+The bond-only adjustment uses100*sum(abs(USD tenor DV01))/NAV, with original
+signed risks retained. It is a first-order adverse-tenor sensitivity norm, not
+issuer effective duration, signed parallel loss or complete portfolio rate risk.
+The2%NAV cap scales bond targets only;1.5%/3% are frozen diagnostics. A separate
+availability-only arm parks identical missing bonds without the cap. Rates in
+commodity collateral, convexity/spread/FX and equity sensitivity remain outside.
+
+Implementation incident: v1 entropy SLSQP failed on2020-05-11 exposure geometry
+before writing targets or calculating portfolio outcomes. Kept original source,
+protocol, seal and failure. New core/runner v2 identifies feasible support via
+LP witnesses and certifies the same entropy solution with primal/dual/KKT
+checks; independent review confirmed the objective/parameters were unchanged.
+New implementation amendment/seal links both versions; no fingerprint reset.
+
+Primary2023–Nov2026 USD monthly outcomes at5bp/next-open(CAGR/Sharpe/maxDD):
+old5.614%/1.142/4.757%; seven groups6.125%/1.162/4.722%; availability6.144%/1.180/
+4.661%;2%cap5.711%/1.183/4.357%. Neither cross-model claim meets the fixed0.05
+Sharpe increment; bootstrap intervals include zero. New grouping raises net
+return in all six aggregate friction cases but has mixed annual/era evidence.
+Duration reduces drawdown but sacrifices0.433ppCAGR versus availability for
+only0.003Sharpe. Quarterly seven-group6.393%/1.189 looks better later, but its
+calibration−2.926%/−0.430 is worse than monthly−2.416%/−0.369; no retrospective
+selection. Training cap drawdown11.862% versus seven-group14.696% demonstrates
+risk reduction without claiming universal performance improvement.
+
+Cap evaluation mean held cash20.268%, known held bond norm1.996%;395/981sessions
+exceed2%slightly(max2.0734%). There is no emergency override; target/adopted/held
+ledgers and source-known times are separate. Released cash earns zero; BIL is a
+separate benchmark. DBA leads contributions; removing it drops seven-group CAGR
+to4.987%, not a causal agriculture claim. Weakest selected cap ETF is WEAT
+(−8.081%invested proxy,−0.133NAVpp); trainingTLT, early/laterEWH/WEAT, annual
+EWH/EWY/USO/SLV. Exact states, price/volume, fills and trade outcomes retained.
+
+Validation:63focused tests and Ruff;2,077source rows×52symbols;10,422independent
+risk identities(group error≤5e-16, cap equation error0); exact old3,413fill
+baseline. Four native cases reproduce1,737NAV/cash rows and final positions
+exactly, with3,413/3,443/3,375/3,355fills including20bp/one-extra-session.
+Evidence assessment is research_evidence_reviewable with explicit coverage and
+prospective gaps, not promotion. Report:research/macro-budget-duration-20261202-v1/
+index.html. No new macro forecast, three-month label horizon or event-shock rule.
+
+Retain compact findings/protocol/both runner versions/failure/validation/charts
+and reusable qualified SEC source/publication batches. Closure classifies only
+generated research outputs for fresh guarded retirement during normal maintenance;
+no deletion or running-package retention-registry mutation. Canonical histories,
+sole WRDS archives and operational/promotion/broker evidence remain protected.
+Next research must separately declare cash yield/reallocation, held-risk trigger
+and macro-predictor hypotheses; do not retune this inspected sample silently.
+
+Final report QA on December3:1440pxdesktop/390pxmobile layouts and40local links pass; no broken images, browser errors or uncontrolled overflow. WEAT inspection visually reviewed. QA separately pins the report manifest to avoid circular hashes; completion-manifest.json links final evidence, QA, closure and durable project notes.
+
+
+## 2026-12-03 — Within-seven-group momentum sweep completed
+
+Operator authorized four/five momentum factors and rank/linear fitting within
+seven economic groups. Frozen study seven-group-momentum-20261203-v1 tested
+five factors (R21/R63/R126/skip12–1/R21−R252), their rank mean and three partially
+pooled ridge penalties; two widths and four fixed/dynamic timings. Full supported
+52-fund pool, audited batch and dated fractional mappings reused. Earlier 2012
+model-only warmup is audited but not historical-vintage certification. Labels are
+21-session next-open returns with 21 further embargo sessions; fits use trailing
+60 calendar months. All 423 ready monthly fits independently checked.
+
+A pre-outcome entropy certificate failure at 2025-05-01/ridge_l1_top_half was
+preserved. A separately sealed nullspace Newton refinement retained projected
+quotas, support, objective and acceptance tolerances; original passing solutions
+stay bitwise identical. No economic parameter or outcome-based rule changed.
+Twenty target tapes and 34,760 target checks pass; four native accounting cases
+match all fills/fees/cash/NAV, including the 20 bp/extra-session linear stress.
+
+Completed 240 training, 480 evaluation and 18 paired duration cases. Training
+selected mean-five/top-two/quarterly and ridge lambda0.1/top-two/monthly. Later
+2023–Nov2026 net CAGR/Sharpe/DD: baseline6.12%/1.162/4.72%; rank5.68%/0.979/4.98%;
+linear4.47%/0.858/6.56%. Both fail same-cadence baseline comparisons across all
+six cost/delay scenarios and both eras. Learning improves the weak matched
+monthly rank blend, not the unfiltered allocation. Credit has promising relative
+rank diagnostics; rate forecasts are negative, equity/metals near zero, commodity
+cross-sections sparse. Top-two does not filter the two-fund energy group. The
+short-minus-long and skip-month factors are strongly redundant (~−0.99 ranks).
+
+Paired capped quarterly rank6.73%/1.249/3.90% looks attractive against monthly
+context. An explicitly post-result, source-verified reuse of the prior capped
+quarterly control6.13%/1.237/4.43% gives only0.012 incremental Sharpe and loses
+under cost/delay stress. No new cells or changed verdict. Hindsight winner
+skip12–1/top-half/monthly laterSharpe1.295 was not training-selected; retain it
+as a diagnostic only. TLT is weakest under selected linear: −28.75% invested-
+sleeve return proxy, −3.20NAVpp. Full era/year charts, actual fills, rank tables,
+coefficients, winner dependence, bootstrap and evidence dossier are retained.
+
+Research conclusion: do not replace the unfiltered strategy or current SOTA
+with either trained momentum overlay. Any credit-specific or duration-aware
+follow-up needs a new frozen hypothesis and prospective/reused-sample disclosure;
+no retrospective group/horizon tuning in this completed round. Native Windows,
+paper-first, live-disabled, approval/reconciliation and registry contracts remain
+unchanged. Compact findings/recipe/validation retained; generated outputs are
+classified for guarded retirement without deletion or publisher changes.
+Report: research/seven-group-momentum-20261203-v1/index.html.
+
+Final closeout: 75 focused tests and Ruff pass; all four native accounting cases
+pass (3,443/404/1,147/1,145 fills). Desktop/mobile visual QA passes 27 local
+links with no broken images, JavaScript errors or uncontrolled overflow.
+Append-only closure verifies the full surface and classifies ~634 MiB of
+generated artifacts for guarded retirement; no deletion or authority change.

@@ -1,0 +1,825 @@
+{
+  "captured_at": "2026-12-01T16:27:12.183285+00:00",
+  "purpose": "Read-only dependency preflight for completed exploratory-output classification; no strategy retirement or lifecycle changes.",
+  "inspection": {
+    "schema_version": 1,
+    "registry_sha256": "38ce50167a735bbe8123529031f1e3c2fc1f7eea2b05cd1c7b523a03842fadc4",
+    "membership_revision": 8,
+    "protected_roots": [
+      "broadtrend_full_pool_v1",
+      "research_economic_context_ridge_v1",
+      "research_fallback_f3_v1",
+      "research_fr25_14_v1",
+      "research_fr25_alpha_tilt_5_v1",
+      "research_m1_14_v1"
+    ],
+    "strategies": [
+      {
+        "strategy_key": "broadtrend_full_pool_v1",
+        "name": "BroadTrend \u00b7 Full-Pool ETF Trend",
+        "monitored": true,
+        "parents": [],
+        "services": [
+          {
+            "id": "audited-prices",
+            "name": "Published audited price histories",
+            "source": "governance/catalog",
+            "provider": "systematic_trading.research.governed_inputs:GovernedInputs",
+            "contract": "audited-continuous-history-v1"
+          },
+          {
+            "id": "broadtrend-models",
+            "name": "Pinned BroadTrend model pack and full-pool inputs",
+            "provider": "systematic_trading.research.broadtrend:load_inputs",
+            "contract": "broadtrend-full-pool-v1"
+          }
+        ],
+        "requires_monitoring": [],
+        "benchmarks": [],
+        "optional_comparisons": [
+          "research_fr25_14_v1"
+        ],
+        "consumers": [],
+        "required_by": [
+          "broadtrend_full_pool_v1"
+        ],
+        "definition_sha256": "7abd4ef711061cb08080213e165792c24f247d524eb5a8a160f33fd8aab434b4",
+        "actual_sha256": "7abd4ef711061cb08080213e165792c24f247d524eb5a8a160f33fd8aab434b4",
+        "contract_ok": true,
+        "issue": null
+      },
+      {
+        "strategy_key": "fr25_lifecycle_conditional_v1",
+        "name": "FR25 80/20 + conditional short life-cycle sleeve",
+        "monitored": false,
+        "parents": [],
+        "services": [
+          {
+            "id": "audited-prices",
+            "name": "Published audited price histories",
+            "source": "governance/catalog",
+            "provider": "systematic_trading.research.governed_inputs:GovernedInputs",
+            "contract": "audited-continuous-history-v1"
+          },
+          {
+            "id": "usd-vintages",
+            "name": "Published broad-dollar vintages",
+            "source": "governance/usd-broad-index",
+            "provider": "systematic_trading.research.usd_data:load_usd",
+            "contract": "original-vintage-usd-v1"
+          },
+          {
+            "id": "rolling-models",
+            "name": "Causal rolling model schedule",
+            "provider": "systematic_trading.research.rolling_tracking:prepare_model_schedule",
+            "contract": "causal-monthly-models-v1"
+          },
+          {
+            "id": "financial-vintages",
+            "name": "FR25 financial vintages and rank selection",
+            "provider": "systematic_trading.research.fr25_tracking:economic_inputs",
+            "contract": "fr25-selection-v1"
+          },
+          {
+            "id": "conditional-snapshot",
+            "name": "Pinned conditional strategy panel and controls",
+            "provider": "systematic_trading.research.fr25_lifecycle_conditional:verified_input_provenance",
+            "contract": "frozen-conditional-input-v1"
+          }
+        ],
+        "requires_monitoring": [],
+        "benchmarks": [],
+        "optional_comparisons": [],
+        "consumers": [],
+        "required_by": [],
+        "definition_sha256": "c021d83d8ba3448b2b049dcc05de7be666094f55b57d59d097b18cddb190d597",
+        "actual_sha256": "c021d83d8ba3448b2b049dcc05de7be666094f55b57d59d097b18cddb190d597",
+        "contract_ok": true,
+        "issue": null
+      },
+      {
+        "strategy_key": "research_economic_context_ridge_v1",
+        "name": "Leading + payroll/inflation context \u00b7 linear model",
+        "monitored": true,
+        "parents": [
+          "research_fallback_f3_v1"
+        ],
+        "services": [
+          {
+            "id": "audited-prices",
+            "name": "Published audited price histories",
+            "source": "governance/catalog",
+            "provider": "systematic_trading.research.governed_inputs:GovernedInputs",
+            "contract": "audited-continuous-history-v1"
+          },
+          {
+            "id": "observed-fx",
+            "name": "Observed USD/CNH publication and exact-date conversion",
+            "source": "governance/fx-usd-cnh",
+            "provider": "systematic_trading.research.tracked_inputs:publish_observed_fx",
+            "contract": "observed-midpoint-post-close-v1"
+          },
+          {
+            "id": "usd-vintages",
+            "name": "Published broad-dollar vintages",
+            "source": "governance/usd-broad-index",
+            "provider": "systematic_trading.research.usd_data:load_usd",
+            "contract": "original-vintage-usd-v1"
+          },
+          {
+            "id": "rolling-models",
+            "name": "Causal rolling model schedule",
+            "provider": "systematic_trading.research.rolling_tracking:prepare_model_schedule",
+            "contract": "causal-monthly-models-v1"
+          },
+          {
+            "id": "economic-vintages",
+            "name": "Published economic vintages and expanding ridge",
+            "provider": "systematic_trading.research.economic_tracking:economic_inputs",
+            "contract": "economic-original-vintages-v1"
+          }
+        ],
+        "requires_monitoring": [],
+        "benchmarks": [
+          "risk_parity",
+          "research_fr25_14_v1"
+        ],
+        "optional_comparisons": [],
+        "consumers": [],
+        "required_by": [
+          "research_economic_context_ridge_v1"
+        ],
+        "definition_sha256": "f300f97f25c64b965b85883a6db6df6404bd2140e8256db014b748a2dfacb4c1",
+        "actual_sha256": "f300f97f25c64b965b85883a6db6df6404bd2140e8256db014b748a2dfacb4c1",
+        "contract_ok": true,
+        "issue": null
+      },
+      {
+        "strategy_key": "research_etf_activity_lag20_v1",
+        "name": "ETF activity lag-20",
+        "monitored": false,
+        "parents": [
+          "sota_price_volume_technical_tree_relative_adaptive_top6"
+        ],
+        "services": [
+          {
+            "id": "audited-prices",
+            "name": "Published audited price histories",
+            "source": "governance/catalog",
+            "provider": "systematic_trading.research.governed_inputs:GovernedInputs",
+            "contract": "audited-continuous-history-v1"
+          },
+          {
+            "id": "observed-fx",
+            "name": "Observed USD/CNH publication and exact-date conversion",
+            "source": "governance/fx-usd-cnh",
+            "provider": "systematic_trading.research.tracked_inputs:publish_observed_fx",
+            "contract": "observed-midpoint-post-close-v1"
+          }
+        ],
+        "requires_monitoring": [],
+        "benchmarks": [
+          "risk_parity"
+        ],
+        "optional_comparisons": [],
+        "consumers": [
+          "research_economic_context_ridge_v1",
+          "research_etf_activity_lag20_v1_usd_v1",
+          "research_fallback_f3_v1",
+          "research_fr25_14_v1",
+          "research_fr25_alpha_tilt_5_v1",
+          "research_m1_14_v1",
+          "research_rolling_xgboost_1y_lag20_v1",
+          "research_rolling_xgboost_1y_lag20_v1_usd_v1"
+        ],
+        "required_by": [
+          "research_economic_context_ridge_v1",
+          "research_fallback_f3_v1",
+          "research_fr25_14_v1",
+          "research_fr25_alpha_tilt_5_v1",
+          "research_m1_14_v1"
+        ],
+        "definition_sha256": "b3f7d90fadccc761bf8363b572da81bddc955a24774b603687bc8f6d36fe089a",
+        "actual_sha256": "b3f7d90fadccc761bf8363b572da81bddc955a24774b603687bc8f6d36fe089a",
+        "contract_ok": true,
+        "issue": null
+      },
+      {
+        "strategy_key": "research_etf_activity_lag20_v1_usd_v1",
+        "name": "ETF activity lag-20 + USD",
+        "monitored": false,
+        "parents": [
+          "research_etf_activity_lag20_v1"
+        ],
+        "services": [
+          {
+            "id": "audited-prices",
+            "name": "Published audited price histories",
+            "source": "governance/catalog",
+            "provider": "systematic_trading.research.governed_inputs:GovernedInputs",
+            "contract": "audited-continuous-history-v1"
+          },
+          {
+            "id": "observed-fx",
+            "name": "Observed USD/CNH publication and exact-date conversion",
+            "source": "governance/fx-usd-cnh",
+            "provider": "systematic_trading.research.tracked_inputs:publish_observed_fx",
+            "contract": "observed-midpoint-post-close-v1"
+          },
+          {
+            "id": "usd-vintages",
+            "name": "Published broad-dollar vintages",
+            "source": "governance/usd-broad-index",
+            "provider": "systematic_trading.research.usd_data:load_usd",
+            "contract": "original-vintage-usd-v1"
+          }
+        ],
+        "requires_monitoring": [],
+        "benchmarks": [
+          "risk_parity"
+        ],
+        "optional_comparisons": [],
+        "consumers": [],
+        "required_by": [],
+        "definition_sha256": "29a942f60eb66f57f018b3f6677695397158b3d9c7b5afea4c23e21afa375719",
+        "actual_sha256": "29a942f60eb66f57f018b3f6677695397158b3d9c7b5afea4c23e21afa375719",
+        "contract_ok": true,
+        "issue": null
+      },
+      {
+        "strategy_key": "research_fallback_f3_v1",
+        "name": "Qualifying defensive ETFs + cash",
+        "monitored": true,
+        "parents": [
+          "research_rolling_xgboost_1y_lag20_v1_usd_v1"
+        ],
+        "services": [
+          {
+            "id": "audited-prices",
+            "name": "Published audited price histories",
+            "source": "governance/catalog",
+            "provider": "systematic_trading.research.governed_inputs:GovernedInputs",
+            "contract": "audited-continuous-history-v1"
+          },
+          {
+            "id": "observed-fx",
+            "name": "Observed USD/CNH publication and exact-date conversion",
+            "source": "governance/fx-usd-cnh",
+            "provider": "systematic_trading.research.tracked_inputs:publish_observed_fx",
+            "contract": "observed-midpoint-post-close-v1"
+          },
+          {
+            "id": "usd-vintages",
+            "name": "Published broad-dollar vintages",
+            "source": "governance/usd-broad-index",
+            "provider": "systematic_trading.research.usd_data:load_usd",
+            "contract": "original-vintage-usd-v1"
+          },
+          {
+            "id": "rolling-models",
+            "name": "Causal rolling model schedule",
+            "provider": "systematic_trading.research.rolling_tracking:prepare_model_schedule",
+            "contract": "causal-monthly-models-v1"
+          }
+        ],
+        "requires_monitoring": [],
+        "benchmarks": [
+          "risk_parity",
+          "research_fr25_14_v1"
+        ],
+        "optional_comparisons": [],
+        "consumers": [
+          "research_economic_context_ridge_v1",
+          "research_fr25_14_v1",
+          "research_fr25_alpha_tilt_5_v1",
+          "research_m1_14_v1"
+        ],
+        "required_by": [
+          "research_economic_context_ridge_v1",
+          "research_fallback_f3_v1",
+          "research_fr25_14_v1",
+          "research_fr25_alpha_tilt_5_v1",
+          "research_m1_14_v1"
+        ],
+        "definition_sha256": "77799ea2d0cb1be2814e03471c1f8d55bcbc03576ddb992b91383dd2999f1366",
+        "actual_sha256": "77799ea2d0cb1be2814e03471c1f8d55bcbc03576ddb992b91383dd2999f1366",
+        "contract_ok": true,
+        "issue": null
+      },
+      {
+        "strategy_key": "research_fr25_14_v1",
+        "name": "FR25 \u00b7 75% M1 / 25% financial ridge",
+        "monitored": true,
+        "parents": [
+          "research_m1_14_v1"
+        ],
+        "services": [
+          {
+            "id": "audited-prices",
+            "name": "Published audited price histories",
+            "source": "governance/catalog",
+            "provider": "systematic_trading.research.governed_inputs:GovernedInputs",
+            "contract": "audited-continuous-history-v1"
+          },
+          {
+            "id": "observed-fx",
+            "name": "Observed USD/CNH publication and exact-date conversion",
+            "source": "governance/fx-usd-cnh",
+            "provider": "systematic_trading.research.tracked_inputs:publish_observed_fx",
+            "contract": "observed-midpoint-post-close-v1"
+          },
+          {
+            "id": "usd-vintages",
+            "name": "Published broad-dollar vintages",
+            "source": "governance/usd-broad-index",
+            "provider": "systematic_trading.research.usd_data:load_usd",
+            "contract": "original-vintage-usd-v1"
+          },
+          {
+            "id": "rolling-models",
+            "name": "Causal rolling model schedule",
+            "provider": "systematic_trading.research.rolling_tracking:prepare_model_schedule",
+            "contract": "causal-monthly-models-v1"
+          },
+          {
+            "id": "financial-vintages",
+            "name": "FR25 financial vintages and rank selection",
+            "provider": "systematic_trading.research.fr25_tracking:economic_inputs",
+            "contract": "fr25-selection-v1"
+          },
+          {
+            "id": "raw-activity",
+            "name": "Audited raw price and volume activity",
+            "source": "governance/catalog",
+            "provider": "systematic_trading.research.m1_monitoring:load_inputs",
+            "contract": "raw-dollar-adjusted-direction-v1"
+          },
+          {
+            "id": "usd-reference",
+            "name": "USD benchmark replay, independent of report membership",
+            "provider": "systematic_trading.research.usd_monitored:calculate",
+            "contract": "matched-usd-benchmark-v1"
+          }
+        ],
+        "requires_monitoring": [],
+        "benchmarks": [
+          "risk_parity",
+          "research_fr25_14_v1"
+        ],
+        "optional_comparisons": [],
+        "consumers": [
+          "research_economic_context_ridge_v1",
+          "research_fallback_f3_v1",
+          "research_fr25_alpha_tilt_5_v1",
+          "research_m1_14_v1"
+        ],
+        "required_by": [
+          "research_economic_context_ridge_v1",
+          "research_fallback_f3_v1",
+          "research_fr25_14_v1",
+          "research_fr25_alpha_tilt_5_v1",
+          "research_m1_14_v1"
+        ],
+        "definition_sha256": "f1237ba36fa46e3b9d5ebbcf01f3f8b4f79204b0c41a5e0643055600fa5b69d4",
+        "actual_sha256": "f1237ba36fa46e3b9d5ebbcf01f3f8b4f79204b0c41a5e0643055600fa5b69d4",
+        "contract_ok": true,
+        "issue": null
+      },
+      {
+        "strategy_key": "research_fr25_alpha_tilt_5_v1",
+        "name": "FR25 + 5% Alpha101 family tilt",
+        "monitored": true,
+        "parents": [
+          "research_fr25_14_v1"
+        ],
+        "services": [
+          {
+            "id": "audited-prices",
+            "name": "Published audited price histories",
+            "source": "governance/catalog",
+            "provider": "systematic_trading.research.governed_inputs:GovernedInputs",
+            "contract": "audited-continuous-history-v1"
+          },
+          {
+            "id": "observed-fx",
+            "name": "Observed USD/CNH publication and exact-date conversion",
+            "source": "governance/fx-usd-cnh",
+            "provider": "systematic_trading.research.tracked_inputs:publish_observed_fx",
+            "contract": "observed-midpoint-post-close-v1"
+          },
+          {
+            "id": "usd-vintages",
+            "name": "Published broad-dollar vintages",
+            "source": "governance/usd-broad-index",
+            "provider": "systematic_trading.research.usd_data:load_usd",
+            "contract": "original-vintage-usd-v1"
+          },
+          {
+            "id": "rolling-models",
+            "name": "Causal rolling model schedule",
+            "provider": "systematic_trading.research.rolling_tracking:prepare_model_schedule",
+            "contract": "causal-monthly-models-v1"
+          },
+          {
+            "id": "financial-vintages",
+            "name": "FR25 financial vintages and rank selection",
+            "provider": "systematic_trading.research.fr25_tracking:economic_inputs",
+            "contract": "fr25-selection-v1"
+          },
+          {
+            "id": "raw-activity",
+            "name": "Audited raw price and volume activity",
+            "source": "governance/catalog",
+            "provider": "systematic_trading.research.m1_monitoring:load_inputs",
+            "contract": "raw-dollar-adjusted-direction-v1"
+          },
+          {
+            "id": "usd-reference",
+            "name": "USD benchmark replay, independent of report membership",
+            "provider": "systematic_trading.research.usd_monitored:calculate",
+            "contract": "matched-usd-benchmark-v1"
+          }
+        ],
+        "requires_monitoring": [],
+        "benchmarks": [
+          "risk_parity",
+          "research_fr25_14_v1"
+        ],
+        "optional_comparisons": [],
+        "consumers": [],
+        "required_by": [
+          "research_fr25_alpha_tilt_5_v1"
+        ],
+        "definition_sha256": "6efa944b3ea666cf4ee1ef40f268479b7f7fb7b17176188fe08c939b66f48210",
+        "actual_sha256": "6efa944b3ea666cf4ee1ef40f268479b7f7fb7b17176188fe08c939b66f48210",
+        "contract_ok": true,
+        "issue": null
+      },
+      {
+        "strategy_key": "research_m1_14_v1",
+        "name": "M1/14 \u00b7 faster momentum, 14 candidates",
+        "monitored": true,
+        "parents": [
+          "research_fallback_f3_v1"
+        ],
+        "services": [
+          {
+            "id": "audited-prices",
+            "name": "Published audited price histories",
+            "source": "governance/catalog",
+            "provider": "systematic_trading.research.governed_inputs:GovernedInputs",
+            "contract": "audited-continuous-history-v1"
+          },
+          {
+            "id": "observed-fx",
+            "name": "Observed USD/CNH publication and exact-date conversion",
+            "source": "governance/fx-usd-cnh",
+            "provider": "systematic_trading.research.tracked_inputs:publish_observed_fx",
+            "contract": "observed-midpoint-post-close-v1"
+          },
+          {
+            "id": "usd-vintages",
+            "name": "Published broad-dollar vintages",
+            "source": "governance/usd-broad-index",
+            "provider": "systematic_trading.research.usd_data:load_usd",
+            "contract": "original-vintage-usd-v1"
+          },
+          {
+            "id": "rolling-models",
+            "name": "Causal rolling model schedule",
+            "provider": "systematic_trading.research.rolling_tracking:prepare_model_schedule",
+            "contract": "causal-monthly-models-v1"
+          },
+          {
+            "id": "raw-activity",
+            "name": "Audited raw price and volume activity",
+            "source": "governance/catalog",
+            "provider": "systematic_trading.research.m1_monitoring:load_inputs",
+            "contract": "raw-dollar-adjusted-direction-v1"
+          },
+          {
+            "id": "usd-reference",
+            "name": "USD benchmark replay, independent of report membership",
+            "provider": "systematic_trading.research.usd_monitored:calculate",
+            "contract": "matched-usd-benchmark-v1"
+          }
+        ],
+        "requires_monitoring": [],
+        "benchmarks": [
+          "risk_parity",
+          "research_fr25_14_v1"
+        ],
+        "optional_comparisons": [],
+        "consumers": [
+          "research_economic_context_ridge_v1",
+          "research_fallback_f3_v1",
+          "research_fr25_14_v1",
+          "research_fr25_alpha_tilt_5_v1"
+        ],
+        "required_by": [
+          "research_economic_context_ridge_v1",
+          "research_fallback_f3_v1",
+          "research_fr25_14_v1",
+          "research_fr25_alpha_tilt_5_v1",
+          "research_m1_14_v1"
+        ],
+        "definition_sha256": "543d789fe3343b8c5a91a5e989c76908c3b11edff1f3b46b4f81f2f9df6a08ea",
+        "actual_sha256": "543d789fe3343b8c5a91a5e989c76908c3b11edff1f3b46b4f81f2f9df6a08ea",
+        "contract_ok": true,
+        "issue": null
+      },
+      {
+        "strategy_key": "research_rolling_xgboost_1y_lag20_v1",
+        "name": "Rolling 1y XGBoost + ETF activity lag-20",
+        "monitored": false,
+        "parents": [
+          "research_etf_activity_lag20_v1"
+        ],
+        "services": [
+          {
+            "id": "audited-prices",
+            "name": "Published audited price histories",
+            "source": "governance/catalog",
+            "provider": "systematic_trading.research.governed_inputs:GovernedInputs",
+            "contract": "audited-continuous-history-v1"
+          },
+          {
+            "id": "observed-fx",
+            "name": "Observed USD/CNH publication and exact-date conversion",
+            "source": "governance/fx-usd-cnh",
+            "provider": "systematic_trading.research.tracked_inputs:publish_observed_fx",
+            "contract": "observed-midpoint-post-close-v1"
+          },
+          {
+            "id": "rolling-models",
+            "name": "Causal rolling model schedule",
+            "provider": "systematic_trading.research.rolling_tracking:prepare_model_schedule",
+            "contract": "causal-monthly-models-v1"
+          }
+        ],
+        "requires_monitoring": [],
+        "benchmarks": [
+          "risk_parity"
+        ],
+        "optional_comparisons": [],
+        "consumers": [
+          "research_economic_context_ridge_v1",
+          "research_fallback_f3_v1",
+          "research_fr25_14_v1",
+          "research_fr25_alpha_tilt_5_v1",
+          "research_m1_14_v1",
+          "research_rolling_xgboost_1y_lag20_v1_usd_v1"
+        ],
+        "required_by": [
+          "research_economic_context_ridge_v1",
+          "research_fallback_f3_v1",
+          "research_fr25_14_v1",
+          "research_fr25_alpha_tilt_5_v1",
+          "research_m1_14_v1"
+        ],
+        "definition_sha256": "0340a70922dfb2a90aa5d712506f02decb05cfa556f1ddf5504f7e63e0495fed",
+        "actual_sha256": "0340a70922dfb2a90aa5d712506f02decb05cfa556f1ddf5504f7e63e0495fed",
+        "contract_ok": true,
+        "issue": null
+      },
+      {
+        "strategy_key": "research_rolling_xgboost_1y_lag20_v1_usd_v1",
+        "name": "Rolling 1y XGBoost + ETF activity lag-20 + USD",
+        "monitored": false,
+        "parents": [
+          "research_rolling_xgboost_1y_lag20_v1"
+        ],
+        "services": [
+          {
+            "id": "audited-prices",
+            "name": "Published audited price histories",
+            "source": "governance/catalog",
+            "provider": "systematic_trading.research.governed_inputs:GovernedInputs",
+            "contract": "audited-continuous-history-v1"
+          },
+          {
+            "id": "observed-fx",
+            "name": "Observed USD/CNH publication and exact-date conversion",
+            "source": "governance/fx-usd-cnh",
+            "provider": "systematic_trading.research.tracked_inputs:publish_observed_fx",
+            "contract": "observed-midpoint-post-close-v1"
+          },
+          {
+            "id": "usd-vintages",
+            "name": "Published broad-dollar vintages",
+            "source": "governance/usd-broad-index",
+            "provider": "systematic_trading.research.usd_data:load_usd",
+            "contract": "original-vintage-usd-v1"
+          },
+          {
+            "id": "rolling-models",
+            "name": "Causal rolling model schedule",
+            "provider": "systematic_trading.research.rolling_tracking:prepare_model_schedule",
+            "contract": "causal-monthly-models-v1"
+          }
+        ],
+        "requires_monitoring": [],
+        "benchmarks": [
+          "risk_parity"
+        ],
+        "optional_comparisons": [],
+        "consumers": [
+          "research_economic_context_ridge_v1",
+          "research_fallback_f3_v1",
+          "research_fr25_14_v1",
+          "research_fr25_alpha_tilt_5_v1",
+          "research_m1_14_v1"
+        ],
+        "required_by": [
+          "research_economic_context_ridge_v1",
+          "research_fallback_f3_v1",
+          "research_fr25_14_v1",
+          "research_fr25_alpha_tilt_5_v1",
+          "research_m1_14_v1"
+        ],
+        "definition_sha256": "372ee88c96618bc6ce60e26ed0bbb3c9881537414c93c3056b2f66aab410d39e",
+        "actual_sha256": "372ee88c96618bc6ce60e26ed0bbb3c9881537414c93c3056b2f66aab410d39e",
+        "contract_ok": true,
+        "issue": null
+      },
+      {
+        "strategy_key": "research_rolling_xgboost_1y_v1",
+        "name": "Rolling 1y XGBoost \u00b7 without activity control",
+        "monitored": false,
+        "parents": [
+          "sota_price_volume_technical_tree_relative_adaptive_top6"
+        ],
+        "services": [
+          {
+            "id": "audited-prices",
+            "name": "Published audited price histories",
+            "source": "governance/catalog",
+            "provider": "systematic_trading.research.governed_inputs:GovernedInputs",
+            "contract": "audited-continuous-history-v1"
+          },
+          {
+            "id": "observed-fx",
+            "name": "Observed USD/CNH publication and exact-date conversion",
+            "source": "governance/fx-usd-cnh",
+            "provider": "systematic_trading.research.tracked_inputs:publish_observed_fx",
+            "contract": "observed-midpoint-post-close-v1"
+          },
+          {
+            "id": "rolling-models",
+            "name": "Causal rolling model schedule",
+            "provider": "systematic_trading.research.rolling_tracking:prepare_model_schedule",
+            "contract": "causal-monthly-models-v1"
+          }
+        ],
+        "requires_monitoring": [],
+        "benchmarks": [
+          "risk_parity"
+        ],
+        "optional_comparisons": [],
+        "consumers": [],
+        "required_by": [],
+        "definition_sha256": "411be2dc2d49aef01d7e3e5b6654d4862229c0992ed14f30332ad508ec8f4a2b",
+        "actual_sha256": "411be2dc2d49aef01d7e3e5b6654d4862229c0992ed14f30332ad508ec8f4a2b",
+        "contract_ok": true,
+        "issue": null
+      },
+      {
+        "strategy_key": "risk_parity",
+        "name": "Baseline risk parity",
+        "monitored": false,
+        "parents": [],
+        "services": [
+          {
+            "id": "audited-prices",
+            "name": "Published audited price histories",
+            "source": "governance/catalog",
+            "provider": "systematic_trading.research.governed_inputs:GovernedInputs",
+            "contract": "audited-continuous-history-v1"
+          }
+        ],
+        "requires_monitoring": [],
+        "benchmarks": [],
+        "optional_comparisons": [],
+        "consumers": [
+          "research_economic_context_ridge_v1",
+          "research_etf_activity_lag20_v1",
+          "research_etf_activity_lag20_v1_usd_v1",
+          "research_fallback_f3_v1",
+          "research_fr25_14_v1",
+          "research_fr25_alpha_tilt_5_v1",
+          "research_m1_14_v1",
+          "research_rolling_xgboost_1y_lag20_v1",
+          "research_rolling_xgboost_1y_lag20_v1_usd_v1",
+          "research_rolling_xgboost_1y_v1",
+          "sota_price_volume_technical_tree_relative_adaptive_top6",
+          "sota_price_volume_technical_tree_relative_adaptive_top6_usd_v1"
+        ],
+        "required_by": [
+          "research_economic_context_ridge_v1",
+          "research_fallback_f3_v1",
+          "research_fr25_14_v1",
+          "research_fr25_alpha_tilt_5_v1",
+          "research_m1_14_v1"
+        ],
+        "definition_sha256": "53b211a59eaf82b8b6d5c102ec0679f8234bca7a6f0883eb574935b1d857b9b2",
+        "actual_sha256": "53b211a59eaf82b8b6d5c102ec0679f8234bca7a6f0883eb574935b1d857b9b2",
+        "contract_ok": true,
+        "issue": null
+      },
+      {
+        "strategy_key": "sota_price_volume_technical_tree_relative_adaptive_top6",
+        "name": "SOTA: price/volume top 6 + technical tree + relative/adaptive",
+        "monitored": false,
+        "parents": [],
+        "services": [
+          {
+            "id": "audited-prices",
+            "name": "Published audited price histories",
+            "source": "governance/catalog",
+            "provider": "systematic_trading.research.governed_inputs:GovernedInputs",
+            "contract": "audited-continuous-history-v1"
+          },
+          {
+            "id": "observed-fx",
+            "name": "Observed USD/CNH publication and exact-date conversion",
+            "source": "governance/fx-usd-cnh",
+            "provider": "systematic_trading.research.tracked_inputs:publish_observed_fx",
+            "contract": "observed-midpoint-post-close-v1"
+          }
+        ],
+        "requires_monitoring": [],
+        "benchmarks": [
+          "risk_parity"
+        ],
+        "optional_comparisons": [],
+        "consumers": [
+          "research_economic_context_ridge_v1",
+          "research_etf_activity_lag20_v1",
+          "research_etf_activity_lag20_v1_usd_v1",
+          "research_fallback_f3_v1",
+          "research_fr25_14_v1",
+          "research_fr25_alpha_tilt_5_v1",
+          "research_m1_14_v1",
+          "research_rolling_xgboost_1y_lag20_v1",
+          "research_rolling_xgboost_1y_lag20_v1_usd_v1",
+          "research_rolling_xgboost_1y_v1",
+          "sota_price_volume_technical_tree_relative_adaptive_top6_usd_v1"
+        ],
+        "required_by": [
+          "research_economic_context_ridge_v1",
+          "research_fallback_f3_v1",
+          "research_fr25_14_v1",
+          "research_fr25_alpha_tilt_5_v1",
+          "research_m1_14_v1"
+        ],
+        "definition_sha256": "6111e421c94d6eb25b834f4da5de1afad28a9d55b50a66dd9ba012289fb55456",
+        "actual_sha256": "6111e421c94d6eb25b834f4da5de1afad28a9d55b50a66dd9ba012289fb55456",
+        "contract_ok": true,
+        "issue": null
+      },
+      {
+        "strategy_key": "sota_price_volume_technical_tree_relative_adaptive_top6_usd_v1",
+        "name": "SOTA: price/volume top 6 + technical tree + relative/adaptive + USD",
+        "monitored": false,
+        "parents": [
+          "sota_price_volume_technical_tree_relative_adaptive_top6"
+        ],
+        "services": [
+          {
+            "id": "audited-prices",
+            "name": "Published audited price histories",
+            "source": "governance/catalog",
+            "provider": "systematic_trading.research.governed_inputs:GovernedInputs",
+            "contract": "audited-continuous-history-v1"
+          },
+          {
+            "id": "observed-fx",
+            "name": "Observed USD/CNH publication and exact-date conversion",
+            "source": "governance/fx-usd-cnh",
+            "provider": "systematic_trading.research.tracked_inputs:publish_observed_fx",
+            "contract": "observed-midpoint-post-close-v1"
+          },
+          {
+            "id": "usd-vintages",
+            "name": "Published broad-dollar vintages",
+            "source": "governance/usd-broad-index",
+            "provider": "systematic_trading.research.usd_data:load_usd",
+            "contract": "original-vintage-usd-v1"
+          }
+        ],
+        "requires_monitoring": [],
+        "benchmarks": [
+          "risk_parity"
+        ],
+        "optional_comparisons": [],
+        "consumers": [],
+        "required_by": [],
+        "definition_sha256": "937f0e889aa0a50797256961c9e4f8d0b38abcbdbf1ad4affb1d99e5f5779368",
+        "actual_sha256": "937f0e889aa0a50797256961c9e4f8d0b38abcbdbf1ad4affb1d99e5f5779368",
+        "contract_ok": true,
+        "issue": null
+      }
+    ],
+    "issues": {}
+  }
+}

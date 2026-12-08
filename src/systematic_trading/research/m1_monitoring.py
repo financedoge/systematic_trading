@@ -65,7 +65,7 @@ def load_inputs(settings,analytics,config):
             fx_policy='No FX used in USD backtest',raw_activity_contract='raw_dollar_adjusted_direction_v1'))
 
 
-def calculate(settings,analytics,config,definitions,sota,root,code_hashes,inputs):
+def calculate(settings,analytics,config,definitions,sota,root,code_hashes,inputs,*,progress=None):
     from systematic_trading.research.rolling_tracking import prepare_model_schedule
     from systematic_trading.research.usd_data import load_usd
     from systematic_trading.research.usd_tracking import prepare_usd_schedule
@@ -77,12 +77,14 @@ def calculate(settings,analytics,config,definitions,sota,root,code_hashes,inputs
     from systematic_trading.research.momentum_calculation import quotes_for_data
     from systematic_trading.research.momentum_signals import decision_sessions
     from systematic_trading.research.compute import available_resources
-    from systematic_trading.research.usd_monitored import worker_init,targets_worker,economics_worker,native_attempt,build_reports
+    from systematic_trading.research.usd_monitored import worker_init,targets_worker,economics_worker,native_attempt,build_reports,feature_reuse_enabled
     if not definitions or any(d.key not in {KEY,*fr25_family} for d in definitions):raise ValueError('M1/14 calculator received a different recipe')
     d=definitions[0];p=config['calculation'];parent=root/'usd';root=root/'m1_14'
+    if progress: progress('Checking parent benchmarks and USD vintages')
     checked_files(parent,'input_manifest.json')
     snapshots,usd_provenance=load_usd(analytics)
     inputs=dict(inputs,provenance=dict(inputs['provenance'],usd=usd_provenance))
+    if progress: progress('Fitting USD, rolling and financial models')
     usd=prepare_usd_schedule(inputs['bars'],snapshots)
     rolling,model_receipt=prepare_model_schedule(settings,inputs,d,p['start'],code_hashes)
     risk=replace(risk_parity_definition(),universe_key='multi_asset_14')
@@ -101,8 +103,10 @@ def calculate(settings,analytics,config,definitions,sota,root,code_hashes,inputs
         capped=replace(base,key='fr25_cap_control',name='M1/14 + 45% final cap',
             overlays=(*base.overlays,OverlaySpec('final_weight_cap',{'cap':'0.45'})))
         comparisons.update({base.key:base,capped.key:capped})
+    if progress: progress('Preparing frozen inputs, signals and replay bundles')
     payload=dict(bars=inputs['bars'],raw_bars=inputs['raw_bars'],rolling=rolling,base_models={},usd=usd,
-        economic=economic_models,definitions=[v.to_dict() for v in comparisons.values()])
+        economic=economic_models,definitions=[v.to_dict() for v in comparisons.values()],
+        feature_reuse_enabled=feature_reuse_enabled(p))
     if not root.exists():
         root.mkdir(parents=True)
         shutil.copytree(Path(__file__).parents[1],root/'source/systematic_trading',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
@@ -130,6 +134,7 @@ def calculate(settings,analytics,config,definitions,sota,root,code_hashes,inputs
             decisions={day:rows[day][definition.key] for day in sorted(rows)}
             freeze_usd_bundle(root/'bundles'/definition.key,root,definition.to_dict(),decisions,quotes,sessions,p['transaction_cost_bps'])
         economics=dict(pool.map(economics_worker,comparisons))
+    if progress: progress('Validating native backtests' if p.get('engine','lean')=='lean' else 'Collecting Python backtests')
     receipts={}
     if p.get('engine','lean')=='lean':
         resource=available_resources(len(economics),'lean')
@@ -138,6 +143,7 @@ def calculate(settings,analytics,config,definitions,sota,root,code_hashes,inputs
     else:receipts={k:dict(engine='python',status='succeeded',validation='Python only') for k in economics}
     # A SOTA in this family is already calculated above using its own 14-ETF
     # inputs. Import only external benchmarks; never replace it with a 12-ETF run.
+    if progress: progress('Verifying matched parent benchmarks')
     parent_benchmarks=[key for key in (sota.key,'URTH') if key not in economics]
     for key in parent_benchmarks:
         bundle=parent/'bundles'/key;spec=verify_usd_bundle(bundle)['spec']
@@ -152,5 +158,6 @@ def calculate(settings,analytics,config,definitions,sota,root,code_hashes,inputs
         else:receipts[key]=dict(engine='python',status='succeeded')
     inputs['provenance']['parent_benchmark_manifest']={k:sha256(parent/'bundles'/k/'manifest.json') for k in parent_benchmarks}
     comparisons[sota.key]=sota
+    if progress: progress('Building strategy reports')
     return build_reports(settings,analytics,config,definitions,sota,root,inputs,comparisons,
         economics,quotes,rolling,model_receipt,usd,receipts,workers,economic_models)

@@ -15,6 +15,7 @@ from systematic_trading.research.analytics_projection import (
 from systematic_trading.research.signal_decay_job import refresh_signal_decay
 from systematic_trading.research.tracked_runtime import CalculationDeferred, refresh_tracked_strategies
 from systematic_trading.research.tracked_freshness import freshness, refresh_tracked_fx
+from systematic_trading.research.analytics_progress import JOB_LABELS, progress_snapshot
 
 
 def import_raw_market_data(settings, analytics):
@@ -89,6 +90,7 @@ class AnalyticsService:
         self._reported_issues = {}
         self._deferred = {}
         self._market_data_checked_at = None
+        self._progress = {}
 
     def _report_issue(self, name, message, *, severity='error'):
         with self._lock:
@@ -164,10 +166,10 @@ class AnalyticsService:
                 'and archive refreshes after resume; inspect service health if recovery fails.')
             with self._lock:
                 self._status['interruption'] = dict(detected_at=now.isoformat(), message=message,
-                    pending_lanes=['research', 'operations', 'archives'])
+                    pending_lanes=['research', 'operations', 'archives'], verified_lanes={})
                 self._lane_errors.setdefault('watchdog', {})['host-interruption'] = message
                 self._status['errors'] = {k:v for values in self._lane_errors.values() for k,v in values.items()}
-            self._report_issue('host_interruption', message)
+            self._report_issue('host_interruption', message, severity='warning')
             for wake in (self._wake, self._operations_wake, self._archive_wake):
                 wake.set()
         # Independent of refreshes: all lanes can be blocked and still raise
@@ -196,15 +198,20 @@ class AnalyticsService:
                     self._lane_errors.get('watchdog', {}).pop('watchdog', None)
                     self._status['errors'] = {k:v for values in self._lane_errors.values() for k,v in values.items()}
 
-    def _complete_interruption_refresh(self, lane, started, errors):
+    def _complete_interruption_refresh(self, lane, started, errors, *, deferred=()):
         with self._lock:
             interruption = self._status.get('interruption')
-            if (not interruption or errors or
+            if (not interruption or not interruption['pending_lanes'] or errors or deferred or
                     started < datetime.fromisoformat(interruption['detected_at'])):
                 return
-            interruption['pending_lanes'] = [name for name in interruption['pending_lanes'] if name != lane]
+            completed = set(interruption['pending_lanes']) if lane == 'all' else {lane}
+            verified_at = datetime.now(UTC).isoformat()
+            for name in interruption['pending_lanes']:
+                if name in completed:
+                    interruption.setdefault('verified_lanes', {})[name] = verified_at
+            interruption['pending_lanes'] = [name for name in interruption['pending_lanes'] if name not in completed]
             if not interruption['pending_lanes']:
-                interruption['recovered_at'] = datetime.now(UTC).isoformat()
+                interruption['recovered_at'] = verified_at
                 self._lane_errors.get('watchdog', {}).pop('host-interruption', None)
                 self._status['errors'] = {k:v for values in self._lane_errors.values() for k,v in values.items()}
 
@@ -241,7 +248,12 @@ class AnalyticsService:
             errors = dict(self._status['errors'])
             if self._status.get('alert_delivery_error'):
                 errors['alert-delivery'] = self._status['alert_delivery_error']
+            progress = progress_snapshot(self._progress, compute, now=now,
+                running=dict(research=research, operations=operations, archives=archives,
+                             all=research or operations),
+                refresh_pending=self._wake.is_set(), requested_at=self._status.get('refresh_requested_at'))
             return {**self._status, "errors": errors, "deferred": dict(self._deferred),
+                    "progress": progress,
                     "running": research and operations,
                     "spot_running": bool(self._spot_thread and self._spot_thread.is_alive()),
                     **freshness(self._strategy_inputs),
@@ -309,6 +321,42 @@ class AnalyticsService:
         return {"queued": True, "owner": "application"}
 
     def refresh(self, lane="all"):
+        now = datetime.now(UTC).isoformat()
+        with self._lock:
+            self._progress[lane] = dict(state='running', started_at=now, updated_at=now,
+                steps=[], message='Initializing analytical storage and checking published inputs.')
+        try:
+            self._refresh(lane)
+        except Exception as exc:
+            self._finish_progress(lane, error=str(exc))
+            raise
+        self._finish_progress(lane)
+        return self.status()
+
+    def _finish_progress(self, lane, *, error=None):
+        with self._lock:
+            progress = self._progress[lane]
+            stopped = self._stop.is_set()
+            for step in progress['steps']:
+                if step['state'] in {'queued', 'running'}:
+                    step.update(state='cancelled' if stopped else 'skipped',
+                        message='Refresh stopped.' if stopped else 'Refresh ended before this step could run.')
+            states = {s['state'] for s in progress['steps']}
+            state = ('failed' if error or 'failed' in states else 'stopped' if stopped else
+                     'waiting' if 'waiting' in states else 'completed')
+            now = datetime.now(UTC).isoformat()
+            progress.update(state=state, finished_at=now, updated_at=now,
+                message=error or ('Waiting work will retry automatically.' if state == 'waiting' else ''))
+
+    def _step_progress(self, lane, index, state, *, message=''):
+        with self._lock:
+            now = datetime.now(UTC).isoformat()
+            step = self._progress[lane]['steps'][index]
+            step.update(state=state, message=message)
+            step['started_at' if state == 'running' else 'finished_at'] = now
+            self._progress[lane]['updated_at'] = now
+
+    def _refresh(self, lane="all"):
         started = datetime.now(UTC)
         self.analytics.initialize()
         if lane in {"all", "research"}:
@@ -319,6 +367,7 @@ class AnalyticsService:
             errors = dict(self._lane_errors.get(lane, {}))
         errors.pop(lane + '_worker', None)
         changed = []
+        deferred = set()
         root = self.settings.data_dir
         jobs = [
             ("governed-publication", lambda: self._refresh_governed()),
@@ -367,13 +416,17 @@ class AnalyticsService:
         if warming:
             jobs.insert(0, ('dashboard-serving', lambda: publish_dashboard(self.settings, self.store, self.analytics)))
         jobs.sort(key=lambda item: {"operations": 0, "research": 1, "archives": 2}[owner(item[0])])
-        for name, job in jobs:
-            if lane != "all" and owner(name) != lane:
-                continue
+        jobs = [(name, job) for name, job in jobs if lane == 'all' or owner(name) == lane]
+        with self._lock:
+            self._progress[lane].update(message='', steps=[dict(id=f'{name}:{index}',
+                name=JOB_LABELS.get(name, name), state='queued') for index, (name, _) in enumerate(jobs)])
+        for index, (name, job) in enumerate(jobs):
             if self._stop.is_set():
                 break
             if "tracked-strategies" in errors and name == "strategy-serving":
+                self._step_progress(lane, index, 'skipped', message='Waiting for a successful tracked calculation.')
                 continue
+            self._step_progress(lane, index, 'running')
             try:
                 with self._lock:
                     self._status[lane + "_job"] = name
@@ -397,15 +450,19 @@ class AnalyticsService:
                     self._status["errors"] = {k:v for values in self._lane_errors.values() for k,v in values.items()}
                 if name in {"tracked-strategies", "strategy-serving"}:
                     self._load_strategy_freshness()
+                self._step_progress(lane, index, 'completed')
             except CalculationDeferred as exc:
                 # A transient artifact-lock overlap (backup/retention). This is
                 # not a calculation failure: the previous complete publication
                 # stays current and the next lane refresh retries the job.
                 logging.getLogger(__name__).info('Analytics job %s deferred: %s', name, exc)
+                deferred.add(name)
                 with self._lock:
                     self._deferred[name] = str(exc)
+                self._step_progress(lane, index, 'waiting', message=str(exc))
             except Exception as exc:
                 errors[name] = str(exc)
+                self._step_progress(lane, index, 'failed', message=str(exc))
                 logging.getLogger(__name__).exception('Analytics job %s failed', name)
                 with self._lock:
                     if name == 'dashboard-serving':
@@ -431,7 +488,7 @@ class AnalyticsService:
             if lane in {"all", "research"}:
                 self._status.pop("current_job", None)
         if not self._stop.is_set():
-            self._complete_interruption_refresh(lane, started, errors)
+            self._complete_interruption_refresh(lane, started, errors, deferred=deferred)
         self._check_readiness()
         return self.status()
 

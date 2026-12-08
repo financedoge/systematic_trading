@@ -49,6 +49,26 @@ migration grants no order, promotion or live-trading authority.
 
 ## Storage and memory
 
+### Analytics after host sleep or suspension
+
+A monitoring gap wakes research, account/operations and archive refreshes. The
+status banner shows **Verifying calculations after resume** while those workers
+and the watchdog are running within their progress deadlines, the last strategy
+data remains current, and no separate job error exists. It names the pending
+worker/job and the lanes already verified. Verification retries automatically;
+the operator need not manually refresh merely because a pause was detected.
+Health remains degraded until verification completes. Stopped/overdue workers,
+stale strategy data, missing worker status and actual job failures still follow
+the existing error path; execution and freshness checks are unchanged.
+
+Each lane must finish an error-free, non-deferred cycle started after the pause
+was detected. A cycle spanning the pause, a deferred calculation or an interrupted
+shutdown cannot count as verification. Recovery retains each lane's verification
+timestamp and a stable first `recovered_at`; a later pause starts a new incident.
+The interruption itself is an informational warning about pending verification,
+not proof of a strategy calculation failure. The November 19 incident and fix are
+recorded in the project log.
+
 ### PostgreSQL read failures
 
 Startup runs `scripts/probe_postgres_readiness.py` with the configured application

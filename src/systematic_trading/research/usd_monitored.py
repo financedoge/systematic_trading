@@ -106,10 +106,37 @@ def worker_init(path):
     data['typed']={s:[PriceBar.model_validate(r) for r in rows] for s,rows in data['bars'].items()}
     data['raw_typed']={s:[PriceBar.model_validate(r) for r in rows] for s,rows in data.get('raw_bars',{}).items()}
     data['days']=[r['trade_date'] for r in data['bars']['SPY']]
+    data['input_identity']=sha256(root/'input_manifest.json')
     _WORK=data
 
 
-def targets_worker(day, *, allow_monthly_fallback=False, selection_top_n=None, selection_diagnostics=False):
+def feature_reuse_enabled(configuration):
+    value = configuration.get('feature_reuse_enabled', True)
+    if type(value) is not bool:
+        raise ValueError('feature_reuse_enabled must be a boolean')
+    return value
+
+
+def targets_worker(day, *, allow_monthly_fallback=False, selection_top_n=None, selection_diagnostics=False,
+                   reuse_features=None, feature_diagnostics=None):
+    from systematic_trading.signals.workspace import FeatureWorkspace
+    enabled = feature_reuse_enabled(_WORK if reuse_features is None else {'feature_reuse_enabled': reuse_features})
+    options = dict(allow_monthly_fallback=allow_monthly_fallback, selection_top_n=selection_top_n,
+                   selection_diagnostics=selection_diagnostics)
+    if not enabled:
+        return _targets_for_day(day, feature_workspace=None, **options)
+    workspace = FeatureWorkspace(as_of=date.fromisoformat(day),
+        input_identity=_WORK.get('input_identity', 'local-worker-input'))
+    try:
+        with workspace:
+            return _targets_for_day(day, feature_workspace=workspace, **options)
+    finally:
+        if feature_diagnostics is not None:
+            feature_diagnostics.update(workspace.stats())
+
+
+def _targets_for_day(day, *, feature_workspace, allow_monthly_fallback=False,
+                     selection_top_n=None, selection_diagnostics=False):
     from systematic_trading.backtest.stored import _target_schedule
     from systematic_trading.research import instantiate_overlays, instruments_for_definition
     from systematic_trading.research.rolling_tracking import select_rolling_model
@@ -146,7 +173,7 @@ def targets_worker(day, *, allow_monthly_fallback=False, selection_top_n=None, s
                 o.raw={s:b[max(0,i-500):i] for s,b in data['raw_typed'].items()}
         targets=_target_schedule(instruments=instruments_for_definition(definition),bars_by_symbol=history,
             trade_dates=[as_of],rebalance_frequency='daily',lookback_bars=63,max_weight=D('.45'),cash_reserve_weight=D('.02'),
-            sleeve_name=definition.sleeve_name,target_overlays=overlays)[as_of]
+            sleeve_name=definition.sleeve_name,target_overlays=overlays,feature_workspace=feature_workspace)[as_of]
         output[definition.key]=dict(signal_session=day,known_through=data['days'][i-1],targets=[t.model_dump(mode='json') for t in targets])
         if selection_diagnostics:
             selector=next(o for spec,o in zip(definition.overlays,overlays,strict=True)
@@ -180,7 +207,7 @@ def calculation_family(risk, definitions, sota):
     return comparisons
 
 
-def calculate(settings, analytics, config, definitions, sota, root, code_hashes, economic_inputs=None, *, defer_reports=False):
+def calculate(settings, analytics, config, definitions, sota, root, code_hashes, economic_inputs=None, *, defer_reports=False, progress=None):
     """Full-history replay also catches up every missed session after restore."""
     from systematic_trading.research.rolling_tracking import prepare_model_schedule
     from systematic_trading.research.usd_data import load_usd, refresh_usd
@@ -189,6 +216,7 @@ def calculate(settings, analytics, config, definitions, sota, root, code_hashes,
     from systematic_trading.research.momentum_calculation import quotes_for_data
     from systematic_trading.domain.portfolio import AllocationTarget
     from systematic_trading.research.compute import available_resources
+    if progress: progress('Loading audited inputs and USD vintages')
     inputs=load_inputs(settings,analytics,config);p=config['calculation'];root=root/'usd'
     risk=replace(risk_parity_definition(),universe_key='multi_asset')
     comparisons=calculation_family(risk,definitions,sota)
@@ -202,6 +230,7 @@ def calculate(settings, analytics, config, definitions, sota, root, code_hashes,
     for day in sorted(needed-known):
         refresh_usd(settings,analytics,day)
     snapshots,inputs['provenance']['usd']=load_usd(analytics)
+    if progress: progress('Fitting USD and rolling models')
     usd=prepare_usd_schedule(inputs['bars'],snapshots)
     rolling,model_receipt=prepare_model_schedule(settings,inputs,definitions[0],p['start'],code_hashes)
     economic_models = None
@@ -217,6 +246,7 @@ def calculate(settings, analytics, config, definitions, sota, root, code_hashes,
         else:
             economic_models = prepare_schedule(economic_inputs,inputs['bars'])
         inputs['provenance']['economic'] = economic_inputs['provenance']
+    if progress: progress('Preparing frozen inputs, signals and replay bundles')
     if not root.exists():
         root.mkdir(parents=True)
         shutil.copytree(Path(__file__).parents[1],root/'source'/'systematic_trading',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
@@ -225,10 +255,12 @@ def calculate(settings, analytics, config, definitions, sota, root, code_hashes,
             'Revised audited price vintages, not certified historical publication vintages; retrospective selection.',
             'Inherited source-volume activity is not raw traded turnover or ETF flows.'],config=config))
         write_json(root/'worker.json',dict(bars=inputs['bars'],rolling=rolling,base_models=inputs['models'],usd=usd,economic=economic_models,
-            definitions=[d.to_dict() for d in comparisons.values()]))
+            definitions=[d.to_dict() for d in comparisons.values()],feature_reuse_enabled=feature_reuse_enabled(p)))
         write_json(root/'input_manifest.json',{f.relative_to(root).as_posix():sha256(f) for f in root.rglob('*') if f.is_file()})
     checked_files(root,'input_manifest.json')
     saved=read_json(root/'worker.json')
+    if feature_reuse_enabled(saved) != feature_reuse_enabled(p):
+        raise ValueError('Feature reuse configuration changed within immutable revision')
     if saved['bars']!=inputs['bars'] or saved['usd']!=usd or saved['rolling']!=rolling or saved.get('economic')!=economic_models:
         raise ValueError('USD inputs changed within an immutable revision')
     quotes,sessions=quotes_for_data(inputs['bars'],days,p['start'])
@@ -251,6 +283,7 @@ def calculate(settings, analytics, config, definitions, sota, root, code_hashes,
             targets=[AllocationTarget(symbol='URTH',sleeve='benchmark',target_weight=D(1),rationale='Buy and hold benchmark').model_dump(mode='json')])}
         freeze_usd_bundle(root/'bundles'/'URTH',root,dict(id='URTH'),urth,benchmark_quotes,sessions,p['transaction_cost_bps'])
         economics=dict(pool.map(economics_worker,[*comparisons,'URTH']))
+    if progress: progress('Validating native backtests' if p.get('engine','lean')=='lean' else 'Collecting Python backtests')
     receipts={}
     if p.get('engine','lean')=='lean':
         resources=available_resources(len(economics),'lean');n=min(resources['workers'],len(economics))
@@ -264,6 +297,7 @@ def calculate(settings, analytics, config, definitions, sota, root, code_hashes,
     prepared=dict(settings=settings,analytics=analytics,config=config,definitions=definitions,sota=sota,root=root,
         inputs=inputs,comparisons=comparisons,economics=economics,quotes=quotes,rolling=rolling,
         model_receipt=model_receipt,usd=usd,receipts=receipts,workers=workers,economic_models=economic_models)
+    if progress: progress('Replay complete; waiting for cross-pool reports' if defer_reports else 'Building strategy reports')
     return prepared if defer_reports else build_reports(**prepared)
 
 

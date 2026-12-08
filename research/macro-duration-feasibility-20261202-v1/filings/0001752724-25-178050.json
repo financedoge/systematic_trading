@@ -1,0 +1,106 @@
+{
+  "accepted_new_york": "2025-07-25 10:58:46",
+  "availability_rule": "Use a session close strictly after evidenced public date; no as-of backdating.",
+  "exact_intraday_dissemination": null,
+  "explanatory_notes": [
+    {
+      "note": "Monthly returns presented in B.5.a have been calculated without deducting any applicable sales loads or redemption fees.",
+      "noteItem": "B.5.a"
+    }
+  ],
+  "fund_name": "iShares 20+ Year Treasury Bond ETF",
+  "holdings_count": 42,
+  "net_assets_usd": "50902831553.68",
+  "public_daily_index_row": "1100663|iSHARES TRUST|NPORT-P|20250725|edgar/data/1100663/0001752724-25-178050.txt",
+  "public_date": "2025-07-25",
+  "record": {
+    "accession": "0001752724-25-178050",
+    "as_of": "2025-05-31",
+    "cik": 1100663,
+    "filed": "2025-07-25",
+    "filing": "NPORT-P",
+    "interest_rate_rows": [
+      {
+        "ACCESSION_NUMBER": "0001752724-25-178050",
+        "CURRENCY_CODE": "USD",
+        "INTEREST_RATE_RISK_ID": "309289",
+        "INTRST_RATE_CHANGE_10YR_DV01": "12240014.54",
+        "INTRST_RATE_CHANGE_10YR_DV100": "1103666705.99",
+        "INTRST_RATE_CHANGE_1YR_DV01": "544416.94",
+        "INTRST_RATE_CHANGE_1YR_DV100": "49493327.27",
+        "INTRST_RATE_CHANGE_30YR_DV01": "60061777.99",
+        "INTRST_RATE_CHANGE_30YR_DV100": "6685173720.43",
+        "INTRST_RATE_CHANGE_3MON_DV01": "48148.58",
+        "INTRST_RATE_CHANGE_3MON_DV100": "3856944.43",
+        "INTRST_RATE_CHANGE_5YR_DV01": "5129408.17",
+        "INTRST_RATE_CHANGE_5YR_DV100": "465565725.01"
+      }
+    ],
+    "nav": "50902831553.68",
+    "releases": [
+      "2025q3"
+    ],
+    "series": "S000004360",
+    "share_class": "C000012090",
+    "symbol": "TLT"
+  },
+  "references": {
+    "daily": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\daily-2025-07-25.gz",
+      "body_sha256": "9df250a35cd2483bb3fa2ea8d2cb179a5aaaa7445a1d1aa38f113a8aa6564fd7",
+      "metadata": {
+        "byte_basis": "decoded HTTP entity body",
+        "bytes": 364162,
+        "content_encoding": "gzip",
+        "content_type": "application/octet-stream",
+        "requested_at": "2026-12-02T15:37:58.237907+00:00",
+        "retrieved_at": "2026-12-02T15:37:59.780182+00:00",
+        "sha256": "606796b48be7a27b605a1f507bee0e78bc17c4583446ac7477738b2ae6a5e42e",
+        "status": 200,
+        "url": "https://www.sec.gov/Archives/edgar/daily-index/2025/QTR3/master.20250725.idx"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\daily-2025-07-25.json",
+      "receipt_sha256": "65cc108d23d50a597a97e024da7cdd9972c98ee73225f4abd20a119624375c7a"
+    },
+    "index": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\0001752724-25-178050-index.gz",
+      "body_sha256": "d2169b1cc416dc14a740f683831a74fe78eb2c11a5dff6e0988da527532c3132",
+      "metadata": {
+        "byte_basis": "decoded HTTP entity body",
+        "bytes": 8937,
+        "content_encoding": "gzip",
+        "content_type": "text/html",
+        "requested_at": "2026-12-02T15:39:18.463724+00:00",
+        "retrieved_at": "2026-12-02T15:39:19.575627+00:00",
+        "sha256": "6aec48ac49f8ee73c77ff1a918cc10e3d951a6ab6b4310c496023de93ecfa481",
+        "status": 200,
+        "url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272425178050/0001752724-25-178050-index.htm"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\0001752724-25-178050-index.json",
+      "receipt_sha256": "cb2f128c4ae2fa6fd72513faa2943b2f5fef518b8a2e0f67c6f4bd5d7948302d"
+    },
+    "xml": {
+      "body": "var\\research\\macro-duration-source-20261202-v1\\0001752724-25-178050-xml.gz",
+      "body_sha256": "314da408b80aae167e96ca08a333eae15da3745893e61220c03ade51c76a94c8",
+      "metadata": {
+        "byte_basis": "decoded HTTP entity body",
+        "bytes": 73212,
+        "content_encoding": "gzip",
+        "content_type": "text/xml",
+        "requested_at": "2026-12-02T15:39:17.438767+00:00",
+        "retrieved_at": "2026-12-02T15:39:18.457695+00:00",
+        "sha256": "67582eda4559c3757376dc91ee372aa6965c61b8d1cd2f287981e79c1fde4cb7",
+        "status": 200,
+        "url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272425178050/primary_doc.xml"
+      },
+      "receipt": "var\\research\\macro-duration-source-20261202-v1\\0001752724-25-178050-xml.json",
+      "receipt_sha256": "98cb257edbf01dd086fd4fa20ffedd373b4b100bd4db9274de4057e3ddb11675"
+    }
+  },
+  "risk_nodes": {
+    "creditSprdRiskInvstGrade": "<ns0:creditSprdRiskInvstGrade xmlns:ns0=\"http://www.sec.gov/edgar/nport\" period10Yr=\"0.00000000\" period1Yr=\"0.00000000\" period30Yr=\"0.00000000\" period3Mon=\"108.35000000\" period5Yr=\"0.00000000\" />\n      ",
+    "creditSprdRiskNonInvstGrade": "<ns0:creditSprdRiskNonInvstGrade xmlns:ns0=\"http://www.sec.gov/edgar/nport\" period10Yr=\"0.00000000\" period1Yr=\"0.00000000\" period30Yr=\"0.00000000\" period3Mon=\"0.00000000\" period5Yr=\"0.00000000\" />\n      ",
+    "curMetrics": "<ns0:curMetrics xmlns:ns0=\"http://www.sec.gov/edgar/nport\">\n        <ns0:curMetric>\n          <ns0:curCd>USD</ns0:curCd>\n          <ns0:intrstRtRiskdv01 period10Yr=\"12240014.54000000\" period1Yr=\"544416.94000000\" period30Yr=\"60061777.99000000\" period3Mon=\"48148.58000000\" period5Yr=\"5129408.17000000\" />\n          <ns0:intrstRtRiskdv100 period10Yr=\"1103666705.99000000\" period1Yr=\"49493327.27000000\" period30Yr=\"6685173720.43000000\" period3Mon=\"3856944.43000000\" period5Yr=\"465565725.01000000\" />\n        </ns0:curMetric>\n      </ns0:curMetrics>\n      "
+  },
+  "status": "source captured and identity/accounting checked; sensitivity units pending review"
+}

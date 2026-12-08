@@ -1,0 +1,21 @@
+{
+  "artifacts": {
+    "var\\research\\macro-budget-duration-20261202-v1\\target-audit.json.gz": "beb8534021db93dc63f4954a025bc46c395915213b28d06ba339c2d6e8cf0ef3",
+    "var\\research\\macro-budget-duration-20261202-v1\\targets.npz": "910c4cbe55cb88b99847c5da29ae6270e9aa766ee72c6d74623ef2fa81a006b6"
+  },
+  "completed_at": "2026-12-02T15:56:01.677857+00:00",
+  "decisions": 2077,
+  "elapsed_seconds": 65.97122559999116,
+  "exact_old_strategic_target": true,
+  "implementation_seal_sha256": "171cc1c58642b3d39b8c41c40c8e9df4ef6a2d64fe2d00d7a8446bbb3f21c549",
+  "models": [
+    "old_strategic",
+    "seven_sleeves",
+    "availability_only",
+    "duration_2pct",
+    "duration_1_5pct",
+    "duration_3pct"
+  ],
+  "portfolio_performance_calculated": false,
+  "symbols": 52
+}

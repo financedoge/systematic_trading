@@ -1,0 +1,425 @@
+{
+  "conclusions": [
+    "Both training-selected uncapped challengers have lower Sharpe than samecadence controls in every sixcostdelay scenario and both evaluation eras.",
+    "Training advantage mainly reflects2020 and smaller2022losses;2021 did not support a stable gain.",
+    "Mixed DBC/DBA exposures and cashlike SHY account for substantial later contributions; ranktop2energy always retainsDBC+USO, so energy contribution is not evidence of successful energyselection.",
+    "Winner withholding parks capital in cash with otherweights/adoptions fixed, so it is dependence stress, not a causal factor/theme estimate. Baseline also depends on individual winners.",
+    "The pairedcap quarterly comparison is post-resultcontext only; its smallprimarySharpegain fails the frozenincrement and cost/delaystress, so it does not rescue the primary verdict."
+  ],
+  "primary_selection_or_verdict_changed": false,
+  "results": {
+    "linear": {
+      "evaluation_case_differences": {
+        "10-0": {
+          "annual_turnover": 8.536677926934862,
+          "cagr": -0.020893437296982675,
+          "max_drawdown": 0.021319519225040162,
+          "sharpe": -0.3852193026887124
+        },
+        "10-1": {
+          "annual_turnover": 8.539564902633227,
+          "cagr": -0.022596557807706752,
+          "max_drawdown": 0.023769886814957508,
+          "sharpe": -0.4151940505011382
+        },
+        "20-0": {
+          "annual_turnover": 8.541484243339426,
+          "cagr": -0.0296903676405027,
+          "max_drawdown": 0.02760076821955537,
+          "sharpe": -0.5508818720168447
+        },
+        "20-1": {
+          "annual_turnover": 8.543603995371623,
+          "cagr": -0.03128128732750368,
+          "max_drawdown": 0.02994465172742855,
+          "sharpe": -0.5778558418021894
+        },
+        "5-0": {
+          "annual_turnover": 8.53442173939076,
+          "cagr": -0.016561654049779495,
+          "max_drawdown": 0.018334120840480472,
+          "sharpe": -0.3039415747189913
+        },
+        "5-1": {
+          "annual_turnover": 8.537143075400607,
+          "cagr": -0.018191366539689335,
+          "max_drawdown": 0.020714045015868043,
+          "sharpe": -0.3336304495799367
+        }
+      },
+      "matched_control": "score_available__monthly",
+      "policy": "ridge_l1_top2__monthly",
+      "primary_era_differences": {
+        "2020": {
+          "annual_turnover": 5.945138035948387,
+          "cagr": 0.054773085625494655,
+          "max_drawdown": -0.03170620953014702,
+          "sharpe": 1.180205691083325
+        },
+        "2021": {
+          "annual_turnover": 4.615819396491464,
+          "cagr": -0.004654750409979647,
+          "max_drawdown": 0.006245804940901989,
+          "sharpe": -0.2988023054043871
+        },
+        "2022": {
+          "annual_turnover": 6.458259747486194,
+          "cagr": 0.03599074777898259,
+          "max_drawdown": -0.031812828610816246,
+          "sharpe": 0.36496194134380755
+        },
+        "2023": {
+          "annual_turnover": 5.995255274110274,
+          "cagr": -0.03147037859138635,
+          "max_drawdown": 0.011085755739642433,
+          "sharpe": -0.4747031037471564
+        },
+        "2024": {
+          "annual_turnover": 8.864283173782054,
+          "cagr": -0.0221145362964692,
+          "max_drawdown": 0.0077504126789569305,
+          "sharpe": -0.487303253465847
+        },
+        "2025": {
+          "annual_turnover": 8.485244537080098,
+          "cagr": -0.014764028115055172,
+          "max_drawdown": -0.012604571226981776,
+          "sharpe": 0.013641777748246486
+        },
+        "2026": {
+          "annual_turnover": 10.997132811142645,
+          "cagr": 0.0038744164250952284,
+          "max_drawdown": 0.018334120840480472,
+          "sharpe": -0.024058334300744444
+        },
+        "early": {
+          "annual_turnover": 7.43548441896543,
+          "cagr": -0.026860050438627603,
+          "max_drawdown": 0.011085755739642433,
+          "sharpe": -0.4461762218412354
+        },
+        "later": {
+          "annual_turnover": 9.68612640505572,
+          "cagr": -0.005564053747601383,
+          "max_drawdown": 0.018334120840480472,
+          "sharpe": -0.1368796785165256
+        }
+      },
+      "withholding": {
+        "mixed_funds": {
+          "evaluation": {
+            "annual_turnover": 8.848190547223743,
+            "cagr": 0.021920366335214547,
+            "calmar": 0.3656479760041254,
+            "cumulative": 0.08807604214094833,
+            "end": "2026-11-30",
+            "fees_usd": 17554.519999999997,
+            "max_drawdown": 0.059949371454929734,
+            "mean_exposure": 0.6851478081471766,
+            "sessions": 981,
+            "sharpe": 0.6019163526596313,
+            "start": "2023-01-03",
+            "volatility": 0.03717320713991568
+          },
+          "removed": [
+            "AGG",
+            "DBC",
+            "DBA"
+          ]
+        },
+        "retrospective_top1": {
+          "evaluation": {
+            "annual_turnover": 10.176050960662874,
+            "cagr": 0.0333462276062213,
+            "calmar": 0.5695385584144905,
+            "cumulative": 0.136206034256245,
+            "end": "2026-11-30",
+            "fees_usd": 21128.420000000002,
+            "max_drawdown": 0.05854955228852665,
+            "mean_exposure": 0.891610783185241,
+            "sessions": 981,
+            "sharpe": 0.6975295926824799,
+            "start": "2023-01-03",
+            "volatility": 0.048730821891910914
+          },
+          "removed": [
+            "DBA"
+          ]
+        },
+        "retrospective_top3": {
+          "evaluation": {
+            "annual_turnover": 8.146430632101772,
+            "cagr": 0.015845723675242285,
+            "calmar": 0.26104167974771736,
+            "cumulative": 0.06311312898294474,
+            "end": "2026-11-30",
+            "fees_usd": 15712.29,
+            "max_drawdown": 0.06070189132462034,
+            "mean_exposure": 0.6145188435662202,
+            "sessions": 981,
+            "sharpe": 0.4268360755811327,
+            "start": "2023-01-03",
+            "volatility": 0.038576392362899954
+          },
+          "removed": [
+            "DBA",
+            "DBC",
+            "SHY"
+          ]
+        },
+        "training_top1": {
+          "evaluation": {
+            "annual_turnover": 9.973605120197817,
+            "cagr": 0.036033082224365964,
+            "calmar": 0.5160589828446833,
+            "cumulative": 0.14775004776740364,
+            "end": "2026-11-30",
+            "fees_usd": 20754.11,
+            "max_drawdown": 0.06982357331663913,
+            "mean_exposure": 0.8413723003340912,
+            "sessions": 981,
+            "sharpe": 0.8498935925944714,
+            "start": "2023-01-03",
+            "volatility": 0.04272771499321932
+          },
+          "removed": [
+            "DBC"
+          ]
+        },
+        "training_top3": {
+          "evaluation": {
+            "annual_turnover": 9.537157932670686,
+            "cagr": 0.022511172859992934,
+            "calmar": 0.40608952341318444,
+            "cumulative": 0.09052690546674658,
+            "end": "2026-11-30",
+            "fees_usd": 18597.54,
+            "max_drawdown": 0.055434015314619334,
+            "mean_exposure": 0.7547747211303181,
+            "sessions": 981,
+            "sharpe": 0.5835730830959203,
+            "start": "2023-01-03",
+            "volatility": 0.03948360649822174
+          },
+          "removed": [
+            "DBC",
+            "DBA",
+            "SLV"
+          ]
+        }
+      }
+    },
+    "rank": {
+      "evaluation_case_differences": {
+        "10-0": {
+          "annual_turnover": 3.1292662043399924,
+          "cagr": -0.008817699127573464,
+          "max_drawdown": 0.001354807138058689,
+          "sharpe": -0.2364371950482862
+        },
+        "10-1": {
+          "annual_turnover": 3.1255718574259945,
+          "cagr": -0.009315260312688478,
+          "max_drawdown": 0.0028418902625656495,
+          "sharpe": -0.2466818537382256
+        },
+        "20-0": {
+          "annual_turnover": 3.131814346488837,
+          "cagr": -0.012077151975376399,
+          "max_drawdown": 0.002267995558598468,
+          "sharpe": -0.2892571008228565
+        },
+        "20-1": {
+          "annual_turnover": 3.127376783491699,
+          "cagr": -0.01254840720978323,
+          "max_drawdown": 0.0034851812395975124,
+          "sharpe": -0.29929861420246695
+        },
+        "5-0": {
+          "annual_turnover": 3.128165077180598,
+          "cagr": -0.007182905396473149,
+          "max_drawdown": 0.000912386089200079,
+          "sharpe": -0.21050823511037475
+        },
+        "5-1": {
+          "annual_turnover": 3.1248863766147323,
+          "cagr": -0.007677574673087273,
+          "max_drawdown": 0.0025072839871606023,
+          "sharpe": -0.22052965440685046
+        }
+      },
+      "matched_control": "score_available__quarterly",
+      "policy": "rank_mean5_top2__quarterly",
+      "primary_era_differences": {
+        "2020": {
+          "annual_turnover": 3.2813898200875835,
+          "cagr": 0.11688305860009485,
+          "max_drawdown": -0.03439044949909176,
+          "sharpe": 1.556652879476438
+        },
+        "2021": {
+          "annual_turnover": 3.939506044189959,
+          "cagr": -0.000460046957632132,
+          "max_drawdown": 0.012634257880825395,
+          "sharpe": -0.44772894262732277
+        },
+        "2022": {
+          "annual_turnover": 2.4223574003280204,
+          "cagr": 0.03521639632865514,
+          "max_drawdown": -0.02433417021276585,
+          "sharpe": 0.32514450305211706
+        },
+        "2023": {
+          "annual_turnover": 2.6121675321602718,
+          "cagr": -0.012693209518776838,
+          "max_drawdown": 0.00030108190347744035,
+          "sharpe": -0.19216373045677893
+        },
+        "2024": {
+          "annual_turnover": 3.764476753724053,
+          "cagr": -0.009477642267208486,
+          "max_drawdown": 0.01922263372235189,
+          "sharpe": -0.42406548025232527
+        },
+        "2025": {
+          "annual_turnover": 2.8792470956315537,
+          "cagr": 0.01959661352854547,
+          "max_drawdown": -0.006483533507967376,
+          "sharpe": 0.17941134457397667
+        },
+        "2026": {
+          "annual_turnover": 3.263004986147375,
+          "cagr": -0.025907436825804098,
+          "max_drawdown": 0.007984388918081287,
+          "sharpe": -0.5483381534988258
+        },
+        "early": {
+          "annual_turnover": 3.190617579638505,
+          "cagr": -0.011113352903837637,
+          "max_drawdown": 0.00030108190347744035,
+          "sharpe": -0.2512186959940431
+        },
+        "later": {
+          "annual_turnover": 3.062713811556654,
+          "cagr": -0.0029473018937740125,
+          "max_drawdown": 0.005129994565824747,
+          "sharpe": -0.12480531220424029
+        }
+      },
+      "withholding": {
+        "mixed_funds": {
+          "evaluation": {
+            "annual_turnover": 3.6994043183084373,
+            "cagr": 0.027786346494602654,
+            "calmar": 0.5669780678455179,
+            "cumulative": 0.11259235516967792,
+            "end": "2026-11-30",
+            "fees_usd": 7620.3099999999995,
+            "max_drawdown": 0.04900779777988429,
+            "mean_exposure": 0.6499532777456928,
+            "sessions": 981,
+            "sharpe": 0.7039710777119839,
+            "start": "2023-01-03",
+            "volatility": 0.040074373072924316
+          },
+          "removed": [
+            "AGG",
+            "DBC",
+            "DBA"
+          ]
+        },
+        "retrospective_top1": {
+          "evaluation": {
+            "annual_turnover": 4.182559995650741,
+            "cagr": 0.042250813735338566,
+            "calmar": 0.811926499564249,
+            "cumulative": 0.17479847485365996,
+            "end": "2026-11-30",
+            "fees_usd": 9000.05,
+            "max_drawdown": 0.052037732181440144,
+            "mean_exposure": 0.8226483362239433,
+            "sessions": 981,
+            "sharpe": 0.9154333907355421,
+            "start": "2023-01-03",
+            "volatility": 0.04638343502661403
+          },
+          "removed": [
+            "DBC"
+          ]
+        },
+        "retrospective_top3": {
+          "evaluation": {
+            "annual_turnover": 3.070492616268438,
+            "cagr": 0.02030041058767562,
+            "calmar": 0.3445001852095699,
+            "cumulative": 0.08137692030377419,
+            "end": "2026-11-30",
+            "fees_usd": 6059.68,
+            "max_drawdown": 0.05892713983688069,
+            "mean_exposure": 0.5894433935280055,
+            "sessions": 981,
+            "sharpe": 0.49705961176156577,
+            "start": "2023-01-03",
+            "volatility": 0.042226181404576534
+          },
+          "removed": [
+            "DBC",
+            "DBA",
+            "SHY"
+          ]
+        },
+        "training_top1": {
+          "evaluation": {
+            "annual_turnover": 4.182559995650741,
+            "cagr": 0.042250813735338566,
+            "calmar": 0.811926499564249,
+            "cumulative": 0.17479847485365996,
+            "end": "2026-11-30",
+            "fees_usd": 9000.05,
+            "max_drawdown": 0.052037732181440144,
+            "mean_exposure": 0.8226483362239433,
+            "sessions": 981,
+            "sharpe": 0.9154333907355421,
+            "start": "2023-01-03",
+            "volatility": 0.04638343502661403
+          },
+          "removed": [
+            "DBC"
+          ]
+        },
+        "training_top3": {
+          "evaluation": {
+            "annual_turnover": 3.9968322068136906,
+            "cagr": 0.029979311894417826,
+            "calmar": 0.5530217060875668,
+            "cumulative": 0.12186222284207227,
+            "end": "2026-11-30",
+            "fees_usd": 7983.61,
+            "max_drawdown": 0.05421000941628651,
+            "mean_exposure": 0.7458227069144046,
+            "sessions": 981,
+            "sharpe": 0.7029080312507427,
+            "start": "2023-01-03",
+            "volatility": 0.043362724619790495
+          },
+          "removed": [
+            "DBC",
+            "DBA",
+            "IBB"
+          ]
+        }
+      }
+    }
+  },
+  "review_type": "Read-only evidence interpretation; no new policy, fitting, target or portfolio replay.",
+  "reviewed_at": "2026-12-02T17:04:03.470469+00:00",
+  "source_hashes": {
+    "attribution.json": "1cf6c7b52f72a8dc042b2e304a98ba276b62c224cb7e29479bc973edee734cce",
+    "grid-results.json": "75dbc013b7854c4cd29baf092dde3900dae2db3c3d846a1755c31bce7c8f27ec",
+    "prior-duration-context.json": "848a694a58ab808e7557c953df7eb1cce89fba6bfd3bef925c6699d678cd478d",
+    "selection-effectiveness.json": "d3d7043a0d3030518241cc5f87097f819941f6aa22be8b999be53cc552ee4adc",
+    "selection.json": "d54bc13cd33bda49fab55b0b87cedc84768a526f9aec543e01b4cbff9e42dc81",
+    "winner-stress.json": "86c460af13eb844279edfcb86e38e4f2d8d458b1a520edb2e049f91fb99d1423"
+  },
+  "status": "passed"
+}

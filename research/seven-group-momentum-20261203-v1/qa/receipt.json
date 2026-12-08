@@ -1,0 +1,35 @@
+{
+  "completed_at": "2026-12-02T17:07:45.067897+00:00",
+  "html_sha256": "54752ca4968d7b78008b841ac0c624805c73000ccc405795c5f4b25278e6fa07",
+  "machine_checks": {
+    "broken_images": [],
+    "javascript_errors": [],
+    "local_links": 27,
+    "missing_links": [],
+    "uncontrolled_overflow": [],
+    "viewports": [
+      {
+        "height": 1000,
+        "name": "desktop",
+        "width": 1440
+      },
+      {
+        "height": 844,
+        "name": "mobile",
+        "width": 390
+      }
+    ]
+  },
+  "preserved_lineage": {
+    "original_seal_sha256": "bd9eeeaf6bf6efdf34f7757aa036102c8b531fb3b08881c5712e2cb9d742fbcf",
+    "research_source_count": 12,
+    "runtime_source_count": 212,
+    "verification": "Original and versioned sources/runtime, model scores, target receipts and publication input pins remain unchanged.",
+    "versioned_seal_sha256": "1273c2f362e3723baaa1f714ae720e3a83d276a48db4126b02d929088df0d4a5"
+  },
+  "render_qa_sha256": "294e20aa7371a7226f767bfbd3ec8dabb0a61778451cc4d4c5e0287c47423a92",
+  "report_manifest_sha256": "aae0319c94a3b430cc77d7a74aec25765ac51c7a2998cecb9ace35473d7cf9e2",
+  "script_sha256": "d7f1f69e8185ce5336150955ad92f64435f39e46176e797087f32cf25da24ed5",
+  "status": "passed",
+  "visual_inspection": "Root inspected desktop/mobile top, comparison, group-risk/footer crops and full weakest TLT/model-factor-IC images. Labels, fills, dates, tables and legends are readable; intentional wide-table scrolling is contained. Model reporter separately verified coefficient/correlation/choice-count figures."
+}

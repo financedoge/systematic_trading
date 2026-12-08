@@ -1,0 +1,88 @@
+{
+  "counterpart": {
+    "carryfwd_counts": {
+      "None": 83
+    },
+    "covered_anchors": 97,
+    "currencies": {
+      "CAD": 41,
+      "USD": 962
+    },
+    "dividend_pairs": 8,
+    "dividend_query_failed": false,
+    "dividend_rows": 75,
+    "dividend_rows_with_gross_and_net": 0,
+    "factor_join_states": {
+      "missing": 750,
+      "one_positive_factor": 253
+    },
+    "factor_query_failed": false,
+    "factor_rows": 83,
+    "invalid_positive_fields": {
+      "qunit": 1003
+    },
+    "null_factor_boundaries": 8,
+    "price_query_failed": false,
+    "price_rows": 1003,
+    "price_status": {
+      "3": 509,
+      "4": 494
+    },
+    "quote_units": {
+      "None": 1003
+    },
+    "reversed_factor_intervals": 0
+  },
+  "global": {
+    "carryfwd_counts": {
+      "None": 191,
+      "Y": 9
+    },
+    "covered_anchors": 120,
+    "currencies": {
+      "AED": 42,
+      "AUD": 86,
+      "BRL": 42,
+      "CHF": 44,
+      "CZK": 42,
+      "DKK": 44,
+      "EUR": 613,
+      "GBP": 130,
+      "HKD": 126,
+      "ILS": 48,
+      "JPY": 43,
+      "NOK": 44
+    },
+    "dividend_pairs": 30,
+    "dividend_query_failed": false,
+    "dividend_rows": 169,
+    "dividend_rows_with_gross_and_net": 163,
+    "factor_join_states": {
+      "missing": 459,
+      "one_positive_factor": 845
+    },
+    "factor_query_failed": false,
+    "factor_rows": 200,
+    "invalid_positive_fields": {},
+    "null_factor_boundaries": 32,
+    "price_query_failed": false,
+    "price_rows": 1304,
+    "price_status": {
+      "10": 1243,
+      "5": 61
+    },
+    "quote_units": {
+      "1.0000": 1304
+    },
+    "reversed_factor_intervals": 0
+  },
+  "global_split_rows": 1,
+  "limits": [
+    "Bounded structural source audit, not full continuous price/action audit.",
+    "Finite factor interval matching is diagnostic; interval/carry-forward semantics still need qualification.",
+    "Quotation/status conventions, FX, tax basis, terminal returns, historical publication availability and full-cohort identity remain gates."
+  ],
+  "publications": 0,
+  "ready_for_strategy_study": false,
+  "research_returns_computed": 0
+}

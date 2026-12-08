@@ -1,0 +1,114 @@
+{
+  "coverage_receipt": "research/macro-duration-feasibility-20261202-v1/coverage-receipt.json",
+  "issues": [
+    {
+      "detail": "findings.net_verdict currently uses any cross-model guard pass, then evidence() assigns that verdict to selected duration_2pct candidate. A seven-sleeves-versus-old pass could incorrectly imply duration advantage. Derive candidate verdict only from selected duration_2pct versus availability_only at that same selected cadence; retain other hypothesis verdicts separately.",
+      "file": "scripts/report_macro_budget_duration.py",
+      "id": "duration_dossier_verdict_attribution",
+      "priority": "must_fix_before_report_conclusions",
+      "resolution": "Selected duration candidate verdict now comes only from its matched availability comparator at the exact training-selected cadence; other declared guard verdicts remain separate.",
+      "sent_to": "root",
+      "status": "resolved_and_independently_rechecked"
+    },
+    {
+      "detail": "daily_states joins prior-close target/source data to current-close actual held weights. This is causal but held sensitivity is based on prior-close-known filings, rather than every filing newly eligible at current close. Label that basis explicitly or add a separate current-close-known held measure; do not imply an intraday risk guarantee.",
+      "file": "scripts/report_macro_budget_duration.py",
+      "id": "held_risk_input_basis",
+      "priority": "clarify_report_label",
+      "resolution": "Held norm/group capital now uses current-close-known qualified inputs, target remains prior close, and held_risk_known_through plus prior-close norm diagnostics are explicit. Synthetic newly-unavailable held-duration test covers separation.",
+      "sent_to": "root",
+      "status": "resolved_and_independently_rechecked"
+    }
+  ],
+  "no_sealed_source_edits": true,
+  "numerical_amendment": {
+    "failure_artifact": "research/macro-budget-duration-20261202-v1/target-attempt1-failure.json",
+    "geometry_artifact": "research/macro-budget-duration-20261202-v1/target-attempt1-diagnosis.json",
+    "geometry_sha256": "93c9bc1ff20a6026e24fd1f2991a6a5fecc109f9cacb8332c3dbb0103c624042",
+    "implementation_owner": "sota_baseline",
+    "independent_probe": {
+      "fixed_projected_vector": [
+        0.15299845899209433,
+        0.1529984589920941,
+        0.1529984589920945,
+        0.15299845899209435,
+        0.06234212162596715,
+        0.19782681216840456,
+        0.12783723023725102
+      ],
+      "forced_zero_profile": "pure energy",
+      "method": "Maximize each profile mass under unchanged equality system; average feasible witnesses for relative-interior start, remove forced-zero profiles, rank reduce equalities, solve identical multiplicity-weighted entropy.",
+      "primal_residual": 2.220446049250313e-16,
+      "stationarity_residual": 2.798180798180283e-09,
+      "supported_profiles": 6
+    },
+    "independent_v2_result": {
+      "full_asset_entropy": 2.5623428237902113,
+      "full_asset_entropy_matches_profile_entropy": true,
+      "only_core_function_changed": "project_risk_budgets",
+      "original_projection_allocate_covariance_erc_overlay_unchanged": true,
+      "primal_dual_gap": 0.0,
+      "profile_expansion_error": 2.7755575615628914e-17,
+      "stationarity_residual": 4.112230556074792e-10,
+      "supported_profiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "lineage_review": "v2 runner first verifies unchanged v1 protocol/input/source seal, then pins failure evidence and replacement source hashes in immutable amendment and separate v2 implementation seal. No original fingerprints regenerated.",
+    "mathematical_invariance": "Restricting to LP-proven support removes no feasible allocation. Averaging witnesses gives positive mass for every feasible profile. sum p log(p/count) is exactly full-asset negative entropy under equal allocation of identical exposure rows. Projected group vector, risk/cost/cadence rules unchanged.",
+    "observed_failure": "2020-05-11 exposure geometry; SLSQP inequality constraints incompatible before written targets/performance",
+    "original_seal_preserved": true,
+    "portfolio_outcomes_inspected": false,
+    "rechecked_at": "2026-12-02T15:54:39.838750+00:00",
+    "recommended_certificate": "Primal equality residual plus equality KKT stationarity and entropy primal-dual gap on supported face.",
+    "reviewed_at": "2026-12-02T15:52:19.727690+00:00",
+    "status": "v2 mathematically equivalent remedy independently passed",
+    "versioned_sources": {
+      "scripts/macro_budget_duration_core_v2.py": "3c5ad1ec1e3cc09fb7e73781a14bb0a6644cee45326289c26f844fa7b3401b52",
+      "scripts/research_macro_budget_duration_v2.py": "247e3bf0a7061226ddcd01bfd981df6422258faa40b22be6e105e22dddeabea6"
+    }
+  },
+  "passed": [
+    "63 completed adjusted close returns end exactly at decision close; targets execute next session or declared extra delay.",
+    "All six tapes share the same causal daily inputs; calendar/dynamic schedule selection is outside construction and uses last adopted target including cash.",
+    "Input publishers retain report date, verified public date and current capture separately; daily alignment is strictly after public day and within180/120day ages.",
+    "Latest report then eligible revision is selected; known newer unready source rows block older readiness. Late old-report amendments cannot displace a newer report.",
+    "Weighted ERC uses the same sample/shrink covariance. Convex projection, entropy tie-break and identical-row sharing have explicit feasibility and numerical checks.",
+    "Group exposure A.T@Euler asset risk is a declared budget convention, not a statistical factor decomposition. Missing groups and ETF caps preserve residual cash.",
+    "Duration units are dimensionless NAV sensitivity to100bp: 100*sum(abs(USD DV01))/USD NAV, with raw signed tenors and DV100 retained.",
+    "Availability-only control removes exactly the same missing-duration bond weights; duration cap scales only remaining bonds, leaves nonbonds fixed, and parks freed capital.",
+    "Independent artifact validator recomputes cap equations and shrunk covariance contributions from price rows, verifies old control exactness, membership and publication ages.",
+    "Native validator passes original frozen decisions and pre-execution-close sizing references to independent accounting; scope explicitly excludes independent signal derivation.",
+    "Quarterly execution does not change any forecast horizon; this round fits no new macro predictor or return label.",
+    "Report discloses reused historical development data, current ETF cohort, partial held risk, ex-ante threshold and absence of promotion authority."
+  ],
+  "portfolio_outcomes_inspected": false,
+  "rechecked_at": "2026-12-02T15:48:48.749463+00:00",
+  "report_test_sha256": "7c11eed9ead25deedb144403dd0f312700bc110ddf4514e6aec0399a28c212af",
+  "residual_limits": [
+    "Quarterly risk snapshots and manager-specific methodologies cannot cover new shock exposures continuously.",
+    "No foreign monetary-unit conversion, issuer-duration claim or signed parallel-loss claim.",
+    "Credit spread, FX, convexity, liquidity and full option/prepayment risks remain outside the first-order rate norm.",
+    "The timing selector reuses a previously inspected development period; bootstrap is conditional on fixed choices and does not correct the entire research search.",
+    "Bond-sleeve rate norm excludes commodity collateral/Treasury carry and equity rate sensitivity; it is not an all-portfolio rate cap."
+  ],
+  "reviewed_at": "2026-12-02T15:48:25.981797+00:00",
+  "reviewed_report_sha256_before_correction": "028e28207853b8229e9452d99df128ce5693e4144743fd1a7420e8027f0be0c3",
+  "reviewer": "independent macro/duration agent",
+  "source_files": {
+    "docs/macro-budget-duration-research-20261202.md": "00539f9065aa987b032f6560695bd7163c4026d17aeaf178f96c954b3a655cfb",
+    "scripts/macro_budget_duration_core.py": "47420f07047c72f1f0327bb06e268c9ab33bda84cf1b1ac159d090f57958275d",
+    "scripts/macro_duration_inputs.py": "d13d6bf32d9ea05cd2233099f7a320fe5a77c94c179ca9744eda450fcaa5b87e",
+    "scripts/macro_group_exposures.py": "7f22f0e33aa437e95763b2aa8e848dd38b2f9bb0435bb942b0d0bc7f7f7f1154",
+    "scripts/report_macro_budget_duration.py": "028e28207853b8229e9452d99df128ce5693e4144743fd1a7420e8027f0be0c3",
+    "scripts/research_macro_budget_duration.py": "eaaad33989908282ef0889bf0819672bd47d88f233670e7495af95c3df0a8b0e",
+    "scripts/validate_macro_budget_artifacts.py": "5b9c05a861696e5de03414cd1ce3fd11b95abf16779a1fabbd997b668dec6570",
+    "scripts/validate_macro_budget_duration.py": "4aa5247dd40e08192eb36004228b90f922688cdd2ae9bce6282211430aff6553"
+  },
+  "status": "passed after independent review of implementation-only entropy v2 correction; no unresolved must-fix findings before outcomes"
+}

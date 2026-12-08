@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-12-01T16:16:39.546436+00:00",
+  "validation": "passed",
+  "net_verdict": "not_established",
+  "headlines": {
+    "Unchanged SOTA": "parent__scheduled__treasury_exempt__monthly",
+    "Training-selected scheduled reconstruction": "parent__scheduled__treasury_exempt__monthly",
+    "Training-selected exit/restoration": "parent__scheduled__treasury_exempt__monthly"
+  },
+  "checks": {
+    "Unchanged SOTA": {
+      "cell": "parent__scheduled__treasury_exempt__monthly",
+      "differs_from_parent": false,
+      "passes_evaluation_guard_by_scenario": {
+        "5-0": false,
+        "10-0": false,
+        "20-0": false,
+        "5-1": false,
+        "10-1": false,
+        "20-1": false
+      }
+    },
+    "Training-selected scheduled reconstruction": {
+      "cell": "parent__scheduled__treasury_exempt__monthly",
+      "differs_from_parent": false,
+      "passes_evaluation_guard_by_scenario": {
+        "5-0": false,
+        "10-0": false,
+        "20-0": false,
+        "5-1": false,
+        "10-1": false,
+        "20-1": false
+      }
+    },
+    "Training-selected exit/restoration": {
+      "cell": "parent__scheduled__treasury_exempt__monthly",
+      "differs_from_parent": false,
+      "passes_evaluation_guard_by_scenario": {
+        "5-0": false,
+        "10-0": false,
+        "20-0": false,
+        "5-1": false,
+        "10-1": false,
+        "20-1": false
+      }
+    }
+  },
+  "diagnostic": "parent__restore__treasury_exempt__monthly",
+  "weakest_policy": "parent__scheduled__treasury_exempt__monthly",
+  "interpretation": "No candidate selected using evaluation. A fallback selection retains the original SOTA; fixed paper-style restoration remains an unselected diagnostic.",
+  "deployment_authority": false,
+  "report_source_sha256": "f1b91ca05849eeb3857b18782b9905eecd0267434aac9468f44c5d9ef5957a58",
+  "execution_incident": "A transient Windows OSError 22 interrupted grid-summary writing at 237 recorded receipts after the calculations completed. The valid summary was retained and the same sealed runner resumed the last three receipts; no parameters, source seal or thresholds changed."
+}

@@ -1,0 +1,44 @@
+{
+  "block_sessions": 20,
+  "circular": true,
+  "comparisons": {
+    "rank_mean5_top2__quarterly minus score_available__quarterly": {
+      "annualized_mean_return_difference_95": [
+        -0.02686420983913316,
+        0.013916573525424218
+      ],
+      "sharpe_difference_95": [
+        -0.5884335220924702,
+        0.12319780082411742
+      ]
+    },
+    "ridge_l1_top2__monthly minus rank_mean5_top2__monthly": {
+      "annualized_mean_return_difference_95": [
+        -0.015311113600679084,
+        0.021698285113099503
+      ],
+      "sharpe_difference_95": [
+        -0.2560130028442566,
+        0.449659146577495
+      ]
+    },
+    "ridge_l1_top2__monthly minus score_available__monthly": {
+      "annualized_mean_return_difference_95": [
+        -0.03257021486219891,
+        0.00236424948742659
+      ],
+      "sharpe_difference_95": [
+        -0.6452187511322754,
+        0.06608690081146909
+      ]
+    }
+  },
+  "draws": 2000,
+  "limitation": "Conditional on frozen choices and reused observations. No lifetime-search or cell-independence adjustment.",
+  "paired": true,
+  "seed": 20261203,
+  "window": [
+    "2023-01-03",
+    "2026-11-30"
+  ]
+}

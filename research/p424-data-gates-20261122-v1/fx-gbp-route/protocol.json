@@ -1,0 +1,23 @@
+{
+  "input_hashes": {
+    "research/p424-data-gates-20261122-v1/fx/capture.json": "7bb525e7176454c0f7634146386968c3d9b3a47cb337d969dbb79aa8eb1d3f0c",
+    "research/p424-data-gates-20261122-v1/fx/protocol.json": "dbf3ad8e5d7167f84af93249b5bb639bae396ad7f804018c8e4b0ba099def9b6",
+    "scripts/p424_bounded_source_gate.py": "85f8aab052114ccfff4add9648020f488ce02bb6555ccf25f95c240a9ccddc4e"
+  },
+  "max_queries": 3,
+  "private_parameters": "D:\\projects\\systematic_trading\\var\\research\\p424-data-gates-20261122-v1\\fx-gbp-parameters.json",
+  "private_parameters_sha256": "f049e27f1475f1f8adb26dc3642ad9ee4a97d7559205516d8a9d9c5bbfb0e30c",
+  "purpose": "Follow observed GBP-to-USD source routing for same13 currencies/202dates; retain original direct-route gap. No cross-rate conversion or inference of quote direction/type/availability.",
+  "queries": [
+    {
+      "max_rows": 10000,
+      "name": "global-fx-gbp",
+      "sql": "SELECT fromcurd,tocurd,datadate,exratd,exrattpd FROM comp_global_daily.g_exrt_dly WHERE datadate=ANY(%s::date[]) AND fromcurd=%s AND tocurd=ANY(%s) ORDER BY fromcurd,tocurd,datadate,exrattpd LIMIT 10001"
+    },
+    {
+      "max_rows": 10000,
+      "name": "counterpart-fx-gbp",
+      "sql": "SELECT fromcurd,tocurd,datadate,exratd,exrattpd FROM comp_na_daily_all.exrt_dly WHERE datadate=ANY(%s::date[]) AND fromcurd=%s AND tocurd=ANY(%s) ORDER BY fromcurd,tocurd,datadate,exrattpd LIMIT 10001"
+    }
+  ]
+}

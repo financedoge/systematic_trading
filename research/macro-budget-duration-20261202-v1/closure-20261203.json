@@ -1,0 +1,74 @@
+{
+  "compact_evidence": {
+    "artifact-validation.json": "e19798dcb24f7a9cc38c0bd314f8cbc70273094caf4cd3d5be63bec85d779f23",
+    "baseline-validation.json": "4e97c7f7ee356ced9c7126ff5393ef2b5b673e6684e5b5050264694d08ab3914",
+    "dependency-impact.json": "091a6592dc833509bd0d2e29c4f4668e6f22f175a8435acdfa3e6b924a7eae37",
+    "evidence-assessment.json": "1b10bee8ab81d83b4455a0fafdc619e90009292b6c2e1e8bd26920ff8b8e9476",
+    "findings.json": "431c8f373db36686095628dcd39833dda9407ca57e732d9396eee6630f9df1de",
+    "focused-validation.json": "5c60d940ea9e02dbbdd611d382717c6685560c68a66c320ef545aa596fde755f",
+    "independent-review.json": "7d773c6af5fdb8893a2f8c803ef9706f16523a39a5e6b85b0c15e376b8fa2ced",
+    "index.html": "2aeaf9eeb28dd59e69295ec7da6d3ff686dd85c96e379b40d467ea56d99ec9e3",
+    "native-validation.json": "e08345398fb8055d7b316af9d0ca098674a7f48e6551f73c428ea6c07b8472d3",
+    "weakest.json": "273489a6c3ba213eb27858b6cd780eb8cb19c7f396a9990cc484538a3b6db088"
+  },
+  "completed_at": "2026-12-02T16:08:52.060570+00:00",
+  "conditions": "Classification only, not a deletion receipt. Preserve monitored/funded/pending/promotion, canonical data and broker/approval/reconciliation evidence. Emit target-specific receipts for any later retirement.",
+  "deleted": false,
+  "generated_folders_classified_for_guarded_retirement": [
+    {
+      "files": 72,
+      "logical_bytes": 12687827,
+      "path": "var\\research\\macro-budget-duration-20261202-v1\\calibration"
+    },
+    {
+      "files": 144,
+      "logical_bytes": 193448895,
+      "path": "var\\research\\macro-budget-duration-20261202-v1\\grid"
+    },
+    {
+      "files": 92,
+      "logical_bytes": 78751094,
+      "path": "var\\research\\macro-budget-duration-20261202-v1\\native"
+    },
+    {
+      "files": 1716,
+      "logical_bytes": 86360234,
+      "path": "var\\research\\macro-budget-duration-20261202-v1\\native-bundles"
+    },
+    {
+      "files": 373,
+      "logical_bytes": 4681754,
+      "path": "var\\research\\macro-budget-duration-20261202-v1\\native-contract"
+    }
+  ],
+  "generated_standalone_files_classified_for_guarded_retirement": [
+    "diagnose_entropy_attempt1.py",
+    "input-audit.json.gz",
+    "qualified-inputs.npz",
+    "risk-states-duration_2pct__monthly.json.gz",
+    "risk-states-old_strategic__monthly.json.gz",
+    "risk-states-seven_sleeves__monthly.json.gz",
+    "target-audit.json.gz",
+    "targets.npz"
+  ],
+  "immutable_protocol_sha256": "d5d928d7e7065f69f4b56ea14ff80776a0d0b683baaccf0de081ef4bbc0733d1",
+  "implementation_seal_sha256": "171cc1c58642b3d39b8c41c40c8e9df4ef6a2d64fe2d00d7a8446bbb3f21c549",
+  "maintenance_followup": "Apply explicit closure classifications during normal stopped-startup maintenance with fresh active-job, dependency, operational/promotion and resolved-path checks. Running-package CLOSED_STUDIES registry was deliberately not changed.",
+  "original_implementation_seal_sha256": "1ba8f30c8583c6f2299a58704aea2729dc02ec459c94dc2ad0a23229c5454550",
+  "promotion_or_execution_authority": false,
+  "protected_reusable_inputs": [
+    "var/governance/macro-duration-20261202-v1",
+    "var/published/macro-group-exposures-v1/batch-20261202",
+    "var/research/macro-duration-source-20261202-v1",
+    "var/research/macro-group-source-20261202-v1",
+    "Referenced existing SEC registry/bulk prefixes; canonical audited price histories; all sole WRDS source copies."
+  ],
+  "registered_strategy_or_runtime_changes": false,
+  "reproduction": "After intentional retirement, rerunning on a newly audited batch is new evidence; full duplicate native source/output backups are not required.",
+  "retained": "Compact reports/charts/findings, protocol/recipes and both implementation versions, original failure, source/publication provenance, validation and closure evidence.",
+  "reviewed_numerical_amendment_sha256": "54a8409d32d1e53ed9fccc5b32ca3075a42c7f68e56df56cd2f9d3b063b435ae",
+  "schema_version": 1,
+  "status": "completed_exploratory_research",
+  "study": "macro-budget-duration-20261202-v1",
+  "upstream_demand": "This consumer research round is complete. Parent exploratory output retirement remains governed by its existing closure plus fresh checks for other active/protected consumers; frozen lineage files are not edited to fake release."
+}

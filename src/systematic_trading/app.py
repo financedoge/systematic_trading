@@ -190,7 +190,7 @@ def create_app(settings: AppSettings | None = None) -> FastAPI:
             result.services.append(ServiceHealthState(service_id="analytics", display_name="Strategy and account calculations",
                 service_type="embedded", implementation_status="active", required=True, checked_at=checked_at,
                 status="degraded" if readiness['severity'] != 'ok' else "ok",
-                message=readiness['message'], details=state))
+                message=readiness['message'] + ' ' + state.get('progress', {}).get('summary', ''), details=state))
         notifiers = [s.alert_notifier for s in (service, analytics) if s is not None]
         if notifiers:
             deliveries = [notifier.delivery_status() for notifier in notifiers]

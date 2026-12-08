@@ -1,0 +1,8 @@
+{
+  "attempted": 62,
+  "complete": true,
+  "completed_at": "2026-12-02T15:39:18.100295+00:00",
+  "failures": [],
+  "inventory_sha256": "63baadb2f181736f65aefa388eb36384f90fde2900fbc1510c4e89161eb46588",
+  "pilot_limit": null
+}

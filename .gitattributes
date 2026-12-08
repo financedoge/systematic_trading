@@ -149,3 +149,22 @@ research/fr25-stops-20261122-v1/** -text
 scripts/research_fr25_stops.py -text
 scripts/report_fr25_stops.py -text
 tests/test_fr25_stop_research.py -text
+
+research/p424-listing-cases-20261122-v1/** -text
+scripts/capture_p424_listing_cases.py -text
+scripts/audit_p424_listing_cases.py -text
+scripts/audit_p424_listing_cases_v2.py -text
+tests/test_p424_listing_cases.py -text
+
+research/p424-data-gates-20261122-v1/** -text
+scripts/p424_bounded_source_gate.py -text
+scripts/prepare_p424_return_diagnostic.py -text
+scripts/audit_p424_return_diagnostic.py -text
+scripts/prepare_p424_assembled_diagnostic.py -text
+scripts/audit_p424_assembled_diagnostic.py -text
+scripts/audit_p424_fx_us_diagnostic.py -text
+scripts/prepare_p424_us_event_diagnostic.py -text
+scripts/prepare_p424_us_daily_diagnostic.py -text
+tests/test_p424_return_diagnostic.py -text
+tests/test_p424_assembled_diagnostic.py -text
+tests/test_p424_bounded_source_gate.py -text

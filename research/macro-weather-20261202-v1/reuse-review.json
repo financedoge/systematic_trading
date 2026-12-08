@@ -1,0 +1,107 @@
+{
+  "new_signal_contract": {
+    "availability": "archive_daily before2026-10-10; actual first_seen from that decision date.",
+    "cadence": "Monthly decision states; no daily historical release reconstruction.",
+    "definition": "(CPI_t/CPI_t-3)^4-1 minus ((CPI_t-3/CPI_t-6)^4-1), within the exact same vintage.",
+    "fit": "No fitting or labels in feature construction.",
+    "id": "cpi-seven-month-pressure-research-v1",
+    "kind": "signal",
+    "missing": "Unavailable on any missing, stale, untimely or inconsistent required observation; never fill.",
+    "monitor": {
+      "before_tracking": "Register immutable signal/provider and demand-linked monitor before any composite tracking.",
+      "effectiveness": "insufficient; forward calibration and net contribution not measured",
+      "fields": [
+        "value",
+        "source_endpoints",
+        "decision_cutoff",
+        "availability_policy",
+        "missing_reasons",
+        "published_hashes"
+      ],
+      "status": "research-only prepared, not registered for tracking"
+    },
+    "provider": "scripts/prepare_macro_weather_study.py:inflation_pressure",
+    "series": [
+      "CPIAUCSL",
+      "CPILFESL"
+    ],
+    "units": "annualized decimal rate difference; composite is equal mean of headline/core",
+    "upstream_catalog": {
+      "batch": "52921b3bd788ce37bbd11f1ed7a606494fe898de255554387600b9e35943f4a6",
+      "root": "D:\\projects\\systematic_trading\\var\\governance\\economic-catalogs\\16761f41d4ab5333014548039935327ee2b91debf05cac2ef89dc8065d02730e"
+    },
+    "window": "All seven consecutive monthly levels required; paired sources must have identical endpoint and vintage."
+  },
+  "pinned_inputs": {
+    "activity-raw-v1": "29c24b0ad948a89d39d1c280a05f4da684b15a412f609d9744dee8b48862b4e8",
+    "economic-context-v1": "f755c1c4cfd9f086a2a5a39336d101e8e809110919c0d4e4fa3c5f2e22c8b060",
+    "financial-context-v1": "31a2713fa803ffb82bd2da91be568d69b5780c140c36e28bc717e4d37ccd9e82",
+    "m1-selection-v1": "6d69d9d053b30906da639e2913717043bd1aab3627136a7cbe223d2d53250f2f",
+    "prices-adjusted-v1": "95820f8d59b4b1a0dde448f7d99f1956d29a1a2fe1cd91144b4a28516ab6b17c",
+    "risk-parity-volatility-v1": "b81f75c98a6de9879087fb4c000c17e151b59aa4ac2a0ff5712534db7f0c9918"
+  },
+  "reuse_reviews": [
+    {
+      "decision": "Reuse GovernedInputs and existing full-pool admission; no source archives read as prices.",
+      "inputs": [
+        "prices-adjusted-v1",
+        "activity-raw-v1"
+      ]
+    },
+    {
+      "decision": "Reuse verified EconomicInputs and original feature providers, preserving13-row CPI readiness and explicit historical availability.",
+      "inputs": [
+        "economic-context-v1",
+        "financial-context-v1"
+      ]
+    },
+    {
+      "decision": "Inspected for later construction; no momentum targets, risk sizing, model or returns computed in this preparation.",
+      "inputs": [
+        "m1-selection-v1",
+        "risk-parity-volatility-v1"
+      ]
+    },
+    {
+      "decision": "New seven-contiguous-month inflation-pressure signal; old CPI13-row provider is incompatible with this shorter acceleration definition and remains unchanged.",
+      "inputs": [
+        "economic-context-v1"
+      ]
+    }
+  ],
+  "searched": {
+    "economic": {
+      "economic-context-v1": "f755c1c4cfd9f086a2a5a39336d101e8e809110919c0d4e4fa3c5f2e22c8b060",
+      "economic-ridge-v1": "faf9bbf9b8de8f36aeb518ee21504e1dc159cd7ab634907a0212e7b531649402",
+      "financial-context-v1": "31a2713fa803ffb82bd2da91be568d69b5780c140c36e28bc717e4d37ccd9e82",
+      "fr25-selection-v1": "58bae506608804c64ffc0c06c3a0e23539e8466b37a1cf8c99c4fb9036a7515c"
+    },
+    "financial": {
+      "financial-context-v1": "31a2713fa803ffb82bd2da91be568d69b5780c140c36e28bc717e4d37ccd9e82",
+      "fr25-selection-v1": "58bae506608804c64ffc0c06c3a0e23539e8466b37a1cf8c99c4fb9036a7515c"
+    },
+    "inflation": {},
+    "momentum": {
+      "m1-selection-v1": "6d69d9d053b30906da639e2913717043bd1aab3627136a7cbe223d2d53250f2f"
+    },
+    "prices-adjusted": {
+      "activity-audited-lag20-v1": "e90e9fe4ef9919a8e642256d146c1e22f73736b31462c813b58fcfe74b3ae495",
+      "activity-lag20-v1": "22d7a7a12268b83ba5998e311855bf47fa12d082c599f8d9630f2cbdceef9e43",
+      "alpha101-tilt-v1": "d2f9e4e5e29a24f8de06008beb3089770138c5f0875f1dcceb6e868290b69541",
+      "broadtrend-signals-v1": "35a3723c6f4fcfeb5f026ce427ca6b83bcfe197b80bb2d3bbe5f9bf54a43e137",
+      "conditional-snapshot-v1": "c553f96ae0f0e8b27ec6f9d0932bc6cb15bdff9b2959d2bafb7d902c11043d50",
+      "economic-ridge-v1": "faf9bbf9b8de8f36aeb518ee21504e1dc159cd7ab634907a0212e7b531649402",
+      "fr25-selection-v1": "58bae506608804c64ffc0c06c3a0e23539e8466b37a1cf8c99c4fb9036a7515c",
+      "m1-selection-v1": "6d69d9d053b30906da639e2913717043bd1aab3627136a7cbe223d2d53250f2f",
+      "prices-adjusted-v1": "95820f8d59b4b1a0dde448f7d99f1956d29a1a2fe1cd91144b4a28516ab6b17c",
+      "risk-parity-volatility-v1": "b81f75c98a6de9879087fb4c000c17e151b59aa4ac2a0ff5712534db7f0c9918",
+      "technical-features-v1": "97b349b80f88dc1b7e16149f36ef4f54639fe1c76937e9ea096aaae58b5df218",
+      "usd-ridge-12-v1": "812d254c869e81d081bf3331017dae642d7f23482bde0e2820200ad8aae4d111",
+      "usd-ridge-14-v1": "414f8dab5b9afe0e326c07e1f03eb57c13c1c4d9ee7e8d3275dcbc536904e780"
+    },
+    "risk-parity": {
+      "risk-parity-volatility-v1": "b81f75c98a6de9879087fb4c000c17e151b59aa4ac2a0ff5712534db7f0c9918"
+    }
+  },
+  "stage": "input preparation only; no new registered or monitored composite"
+}

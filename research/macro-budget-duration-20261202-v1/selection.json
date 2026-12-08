@@ -1,0 +1,43 @@
+{
+  "arms": {
+    "availability_only": {
+      "eligible": [],
+      "fallback": true,
+      "selected": "availability_only__monthly"
+    },
+    "duration_1_5pct": {
+      "eligible": [],
+      "fallback": true,
+      "selected": "duration_1_5pct__monthly"
+    },
+    "duration_2pct": {
+      "eligible": [],
+      "fallback": true,
+      "selected": "duration_2pct__monthly"
+    },
+    "duration_3pct": {
+      "eligible": [],
+      "fallback": true,
+      "selected": "duration_3pct__monthly"
+    },
+    "old_strategic": {
+      "eligible": [],
+      "fallback": true,
+      "selected": "old_strategic__monthly"
+    },
+    "seven_sleeves": {
+      "eligible": [],
+      "fallback": true,
+      "selected": "seven_sleeves__monthly"
+    }
+  },
+  "calibration_sha256": "a720aae208bc1a26afe9123f3d238f82a3078c80aa4c71456eb1d9c6627613de",
+  "duration_threshold_selection": false,
+  "headline": [
+    "old_strategic",
+    "seven_sleeves",
+    "duration_2pct"
+  ],
+  "protocol_sha256": "d5d928d7e7065f69f4b56ea14ff80776a0d0b683baaccf0de081ef4bbc0733d1",
+  "selected_at": "2026-12-02T15:57:30.424990+00:00"
+}

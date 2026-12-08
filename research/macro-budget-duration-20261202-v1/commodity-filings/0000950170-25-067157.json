@@ -1,0 +1,75 @@
+{
+  "accepted_new_york": "2025-05-08 17:02:08",
+  "accession_public_feed_rows": [
+    "1328237|Invesco DB Commodity Index Tracking Fund|10-Q|20250508|edgar/data/1328237/0000950170-25-067157.txt"
+  ],
+  "availability_rule": "First session close strictly after public-index date, followed by next execution open; as-of never substitutes for availability.",
+  "historical_available_at": null,
+  "public_daily_index_row": "1328237|Invesco DB Commodity Index Tracking Fund|10-Q|20250508|edgar/data/1328237/0000950170-25-067157.txt",
+  "public_date": "2025-05-08",
+  "record": {
+    "accession": "0000950170-25-067157",
+    "as_of": "2025-03-31",
+    "cik": 1328237,
+    "company_name": "Invesco DB Commodity Index Tracking Fund",
+    "filed": "2025-05-08",
+    "filing": "10-Q",
+    "primary_document": "dbc-20250331.htm",
+    "submissions_acceptance": "2025-05-08T21:02:08.000Z",
+    "symbol": "DBC"
+  },
+  "references": {
+    "daily": {
+      "body": "var\\research\\macro-group-source-20261202-v1\\daily-2025-05-08.gz",
+      "body_sha256": "b9af237a48ea2b84af67fae5b5c9c89ddda18b7094a4e2d4268ecafed011ab3a",
+      "metadata": {
+        "byte_basis": "decoded HTTP entity body",
+        "bytes": 481001,
+        "content_encoding": "gzip",
+        "content_type": "application/octet-stream",
+        "requested_at": "2026-12-02T15:37:24.605637+00:00",
+        "retrieved_at": "2026-12-02T15:37:26.371720+00:00",
+        "sha256": "15b01a7c1b9030bb7fd2e3515f85202d75a38123f25fc473ddf537413d16429a",
+        "status": 200,
+        "url": "https://www.sec.gov/Archives/edgar/daily-index/2025/QTR2/master.20250508.idx"
+      },
+      "receipt": "var\\research\\macro-group-source-20261202-v1\\daily-2025-05-08.json",
+      "receipt_sha256": "ea34a1d2cb5e8fd80cfcb2154076075eda5f83f4a0a8fca7e6086ecbec1df333"
+    },
+    "document": {
+      "body": "var\\research\\macro-group-source-20261202-v1\\0000950170-25-067157-document.gz",
+      "body_sha256": "c53dff2cf361e4d8bc88787784683a3e800ff25bfdc6d857ee8a07116c8c1cf7",
+      "metadata": {
+        "byte_basis": "decoded HTTP entity body",
+        "bytes": 1886587,
+        "content_encoding": "gzip",
+        "content_type": "text/html",
+        "requested_at": "2026-12-02T15:39:00.718174+00:00",
+        "retrieved_at": "2026-12-02T15:39:02.420646+00:00",
+        "sha256": "267d86f951931eb44af4ad860ac49ce80d7081496ef1e8b364161a4368694ab0",
+        "status": 200,
+        "url": "https://www.sec.gov/Archives/edgar/data/1328237/000095017025067157/dbc-20250331.htm"
+      },
+      "receipt": "var\\research\\macro-group-source-20261202-v1\\0000950170-25-067157-document.json",
+      "receipt_sha256": "b9e83a02813d9481317fdc798f7a4ebb60a6acc86528d831d4c6f94e114c839d"
+    },
+    "index": {
+      "body": "var\\research\\macro-group-source-20261202-v1\\0000950170-25-067157-index.gz",
+      "body_sha256": "33951c094276a853b3e7301b2c6c799682f61952618bc6defe4510691a6f26ca",
+      "metadata": {
+        "byte_basis": "decoded HTTP entity body",
+        "bytes": 10696,
+        "content_encoding": "gzip",
+        "content_type": "text/html",
+        "requested_at": "2026-12-02T15:39:02.452352+00:00",
+        "retrieved_at": "2026-12-02T15:39:03.593326+00:00",
+        "sha256": "ac9a42c6ce528cf16cd487611ac4fd957e30d86366b45d662cd275575c5a3fd1",
+        "status": 200,
+        "url": "https://www.sec.gov/Archives/edgar/data/1328237/000095017025067157/0000950170-25-067157-index.htm"
+      },
+      "receipt": "var\\research\\macro-group-source-20261202-v1\\0000950170-25-067157-index.json",
+      "receipt_sha256": "2c7ab88ee5cbd41691a05504b08ed44be02eed92a0db6021e66bd9a1a860740d"
+    }
+  },
+  "status": "captured; not normalized/audited/published"
+}

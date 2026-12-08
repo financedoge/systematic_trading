@@ -1,0 +1,181 @@
+{
+  "anchors": 232,
+  "category_counts": {
+    "historical_transition": 2,
+    "same_company_ambiguity": 24,
+    "unique_control": 6
+  },
+  "companies": 34,
+  "frozen_at": "2026-11-22T15:03:06.147664+00:00",
+  "historical_availability_certified": false,
+  "id": "p424-listing-cases-20261122-v1",
+  "input_hashes": {
+    "research/p424-global-identity-20261122-v3/artifact-manifest.json": "b85fb9fdfe98696452bd3d3badef9aa9e83e442e33fd8b66af13ce3cafb8cfb8",
+    "research/p424-global-identity-20261122-v3/next-capture-plan.json": "1d20eb1a090ad72f045c9b25daf7317109d31e791b8b6a8482a1a0de5dcda791",
+    "research/p424-holdings-20261122-v1/artifact-manifest.json": "2e416114ca8eaa3fc7ef11b9acbad199337c10e84c86a8a3bbb58fd763e59f93",
+    "scripts/audit_p424_global_identity_v2.py": "830af0e4233bb4d09122fd77f029eed0b30f717ea2d4993e76b45c9501b55f29",
+    "scripts/capture_p424_listing_cases.py": "90e45026549a9b9182b24a718d8f15833cca5a39ebab5a3b21ea10e365441a79",
+    "scripts/setup_wrds_access.py": "b527ebce76d9b4d6ec275a7f9de3e02e155a09d9bf4f4b2cb8aad366b79630f8"
+  },
+  "pairs": 58,
+  "plan": {
+    "capture_guards": {
+      "overflow": "Retain N+1 payload and stop; do not truncate or expand scope silently.",
+      "publication": false,
+      "query_receipt_cap_including_connection": 6,
+      "read_only": true,
+      "retries": 0,
+      "statement_timeout_seconds": 90,
+      "tls": "verify-full"
+    },
+    "current_evidence": {
+      "actual_ambiguous_isins": 791,
+      "actual_first_ambiguity_positions": 9438,
+      "all_history_isins_with_multiple_pairs": 794,
+      "cross_company_transition_isins": 2,
+      "distinct_companies": 3359,
+      "distinct_issue_pairs": 4260,
+      "explicit_2900_01_01_ends": 4218,
+      "history_rows": 4339,
+      "null_date_rows": 0,
+      "observed_item": "ISIN",
+      "requested_isins": 3559,
+      "returned_isins": 3527,
+      "same_company_multiple_pairs_any_date": 792,
+      "same_finite_issue_position_candidates": 27888
+    },
+    "deferred": "Any price/return/action pilot follows a separately frozen source qualification, documented currency/adjustment/terminal-event conventions and later audit/publication. This plan executes no strategy test.",
+    "historical_availability_certified": false,
+    "input_hashes": {
+      "research/p424-global-identity-20261122-v3/assessment.json": "4b75be065c97dafbc8a06c2e0c0b5b03e809072be70b5fefb66e6a9f6ab20740",
+      "research/p424-global-identity-20261122-v3/capture.json": "19967aefaa94a781009a6b83b094d4ab4fa35299018406c1c3f1146efb75903b",
+      "research/p424-global-identity-20261122-v3/protocol.json": "a55af8c67b9f7f6649bafdab6ba2067908f2ade31f67ade51afc3f037fae469d",
+      "research/p424-global-identity-20261122-v3/source-semantics.json": "8a2653deb0e69fc2fa1ed65339edc51e1a64a496fb0fe250a560447746d82635",
+      "research/p424-holdings-20261122-v1/artifact-manifest.json": "2e416114ca8eaa3fc7ef11b9acbad199337c10e84c86a8a3bbb58fd763e59f93",
+      "research/p424-stock-sources-20261122-v1/public-identifier-demand.json": "38576a10e54ccb5cee101ee8d00146b161c8b48dbe4595344e0642418358f3d4",
+      "scripts/audit_p424_global_identity.py": "e0fdd8e2cae8ce85fe6d27045401f8fdeeb35cdc770204769a4ab63417a2e6d9"
+    },
+    "interpretation_limits": [
+      "All-history multiplicity differs from ambiguity on a tested report/decision date. The two cross-company cases are historical-transition controls, not currently ambiguous tested positions.",
+      "The 9430 report and 8 decision ambiguity bins are sequential classifications; do not infer that report-date ambiguity generally vanishes by the decision date.",
+      "Vendor primary evidence and observed ISIN taxonomy support the item interpretation. Preserve the completed audit and its conservative flag; any later taxonomy qualification gets a new explicit contract.",
+      "Current descriptors and primary-issue history cannot automatically identify the precise exchange/listing held by an ETF."
+    ],
+    "licensed_rows_exported": 0,
+    "prepared_at": "2026-11-22T14:39:30.264347+00:00",
+    "primary_document_pointers": [
+      {
+        "support": "ISIN identifier-history routing and explicit far-future endpoint examples; no NULL or primary-history code rule.",
+        "url": "https://www.support.marketplace.spglobal.com/content/dam/spglobal/mi/en/documents/marketplace/datasets/compustat/naandglobal/cusip-migration-notice.pdf"
+      },
+      {
+        "support": "Official query-library entry concerns the Global primary issue over a from/thru period. SQL body was not publicly readable; no code semantics are inferred.",
+        "url": "https://www.marketplace.spglobal.com/en/support/query-library/query-%28185%29"
+      },
+      {
+        "support": "Historical identifiers and primary share matter; current headers can mislink. Detailed article/notebook remains login-gated in the web tool.",
+        "url": "https://wrds-www.wharton.upenn.edu/pages/wrds-research/database-linking-matrix/using-compustat-historical-identifier-notebook/"
+      }
+    ],
+    "private_input_preparation": {
+      "full_cohort_rule": "Derive the sorted unique 4260 GVKEY/IID string pairs and 3359 GVKEY strings only from the exact verified v3 source manifest above; preserve leading zeros and issue suffixes.",
+      "max_cases": 32,
+      "max_companies": 96,
+      "max_issue_pairs": 96,
+      "max_pair_date_anchors": 384,
+      "required_path": "var/research/p424-global-identity-20261122-v3/next-capture-identifiers.json",
+      "sample_rule": [
+        "Select both ISINs whose captured histories span different GVKEYs, labelled historical-transition controls.",
+        "Select 24 ISINs actually ambiguous between same-company IIDs at a frozen report or decision date. Stratify by two-character ISIN prefix using sorted prefixes and round-robin selection of sorted ISINs within each prefix.",
+        "Select six controls with the same unique finite issue candidate at report and decision and no ambiguity in any frozen observed context, using the same prefix-stratified deterministic rule.",
+        "Deduplicate across categories, retain original categories and record any shortfall; never replace a category using price performance.",
+        "For each selected ISIN retain every captured issue pair, including non-current and competing issues. Do not select a current primary issue in advance.",
+        "For each case retain earliest and latest frozen public filing contexts containing it, ordered by report date, decision date, fund symbol and accession. Expand each to report and decision anchors for every retained issue pair; deduplicate identical pair/date requests.",
+        "Pin the resulting private file hash, category counts, pair/company counts, anchor counts and preparation-runner hash in a separate frozen capture protocol before executing any SQL."
+      ],
+      "status": "deferred_until_before_the_next_source_query",
+      "storage_contract": "Verify this path is Git-ignored before writing. Keep GVKEY/IID mappings, query parameters and future licensed source responses outside Git. Do not modify existing capture archives."
+    },
+    "purpose": "Resolve issue/listing/currency evidence on a bounded source diagnostic before any price-return research.",
+    "queries": [
+      {
+        "interpretation": "Preserve raw EPF/MKTLIST/PRIHISTROW and any other returned item codes and NULL dates. Company-level selection intentionally retains other issue/primary-history records needed to inspect competing listings. No guessed itemvalue or NULL meaning.",
+        "max_rows": 5000,
+        "name": "dated-issue-descriptor-history",
+        "parameters": [
+          "Selected private GVKEY list",
+          "2026-11-20",
+          "2023-08-31"
+        ],
+        "sql": "SELECT gvkey,iid,item,itemvalue,effdate,thrudate FROM comp_global_daily.g_sec_history WHERE gvkey=ANY(%s) AND (effdate<=%s OR effdate IS NULL) AND (thrudate>=%s OR thrudate IS NULL) ORDER BY gvkey,iid,item,effdate NULLS FIRST,thrudate NULLS FIRST,itemvalue LIMIT 5001",
+        "table": "comp_global_daily.g_sec_history"
+      },
+      {
+        "interpretation": "Current descriptor evidence only; inactivation/status/exchange fields do not establish historical listing validity.",
+        "max_rows": 1000,
+        "name": "current-security-context",
+        "parameters": [
+          "Selected private GVKEY array",
+          "Parallel selected IID array"
+        ],
+        "sql": "SELECT s.gvkey,s.iid,s.tic,s.cusip,s.dlrsni,s.dsci,s.epf,s.exchg,s.excntry,s.ibtic,s.isin,s.secstat,s.sedol,s.tpci,s.dldtei FROM comp_global_daily.g_security s JOIN unnest(%s::text[],%s::text[]) AS k(gvkey,iid) ON s.gvkey=k.gvkey AND s.iid=k.iid ORDER BY s.gvkey,s.iid LIMIT 1001",
+        "table": "comp_global_daily.g_security"
+      },
+      {
+        "interpretation": "This table has no effective-date columns despite its daily-name label. Names and countries are context, not a historical join override.",
+        "max_rows": 1000,
+        "name": "current-daily-name-context",
+        "parameters": [
+          "Selected private GVKEY array",
+          "Parallel selected IID array"
+        ],
+        "sql": "SELECT s.gvkey,s.iid,s.conm,s.sedol,s.isin,s.fic,s.gsubind,s.gind FROM comp_global_daily.g_secnamesd s JOIN unnest(%s::text[],%s::text[]) AS k(gvkey,iid) ON s.gvkey=k.gvkey AND s.iid=k.iid ORDER BY s.gvkey,s.iid LIMIT 1001",
+        "table": "comp_global_daily.g_secnamesd"
+      },
+      {
+        "interpretation": "Retain actual identifier/primary/exchange items returned, without assuming which item codes exist for global issues. Keep dates and explicit year2900 endpoints unchanged.",
+        "max_rows": 5000,
+        "name": "all-identifier-history-for-cases",
+        "parameters": [
+          "Selected private GVKEY array",
+          "Parallel selected IID array",
+          "2026-11-20",
+          "2023-08-31"
+        ],
+        "sql": "SELECT s.gvkey,s.iid,s.item,s.itemvalue,s.efffrom,s.effthru FROM comp_na_daily_all.sec_idhist s JOIN unnest(%s::text[],%s::text[]) AS k(gvkey,iid) ON s.gvkey=k.gvkey AND s.iid=k.iid WHERE (s.efffrom<=%s OR s.efffrom IS NULL) AND (s.effthru>=%s OR s.effthru IS NULL) ORDER BY s.gvkey,s.iid,s.item,s.efffrom NULLS FIRST,s.effthru NULLS FIRST,s.itemvalue LIMIT 5001",
+        "table": "comp_na_daily_all.sec_idhist"
+      },
+      {
+        "interpretation": "Currency, quotation unit and status projection only: no OHLCV, factors, dividends or returns. Retain every observation in the seven-day backward window to detect duplicates/conflicts and gaps; never forward-fill a missing price or substitute another issue. Compare raw source currency to frozen SEC curCd only after documented currency/unit conventions.",
+        "max_rows": 5000,
+        "name": "dated-currency-and-quotation-context",
+        "parameters": [
+          "Private anchor GVKEY array",
+          "Parallel anchor IID array",
+          "Parallel report/decision date array"
+        ],
+        "sql": "WITH requests AS (SELECT * FROM unnest(%s::text[],%s::text[],%s::date[]) AS k(gvkey,iid,anchor_date)) SELECT k.gvkey,k.iid,k.anchor_date,p.datadate,p.curcdd,p.qunit,p.prcstd FROM requests k LEFT JOIN comp_global_daily.g_sec_dprc p ON p.gvkey=k.gvkey AND p.iid=k.iid AND p.datadate BETWEEN k.anchor_date-7 AND k.anchor_date ORDER BY k.gvkey,k.iid,k.anchor_date,p.datadate,p.curcdd,p.qunit,p.prcstd LIMIT 5001",
+        "table": "comp_global_daily.g_sec_dprc"
+      }
+    ],
+    "runtime_publication": false,
+    "scope": "All 29 frozen funds and all 3559 foreign ISINs remain in the research cohort. The 32-case source diagnostic does not define a smaller strategy universe or performance sample; VGK pooled-series findings stay separate.",
+    "semantic_requirements_before_mapping_admission": [
+      "Obtain vendor/WRDS documentation for PRIHISTROW, MKTLIST and EPF value codes and their dated applicability; source labels and one-/three-character values are not sufficient.",
+      "Do not equate primary-company issue with the actual ETF-held listing. Preserve competing issues unless dated security/listing/currency evidence resolves the held instrument.",
+      "Do not infer an open-ended interval from NULL. Explicit 2900-01-01 endpoints must remain valid ISO dates; avoid pandas nanosecond overflow/NaT conversion.",
+      "Do not collapse multiple listings under one company, or use current descriptors to backfill dates. Historical source availability remains separately unqualified.",
+      "Keep the 32 missing ISINs, dated gaps, all unresolved multi-issue cases and the prior CRSP/global overlay visible in the full 29-fund coverage report."
+    ],
+    "source_manifest_pins": {
+      "global_identifier_history": "f1726d62afb9e85edf5204e570546a6413ea8a8080886be43d5aef42e1ae3999",
+      "global_schema_addendum": "72c03d70a246c919c1ba9454270c7c49f798f6c0f3844a066f59617940b42232",
+      "identifier_routing": "48ed69ea0ec1cd88711a3767d37e9879112f8ba0a2b77dd432cf3122f8d26fd8"
+    },
+    "status": "prepared_not_executed",
+    "strategy_authority": false
+  },
+  "private_path": "D:\\projects\\systematic_trading\\var\\research\\p424-global-identity-20261122-v3\\next-capture-identifiers.json",
+  "private_sha256": "00872d03b0f033796e402eed35cf7a35347534ea37947803bafa62fa38a56cca",
+  "publication": false
+}

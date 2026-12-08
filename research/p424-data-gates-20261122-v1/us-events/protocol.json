@@ -1,0 +1,26 @@
+{
+  "controls": 8,
+  "input_hashes": {
+    "research/p424-identity-capture-20261122-v2/capture.json": "2184851eb7be3eaf47c059298bf9ff351bdf37cdbb6b07c4ecfc1b717a894929",
+    "research/p424-identity-capture-20261122-v2/next-capture-plan.json": "c0e2f7fd1c9b8563f85574851abcab3ddabaa1ed225ba8222a8b1036cc51ccb7",
+    "scripts/p424_bounded_source_gate.py": "85f8aab052114ccfff4add9648020f488ce02bb6555ccf25f95c240a9ccddc4e",
+    "scripts/prepare_p424_us_event_diagnostic.py": "a6896c8f4115f63389653efdff70f146ed9c51f7244a2c1b143c7d074ccfb436"
+  },
+  "max_queries": 3,
+  "private_parameters": "D:\\projects\\systematic_trading\\var\\research\\p424-data-gates-20261122-v1\\us-event-parameters.json",
+  "private_parameters_sha256": "d73279afaad8da8ee69bcad52075aac4119652cba9a3af0ed7a3c0456dd01d7e",
+  "purpose": "First8 sorted frozen-demand PERMNOs with source terminal dates within2023-08-31..2025-12-30 plus first8 other sorted overlapping IDs. Source event coverage only, no performance selection or return admission.",
+  "queries": [
+    {
+      "max_rows": 2000,
+      "name": "us-distributions",
+      "sql": "SELECT permno,disexdt,disseqnbr,disordinaryflg,distype,disfreqtype,dispaymenttype,disdetailtype,distaxtype,disorigcurtype,disdivamt,disfacpr,disfacshr,disdeclaredt,disrecorddt,dispaydt,dispermno,dispermco,disamountsourcetype FROM crsp_a_stock.stkdistributions WHERE permno=ANY(%s) AND disexdt BETWEEN %s AND %s ORDER BY permno,disexdt,disseqnbr LIMIT 2001"
+    },
+    {
+      "max_rows": 256,
+      "name": "us-delistings",
+      "sql": "SELECT permno,delistingdt,deldtprc,deldtprcflg,delactiontype,delstatustype,delreasontype,delpaymenttype,delpermno,delpermco,delret,delretmisstype,delnextdt,delnextprc,delnextprcflg,delamtdt,deldivamt,deldistype,deldlydt FROM crsp_a_stock.stkdelists WHERE permno=ANY(%s) AND (delistingdt BETWEEN %s AND %s OR deldlydt BETWEEN %s AND %s OR delamtdt BETWEEN %s AND %s OR delnextdt BETWEEN %s AND %s) ORDER BY permno,delistingdt,deldlydt LIMIT 257"
+    }
+  ],
+  "terminal_cases": 8
+}

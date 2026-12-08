@@ -1,13 +1,98 @@
 """CPU capacity and isolated native execution with Windows-managed memory."""
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import UTC, datetime
 import json
 import os
 import subprocess
 import sys
 from pathlib import Path
+from threading import RLock
+from uuid import uuid4
 
 from systematic_trading.lean.contracts import sha256
 from systematic_trading.market_data.analytics_store import encode
+
+
+class CalculationProgress:
+    """Compact, atomic telemetry; replay completion is separate from publication.
+
+    A row represents an independently observable replay or a shared family call.
+    Family members are explicit, but do not imply within-call progress or an ETA.
+    """
+
+    def __init__(self, path):
+        self.path = path
+        self._lock = RLock()
+        now = datetime.now(UTC).isoformat()
+        self.data = dict(attempt_id=uuid4().hex, pid=os.getpid(), phase="preflight",
+            started_at=now, phase_started_at=now, updated_at=now, jobs=[],
+            completed=[], prepared=[])
+        self("preflight")
+
+    def _save(self):
+        from systematic_trading.runtime_io import atomic_json
+        jobs = self.data['jobs']
+        self.data.update(updated_at=datetime.now(UTC).isoformat(), total=len(jobs),
+            completed_count=sum(j['status'] == 'completed' for j in jobs),
+            running_count=sum(j['status'] == 'running' for j in jobs),
+            queued_count=sum(j['status'] == 'queued' for j in jobs))
+        atomic_json(self.path, self.data)
+
+    def __call__(self, phase, **values):
+        with self._lock:
+            if self.data['phase'] != phase:
+                self.data['phase_started_at'] = datetime.now(UTC).isoformat()
+            self.data.update(phase=phase, **values)
+            self._save()
+
+    def queue(self, jobs):
+        with self._lock:
+            self.data['jobs'] = [dict(job, status='queued', started_at=None,
+                finished_at=None) for job in jobs]
+            self._save()
+
+    def job(self, key, status, *, message=None):
+        with self._lock:
+            row = next(j for j in self.data['jobs'] if j['key'] == key)
+            now = datetime.now(UTC).isoformat()
+            row.update(status=status, stage=self.data['phase'])
+            if status == 'running' and row['started_at'] is None:
+                row['started_at'] = now
+            if status in {'completed', 'failed'}:
+                row['finished_at'] = now
+            if message is not None:
+                row['message'] = message
+            self._save()
+
+    def append(self, field, value):
+        with self._lock:
+            self.data[field].append(value)
+            self._save()
+
+    def finish(self, outcome, **values):
+        with self._lock:
+            now = datetime.now(UTC).isoformat()
+            if outcome in {'unchanged', 'reused'}:
+                for job in self.data['jobs']:
+                    job.update(status='completed', finished_at=now,
+                        message='Existing verified result; no replay required.')
+            self('complete', outcome=outcome, finished_at=now, **values)
+
+    def fail(self, exc, *, waiting=False):
+        with self._lock:
+            if self.data['phase'] == 'complete':
+                # A later retention-receipt write must not erase an already
+                # committed publication's successful outcome.
+                self.data['post_completion_error'] = str(exc)
+                self._save()
+                return
+            now = datetime.now(UTC).isoformat()
+            for job in self.data['jobs']:
+                if job['status'] == 'running':
+                    job.update(status='failed', finished_at=now, message=str(exc))
+                elif job['status'] == 'queued':
+                    job.update(status='waiting', message='Not started; waiting for a new calculation attempt.')
+            self('waiting' if waiting else 'failed', error=str(exc), finished_at=now)
 
 
 def resource_plan(jobs, *, host_cpus, engine, docker_cpus=None, docker_memory_bytes=None, available_memory_bytes=None):

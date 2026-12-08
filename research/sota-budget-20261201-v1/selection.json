@@ -1,0 +1,26 @@
+{
+  "selected_at": "2026-12-01T16:09:50.534192+00:00",
+  "calibration_sha256": "7cc607f0787743a228488a117682a0a8f660ca4613150ef73a39b81222a23cd9",
+  "protocol_sha256": "f68e0e2ed202c47e38267a7839164479db260bc5f41da49238a9b894cc902db0",
+  "scheduled": {
+    "selected": "parent__scheduled__treasury_exempt__monthly",
+    "eligible": [],
+    "fallback": true
+  },
+  "restoring": {
+    "selected": "parent__scheduled__treasury_exempt__monthly",
+    "eligible": [],
+    "fallback": true
+  },
+  "diagnostic": "parent__restore__treasury_exempt__monthly",
+  "rule": {
+    "primary_sharpe_increment": 0.05,
+    "cagr_tolerance": 0.005,
+    "drawdown_tolerance": 0.02,
+    "stress_cases": [
+      "10-0",
+      "5-1"
+    ],
+    "rule": "Training-only qualifiers against original SOTA; highest primary Sharpe, lower turnover, stable cell name; otherwise original SOTA."
+  }
+}

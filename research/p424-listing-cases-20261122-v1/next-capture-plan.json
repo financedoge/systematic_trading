@@ -1,0 +1,21 @@
+{
+  "actions": [
+    "Inspect retained WRDS catalog for counterpart daily-security tables and their exact date/currency/quotation/status fields; no assumed field names.",
+    "Freeze metadata/read-access queries before any counterpart observations. Then freeze a bounded projection for the same private pair/date anchors, retaining both successful and missing global-feed evidence.",
+    "Obtain primary vendor definitions for issue/market flags and NULL history endpoints before a listing-selection rule. Current descriptors and raw currency equality cannot certify the held listing."
+  ],
+  "input_hashes": {
+    "research/p424-listing-cases-20261122-v1/assessment-v2.json": "6b90a408b762639b8f91044ce59aee62048df870968a7a5be91e4320b1c748ca",
+    "research/p424-listing-cases-20261122-v1/capture.json": "4f7a23b17bc509f3474ee1a5759f9be8e19f10736ec0901a1719e806e6159628",
+    "research/p424-listing-cases-20261122-v1/protocol.json": "62d64331539d87bda1cb49ee704bf3919dad2aa6f1484053cacc812b08ee110b"
+  },
+  "limits": {
+    "no_ohlcv_or_returns": true,
+    "no_publication": true,
+    "read_only": true,
+    "statement_timeout_seconds": 90,
+    "tls": "verify-full"
+  },
+  "scope": "Retain the same32cases/58pairs/232anchors and full29fund cohort; no price-performance selection.",
+  "status": "prepared_metadata_followup_not_executed"
+}

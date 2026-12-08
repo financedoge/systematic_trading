@@ -1,0 +1,75 @@
+{
+  "historical_data_used_in_portfolio": false,
+  "local_inputs": {
+    "research/class-vol-net-20261103-v1/construction.json": "663f233086cc41464a3729b0dc6379911b6e9bde2145bfcc9504028de98611ac",
+    "research/macro-duration-feasibility-20261202-v1/inventory.json": "7277cf6da933aa6847c97242913b8293a5d8938b316712568a5b6eb640661eb8",
+    "research/p421-wrds-holdings-coverage-20261107-v1/results.md": "cd26f508c83f6b83661bd6b0a677ab0f74c6fa914f78ce73a58d59e1b5804365",
+    "research/p424-holdings-20261122-v1/report.md": "526f7e874a1df00f26d128f1e744b69c392d7ee87018dc77a358834802447498",
+    "var/research/macro-weather-20261202-v1/recipe.json": "9e47f50539ef9d29b3e02fd65ed34edd4fa7a425b23da89c73f5a4645046868a"
+  },
+  "method": "Primary issuer/SEC pages inspected through web tool; source references only. These are discovery receipts, not captured immutable numerical inputs.",
+  "observed_at": "2026-12-02T15:24:49.246879+00:00",
+  "publication_status": "unpublished",
+  "raw_source_hashes": null,
+  "sources": [
+    {
+      "finding": "US aggregate bond mandate spans Treasury, agency MBS, corporate and other securitized exposures. Current sector percentages are dated Nov30,2026 and are not historical weights.",
+      "id": "agg_issuer",
+      "kind": "issuer_product",
+      "url": "https://www.ishares.com/us/products/239458/ishares-core-u-s-aggregate-bond-etf"
+    },
+    {
+      "finding": "Benchmark eligibility includes Treasury, government-related, corporate, MBS, CMBS and ABS. Instrument-level classification required for securitized and government-related lines.",
+      "id": "agg_prospectus",
+      "kind": "issuer_prospectus",
+      "url": "https://www.ishares.com/us/library/stream-document?documentId=985985~2388761~926213~2359962~2297861~2517606~2253376~1878503~1857176&iframeUrlOverride=%2Fus%2F%2Fliterature%2Fsummary-prospectus%2Fsp-ishares-core-us-aggregate-bond-etf-2-28.pdf&product=ISHAGG&shareClass=NA&stream=reg"
+    },
+    {
+      "finding": "Bloomberg US MBS benchmark / US agency mortgage-backed securities; rate mandate with prepayment/option residual, not pure Treasury.",
+      "id": "mbb_issuer",
+      "kind": "issuer_product",
+      "url": "https://www.ishares.com/us/products/239465/ishares-mbs-etf-mbb"
+    },
+    {
+      "finding": "Global investment-grade fixed-rate corporate exUSD mandate. Page exposes effective/option-adjusted duration and current daily holdings, not a verified historical duration service.",
+      "id": "ibnd_issuer",
+      "kind": "issuer_product",
+      "url": "https://www.ssga.com/us/en/institutional/etfs/state-street-spdr-bloomberg-international-corporate-bond-etf-ibnd"
+    },
+    {
+      "document_date": "2025-08-26",
+      "finding": "Old14-commodity index base sectors aggregate to energy55%, precious10%, industrialmetals12.5%, food22.5%; published base weights are not actual daily exposures or evidence of availability before this filing.",
+      "id": "dbc_2025_old_prospectus",
+      "kind": "sec_424b3",
+      "url": "https://www.sec.gov/Archives/edgar/data/1328237/000119312525188751/d808299d424b3.htm"
+    },
+    {
+      "document_date": "2025-11-10",
+      "finding": "Methodology amendment effective Nov10,2025; use version boundaries and dated disclosures.",
+      "id": "dbc_method_change",
+      "kind": "sec_424b3",
+      "url": "https://www.sec.gov/Archives/edgar/data/1328237/000119312525273344/d50866d424b3.htm"
+    },
+    {
+      "finding": "Expanded27 commodities across energy, precious, industrial and agriculture; disclosures include contract notional and dated fund commodity weights. Liquidity/production annual method, concentration caps and possible interim resets.",
+      "id": "dbc_2026q3",
+      "kind": "sec_10q",
+      "report_date": "2026-09-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1328237/000119312526450288/dbc-20260930.htm"
+    },
+    {
+      "finding": "DBA includes cotton (2.81% disclosed at this report date), so pure-food mapping would be inaccurate even before the2025 methodology change.",
+      "id": "dba_2023q3",
+      "kind": "sec_10q",
+      "report_date": "2023-09-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1383082/000095017023060441/dba-20230930.htm"
+    },
+    {
+      "finding": "Food/livestock and cotton futures notionals available. Cotton maps to industrial fiber in strict-food interpretation; agricultural grouping is a separately labelled semantic control.",
+      "id": "dba_2026q3",
+      "kind": "sec_10q",
+      "report_date": "2026-09-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1383082/000119312526450292/dba-20260930.htm"
+    }
+  ]
+}

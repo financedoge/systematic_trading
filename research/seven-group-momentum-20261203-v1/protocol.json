@@ -1,0 +1,716 @@
+{
+  "active_input_pins_sha256": "7acc8e49b54b2e323d435fb74f476f1a5a62d89f3c93e02085049ee065b1466d",
+  "availability_control": "Union of common-ready groups; exact saved baseline copied when same eligible whole-ETF set; otherwise same parent allocator",
+  "cadence": {
+    "distance": "Full target L1, including residual cash, versus last adopted target.",
+    "execution": "Next session open or one extra session, frozen original target, size at prior execution close.",
+    "initial": "Adopt at the completed close immediately preceding the common replay start.",
+    "policies": {
+      "monthly": {
+        "base": "monthly",
+        "threshold": null
+      },
+      "quarterly": {
+        "base": "quarterly",
+        "threshold": null
+      },
+      "quarterly_l1_0.10": {
+        "base": "quarterly",
+        "threshold": 0.1
+      },
+      "quarterly_l1_0.20": {
+        "base": "quarterly",
+        "threshold": 0.2
+      }
+    },
+    "quarterly": "Mandatory adoption for first eligible execution session in January, April, July and October.",
+    "signal_horizon": "Unchanged by execution cadence; no three-month forecasting or response label conversion.",
+    "terminal": "Retain a pending terminal decision using the next supported US equity session.",
+    "theoretical_target": "Same completed-close daily target tape across every timing policy.",
+    "trigger": "Strictly exceeds threshold; numerical equality tolerance 1e-12.",
+    "version": "macro-budget-duration-cadence-v1"
+  },
+  "calibration": [
+    "2020-01-02",
+    "2022-12-31"
+  ],
+  "calibration_scenarios": [
+    [
+      5,
+      0
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      5,
+      1
+    ]
+  ],
+  "cells": {
+    "rank_mean5_top2__monthly": {
+      "model": "rank_mean5_top2",
+      "timing": "monthly"
+    },
+    "rank_mean5_top2__quarterly": {
+      "model": "rank_mean5_top2",
+      "timing": "quarterly"
+    },
+    "rank_mean5_top2__quarterly_l1_0.10": {
+      "model": "rank_mean5_top2",
+      "timing": "quarterly_l1_0.10"
+    },
+    "rank_mean5_top2__quarterly_l1_0.20": {
+      "model": "rank_mean5_top2",
+      "timing": "quarterly_l1_0.20"
+    },
+    "rank_mean5_top_half__monthly": {
+      "model": "rank_mean5_top_half",
+      "timing": "monthly"
+    },
+    "rank_mean5_top_half__quarterly": {
+      "model": "rank_mean5_top_half",
+      "timing": "quarterly"
+    },
+    "rank_mean5_top_half__quarterly_l1_0.10": {
+      "model": "rank_mean5_top_half",
+      "timing": "quarterly_l1_0.10"
+    },
+    "rank_mean5_top_half__quarterly_l1_0.20": {
+      "model": "rank_mean5_top_half",
+      "timing": "quarterly_l1_0.20"
+    },
+    "rank_r126_top2__monthly": {
+      "model": "rank_r126_top2",
+      "timing": "monthly"
+    },
+    "rank_r126_top2__quarterly": {
+      "model": "rank_r126_top2",
+      "timing": "quarterly"
+    },
+    "rank_r126_top2__quarterly_l1_0.10": {
+      "model": "rank_r126_top2",
+      "timing": "quarterly_l1_0.10"
+    },
+    "rank_r126_top2__quarterly_l1_0.20": {
+      "model": "rank_r126_top2",
+      "timing": "quarterly_l1_0.20"
+    },
+    "rank_r126_top_half__monthly": {
+      "model": "rank_r126_top_half",
+      "timing": "monthly"
+    },
+    "rank_r126_top_half__quarterly": {
+      "model": "rank_r126_top_half",
+      "timing": "quarterly"
+    },
+    "rank_r126_top_half__quarterly_l1_0.10": {
+      "model": "rank_r126_top_half",
+      "timing": "quarterly_l1_0.10"
+    },
+    "rank_r126_top_half__quarterly_l1_0.20": {
+      "model": "rank_r126_top_half",
+      "timing": "quarterly_l1_0.20"
+    },
+    "rank_r21_top2__monthly": {
+      "model": "rank_r21_top2",
+      "timing": "monthly"
+    },
+    "rank_r21_top2__quarterly": {
+      "model": "rank_r21_top2",
+      "timing": "quarterly"
+    },
+    "rank_r21_top2__quarterly_l1_0.10": {
+      "model": "rank_r21_top2",
+      "timing": "quarterly_l1_0.10"
+    },
+    "rank_r21_top2__quarterly_l1_0.20": {
+      "model": "rank_r21_top2",
+      "timing": "quarterly_l1_0.20"
+    },
+    "rank_r21_top_half__monthly": {
+      "model": "rank_r21_top_half",
+      "timing": "monthly"
+    },
+    "rank_r21_top_half__quarterly": {
+      "model": "rank_r21_top_half",
+      "timing": "quarterly"
+    },
+    "rank_r21_top_half__quarterly_l1_0.10": {
+      "model": "rank_r21_top_half",
+      "timing": "quarterly_l1_0.10"
+    },
+    "rank_r21_top_half__quarterly_l1_0.20": {
+      "model": "rank_r21_top_half",
+      "timing": "quarterly_l1_0.20"
+    },
+    "rank_r63_top2__monthly": {
+      "model": "rank_r63_top2",
+      "timing": "monthly"
+    },
+    "rank_r63_top2__quarterly": {
+      "model": "rank_r63_top2",
+      "timing": "quarterly"
+    },
+    "rank_r63_top2__quarterly_l1_0.10": {
+      "model": "rank_r63_top2",
+      "timing": "quarterly_l1_0.10"
+    },
+    "rank_r63_top2__quarterly_l1_0.20": {
+      "model": "rank_r63_top2",
+      "timing": "quarterly_l1_0.20"
+    },
+    "rank_r63_top_half__monthly": {
+      "model": "rank_r63_top_half",
+      "timing": "monthly"
+    },
+    "rank_r63_top_half__quarterly": {
+      "model": "rank_r63_top_half",
+      "timing": "quarterly"
+    },
+    "rank_r63_top_half__quarterly_l1_0.10": {
+      "model": "rank_r63_top_half",
+      "timing": "quarterly_l1_0.10"
+    },
+    "rank_r63_top_half__quarterly_l1_0.20": {
+      "model": "rank_r63_top_half",
+      "timing": "quarterly_l1_0.20"
+    },
+    "rank_short_minus_long_top2__monthly": {
+      "model": "rank_short_minus_long_top2",
+      "timing": "monthly"
+    },
+    "rank_short_minus_long_top2__quarterly": {
+      "model": "rank_short_minus_long_top2",
+      "timing": "quarterly"
+    },
+    "rank_short_minus_long_top2__quarterly_l1_0.10": {
+      "model": "rank_short_minus_long_top2",
+      "timing": "quarterly_l1_0.10"
+    },
+    "rank_short_minus_long_top2__quarterly_l1_0.20": {
+      "model": "rank_short_minus_long_top2",
+      "timing": "quarterly_l1_0.20"
+    },
+    "rank_short_minus_long_top_half__monthly": {
+      "model": "rank_short_minus_long_top_half",
+      "timing": "monthly"
+    },
+    "rank_short_minus_long_top_half__quarterly": {
+      "model": "rank_short_minus_long_top_half",
+      "timing": "quarterly"
+    },
+    "rank_short_minus_long_top_half__quarterly_l1_0.10": {
+      "model": "rank_short_minus_long_top_half",
+      "timing": "quarterly_l1_0.10"
+    },
+    "rank_short_minus_long_top_half__quarterly_l1_0.20": {
+      "model": "rank_short_minus_long_top_half",
+      "timing": "quarterly_l1_0.20"
+    },
+    "rank_skip12_1_top2__monthly": {
+      "model": "rank_skip12_1_top2",
+      "timing": "monthly"
+    },
+    "rank_skip12_1_top2__quarterly": {
+      "model": "rank_skip12_1_top2",
+      "timing": "quarterly"
+    },
+    "rank_skip12_1_top2__quarterly_l1_0.10": {
+      "model": "rank_skip12_1_top2",
+      "timing": "quarterly_l1_0.10"
+    },
+    "rank_skip12_1_top2__quarterly_l1_0.20": {
+      "model": "rank_skip12_1_top2",
+      "timing": "quarterly_l1_0.20"
+    },
+    "rank_skip12_1_top_half__monthly": {
+      "model": "rank_skip12_1_top_half",
+      "timing": "monthly"
+    },
+    "rank_skip12_1_top_half__quarterly": {
+      "model": "rank_skip12_1_top_half",
+      "timing": "quarterly"
+    },
+    "rank_skip12_1_top_half__quarterly_l1_0.10": {
+      "model": "rank_skip12_1_top_half",
+      "timing": "quarterly_l1_0.10"
+    },
+    "rank_skip12_1_top_half__quarterly_l1_0.20": {
+      "model": "rank_skip12_1_top_half",
+      "timing": "quarterly_l1_0.20"
+    },
+    "ridge_l001_top2__monthly": {
+      "model": "ridge_l001_top2",
+      "timing": "monthly"
+    },
+    "ridge_l001_top2__quarterly": {
+      "model": "ridge_l001_top2",
+      "timing": "quarterly"
+    },
+    "ridge_l001_top2__quarterly_l1_0.10": {
+      "model": "ridge_l001_top2",
+      "timing": "quarterly_l1_0.10"
+    },
+    "ridge_l001_top2__quarterly_l1_0.20": {
+      "model": "ridge_l001_top2",
+      "timing": "quarterly_l1_0.20"
+    },
+    "ridge_l001_top_half__monthly": {
+      "model": "ridge_l001_top_half",
+      "timing": "monthly"
+    },
+    "ridge_l001_top_half__quarterly": {
+      "model": "ridge_l001_top_half",
+      "timing": "quarterly"
+    },
+    "ridge_l001_top_half__quarterly_l1_0.10": {
+      "model": "ridge_l001_top_half",
+      "timing": "quarterly_l1_0.10"
+    },
+    "ridge_l001_top_half__quarterly_l1_0.20": {
+      "model": "ridge_l001_top_half",
+      "timing": "quarterly_l1_0.20"
+    },
+    "ridge_l01_top2__monthly": {
+      "model": "ridge_l01_top2",
+      "timing": "monthly"
+    },
+    "ridge_l01_top2__quarterly": {
+      "model": "ridge_l01_top2",
+      "timing": "quarterly"
+    },
+    "ridge_l01_top2__quarterly_l1_0.10": {
+      "model": "ridge_l01_top2",
+      "timing": "quarterly_l1_0.10"
+    },
+    "ridge_l01_top2__quarterly_l1_0.20": {
+      "model": "ridge_l01_top2",
+      "timing": "quarterly_l1_0.20"
+    },
+    "ridge_l01_top_half__monthly": {
+      "model": "ridge_l01_top_half",
+      "timing": "monthly"
+    },
+    "ridge_l01_top_half__quarterly": {
+      "model": "ridge_l01_top_half",
+      "timing": "quarterly"
+    },
+    "ridge_l01_top_half__quarterly_l1_0.10": {
+      "model": "ridge_l01_top_half",
+      "timing": "quarterly_l1_0.10"
+    },
+    "ridge_l01_top_half__quarterly_l1_0.20": {
+      "model": "ridge_l01_top_half",
+      "timing": "quarterly_l1_0.20"
+    },
+    "ridge_l1_top2__monthly": {
+      "model": "ridge_l1_top2",
+      "timing": "monthly"
+    },
+    "ridge_l1_top2__quarterly": {
+      "model": "ridge_l1_top2",
+      "timing": "quarterly"
+    },
+    "ridge_l1_top2__quarterly_l1_0.10": {
+      "model": "ridge_l1_top2",
+      "timing": "quarterly_l1_0.10"
+    },
+    "ridge_l1_top2__quarterly_l1_0.20": {
+      "model": "ridge_l1_top2",
+      "timing": "quarterly_l1_0.20"
+    },
+    "ridge_l1_top_half__monthly": {
+      "model": "ridge_l1_top_half",
+      "timing": "monthly"
+    },
+    "ridge_l1_top_half__quarterly": {
+      "model": "ridge_l1_top_half",
+      "timing": "quarterly"
+    },
+    "ridge_l1_top_half__quarterly_l1_0.10": {
+      "model": "ridge_l1_top_half",
+      "timing": "quarterly_l1_0.10"
+    },
+    "ridge_l1_top_half__quarterly_l1_0.20": {
+      "model": "ridge_l1_top_half",
+      "timing": "quarterly_l1_0.20"
+    },
+    "score_available__monthly": {
+      "model": "score_available",
+      "timing": "monthly"
+    },
+    "score_available__quarterly": {
+      "model": "score_available",
+      "timing": "quarterly"
+    },
+    "score_available__quarterly_l1_0.10": {
+      "model": "score_available",
+      "timing": "quarterly_l1_0.10"
+    },
+    "score_available__quarterly_l1_0.20": {
+      "model": "score_available",
+      "timing": "quarterly_l1_0.20"
+    },
+    "unfiltered__monthly": {
+      "model": "unfiltered",
+      "timing": "monthly"
+    },
+    "unfiltered__quarterly": {
+      "model": "unfiltered",
+      "timing": "quarterly"
+    },
+    "unfiltered__quarterly_l1_0.10": {
+      "model": "unfiltered",
+      "timing": "quarterly_l1_0.10"
+    },
+    "unfiltered__quarterly_l1_0.20": {
+      "model": "unfiltered",
+      "timing": "quarterly_l1_0.20"
+    }
+  },
+  "common_readiness": "Admission AND qualified positive group exposure AND all five finite features; identical for every recipe; ridge fallback explicit",
+  "end": "2026-11-30",
+  "evaluation": [
+    "2023-01-03",
+    "2026-11-30"
+  ],
+  "frozen_at": "2026-12-02T16:37:48.269094+00:00",
+  "hypothesis_document": "docs\\seven-group-momentum-research-20261203.md",
+  "hypothesis_document_sha256": "b7fae65ec8ca137338592d091da3db93fe50a78356d520301f517cc0b9026d4e",
+  "initial_cash_usd": 1000000,
+  "input_receipt_sha256": "4006fe9db3d8c910a1350e786b07cb2deeebabe93d880f724b95a62d1eec60e5",
+  "limitations": [
+    "Reconstructed audited price vintage does not certify historical dissemination.",
+    "Current supported cohort is not a historical security master.",
+    "Both2020-22 and2023-26 were previously inspected; next fits are retrospective development, not fresh OOS.",
+    "Foreign bond units remain missing in duration-required construction."
+  ],
+  "model_contract": {
+    "architecture": "5 shared plus7x5 group deviations; effective beta_g=shared+deviation_g; no intercept or extra standardization.",
+    "centering": "Demean existing ranked X and BIL-excess y under the within-origin/group weights. If any original ready member lacks required label opens, exclude the entire origin/group; never survivor-reweight or rerank. Inference demeans under current group weights.",
+    "embargo": "Label end index <= fit close index-21; additional21 sessions after label maturity.",
+    "factor_definitions": [
+      "C[t]/C[t-21]-1",
+      "C[t]/C[t-63]-1",
+      "C[t]/C[t-126]-1",
+      "C[t-21]/C[t-252]-1",
+      "(C[t]/C[t-21]-1)-(C[t]/C[t-252]-1)"
+    ],
+    "factors": [
+      "r21",
+      "r63",
+      "r126",
+      "skip12_1",
+      "short_minus_long"
+    ],
+    "fallback": "Unready ridge fit uses equal mean of five ranks, explicitly flagged; never silently carries an older fit.",
+    "fifth_interpretation": "Short-minus-long reversal/redundancy diagnostic; algebraically -(1+R21)*skip12_1.",
+    "fit_cadence": "At the close preceding the first session of each month; hold coefficients between fits; earliest execution next open.",
+    "groups": [
+      "rate",
+      "credit",
+      "equity",
+      "precious_metals_inflation_linked",
+      "industrial_commodities",
+      "energy_commodities",
+      "food_commodities"
+    ],
+    "inference": "No absolute positive-score gate. Whole-ETF union and portfolio allocation belong to a separate provider.",
+    "label": "Monthly origin close t; ETF adjusted open[t+22]/open[t+1]-1 minus matching BIL return; 21 sessions, complete positive finite open coverage. Original origin memberships frozen.",
+    "lambdas": {
+      "ridge_l001": 0.001,
+      "ridge_l01": 0.01,
+      "ridge_l1": 0.1
+    },
+    "limitations": "ETF/group rows and overlapping labels are dependent; row count is not an independent sample size. Date/group centering removes common BIL return: forecasts concern relative group returns, not absolute alpha.",
+    "minimum_training": "24 distinct informative monthly origins; groups with fewer than2 valid labels contribute no rows.",
+    "monitoring": [
+      "feature and group readiness",
+      "fit known-through and origin/label maturity cutoffs",
+      "distinct dates/group rows/unique ETF-date counts",
+      "missingness and fallback",
+      "weighted factor correlations and condition number",
+      "shared/effective group coefficients and drift",
+      "training-fit versus causal walk-forward label diagnostics"
+    ],
+    "price_basis": "Published adjusted closes/opens; no filling or online price inputs.",
+    "ranks": "Within each positive exposure group: average ties, (rank-1)/(n-1)-.5; singleton neutral0.",
+    "readiness": "All five factors require complete positive finite close windows; common253-close history, point-in-time admission and qualified mapping. BIL/URTH are not candidates.",
+    "ridge_objective": "sum(normalized_weight*(y-Xbeta)^2)+lambda*sum(all40coefficients^2)",
+    "score_units": "Rank recipes centered-rank units; ready ridge predicts within-group relative21-session excess return; fallback rank units.",
+    "training_window": "Trailing60 calendar months of monthly-origin dates at fit close; no gap extension.",
+    "version": "seven-group-momentum-models-v1",
+    "weighting": "Each origin equally, each informative group equally, each member proportional to A_ig within group; total weight1."
+  },
+  "model_input_receipt_sha256": "5d8538ae27ba6f409c292e113aec5bf1d7631f885b60d88826c5cc2f4dfba538",
+  "models": {
+    "rank_mean5_top2": {
+      "family": "rank",
+      "kind": "selected",
+      "score": "rank_mean5",
+      "width": "top2"
+    },
+    "rank_mean5_top_half": {
+      "family": "rank",
+      "kind": "selected",
+      "score": "rank_mean5",
+      "width": "top_half"
+    },
+    "rank_r126_top2": {
+      "family": "rank",
+      "kind": "selected",
+      "score": "rank_r126",
+      "width": "top2"
+    },
+    "rank_r126_top_half": {
+      "family": "rank",
+      "kind": "selected",
+      "score": "rank_r126",
+      "width": "top_half"
+    },
+    "rank_r21_top2": {
+      "family": "rank",
+      "kind": "selected",
+      "score": "rank_r21",
+      "width": "top2"
+    },
+    "rank_r21_top_half": {
+      "family": "rank",
+      "kind": "selected",
+      "score": "rank_r21",
+      "width": "top_half"
+    },
+    "rank_r63_top2": {
+      "family": "rank",
+      "kind": "selected",
+      "score": "rank_r63",
+      "width": "top2"
+    },
+    "rank_r63_top_half": {
+      "family": "rank",
+      "kind": "selected",
+      "score": "rank_r63",
+      "width": "top_half"
+    },
+    "rank_short_minus_long_top2": {
+      "family": "rank",
+      "kind": "selected",
+      "score": "rank_short_minus_long",
+      "width": "top2"
+    },
+    "rank_short_minus_long_top_half": {
+      "family": "rank",
+      "kind": "selected",
+      "score": "rank_short_minus_long",
+      "width": "top_half"
+    },
+    "rank_skip12_1_top2": {
+      "family": "rank",
+      "kind": "selected",
+      "score": "rank_skip12_1",
+      "width": "top2"
+    },
+    "rank_skip12_1_top_half": {
+      "family": "rank",
+      "kind": "selected",
+      "score": "rank_skip12_1",
+      "width": "top_half"
+    },
+    "ridge_l001_top2": {
+      "family": "linear",
+      "kind": "selected",
+      "score": "ridge_l001",
+      "width": "top2"
+    },
+    "ridge_l001_top_half": {
+      "family": "linear",
+      "kind": "selected",
+      "score": "ridge_l001",
+      "width": "top_half"
+    },
+    "ridge_l01_top2": {
+      "family": "linear",
+      "kind": "selected",
+      "score": "ridge_l01",
+      "width": "top2"
+    },
+    "ridge_l01_top_half": {
+      "family": "linear",
+      "kind": "selected",
+      "score": "ridge_l01",
+      "width": "top_half"
+    },
+    "ridge_l1_top2": {
+      "family": "linear",
+      "kind": "selected",
+      "score": "ridge_l1",
+      "width": "top2"
+    },
+    "ridge_l1_top_half": {
+      "family": "linear",
+      "kind": "selected",
+      "score": "ridge_l1",
+      "width": "top_half"
+    },
+    "score_available": {
+      "family": "control",
+      "kind": "availability_control",
+      "score": null,
+      "width": null
+    },
+    "unfiltered": {
+      "family": "control",
+      "kind": "saved_control",
+      "parent_model": "seven_sleeves",
+      "score": null,
+      "width": null
+    }
+  },
+  "paired_duration": {
+    "cap": 0.02,
+    "cases": 18,
+    "policies": "three training-selected headlines, same original adoption indices"
+  },
+  "price_pin": {
+    "batch": "27d339516a853caf1f2c620c97dab95ad29f5dc6d0ee60595864c8734855287b",
+    "root": "D:\\projects\\systematic_trading\\var\\governance\\listed-2026-11-30-b72b20a92a03"
+  },
+  "promotion_eligible": false,
+  "reuse_reviews": [
+    {
+      "decision": "Existing M1 volume/momentum and12/14-ETF USD/economic ridge assets have incompatible features, labels or universe. Reuse audited adjusted-price basis but define a separate five-feature within-group signal and chronological model; no provider overwrite.",
+      "inspected": [
+        "m1-selection-v1",
+        "usd-ridge-12-v1",
+        "usd-ridge-14-v1",
+        "economic-ridge-v1"
+      ]
+    },
+    {
+      "decision": "Reuse exact immutable qualified observations and allocation/cap primitives. Momentum ranking/selection is new and must declare its own group eligibility, model, label availability and monitoring.",
+      "inspected": [
+        "sec-economic-budget-exposures-v1",
+        "sec-nport-usd-keyrate-risk-v1",
+        "macro-budget-duration-core-v2"
+      ]
+    }
+  ],
+  "runtime_mutation": false,
+  "scenarios": [
+    [
+      5,
+      0
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      20,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      20,
+      1
+    ]
+  ],
+  "schema_version": 1,
+  "score_recipes": [
+    "rank_r21",
+    "rank_r63",
+    "rank_r126",
+    "rank_skip12_1",
+    "rank_short_minus_long",
+    "rank_mean5",
+    "ridge_l001",
+    "ridge_l01",
+    "ridge_l1"
+  ],
+  "selection": {
+    "cagr_sacrifice": 0.005,
+    "comparator": "score_available at identical timing",
+    "families": [
+      "rank",
+      "linear"
+    ],
+    "headline": [
+      "unfiltered monthly",
+      "training-selected rank challenger",
+      "training-selected linear challenger"
+    ],
+    "max_drawdown_increase": 0.02,
+    "no_eligible": "Retain raw highest-Sharpe challenger, explicitly unqualified; operational choice remains baseline",
+    "order": "Highest primary Sharpe, then lowest primary turnover, then lexical cell identifier",
+    "primary_sharpe_increment": 0.05,
+    "stress_scenarios": [
+      "10-0",
+      "5-1"
+    ],
+    "stress_sharpe": "strict improvement"
+  },
+  "selector": {
+    "allocation": "Unchanged macro-budget-duration-core-v2 projection, maximum entropy and weighted ERC over selected whole ETF rows.",
+    "baseline": "Exact saved unfiltered seven_sleeves targets; never recomputed through selection.",
+    "candidates": "Published price/liquidity admission AND qualified mapping AND group-specific score readiness; BIL/URTH excluded.",
+    "carry_through": "A union winner may retain exposure in another group where it lost or had no ready score; explicitly audited.",
+    "groups": [
+      "rate",
+      "credit",
+      "equity",
+      "precious_metals_inflation_linked",
+      "industrial_commodities",
+      "energy_commodities",
+      "food_commodities"
+    ],
+    "membership": "Every strictly positive qualified exposure fraction; no fitted membership cutoff or fractional sleeve trades.",
+    "missing": "No score imputation or old-score fallback here. No ready candidates means no group winner; report group coverage and cash.",
+    "monitoring": "Per-group score/rank/readiness/selection counts, union carry-through, pre/post-selection group coverage, projection errors, concentration, cash and turnover.",
+    "positivity": "Pure cross-sectional ordering; no absolute-positive-momentum gate.",
+    "projection_cache": "Bounded LRU keyed by exact unique exposure profiles and counts; no rounding. Parent v2 solves canonical rows once, asset budgets remapped to original ETF order; no source monkeypatch.",
+    "scores": "One finite scalar per ETF/group; higher is better; upstream fixed factors or frozen causal model.",
+    "status": "reviewed_pre_outcome",
+    "ties": "Descending exact score, then ascending lexical ticker; fixed width, no rank jitter.",
+    "union": "Keep whole ETF if selected in any group, preserving its entire original exposure row.",
+    "version": "seven-group-momentum-portfolio-v1",
+    "widths": {
+      "top2": "min(2, ready candidate count)",
+      "top_half": "ceil(ready candidate count / 2), minimum1 when any candidate"
+    }
+  },
+  "start": "2020-01-02",
+  "study": "seven-group-momentum-20261203-v1",
+  "test_sources": {
+    "tests\\test_prepare_seven_group_momentum.py": "db597a230b916585d5cda61473937fd988a9f5ac30bab0f3d567bbacd4a34074",
+    "tests\\test_seven_group_momentum_driver.py": "20e7e93919391ba3cb997809d2a198e910299f4bc41921d8eeada6b193090273",
+    "tests\\test_seven_group_momentum_models.py": "ff439e8d182704e0cffd944106e3b670a754dc3dd1a54409b1b74575f2713448",
+    "tests\\test_seven_group_momentum_portfolio.py": "ab9de08e363e808173d665b6e2f1393600150bb4df9a3a2b4811e55fe87d906c"
+  },
+  "timings": {
+    "monthly": {
+      "base": "monthly",
+      "threshold": null
+    },
+    "quarterly": {
+      "base": "quarterly",
+      "threshold": null
+    },
+    "quarterly_l1_0.10": {
+      "base": "quarterly",
+      "threshold": 0.1
+    },
+    "quarterly_l1_0.20": {
+      "base": "quarterly",
+      "threshold": 0.2
+    }
+  }
+}

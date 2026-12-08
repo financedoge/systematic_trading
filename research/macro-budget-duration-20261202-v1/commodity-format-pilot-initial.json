@@ -1,0 +1,29 @@
+{
+  "attempted": 4,
+  "complete": false,
+  "completed_at": "2026-12-02T15:31:29.766172+00:00",
+  "failures": [
+    {
+      "accession": "0001564590-19-017401",
+      "error": "ValueError: Accession missing or duplicated in public feed",
+      "symbol": "DBA"
+    },
+    {
+      "accession": "0001564590-19-017397",
+      "error": "ValueError: Missing/mismatched acceptance evidence",
+      "symbol": "DBC"
+    },
+    {
+      "accession": "0001193125-26-450292",
+      "error": "ValueError: Missing/mismatched acceptance evidence",
+      "symbol": "DBA"
+    },
+    {
+      "accession": "0001193125-26-450288",
+      "error": "ValueError: Missing/mismatched acceptance evidence",
+      "symbol": "DBC"
+    }
+  ],
+  "inventory_sha256": "63baadb2f181736f65aefa388eb36384f90fde2900fbc1510c4e89161eb46588",
+  "pilot_limit": 4
+}

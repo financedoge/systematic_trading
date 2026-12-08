@@ -1,0 +1,17 @@
+{
+  "artifacts": {
+    "research\\seven-group-momentum-20261203-v1\\latest-rank-table.csv": "cb7a6992fd011a84e37e333baa26f3c5662693872b567fb7e7061a364dde1371",
+    "research\\seven-group-momentum-20261203-v1\\model-choice-counts.png": "b80ddb1d5284db2bd5a7cfd5ffb765ed9e7b7584c8f3d712cfbbd9d8117cb39b",
+    "research\\seven-group-momentum-20261203-v1\\model-coefficients.png": "04170b07600f4bb80e584712d599f8e027e4bc7bbf22b41d8b43129dabe0318f",
+    "research\\seven-group-momentum-20261203-v1\\model-collinearity.png": "6f6c4fa7998bd13005c7acb07ba4d15557da648395d5a52ca6c02d919e10df59",
+    "research\\seven-group-momentum-20261203-v1\\model-diagnostics-summary.json": "fae9a742e19606b581b6f70927eda6cf1fe770afbee316a13a7f6a092dc31f2a",
+    "research\\seven-group-momentum-20261203-v1\\model-diagnostics.html": "5c342851bb596ca158abc3cd2260cb6a70626d2a9377035ca0c2e7d0f4f989e2",
+    "research\\seven-group-momentum-20261203-v1\\model-factor-ic.png": "4340acc62c59438fcd5984d2954ddbb84d5db273a52345ba5913b2ea8420f86b"
+  },
+  "created_at": "2026-12-02T17:04:19.149109+00:00",
+  "model_input_receipt_sha256": "5d8538ae27ba6f409c292e113aec5bf1d7631f885b60d88826c5cc2f4dfba538",
+  "score_receipt_sha256": "57cb3e4f6868d9da4c147b24a3fca32acf4306980529e563443b2bd323ebc2c1",
+  "selection_sha256": "d54bc13cd33bda49fab55b0b87cedc84768a526f9aec543e01b4cbff9e42dc81",
+  "source": "saved scores, fit receipts and labels only; no refit",
+  "symbols": 52
+}

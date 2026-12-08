@@ -1,0 +1,18 @@
+{
+  "documented": "The manual routes currency translation through GBP: divide the local value by GBP-to-local EXRATD, then multiply by GBP-to-target EXRATD. Daily rate types distinguish actual and carried values. Prices and dividends have separate currency fields.",
+  "edition": "February2011",
+  "formula": "USD_value = local_value / GBP_to_local * GBP_to_USD",
+  "limitations": [
+    "Historical vendor-authored manual corroborates observed current routing; does not certify current fixing time, point-in-time availability or revised values.",
+    "No inferred unit1 for North American prices; no FX conversion or research returns computed."
+  ],
+  "local_source": "D:\\projects\\systematic_trading\\var\\research\\p424-data-gates-20261122-v1\\docs\\compustat-manual.pdf",
+  "pages": [
+    86,
+    87,
+    88
+  ],
+  "sha256": "812e56c0208e61363de782763627364883b8314b1795f898d1e9501846563643",
+  "source_url": "https://library.unist.ac.kr/libguide/wp-content/uploads/sites/2/2018/11/compustat.pdf",
+  "title": "Standard & Poor\u2019s Compustat Xpressfeed: Using the Data"
+}

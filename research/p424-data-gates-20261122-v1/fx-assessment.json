@@ -1,0 +1,24 @@
+{
+  "counterpart": {
+    "expected_keys": 2626,
+    "invalid_rates": 0,
+    "missing_keys": 0,
+    "rows": 2626,
+    "type_counts": {
+      "AR": 2574,
+      "CF": 52
+    }
+  },
+  "cross_feed_mismatched_records": 0,
+  "global": {
+    "expected_keys": 2626,
+    "invalid_rates": 0,
+    "missing_keys": 0,
+    "rows": 2626,
+    "type_counts": {
+      "AR": 2574,
+      "CF": 52
+    }
+  },
+  "limitation": "Source coverage only. GBP cross-rate direction, rate type, fixing time and historical availability require documented qualification before any FX conversion."
+}

@@ -1,0 +1,785 @@
+{
+  "allocation_contract": "Seven broad budget groups. Capital/mandate grouping and overlapping economic factor sensitivities are separate ledgers. Never assert these groups are independent factors.",
+  "availability_contract": "Strict public_date before decision US-close date; latest eligible as-of report then latest public revision; latest unready blocks older ready. Expire after180 as-of days or120 public days. Capture time is separate; no current-weight backfill.",
+  "created_at": "2026-12-02T15:24:49.246311+00:00",
+  "duration_requirement": "Attach audited dated DV01/effective duration and tenor/currency detail from the separate duration provider to every relevant fixed-income ETF, including credit, TIP and agency MBS. Do not simply multiply inverse-volatility allocation by inverse duration; test isolated duration budget/cap against matched covariance baseline.",
+  "fractional_contract": {
+    "AGG": "Dated debt market value: UST/USGA/USGSE to rate; CORP/MUN/NUSS and explicit corporate or DBT REIT conditional issuers to credit; SN/CORP only when explicit debtSec fixed coupon, maturity and annualized rate exist to broad credit with structured-payoff residual. No inferred unobserved underlying or issuer-name guesses. Exclude STIV and flagged lending collateral; preserve all amounts. Any unclassified value above $0.005 per position leaves the snapshot unready.",
+    "MBB": "Agency mortgage-backed pass-throughs belong to rate mandate with explicit option/prepayment residual. Known non-agency exposures belong to credit. Record both mapping coverage and fund DV01; do not infer zero credit/OAS risk from agency label.",
+    "ambiguity": "Food means agricultural food/feed/livestock commodities under this proposal; cotton is industrial fiber. PM uses financial mandate, so silver/platinum remain PM despite industrial uses.",
+    "commodities": "Allocate economic exposure using futures notional by underlying commodity, not futures mark-to-market value or collateral market value. Commodity collateral is not counted as an additional100% rate budget; separately report its rate sensitivity and cash yield.",
+    "commodity_dictionary": {
+      "energy": [
+        "WTI",
+        "Brent",
+        "Gas Oil",
+        "Ultra-Low Sulphur Diesel",
+        "RBOB Gasoline",
+        "Natural Gas"
+      ],
+      "food": [
+        "Corn",
+        "Wheat",
+        "Kansas Wheat",
+        "Soybeans",
+        "Soybean Meal",
+        "Soybean Oil",
+        "Sugar",
+        "Cocoa",
+        "Coffee",
+        "Feeder Cattle",
+        "Live Cattle",
+        "Lean Hogs"
+      ],
+      "industrial": [
+        "Aluminum",
+        "Zinc",
+        "Copper",
+        "COMEX Copper",
+        "Copper Grade A",
+        "Lead",
+        "Nickel",
+        "Cotton"
+      ],
+      "precious": [
+        "Gold",
+        "Silver",
+        "Platinum"
+      ]
+    },
+    "reconciliation": "Store raw NAV-relative exposures and signed derivative notionals. A separately declared budget-normalized matrix may divide positive classified notional by its identified sum, but must retain leverage ratio, residual and unknown coverage; cannot call normalized numbers raw holdings."
+  },
+  "groups": [
+    "rate",
+    "credit",
+    "equity",
+    "precious_metals_inflation_linked",
+    "industrial_commodities",
+    "energy_commodities",
+    "food_commodities"
+  ],
+  "mixed_fund_control_options": [
+    "Primary: audited dated holdings/notional mapping with explicit missing dates.",
+    "Matched no-mixed-funds control to quantify dependence on AGG/DBC/DBA; retain these candidates in coverage inventory, leave their intended budgets cash without reselecting in withholding stress.",
+    "If separately predeclared: past-only constrained return-based loadings on audited pure ETF anchors for AGG/DBC/DBA, frozen training window/regularization/readiness and residual model. Label as economic proxies, not holdings. No performance-selected mapping.",
+    "Broad agriculture semantic control: DBA agriculture includes cotton; label food/agriculture explicitly rather than implying literal food."
+  ],
+  "portfolio_fitted": false,
+  "retained_holdings_audit": "Existing P4.24 SEC and P4.21 WRDS archives cover29 equity ETFs. Their2024\u201326 quarterly equity evidence is reusable for equity mandate checks, not AGG/MBB/DBC historical fractions. New bond N-PORT qualification is in progress; inventory contains AGG S000004362,MBB S000013702,IBND S000028947.",
+  "reuse_review": {
+    "asset_searches": {
+      "DV01": [],
+      "commodity": [],
+      "duration": [],
+      "holdings": []
+    },
+    "new_version_needed": [
+      "dated_underlying_group_exposures",
+      "dated_fixed_income_rate_sensitivity"
+    ],
+    "no_runtime_registration": true,
+    "reused_local_inputs": {
+      "research/class-vol-net-20261103-v1/construction.json": "663f233086cc41464a3729b0dc6379911b6e9bde2145bfcc9504028de98611ac",
+      "research/macro-duration-feasibility-20261202-v1/inventory.json": "7277cf6da933aa6847c97242913b8293a5d8938b316712568a5b6eb640661eb8",
+      "research/p421-wrds-holdings-coverage-20261107-v1/results.md": "cd26f508c83f6b83661bd6b0a677ab0f74c6fa914f78ce73a58d59e1b5804365",
+      "research/p424-holdings-20261122-v1/report.md": "526f7e874a1df00f26d128f1e744b69c392d7ee87018dc77a358834802447498",
+      "var/research/macro-weather-20261202-v1/recipe.json": "9e47f50539ef9d29b3e02fd65ed34edd4fa7a425b23da89c73f5a4645046868a"
+    }
+  },
+  "schema_version": 1,
+  "source_receipt": "mapping-source-receipt.json",
+  "status": "Declared mandate and economic-assignment policy; dated observations separately qualified/published before any portfolio outcomes",
+  "study": "macro-budget-duration-20261202-v1",
+  "symbol_count": 52,
+  "symbols": {
+    "AGG": {
+      "budget_groups": [
+        "rate",
+        "credit"
+      ],
+      "governed_parent_class": "aggregate_us",
+      "mapping_kind": "dated_fractional_required",
+      "missing": "Construction unavailable for this ETF/date until an admitted dated mapping exists; retain candidate and mark the gap, never fill with current holdings.",
+      "name": "iShares Core U.S. Aggregate Bond ETF",
+      "resolver": "dated_nport_underlying_values",
+      "static_budget_fractions": null,
+      "symbol": "AGG"
+    },
+    "BIL": {
+      "budget_groups": [
+        "rate"
+      ],
+      "mapping_kind": "cash_reference",
+      "name": "State Street SPDR Bloomberg 1-3 Month T-Bill ETF",
+      "portfolio_role": "Existing cash benchmark; not a risky seven-budget competitor unless a new protocol explicitly changes its role.",
+      "static_budget_fractions": {
+        "rate": 1.0
+      },
+      "symbol": "BIL"
+    },
+    "CORN": {
+      "budget_groups": [
+        "food_commodities"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "commodity_agriculture",
+      "mapping_kind": "mandate_bucket",
+      "name": "Teucrium Corn Fund ETV",
+      "static_budget_fractions": {
+        "food_commodities": 1.0
+      },
+      "symbol": "CORN"
+    },
+    "CPER": {
+      "budget_groups": [
+        "industrial_commodities"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "commodity_base_metals",
+      "mapping_kind": "mandate_bucket",
+      "name": "United States Copper Index Fund ETV",
+      "static_budget_fractions": {
+        "industrial_commodities": 1.0
+      },
+      "symbol": "CPER"
+    },
+    "DBA": {
+      "budget_groups": [
+        "industrial_commodities",
+        "food_commodities"
+      ],
+      "governed_parent_class": "commodity_agriculture",
+      "mapping_kind": "dated_fractional_required",
+      "missing": "Construction unavailable for this ETF/date until an admitted dated mapping exists; retain candidate and mark the gap, never fill with current holdings.",
+      "name": "Invesco DB Agriculture Fund",
+      "resolver": "dated_10q_10k_commodity_notional",
+      "static_budget_fractions": null,
+      "symbol": "DBA"
+    },
+    "DBB": {
+      "budget_groups": [
+        "industrial_commodities"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "commodity_base_metals",
+      "mapping_kind": "mandate_bucket",
+      "name": "Invesco DB Base Metals Fund",
+      "static_budget_fractions": {
+        "industrial_commodities": 1.0
+      },
+      "symbol": "DBB"
+    },
+    "DBC": {
+      "budget_groups": [
+        "precious_metals_inflation_linked",
+        "industrial_commodities",
+        "energy_commodities",
+        "food_commodities"
+      ],
+      "governed_parent_class": "commodity_broad_parent",
+      "mapping_kind": "dated_fractional_required",
+      "missing": "Construction unavailable for this ETF/date until an admitted dated mapping exists; retain candidate and mark the gap, never fill with current holdings.",
+      "name": "Invesco DB Commodity Index Tracking Fund",
+      "resolver": "dated_10q_10k_commodity_notional",
+      "static_budget_fractions": null,
+      "symbol": "DBC"
+    },
+    "EEM": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_emerging_parent",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares MSCI Emerging Markets ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "EEM"
+    },
+    "EFA": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_developed_ex_us_parent",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares MSCI EAFE ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "EFA"
+    },
+    "EMB": {
+      "budget_groups": [
+        "credit"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "credit_emerging_usd",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares J.P. Morgan USD Emerging Markets Bond ETF",
+      "risk_note": "Emerging sovereign/sovereign-related spread and default exposure motivates credit bucket; local/global rate and FX exposures remain overlapping and require duration/FX diagnostics.",
+      "static_budget_fractions": {
+        "credit": 1.0
+      },
+      "symbol": "EMB"
+    },
+    "EWA": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_australia",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares MSCI Australia ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "EWA"
+    },
+    "EWC": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_canada",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares MSCI Canada ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "EWC"
+    },
+    "EWG": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_europe",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares MSCI Germany ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "EWG"
+    },
+    "EWH": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_hong_kong",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares MSCI Hong Kong ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "EWH"
+    },
+    "EWJ": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_asia_ex_china",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares MSCI Japan ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "EWJ"
+    },
+    "EWT": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_asia_ex_china",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares MSCI Taiwan ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "EWT"
+    },
+    "EWU": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_europe",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares MSCI United Kingdom ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "EWU"
+    },
+    "EWY": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_asia_ex_china",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares MSCI South Korea ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "EWY"
+    },
+    "GLD": {
+      "budget_groups": [
+        "precious_metals_inflation_linked"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "commodity_precious",
+      "mapping_kind": "mandate_bucket",
+      "name": "SPDR Gold Shares",
+      "static_budget_fractions": {
+        "precious_metals_inflation_linked": 1.0
+      },
+      "symbol": "GLD"
+    },
+    "HYG": {
+      "budget_groups": [
+        "credit"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "credit_usd_high_yield",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares iBoxx $ High Yield Corporate Bond ETF",
+      "risk_note": "Corporate credit bucket does not remove interest-rate exposure; attach dated duration/rate sensitivities as an overlapping constraint, not another capital allocation.",
+      "static_budget_fractions": {
+        "credit": 1.0
+      },
+      "symbol": "HYG"
+    },
+    "IAT": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_us",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares U.S. Regional Banks ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "IAT"
+    },
+    "IBB": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_us",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares Biotechnology ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "IBB"
+    },
+    "IBND": {
+      "budget_groups": [
+        "credit"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "credit_ex_us_unhedged",
+      "mapping_kind": "mandate_bucket",
+      "name": "State Street SPDR Bloomberg International Corporate Bond ETF",
+      "risk_note": "Corporate credit bucket does not remove interest-rate exposure; attach dated duration/rate sensitivities as an overlapping constraint, not another capital allocation.",
+      "static_budget_fractions": {
+        "credit": 1.0
+      },
+      "symbol": "IBND"
+    },
+    "IEF": {
+      "budget_groups": [
+        "rate"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "sovereign_us",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares 7-10 Year Treasury Bond ETF",
+      "static_budget_fractions": {
+        "rate": 1.0
+      },
+      "symbol": "IEF"
+    },
+    "IGOV": {
+      "budget_groups": [
+        "rate"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "sovereign_developed_ex_us",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares International Treasury Bond ETF",
+      "risk_note": "Developed non-US sovereigns; local yield-curve and unhedged USD FX risk, not a US Treasury clone.",
+      "static_budget_fractions": {
+        "rate": 1.0
+      },
+      "symbol": "IGOV"
+    },
+    "INDA": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_asia_ex_china",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares MSCI India ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "INDA"
+    },
+    "ITA": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_us",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares U.S. Aerospace & Defense ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "ITA"
+    },
+    "IWM": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_us",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares Russell 2000 ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "IWM"
+    },
+    "LEMB": {
+      "budget_groups": [
+        "credit"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "credit_emerging_local",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares J.P. Morgan EM Local Currency Bond ETF",
+      "risk_note": "Emerging sovereign/sovereign-related spread and default exposure motivates credit bucket; local/global rate and FX exposures remain overlapping and require duration/FX diagnostics.",
+      "static_budget_fractions": {
+        "credit": 1.0
+      },
+      "symbol": "LEMB"
+    },
+    "LQD": {
+      "budget_groups": [
+        "credit"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "credit_usd_investment_grade",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares iBoxx $ Investment Grade Corporate Bond ETF",
+      "risk_note": "Corporate credit bucket does not remove interest-rate exposure; attach dated duration/rate sensitivities as an overlapping constraint, not another capital allocation.",
+      "static_budget_fractions": {
+        "credit": 1.0
+      },
+      "symbol": "LQD"
+    },
+    "MBB": {
+      "budget_groups": [
+        "rate"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "securitized_us",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares MBS ETF",
+      "risk_note": "US agency MBS: classify agency pass-through mandate under rate, retaining prepayment, convexity, option-spread and agency-credit flags. Not pure government duration. Non-agency/unknown material lines require explicit review.",
+      "static_budget_fractions": {
+        "rate": 1.0
+      },
+      "symbol": "MBB"
+    },
+    "MCHI": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_china",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares MSCI China ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "MCHI"
+    },
+    "MDY": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_us",
+      "mapping_kind": "mandate_bucket",
+      "name": "State Street SPDR S&P MIDCAP 400 ETF Trust",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "MDY"
+    },
+    "PPLT": {
+      "budget_groups": [
+        "precious_metals_inflation_linked"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "commodity_precious",
+      "mapping_kind": "mandate_bucket",
+      "name": "abrdn Physical Platinum Shares ETF",
+      "risk_note": "Precious-metals mandate bucket despite industrial-demand channels; grouping does not assert an exclusive macro driver.",
+      "static_budget_fractions": {
+        "precious_metals_inflation_linked": 1.0
+      },
+      "symbol": "PPLT"
+    },
+    "SHY": {
+      "budget_groups": [
+        "rate"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "sovereign_us",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares 1-3 Year Treasury Bond ETF",
+      "static_budget_fractions": {
+        "rate": 1.0
+      },
+      "symbol": "SHY"
+    },
+    "SLV": {
+      "budget_groups": [
+        "precious_metals_inflation_linked"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "commodity_precious",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares Silver Trust",
+      "risk_note": "Precious-metals mandate bucket despite industrial-demand channels; grouping does not assert an exclusive macro driver.",
+      "static_budget_fractions": {
+        "precious_metals_inflation_linked": 1.0
+      },
+      "symbol": "SLV"
+    },
+    "SOXX": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_us",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares Semiconductor ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "SOXX"
+    },
+    "SPY": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_us",
+      "mapping_kind": "mandate_bucket",
+      "name": "State Street SPDR S&P 500 ETF Trust",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "SPY"
+    },
+    "TIP": {
+      "budget_groups": [
+        "precious_metals_inflation_linked"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "inflation_linked_us",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares TIPS Bond ETF",
+      "risk_note": "User-directed PM+inflation-linked group; Treasury real-rate duration remains an overlapping rate sensitivity. Do not call TIP zero-duration or equivalent to gold.",
+      "static_budget_fractions": {
+        "precious_metals_inflation_linked": 1.0
+      },
+      "symbol": "TIP"
+    },
+    "TLT": {
+      "budget_groups": [
+        "rate"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "sovereign_us",
+      "mapping_kind": "mandate_bucket",
+      "name": "iShares 20+ Year Treasury Bond ETF",
+      "static_budget_fractions": {
+        "rate": 1.0
+      },
+      "symbol": "TLT"
+    },
+    "USO": {
+      "budget_groups": [
+        "energy_commodities"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "commodity_energy",
+      "mapping_kind": "mandate_bucket",
+      "name": "United States Oil Fund",
+      "static_budget_fractions": {
+        "energy_commodities": 1.0
+      },
+      "symbol": "USO"
+    },
+    "VGK": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_europe",
+      "mapping_kind": "mandate_bucket",
+      "name": "Vanguard FTSEEuropean ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "VGK"
+    },
+    "WEAT": {
+      "budget_groups": [
+        "food_commodities"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "commodity_agriculture",
+      "mapping_kind": "mandate_bucket",
+      "name": "Teucrium Wheat Fund ETV",
+      "static_budget_fractions": {
+        "food_commodities": 1.0
+      },
+      "symbol": "WEAT"
+    },
+    "XLB": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_us",
+      "mapping_kind": "mandate_bucket",
+      "name": "State Street Materials Select Sector SPDR ETF",
+      "risk_note": "Company equities remain equity; industry theme does not convert shares into commodity-futures exposure.",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "XLB"
+    },
+    "XLC": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_us",
+      "mapping_kind": "mandate_bucket",
+      "name": "State Street Communication Services Select Sector SPDR ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "XLC"
+    },
+    "XLE": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_us",
+      "mapping_kind": "mandate_bucket",
+      "name": "State Street Energy Select Sector SPDR ETF",
+      "risk_note": "Company equities remain equity; industry theme does not convert shares into commodity-futures exposure.",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "XLE"
+    },
+    "XLI": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_us",
+      "mapping_kind": "mandate_bucket",
+      "name": "State Street Industrial Select Sector SPDR ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "XLI"
+    },
+    "XLK": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_us",
+      "mapping_kind": "mandate_bucket",
+      "name": "State Street Technology Select Sector SPDR ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "XLK"
+    },
+    "XLP": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_us",
+      "mapping_kind": "mandate_bucket",
+      "name": "State Street Consumer Staples Select Sector SPDR ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "XLP"
+    },
+    "XLU": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_us",
+      "mapping_kind": "mandate_bucket",
+      "name": "State Street Utilities Select Sector SPDR ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "XLU"
+    },
+    "XLV": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_us",
+      "mapping_kind": "mandate_bucket",
+      "name": "State Street Health Care Select Sector SPDR ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "XLV"
+    },
+    "XLY": {
+      "budget_groups": [
+        "equity"
+      ],
+      "classification_is_pure_factor_exposure": false,
+      "governed_parent_class": "equity_us",
+      "mapping_kind": "mandate_bucket",
+      "name": "State Street Consumer Discretionary Select Sector SPDR ETF",
+      "static_budget_fractions": {
+        "equity": 1.0
+      },
+      "symbol": "XLY"
+    }
+  }
+}

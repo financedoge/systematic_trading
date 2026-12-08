@@ -1,12 +1,13 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
 from typing import Mapping, Protocol, Sequence
 
 from systematic_trading.domain.market import Instrument, PriceBar
 from systematic_trading.domain.portfolio import AllocationTarget
+from systematic_trading.signals.workspace import FeatureWorkspace
 
 
 @dataclass(frozen=True)
@@ -15,9 +16,12 @@ class SignalContext:
     instruments: Mapping[str, Instrument]
     bars_by_symbol: Mapping[str, Sequence[PriceBar]]
     trade_dates: Sequence[date]
+    feature_workspace: FeatureWorkspace | None = field(default=None, repr=False, compare=False)
 
 
     def __post_init__(self) -> None:
+        if self.feature_workspace is not None and self.feature_workspace.as_of != self.as_of:
+            raise ValueError("Feature workspace belongs to a different decision date")
         # A signal cannot see the execution-day close, or any future bars.
         object.__setattr__(self, "bars_by_symbol", {
             symbol: tuple(bar for bar in bars if bar.trade_date < self.as_of)

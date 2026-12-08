@@ -1,0 +1,28 @@
+{
+  "completed_at": "2026-12-02T16:51:13.373678+00:00",
+  "derived_from": "independent-all-validation.json",
+  "derived_from_sha256": "d260805d4bab9e78ba74b1291f7ce6287b285af7b7b653254ab14e03522d2da6",
+  "results": {
+    "scores": {
+      "checks": [
+        "Independent endpoint factors/internal gaps/tie ranks/common readiness",
+        "Origin-fixed whole-group labels and exposure-weighted centering",
+        "Trailing60 calendar months and21-session post-maturity embargo",
+        "Exact distinct-date/group/ETF sample counts and fallback",
+        "Saved40-coefficient ridge normal equations without refitting",
+        "Daily fixed monthly coefficients and causal inference"
+      ],
+      "days": 3749,
+      "first_qualified_fit": "2015-03-31",
+      "maximum_normal_equation_residual": 5.5294310796760726e-18,
+      "monthly_fit_dates": 179,
+      "qualified_fits": 423,
+      "symbols": 52
+    }
+  },
+  "score_receipt_sha256": "57cb3e4f6868d9da4c147b24a3fca32acf4306980529e563443b2bd323ebc2c1",
+  "stage": "scores",
+  "status": "passed",
+  "target_receipt_sha256": "cef04e38b224625273d75ed2d4dba131862b47b34d4da274126af02436374801",
+  "validator_sha256": "1e9165884c8e59fe12ac02f3aebbe0cec251db19acf107fae11add0b37b7d9f6"
+}

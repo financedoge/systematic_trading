@@ -1,0 +1,747 @@
+{
+  "created_at": "2026-12-02T15:30:49.617946+00:00",
+  "portfolio_fitted": false,
+  "query": {
+    "ciks": {
+      "DBA": 1383082,
+      "DBC": 1328237
+    },
+    "filed_through": "2026-11-30",
+    "forms": [
+      "10-K",
+      "10-Q",
+      "10-K/A",
+      "10-Q/A"
+    ],
+    "report_from": "2019-01-01"
+  },
+  "records": {
+    "DBA": [
+      {
+        "accession": "0001564590-19-017401",
+        "as_of": "2019-03-31",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2019-05-09",
+        "filing": "10-Q",
+        "primary_document": "dba-10q_20190331.htm",
+        "submissions_acceptance": "2019-05-08T22:36:40.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0001564590-19-030295",
+        "as_of": "2019-06-30",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2019-08-08",
+        "filing": "10-Q",
+        "primary_document": "dba-10q_20190630.htm",
+        "submissions_acceptance": "2019-08-08T00:07:11.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0001564590-19-042257",
+        "as_of": "2019-09-30",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2019-11-08",
+        "filing": "10-Q",
+        "primary_document": "dba-10q_20190930.htm",
+        "submissions_acceptance": "2019-11-08T21:09:53.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0001564590-20-007550",
+        "as_of": "2019-12-31",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2020-02-28",
+        "filing": "10-K",
+        "primary_document": "dba-10k_20191231.htm",
+        "submissions_acceptance": "2020-02-28T00:53:43.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0001564590-20-023036",
+        "as_of": "2020-03-31",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2020-05-08",
+        "filing": "10-Q",
+        "primary_document": "dba-10q_20200331.htm",
+        "submissions_acceptance": "2020-05-07T21:51:00.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0001564590-20-037955",
+        "as_of": "2020-06-30",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2020-08-07",
+        "filing": "10-Q",
+        "primary_document": "dba-10q_20200630.htm",
+        "submissions_acceptance": "2020-08-06T22:45:14.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0001564590-20-051524",
+        "as_of": "2020-09-30",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2020-11-06",
+        "filing": "10-Q",
+        "primary_document": "dba-10q_20200930.htm",
+        "submissions_acceptance": "2020-11-05T23:15:02.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0001564590-21-009013",
+        "as_of": "2020-12-31",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2021-02-26",
+        "filing": "10-K",
+        "primary_document": "dba-10k_20201231.htm",
+        "submissions_acceptance": "2021-02-25T23:10:31.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0001564590-21-025150",
+        "as_of": "2021-03-31",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2021-05-07",
+        "filing": "10-Q",
+        "primary_document": "dba-10q_20210331.htm",
+        "submissions_acceptance": "2021-05-06T21:59:17.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0001564590-21-041769",
+        "as_of": "2021-06-30",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2021-08-06",
+        "filing": "10-Q",
+        "primary_document": "dba-10q_20210630.htm",
+        "submissions_acceptance": "2021-08-05T22:04:19.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0001564590-21-054592",
+        "as_of": "2021-09-30",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2021-11-05",
+        "filing": "10-Q",
+        "primary_document": "dba-10q_20210930.htm",
+        "submissions_acceptance": "2021-11-04T21:40:06.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0001564590-22-006807",
+        "as_of": "2021-12-31",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2022-02-25",
+        "filing": "10-K",
+        "primary_document": "dba-10k_20211231.htm",
+        "submissions_acceptance": "2022-02-24T22:56:40.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0001564590-22-018347",
+        "as_of": "2022-03-31",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2022-05-06",
+        "filing": "10-Q",
+        "primary_document": "dba-10q_20220331.htm",
+        "submissions_acceptance": "2022-05-05T21:44:36.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0001564590-22-028070",
+        "as_of": "2022-06-30",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2022-08-05",
+        "filing": "10-Q",
+        "primary_document": "dba-10q_20220630.htm",
+        "submissions_acceptance": "2022-08-04T23:00:36.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0001564590-22-036649",
+        "as_of": "2022-09-30",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2022-11-04",
+        "filing": "10-Q",
+        "primary_document": "dba-10q_20220930.htm",
+        "submissions_acceptance": "2022-11-03T21:47:21.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0001564590-23-002352",
+        "as_of": "2022-12-31",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2023-02-24",
+        "filing": "10-K",
+        "primary_document": "dba-10k_20221231.htm",
+        "submissions_acceptance": "2023-02-24T01:51:25.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0000950170-23-018999",
+        "as_of": "2023-03-31",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2023-05-09",
+        "filing": "10-Q",
+        "primary_document": "dba-20230331.htm",
+        "submissions_acceptance": "2023-05-08T22:42:01.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0000950170-23-038210",
+        "as_of": "2023-06-30",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2023-08-04",
+        "filing": "10-Q",
+        "primary_document": "dba-20230630.htm",
+        "submissions_acceptance": "2023-08-03T22:28:37.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0000950170-23-060441",
+        "as_of": "2023-09-30",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2023-11-08",
+        "filing": "10-Q",
+        "primary_document": "dba-20230930.htm",
+        "submissions_acceptance": "2023-11-07T22:41:56.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0000950170-24-019060",
+        "as_of": "2023-12-31",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2024-02-23",
+        "filing": "10-K",
+        "primary_document": "dba-20231231.htm",
+        "submissions_acceptance": "2024-02-23T02:16:39.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0000950170-24-054963",
+        "as_of": "2024-03-31",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2024-05-08",
+        "filing": "10-Q",
+        "primary_document": "dba-20240331.htm",
+        "submissions_acceptance": "2024-05-08T00:13:08.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0000950170-24-092124",
+        "as_of": "2024-06-30",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2024-08-07",
+        "filing": "10-Q",
+        "primary_document": "dba-20240630.htm",
+        "submissions_acceptance": "2024-08-06T22:43:55.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0000950170-24-122588",
+        "as_of": "2024-09-30",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2024-11-07",
+        "filing": "10-Q",
+        "primary_document": "dba-20240930.htm",
+        "submissions_acceptance": "2024-11-06T23:46:40.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0000950170-25-027262",
+        "as_of": "2024-12-31",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2025-02-26",
+        "filing": "10-K",
+        "primary_document": "dba-20241231.htm",
+        "submissions_acceptance": "2025-02-26T02:35:25.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0000950170-25-067168",
+        "as_of": "2025-03-31",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2025-05-08",
+        "filing": "10-Q",
+        "primary_document": "dba-20250331.htm",
+        "submissions_acceptance": "2025-05-08T21:04:17.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0000950170-25-105189",
+        "as_of": "2025-06-30",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2025-08-07",
+        "filing": "10-Q",
+        "primary_document": "dba-20250630.htm",
+        "submissions_acceptance": "2025-08-07T20:51:43.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0001193125-25-270326",
+        "as_of": "2025-09-30",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2025-11-07",
+        "filing": "10-Q",
+        "primary_document": "dba-20250930.htm",
+        "submissions_acceptance": "2025-11-07T00:05:58.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0001193125-26-083545",
+        "as_of": "2025-12-31",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2026-03-02",
+        "filing": "10-K",
+        "primary_document": "dba-20251231.htm",
+        "submissions_acceptance": "2026-02-27T23:45:32.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0001193125-26-209736",
+        "as_of": "2026-03-31",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2026-05-07",
+        "filing": "10-Q",
+        "primary_document": "dba-20260331.htm",
+        "submissions_acceptance": "2026-05-06T23:52:39.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0001193125-26-338709",
+        "as_of": "2026-06-30",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2026-08-07",
+        "filing": "10-Q",
+        "primary_document": "dba-20260630.htm",
+        "submissions_acceptance": "2026-08-06T23:25:54.000Z",
+        "symbol": "DBA"
+      },
+      {
+        "accession": "0001193125-26-450292",
+        "as_of": "2026-09-30",
+        "cik": 1383082,
+        "company_name": "INVESCO DB AGRICULTURE FUND",
+        "filed": "2026-11-06",
+        "filing": "10-Q",
+        "primary_document": "dba-20260930.htm",
+        "submissions_acceptance": "2026-11-05T22:51:05.000Z",
+        "symbol": "DBA"
+      }
+    ],
+    "DBC": [
+      {
+        "accession": "0001564590-19-017397",
+        "as_of": "2019-03-31",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2019-05-09",
+        "filing": "10-Q",
+        "primary_document": "dbc-10q_20190331.htm",
+        "submissions_acceptance": "2019-05-08T22:35:54.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0001564590-19-030303",
+        "as_of": "2019-06-30",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2019-08-08",
+        "filing": "10-Q",
+        "primary_document": "dbc-10q_20190630.htm",
+        "submissions_acceptance": "2019-08-08T00:11:52.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0001564590-19-042234",
+        "as_of": "2019-09-30",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2019-11-08",
+        "filing": "10-Q",
+        "primary_document": "dbc-10q_20190930.htm",
+        "submissions_acceptance": "2019-11-08T20:58:26.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0001564590-20-007544",
+        "as_of": "2019-12-31",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2020-02-28",
+        "filing": "10-K",
+        "primary_document": "dbc-10k_20191231.htm",
+        "submissions_acceptance": "2020-02-28T00:48:02.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0001564590-20-023040",
+        "as_of": "2020-03-31",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2020-05-08",
+        "filing": "10-Q",
+        "primary_document": "dbc-10q_20200331.htm",
+        "submissions_acceptance": "2020-05-07T21:52:43.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0001564590-20-037948",
+        "as_of": "2020-06-30",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2020-08-07",
+        "filing": "10-Q",
+        "primary_document": "dbc-10q_20200630.htm",
+        "submissions_acceptance": "2020-08-06T22:40:11.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0001564590-20-051522",
+        "as_of": "2020-09-30",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2020-11-06",
+        "filing": "10-Q",
+        "primary_document": "dbc-10q_20200930.htm",
+        "submissions_acceptance": "2020-11-05T23:10:59.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0001564590-21-009012",
+        "as_of": "2020-12-31",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2021-02-26",
+        "filing": "10-K",
+        "primary_document": "dbc-10k_20201231.htm",
+        "submissions_acceptance": "2021-02-25T23:10:38.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0001564590-21-025136",
+        "as_of": "2021-03-31",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2021-05-07",
+        "filing": "10-Q",
+        "primary_document": "dbc-10q_20210331.htm",
+        "submissions_acceptance": "2021-05-06T21:51:04.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0001564590-21-041770",
+        "as_of": "2021-06-30",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2021-08-06",
+        "filing": "10-Q",
+        "primary_document": "dbc-10q_20210630.htm",
+        "submissions_acceptance": "2021-08-05T22:05:30.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0001564590-21-054584",
+        "as_of": "2021-09-30",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2021-11-05",
+        "filing": "10-Q",
+        "primary_document": "dbc-10q_20210930.htm",
+        "submissions_acceptance": "2021-11-04T21:35:25.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0001564590-22-006805",
+        "as_of": "2021-12-31",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2022-02-25",
+        "filing": "10-K",
+        "primary_document": "dbc-10k_20211231.htm",
+        "submissions_acceptance": "2022-02-24T22:55:40.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0001564590-22-018343",
+        "as_of": "2022-03-31",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2022-05-06",
+        "filing": "10-Q",
+        "primary_document": "dbc-10q_20220331.htm",
+        "submissions_acceptance": "2022-05-05T21:41:44.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0001564590-22-028068",
+        "as_of": "2022-06-30",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2022-08-05",
+        "filing": "10-Q",
+        "primary_document": "dbc-10q_20220630.htm",
+        "submissions_acceptance": "2022-08-04T22:59:42.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0001564590-22-036651",
+        "as_of": "2022-09-30",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2022-11-04",
+        "filing": "10-Q",
+        "primary_document": "dbc-10q_20220930.htm",
+        "submissions_acceptance": "2022-11-03T21:47:55.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0001564590-23-002358",
+        "as_of": "2022-12-31",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2023-02-24",
+        "filing": "10-K",
+        "primary_document": "dbc-10k_20221231.htm",
+        "submissions_acceptance": "2023-02-24T01:59:15.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0000950170-23-018982",
+        "as_of": "2023-03-31",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2023-05-09",
+        "filing": "10-Q",
+        "primary_document": "dbc-20230331.htm",
+        "submissions_acceptance": "2023-05-08T22:32:38.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0000950170-23-038194",
+        "as_of": "2023-06-30",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2023-08-04",
+        "filing": "10-Q",
+        "primary_document": "dbc-20230630.htm",
+        "submissions_acceptance": "2023-08-03T22:20:13.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0000950170-23-060444",
+        "as_of": "2023-09-30",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2023-11-08",
+        "filing": "10-Q",
+        "primary_document": "dbc-20230930.htm",
+        "submissions_acceptance": "2023-11-07T22:43:10.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0000950170-24-019059",
+        "as_of": "2023-12-31",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2024-02-23",
+        "filing": "10-K",
+        "primary_document": "dbc-20231231.htm",
+        "submissions_acceptance": "2024-02-23T02:16:20.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0000950170-24-054964",
+        "as_of": "2024-03-31",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2024-05-08",
+        "filing": "10-Q",
+        "primary_document": "dbc-20240331.htm",
+        "submissions_acceptance": "2024-05-08T00:13:39.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0000950170-24-092107",
+        "as_of": "2024-06-30",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2024-08-07",
+        "filing": "10-Q",
+        "primary_document": "dbc-20240630.htm",
+        "submissions_acceptance": "2024-08-06T22:29:42.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0000950170-24-122592",
+        "as_of": "2024-09-30",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2024-11-07",
+        "filing": "10-Q",
+        "primary_document": "dbc-20240930.htm",
+        "submissions_acceptance": "2024-11-06T23:49:50.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0000950170-25-027261",
+        "as_of": "2024-12-31",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2025-02-26",
+        "filing": "10-K",
+        "primary_document": "dbc-20241231.htm",
+        "submissions_acceptance": "2025-02-26T02:34:45.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0000950170-25-067157",
+        "as_of": "2025-03-31",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2025-05-08",
+        "filing": "10-Q",
+        "primary_document": "dbc-20250331.htm",
+        "submissions_acceptance": "2025-05-08T21:02:08.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0000950170-25-105193",
+        "as_of": "2025-06-30",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2025-08-07",
+        "filing": "10-Q",
+        "primary_document": "dbc-20250630.htm",
+        "submissions_acceptance": "2025-08-07T20:52:08.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0001193125-25-270307",
+        "as_of": "2025-09-30",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2025-11-07",
+        "filing": "10-Q",
+        "primary_document": "dbc-20250930.htm",
+        "submissions_acceptance": "2025-11-06T23:56:54.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0001193125-26-083563",
+        "as_of": "2025-12-31",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2026-03-02",
+        "filing": "10-K",
+        "primary_document": "dbc-20251231.htm",
+        "submissions_acceptance": "2026-02-27T23:50:27.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0001193125-26-209724",
+        "as_of": "2026-03-31",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2026-05-07",
+        "filing": "10-Q",
+        "primary_document": "dbc-20260331.htm",
+        "submissions_acceptance": "2026-05-06T23:47:43.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0001193125-26-338697",
+        "as_of": "2026-06-30",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2026-08-07",
+        "filing": "10-Q",
+        "primary_document": "dbc-20260630.htm",
+        "submissions_acceptance": "2026-08-06T23:21:53.000Z",
+        "symbol": "DBC"
+      },
+      {
+        "accession": "0001193125-26-450288",
+        "as_of": "2026-09-30",
+        "cik": 1328237,
+        "company_name": "Invesco DB Commodity Index Tracking Fund",
+        "filed": "2026-11-06",
+        "filing": "10-Q",
+        "primary_document": "dbc-20260930.htm",
+        "submissions_acceptance": "2026-11-05T22:50:06.000Z",
+        "symbol": "DBC"
+      }
+    ]
+  },
+  "references": {
+    "DBA": [
+      {
+        "body": "var\\research\\macro-group-source-20261202-v1\\DBA-submissions.gz",
+        "body_sha256": "fbe54aeebf01747bdacc7d17ca707df71c9e4318bc3189e16e1b542c6f4ce1f8",
+        "metadata": {
+          "byte_basis": "decoded HTTP entity body",
+          "bytes": 54690,
+          "content_encoding": "gzip",
+          "content_type": "application/json",
+          "requested_at": "2026-12-02T15:30:48.374622+00:00",
+          "retrieved_at": "2026-12-02T15:30:49.612441+00:00",
+          "sha256": "86b315ab3689b4f23574602409e99b623382e4e6f107399db13586799e1e2890",
+          "status": 200,
+          "url": "https://data.sec.gov/submissions/CIK0001383082.json"
+        },
+        "receipt": "var\\research\\macro-group-source-20261202-v1\\DBA-submissions.json",
+        "receipt_sha256": "e47a744324a3fb9fc32013a07efd2971042b6d2bced074e3f64618f5c4d1b29b"
+      }
+    ],
+    "DBC": [
+      {
+        "body": "var\\research\\macro-group-source-20261202-v1\\DBC-submissions.gz",
+        "body_sha256": "0933e440dbbe0a695edaa015f6fa8a3d19e1f00ca0069f2f579f6ea7fbfe90ca",
+        "metadata": {
+          "byte_basis": "decoded HTTP entity body",
+          "bytes": 59038,
+          "content_encoding": "gzip",
+          "content_type": "application/json",
+          "requested_at": "2026-12-02T15:30:46.994512+00:00",
+          "retrieved_at": "2026-12-02T15:30:48.370363+00:00",
+          "sha256": "ee82f5ac0d7c6912ec7dff8b5dd6a3d63ff80b6dee252562091cc0aa131084f7",
+          "status": 200,
+          "url": "https://data.sec.gov/submissions/CIK0001328237.json"
+        },
+        "receipt": "var\\research\\macro-group-source-20261202-v1\\DBC-submissions.json",
+        "receipt_sha256": "09ed5b4fee110dc3ca29f4f0089d1d0d722efecca37aaa5fafcc5b9c697484ee"
+      }
+    ]
+  },
+  "source_only": true
+}

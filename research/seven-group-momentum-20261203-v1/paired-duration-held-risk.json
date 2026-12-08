@@ -1,0 +1,33 @@
+{
+  "interpretation": "Targets capped at original uncapped-policy adoption dates; held current-close-known risk can drift. Norm excludes spread/FX/convexity/nonbond exposure.",
+  "values": {
+    "rank_mean5_top2__quarterly": {
+      "held_cap_breach_sessions": 193,
+      "maximum_known_held_norm": 0.020562984353428786,
+      "mean_cash": 0.175729968731351,
+      "mean_known_held_norm": 0.01937015921547416,
+      "mean_unknown_bond_weight": 0.0,
+      "sessions": 981
+    },
+    "ridge_l1_top2__monthly": {
+      "held_cap_breach_sessions": 361,
+      "maximum_known_held_norm": 0.0210101845990128,
+      "mean_cash": 0.2381587670856155,
+      "mean_known_held_norm": 0.019505995488720444,
+      "mean_unknown_bond_weight": 0.0,
+      "sessions": 981
+    },
+    "unfiltered__monthly": {
+      "held_cap_breach_sessions": 395,
+      "maximum_known_held_norm": 0.020734233622019104,
+      "mean_cash": 0.20267886565334023,
+      "mean_known_held_norm": 0.019960558010970852,
+      "mean_unknown_bond_weight": 0.0,
+      "sessions": 981
+    }
+  },
+  "window": [
+    "2023-01-03",
+    "2026-11-30"
+  ]
+}

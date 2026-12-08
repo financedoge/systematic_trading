@@ -1,0 +1,945 @@
+{
+  "admission": "admitted_at_close[t] is known after close t; earliest execution t+1. Requires253 observations, prior63 raw-dollar median>=5m/min>=0.5m, one duplicate representative.",
+  "benchmark": "URTH",
+  "broad_allocation_groups": null,
+  "candidate_contracts": {
+    "AGG": {
+      "candidate_id": "candidate-ac762cfa-29e1-5ac8-84ab-e7f1c7164536",
+      "duplicate_review_group": "aggregate_bond.us.broad",
+      "isin": "US4642872265"
+    },
+    "BIL": {
+      "candidate_id": "candidate-df03a179-c8f1-5cfa-bc8d-379d323bcd6f",
+      "duplicate_review_group": "sovereign.us.bills",
+      "isin": "US78468R6633"
+    },
+    "CORN": {
+      "candidate_id": "candidate-bd9013fa-e467-5847-80be-35275154353c",
+      "duplicate_review_group": "commodity.global.corn_futures",
+      "isin": "US88166A1025"
+    },
+    "CPER": {
+      "candidate_id": "candidate-2e8cedcc-f401-5936-a4fa-49ec2194856a",
+      "duplicate_review_group": "commodity.global.copper_futures",
+      "isin": "US9117181043"
+    },
+    "DBA": {
+      "candidate_id": "candidate-8e0c3cfc-04a0-51c3-95ff-3ef8b310766b",
+      "duplicate_review_group": "commodity.global.agriculture_futures",
+      "isin": "US46140H1068"
+    },
+    "DBB": {
+      "candidate_id": "candidate-c2bbc103-3331-54bd-9f35-a639cee3c4b2",
+      "duplicate_review_group": "commodity.global.base_metals_futures",
+      "isin": "US46140H7008"
+    },
+    "DBC": {
+      "candidate_id": "candidate-17c2c0e7-33a1-5281-8c91-9cebade94830",
+      "duplicate_review_group": "commodity.global.broad_futures",
+      "isin": null
+    },
+    "EEM": {
+      "candidate_id": "candidate-b3055db2-421f-5668-8c26-e43c3220bfd1",
+      "duplicate_review_group": "equity.emerging.broad",
+      "isin": "US4642872349"
+    },
+    "EFA": {
+      "candidate_id": "candidate-b9bfce6b-9f4e-5eab-9c2b-3dc5e2a61b15",
+      "duplicate_review_group": "equity.developed_ex_us.broad",
+      "isin": "US4642874659"
+    },
+    "EMB": {
+      "candidate_id": "candidate-bc229476-07b7-5057-97a4-c5b0549f4652",
+      "duplicate_review_group": "credit.emerging.sovereign_usd",
+      "isin": "US4642882819"
+    },
+    "EWA": {
+      "candidate_id": "candidate-97cf1bcc-a265-5283-8126-bae314ec3195",
+      "duplicate_review_group": "equity.australia.broad",
+      "isin": "US4642861037"
+    },
+    "EWC": {
+      "candidate_id": "candidate-1e34eb92-647f-522e-bccd-bceb913ea5db",
+      "duplicate_review_group": "equity.canada.broad",
+      "isin": "US4642865095"
+    },
+    "EWG": {
+      "candidate_id": "candidate-427df0ca-adb7-5746-b230-9eb4ab721b55",
+      "duplicate_review_group": "equity.germany.broad",
+      "isin": "US4642868065"
+    },
+    "EWH": {
+      "candidate_id": "candidate-6c988dca-12f6-5784-b9ca-a0f66d6e0c3c",
+      "duplicate_review_group": "equity.hong_kong.broad",
+      "isin": null
+    },
+    "EWJ": {
+      "candidate_id": "candidate-3bfa540c-65cb-531c-a5c0-754aa6056157",
+      "duplicate_review_group": "equity.japan.broad",
+      "isin": null
+    },
+    "EWT": {
+      "candidate_id": "candidate-0052ebb0-ef87-5bb7-aa6f-3b8cefae29d9",
+      "duplicate_review_group": "equity.taiwan.broad",
+      "isin": "US46434G7723"
+    },
+    "EWU": {
+      "candidate_id": "candidate-32dd2cb3-eaf9-5df2-b6b9-66f9e1287bd8",
+      "duplicate_review_group": "equity.uk.broad",
+      "isin": "US46435G3341"
+    },
+    "EWY": {
+      "candidate_id": "candidate-55322b33-be14-5cdf-9bc5-4abe7c05c884",
+      "duplicate_review_group": "equity.south_korea.broad",
+      "isin": null
+    },
+    "GLD": {
+      "candidate_id": "candidate-bb9941f0-de03-534c-956f-276bb5b5e277",
+      "duplicate_review_group": "commodity.global.gold_physical",
+      "isin": null
+    },
+    "HYG": {
+      "candidate_id": "candidate-b1d4c397-8680-5d4a-a80c-f481acf99aa2",
+      "duplicate_review_group": "credit.usd.high_yield_broad",
+      "isin": null
+    },
+    "IAT": {
+      "candidate_id": "candidate-f70dd342-6cf4-513c-9bb9-4d2d9ce976a3",
+      "duplicate_review_group": "equity.us.regional_banks",
+      "isin": "US4642887784"
+    },
+    "IBB": {
+      "candidate_id": "candidate-e8ee8078-3b90-56c8-86e4-c7f046fabe35",
+      "duplicate_review_group": "equity.us_listed_industry.biotechnology",
+      "isin": "US4642875565"
+    },
+    "IBND": {
+      "candidate_id": "candidate-36bc72d2-5ff9-5dd1-81c2-2570b9b384bf",
+      "duplicate_review_group": "credit.global_ex_us.investment_grade_unhedged",
+      "isin": "US78464A1512"
+    },
+    "IEF": {
+      "candidate_id": "candidate-b9e0e186-6f47-511a-976a-7efdfed41a4f",
+      "duplicate_review_group": "sovereign.us.treasury_7_10",
+      "isin": null
+    },
+    "IGOV": {
+      "candidate_id": "candidate-6db5d29e-f68f-5372-85c9-dd39662967c6",
+      "duplicate_review_group": "sovereign.developed_ex_us.unhedged_broad",
+      "isin": "US4642881175"
+    },
+    "INDA": {
+      "candidate_id": "candidate-30a0da2d-11b9-5da8-8c9c-9ac2c01ef3ed",
+      "duplicate_review_group": "equity.india.broad",
+      "isin": "US46429B5984"
+    },
+    "ITA": {
+      "candidate_id": "candidate-6800184e-9de2-51af-b8e1-64898fbbfd71",
+      "duplicate_review_group": "equity.us.aerospace_defense",
+      "isin": "US4642887602"
+    },
+    "IWM": {
+      "candidate_id": "candidate-429aa049-782d-5c14-a7fd-a1a1d405a5da",
+      "duplicate_review_group": "equity.us.small_blend",
+      "isin": "US4642876555"
+    },
+    "LEMB": {
+      "candidate_id": "candidate-053adabd-4a2d-54b1-a4e4-c99a6d994830",
+      "duplicate_review_group": "credit.emerging.sovereign_local",
+      "isin": "US4642865178"
+    },
+    "LQD": {
+      "candidate_id": "candidate-a9ca125e-4513-56dc-be54-c59c1532b6a7",
+      "duplicate_review_group": "credit.usd.investment_grade_broad",
+      "isin": null
+    },
+    "MBB": {
+      "candidate_id": "candidate-d493876f-f8c7-5abe-a8a5-0d6ff69cea16",
+      "duplicate_review_group": "securitized.us.mortgage_agency",
+      "isin": "US4642885887"
+    },
+    "MCHI": {
+      "candidate_id": "candidate-09ea0367-abc5-5d6e-afc6-b44d9d65624f",
+      "duplicate_review_group": "equity.china.broad",
+      "isin": null
+    },
+    "MDY": {
+      "candidate_id": "candidate-538067a1-76ef-5da9-aa3d-5e671ef1e141",
+      "duplicate_review_group": "equity.us.mid_blend",
+      "isin": "US78467Y1073"
+    },
+    "PPLT": {
+      "candidate_id": "candidate-2bb4c48d-7c73-58ec-a8c6-f91679abb835",
+      "duplicate_review_group": "commodity.global.platinum_physical",
+      "isin": "US0032601066"
+    },
+    "SHY": {
+      "candidate_id": "candidate-6741bffa-ab48-5570-aa95-05aabd957402",
+      "duplicate_review_group": "sovereign.us.treasury_1_3",
+      "isin": "US4642874576"
+    },
+    "SLV": {
+      "candidate_id": "candidate-695011f2-51b9-5e4d-83b5-58ee3181e70e",
+      "duplicate_review_group": "commodity.global.silver_physical",
+      "isin": "US46428Q1094"
+    },
+    "SOXX": {
+      "candidate_id": "candidate-3a5d6746-8201-5b30-a107-a08ea8e9fd2d",
+      "duplicate_review_group": "equity.us_listed_industry.semiconductors",
+      "isin": "US4642875235"
+    },
+    "SPY": {
+      "candidate_id": "candidate-7099ccb6-ab1b-55a8-9859-3961b11e6294",
+      "duplicate_review_group": "equity.us.large_blend",
+      "isin": null
+    },
+    "TIP": {
+      "candidate_id": "candidate-14ca5a2a-4206-551d-945d-3ddd4566f172",
+      "duplicate_review_group": "inflation_linked.us.tips_broad",
+      "isin": "US4642871762"
+    },
+    "TLT": {
+      "candidate_id": "candidate-bbc9637b-0af9-56ca-87e4-338f7016df9f",
+      "duplicate_review_group": "sovereign.us.treasury_20_plus",
+      "isin": null
+    },
+    "USO": {
+      "candidate_id": "candidate-d483c3f9-732a-5aeb-8cff-4d5d711a907e",
+      "duplicate_review_group": "commodity.global.crude_oil_futures",
+      "isin": null
+    },
+    "VGK": {
+      "candidate_id": "candidate-d41f1620-d43c-511f-b899-6c6342dae5e3",
+      "duplicate_review_group": "equity.europe.broad",
+      "isin": null
+    },
+    "WEAT": {
+      "candidate_id": "candidate-e8902d07-c3d3-5a51-a749-8a118df04465",
+      "duplicate_review_group": "commodity.global.wheat_futures",
+      "isin": "US88166A8707"
+    },
+    "XLB": {
+      "candidate_id": "candidate-188951fb-7720-58bf-bad5-4fb7312009e2",
+      "duplicate_review_group": "equity.us.materials",
+      "isin": "US81369Y1001"
+    },
+    "XLC": {
+      "candidate_id": "candidate-b6127d45-8f8e-58a9-ad70-d93716359334",
+      "duplicate_review_group": "equity.us.communication_services",
+      "isin": "US81369Y8527"
+    },
+    "XLE": {
+      "candidate_id": "candidate-d966ec64-d14b-54e4-a34a-a19ec35e75e5",
+      "duplicate_review_group": "equity.us.energy",
+      "isin": "US81369Y5069"
+    },
+    "XLI": {
+      "candidate_id": "candidate-9b0aeed0-e198-5055-aa28-24c089bab424",
+      "duplicate_review_group": "equity.us.industrials",
+      "isin": "US81369Y7040"
+    },
+    "XLK": {
+      "candidate_id": "candidate-b173ad97-e974-5889-8784-a016aae81cd3",
+      "duplicate_review_group": "equity.us.technology",
+      "isin": "US81369Y8030"
+    },
+    "XLP": {
+      "candidate_id": "candidate-6700772a-7c12-5ad7-b9da-22e874b678ce",
+      "duplicate_review_group": "equity.us.staples",
+      "isin": "US81369Y3080"
+    },
+    "XLU": {
+      "candidate_id": "candidate-0d889bc1-32c6-54d4-872a-c371f982de22",
+      "duplicate_review_group": "equity.us.utilities",
+      "isin": "US81369Y8865"
+    },
+    "XLV": {
+      "candidate_id": "candidate-fda1a1b2-85dd-5a3d-bcc0-1348e572144c",
+      "duplicate_review_group": "equity.us.healthcare",
+      "isin": "US81369Y2090"
+    },
+    "XLY": {
+      "candidate_id": "candidate-b11243bd-c39d-599b-ab8e-8cc30ee68527",
+      "duplicate_review_group": "equity.us.discretionary",
+      "isin": "US81369Y4070"
+    }
+  },
+  "candidate_source": "D:\\projects\\systematic_trading\\var\\research\\expanded-fr25-net-20261102-v1\\candidates.json",
+  "candidate_source_sha256": "0a136d79ab2761f24303134f1b63d1a165f5bd29d36a710e790baf8fcefe75eb",
+  "exact_admission_cross_checks": [
+    "2019-08-28",
+    "2020-04-24",
+    "2020-12-18",
+    "2021-08-18",
+    "2022-04-13",
+    "2022-12-09",
+    "2023-08-10",
+    "2024-04-09",
+    "2024-12-03",
+    "2025-08-05",
+    "2026-04-02",
+    "2026-11-30"
+  ],
+  "exclusions": {
+    "BWX": "Issuer listing date is 2007-10-02 but the provider firstTradeDate and first observation are 2007-10-11.",
+    "XOP": "Issuer listing date is 2006-06-23 but the provider firstTradeDate and first observation are 2006-06-22."
+  },
+  "granular_class": {
+    "AGG": "aggregate_us",
+    "BIL": "bills_us",
+    "CORN": "commodity_agriculture",
+    "CPER": "commodity_base_metals",
+    "DBA": "commodity_agriculture",
+    "DBB": "commodity_base_metals",
+    "DBC": "commodity_broad_parent",
+    "EEM": "equity_emerging_parent",
+    "EFA": "equity_developed_ex_us_parent",
+    "EMB": "credit_emerging_usd",
+    "EWA": "equity_australia",
+    "EWC": "equity_canada",
+    "EWG": "equity_europe",
+    "EWH": "equity_hong_kong",
+    "EWJ": "equity_asia_ex_china",
+    "EWT": "equity_asia_ex_china",
+    "EWU": "equity_europe",
+    "EWY": "equity_asia_ex_china",
+    "GLD": "commodity_precious",
+    "HYG": "credit_usd_high_yield",
+    "IAT": "equity_us",
+    "IBB": "equity_us",
+    "IBND": "credit_ex_us_unhedged",
+    "IEF": "sovereign_us",
+    "IGOV": "sovereign_developed_ex_us",
+    "INDA": "equity_asia_ex_china",
+    "ITA": "equity_us",
+    "IWM": "equity_us",
+    "LEMB": "credit_emerging_local",
+    "LQD": "credit_usd_investment_grade",
+    "MBB": "securitized_us",
+    "MCHI": "equity_china",
+    "MDY": "equity_us",
+    "PPLT": "commodity_precious",
+    "SHY": "sovereign_us",
+    "SLV": "commodity_precious",
+    "SOXX": "equity_us",
+    "SPY": "equity_us",
+    "TIP": "inflation_linked_us",
+    "TLT": "sovereign_us",
+    "USO": "commodity_energy",
+    "VGK": "equity_europe",
+    "WEAT": "commodity_agriculture",
+    "XLB": "equity_us",
+    "XLC": "equity_us",
+    "XLE": "equity_us",
+    "XLI": "equity_us",
+    "XLK": "equity_us",
+    "XLP": "equity_us",
+    "XLU": "equity_us",
+    "XLV": "equity_us",
+    "XLY": "equity_us"
+  },
+  "group_status": "Taxonomy evidence only; allocation groups not selected or frozen.",
+  "id": "macro_weather_inputs_research_v1",
+  "overlap_parents": {
+    "AGG": [
+      "SHY",
+      "IEF",
+      "TLT",
+      "LQD",
+      "MBB"
+    ],
+    "DBA": [
+      "CORN",
+      "WEAT"
+    ],
+    "DBC": [
+      "GLD",
+      "SLV",
+      "PPLT",
+      "DBB",
+      "CPER",
+      "DBA",
+      "CORN",
+      "WEAT",
+      "USO"
+    ],
+    "EEM": [
+      "MCHI",
+      "EWY",
+      "EWT",
+      "INDA"
+    ],
+    "EFA": [
+      "VGK",
+      "EWG",
+      "EWU",
+      "EWJ",
+      "EWA",
+      "EWH"
+    ],
+    "SPY": [
+      "XLE",
+      "XLB",
+      "XLC",
+      "XLI",
+      "XLK",
+      "XLP",
+      "XLU",
+      "XLV",
+      "XLY",
+      "SOXX",
+      "IBB",
+      "ITA",
+      "IAT"
+    ],
+    "VGK": [
+      "EWG",
+      "EWU"
+    ],
+    "XLI": [
+      "ITA"
+    ],
+    "XLK": [
+      "SOXX"
+    ],
+    "XLV": [
+      "IBB"
+    ]
+  },
+  "supported_symbols": [
+    "AGG",
+    "BIL",
+    "CORN",
+    "CPER",
+    "DBA",
+    "DBB",
+    "DBC",
+    "EEM",
+    "EFA",
+    "EMB",
+    "EWA",
+    "EWC",
+    "EWG",
+    "EWH",
+    "EWJ",
+    "EWT",
+    "EWU",
+    "EWY",
+    "GLD",
+    "HYG",
+    "IAT",
+    "IBB",
+    "IBND",
+    "IEF",
+    "IGOV",
+    "INDA",
+    "ITA",
+    "IWM",
+    "LEMB",
+    "LQD",
+    "MBB",
+    "MCHI",
+    "MDY",
+    "PPLT",
+    "SHY",
+    "SLV",
+    "SOXX",
+    "SPY",
+    "TIP",
+    "TLT",
+    "USO",
+    "VGK",
+    "WEAT",
+    "XLB",
+    "XLC",
+    "XLE",
+    "XLI",
+    "XLK",
+    "XLP",
+    "XLU",
+    "XLV",
+    "XLY"
+  ],
+  "taxonomy_source": "D:\\projects\\systematic_trading\\research\\class-vol-net-20261103-v1\\construction.json",
+  "taxonomy_source_sha256": "663f233086cc41464a3729b0dc6379911b6e9bde2145bfcc9504028de98611ac",
+  "universeKey": "published_full_pool",
+  "universeMembers": [
+    {
+      "asset_class": "etf",
+      "country": "US",
+      "exchange": "NYSE",
+      "name": "iShares Core U.S. Aggregate Bond ETF",
+      "quote_currency": "USD",
+      "sector": "aggregate_us",
+      "symbol": "AGG"
+    },
+    {
+      "asset_class": "etf",
+      "country": "US",
+      "exchange": "NYSE",
+      "name": "State Street SPDR Bloomberg 1-3 Month T-Bill ETF",
+      "quote_currency": "USD",
+      "sector": "bills_us",
+      "symbol": "BIL"
+    },
+    {
+      "asset_class": "etf",
+      "country": "global",
+      "exchange": "NYSE",
+      "name": "Teucrium Corn Fund ETV",
+      "quote_currency": "USD",
+      "sector": "commodity_agriculture",
+      "symbol": "CORN"
+    },
+    {
+      "asset_class": "etf",
+      "country": "global",
+      "exchange": "NYSE",
+      "name": "United States Copper Index Fund ETV",
+      "quote_currency": "USD",
+      "sector": "commodity_base_metals",
+      "symbol": "CPER"
+    },
+    {
+      "asset_class": "etf",
+      "country": "global",
+      "exchange": "NYSE",
+      "name": "Invesco DB Agriculture Fund",
+      "quote_currency": "USD",
+      "sector": "commodity_agriculture",
+      "symbol": "DBA"
+    },
+    {
+      "asset_class": "etf",
+      "country": "global",
+      "exchange": "NYSE",
+      "name": "Invesco DB Base Metals Fund",
+      "quote_currency": "USD",
+      "sector": "commodity_base_metals",
+      "symbol": "DBB"
+    },
+    {
+      "asset_class": "etf",
+      "country": "global",
+      "exchange": "NYSE",
+      "name": "Invesco DB Commodity Index Tracking Fund",
+      "quote_currency": "USD",
+      "sector": "commodity_broad_parent",
+      "symbol": "DBC"
+    },
+    {
+      "asset_class": "etf",
+      "country": "emerging",
+      "exchange": "NYSE",
+      "name": "iShares MSCI Emerging Markets ETF",
+      "quote_currency": "USD",
+      "sector": "equity_emerging_parent",
+      "symbol": "EEM"
+    },
+    {
+      "asset_class": "etf",
+      "country": "developed_ex_US",
+      "exchange": "NYSE",
+      "name": "iShares MSCI EAFE ETF",
+      "quote_currency": "USD",
+      "sector": "equity_developed_ex_us_parent",
+      "symbol": "EFA"
+    },
+    {
+      "asset_class": "etf",
+      "country": "emerging",
+      "exchange": "NYSE",
+      "name": "iShares J.P. Morgan USD Emerging Markets Bond ETF",
+      "quote_currency": "USD",
+      "sector": "credit_emerging_usd",
+      "symbol": "EMB"
+    },
+    {
+      "asset_class": "etf",
+      "country": "Australia",
+      "exchange": "NYSE",
+      "name": "iShares MSCI Australia ETF",
+      "quote_currency": "USD",
+      "sector": "equity_australia",
+      "symbol": "EWA"
+    },
+    {
+      "asset_class": "etf",
+      "country": "Canada",
+      "exchange": "NYSE",
+      "name": "iShares MSCI Canada ETF",
+      "quote_currency": "USD",
+      "sector": "equity_canada",
+      "symbol": "EWC"
+    },
+    {
+      "asset_class": "etf",
+      "country": "Germany",
+      "exchange": "NYSE",
+      "name": "iShares MSCI Germany ETF",
+      "quote_currency": "USD",
+      "sector": "equity_europe",
+      "symbol": "EWG"
+    },
+    {
+      "asset_class": "etf",
+      "country": "Hong_Kong",
+      "exchange": "NYSE",
+      "name": "iShares MSCI Hong Kong ETF",
+      "quote_currency": "USD",
+      "sector": "equity_hong_kong",
+      "symbol": "EWH"
+    },
+    {
+      "asset_class": "etf",
+      "country": "Japan",
+      "exchange": "NYSE",
+      "name": "iShares MSCI Japan ETF",
+      "quote_currency": "USD",
+      "sector": "equity_asia_ex_china",
+      "symbol": "EWJ"
+    },
+    {
+      "asset_class": "etf",
+      "country": "Taiwan",
+      "exchange": "NYSE",
+      "name": "iShares MSCI Taiwan ETF",
+      "quote_currency": "USD",
+      "sector": "equity_asia_ex_china",
+      "symbol": "EWT"
+    },
+    {
+      "asset_class": "etf",
+      "country": "UK",
+      "exchange": "NYSE",
+      "name": "iShares MSCI United Kingdom ETF",
+      "quote_currency": "USD",
+      "sector": "equity_europe",
+      "symbol": "EWU"
+    },
+    {
+      "asset_class": "etf",
+      "country": "South_Korea",
+      "exchange": "NYSE",
+      "name": "iShares MSCI South Korea ETF",
+      "quote_currency": "USD",
+      "sector": "equity_asia_ex_china",
+      "symbol": "EWY"
+    },
+    {
+      "asset_class": "etf",
+      "country": "global",
+      "exchange": "NYSE",
+      "name": "SPDR Gold Shares",
+      "quote_currency": "USD",
+      "sector": "commodity_precious",
+      "symbol": "GLD"
+    },
+    {
+      "asset_class": "etf",
+      "country": "USD",
+      "exchange": "NYSE",
+      "name": "iShares iBoxx $ High Yield Corporate Bond ETF",
+      "quote_currency": "USD",
+      "sector": "credit_usd_high_yield",
+      "symbol": "HYG"
+    },
+    {
+      "asset_class": "etf",
+      "country": "US",
+      "exchange": "NYSE",
+      "name": "iShares U.S. Regional Banks ETF",
+      "quote_currency": "USD",
+      "sector": "equity_us",
+      "symbol": "IAT"
+    },
+    {
+      "asset_class": "etf",
+      "country": "US_listed_industry",
+      "exchange": "NYSE",
+      "name": "iShares Biotechnology ETF",
+      "quote_currency": "USD",
+      "sector": "equity_us",
+      "symbol": "IBB"
+    },
+    {
+      "asset_class": "etf",
+      "country": "global_ex_US",
+      "exchange": "NYSE",
+      "name": "State Street SPDR Bloomberg International Corporate Bond ETF",
+      "quote_currency": "USD",
+      "sector": "credit_ex_us_unhedged",
+      "symbol": "IBND"
+    },
+    {
+      "asset_class": "etf",
+      "country": "US",
+      "exchange": "NYSE",
+      "name": "iShares 7-10 Year Treasury Bond ETF",
+      "quote_currency": "USD",
+      "sector": "sovereign_us",
+      "symbol": "IEF"
+    },
+    {
+      "asset_class": "etf",
+      "country": "developed_ex_US",
+      "exchange": "NYSE",
+      "name": "iShares International Treasury Bond ETF",
+      "quote_currency": "USD",
+      "sector": "sovereign_developed_ex_us",
+      "symbol": "IGOV"
+    },
+    {
+      "asset_class": "etf",
+      "country": "India",
+      "exchange": "NYSE",
+      "name": "iShares MSCI India ETF",
+      "quote_currency": "USD",
+      "sector": "equity_asia_ex_china",
+      "symbol": "INDA"
+    },
+    {
+      "asset_class": "etf",
+      "country": "US",
+      "exchange": "NYSE",
+      "name": "iShares U.S. Aerospace & Defense ETF",
+      "quote_currency": "USD",
+      "sector": "equity_us",
+      "symbol": "ITA"
+    },
+    {
+      "asset_class": "etf",
+      "country": "US",
+      "exchange": "NYSE",
+      "name": "iShares Russell 2000 ETF",
+      "quote_currency": "USD",
+      "sector": "equity_us",
+      "symbol": "IWM"
+    },
+    {
+      "asset_class": "etf",
+      "country": "emerging",
+      "exchange": "NYSE",
+      "name": "iShares J.P. Morgan EM Local Currency Bond ETF",
+      "quote_currency": "USD",
+      "sector": "credit_emerging_local",
+      "symbol": "LEMB"
+    },
+    {
+      "asset_class": "etf",
+      "country": "USD",
+      "exchange": "NYSE",
+      "name": "iShares iBoxx $ Investment Grade Corporate Bond ETF",
+      "quote_currency": "USD",
+      "sector": "credit_usd_investment_grade",
+      "symbol": "LQD"
+    },
+    {
+      "asset_class": "etf",
+      "country": "US",
+      "exchange": "NYSE",
+      "name": "iShares MBS ETF",
+      "quote_currency": "USD",
+      "sector": "securitized_us",
+      "symbol": "MBB"
+    },
+    {
+      "asset_class": "etf",
+      "country": "China",
+      "exchange": "NYSE",
+      "name": "iShares MSCI China ETF",
+      "quote_currency": "USD",
+      "sector": "equity_china",
+      "symbol": "MCHI"
+    },
+    {
+      "asset_class": "etf",
+      "country": "US",
+      "exchange": "NYSE",
+      "name": "State Street SPDR S&P MIDCAP 400 ETF Trust",
+      "quote_currency": "USD",
+      "sector": "equity_us",
+      "symbol": "MDY"
+    },
+    {
+      "asset_class": "etf",
+      "country": "global",
+      "exchange": "NYSE",
+      "name": "abrdn Physical Platinum Shares ETF",
+      "quote_currency": "USD",
+      "sector": "commodity_precious",
+      "symbol": "PPLT"
+    },
+    {
+      "asset_class": "etf",
+      "country": "US",
+      "exchange": "NYSE",
+      "name": "iShares 1-3 Year Treasury Bond ETF",
+      "quote_currency": "USD",
+      "sector": "sovereign_us",
+      "symbol": "SHY"
+    },
+    {
+      "asset_class": "etf",
+      "country": "global",
+      "exchange": "NYSE",
+      "name": "iShares Silver Trust",
+      "quote_currency": "USD",
+      "sector": "commodity_precious",
+      "symbol": "SLV"
+    },
+    {
+      "asset_class": "etf",
+      "country": "US_listed_industry",
+      "exchange": "NYSE",
+      "name": "iShares Semiconductor ETF",
+      "quote_currency": "USD",
+      "sector": "equity_us",
+      "symbol": "SOXX"
+    },
+    {
+      "asset_class": "etf",
+      "country": "US",
+      "exchange": "NYSE",
+      "name": "State Street SPDR S&P 500 ETF Trust",
+      "quote_currency": "USD",
+      "sector": "equity_us",
+      "symbol": "SPY"
+    },
+    {
+      "asset_class": "etf",
+      "country": "US",
+      "exchange": "NYSE",
+      "name": "iShares TIPS Bond ETF",
+      "quote_currency": "USD",
+      "sector": "inflation_linked_us",
+      "symbol": "TIP"
+    },
+    {
+      "asset_class": "etf",
+      "country": "US",
+      "exchange": "NYSE",
+      "name": "iShares 20+ Year Treasury Bond ETF",
+      "quote_currency": "USD",
+      "sector": "sovereign_us",
+      "symbol": "TLT"
+    },
+    {
+      "asset_class": "etf",
+      "country": "global",
+      "exchange": "NYSE",
+      "name": "United States Oil Fund",
+      "quote_currency": "USD",
+      "sector": "commodity_energy",
+      "symbol": "USO"
+    },
+    {
+      "asset_class": "etf",
+      "country": "Europe",
+      "exchange": "NYSE",
+      "name": "Vanguard FTSEEuropean ETF",
+      "quote_currency": "USD",
+      "sector": "equity_europe",
+      "symbol": "VGK"
+    },
+    {
+      "asset_class": "etf",
+      "country": "global",
+      "exchange": "NYSE",
+      "name": "Teucrium Wheat Fund ETV",
+      "quote_currency": "USD",
+      "sector": "commodity_agriculture",
+      "symbol": "WEAT"
+    },
+    {
+      "asset_class": "etf",
+      "country": "US",
+      "exchange": "NYSE",
+      "name": "State Street Materials Select Sector SPDR ETF",
+      "quote_currency": "USD",
+      "sector": "equity_us",
+      "symbol": "XLB"
+    },
+    {
+      "asset_class": "etf",
+      "country": "US",
+      "exchange": "NYSE",
+      "name": "State Street Communication Services Select Sector SPDR ETF",
+      "quote_currency": "USD",
+      "sector": "equity_us",
+      "symbol": "XLC"
+    },
+    {
+      "asset_class": "etf",
+      "country": "US",
+      "exchange": "NYSE",
+      "name": "State Street Energy Select Sector SPDR ETF",
+      "quote_currency": "USD",
+      "sector": "equity_us",
+      "symbol": "XLE"
+    },
+    {
+      "asset_class": "etf",
+      "country": "US",
+      "exchange": "NYSE",
+      "name": "State Street Industrial Select Sector SPDR ETF",
+      "quote_currency": "USD",
+      "sector": "equity_us",
+      "symbol": "XLI"
+    },
+    {
+      "asset_class": "etf",
+      "country": "US",
+      "exchange": "NYSE",
+      "name": "State Street Technology Select Sector SPDR ETF",
+      "quote_currency": "USD",
+      "sector": "equity_us",
+      "symbol": "XLK"
+    },
+    {
+      "asset_class": "etf",
+      "country": "US",
+      "exchange": "NYSE",
+      "name": "State Street Consumer Staples Select Sector SPDR ETF",
+      "quote_currency": "USD",
+      "sector": "equity_us",
+      "symbol": "XLP"
+    },
+    {
+      "asset_class": "etf",
+      "country": "US",
+      "exchange": "NYSE",
+      "name": "State Street Utilities Select Sector SPDR ETF",
+      "quote_currency": "USD",
+      "sector": "equity_us",
+      "symbol": "XLU"
+    },
+    {
+      "asset_class": "etf",
+      "country": "US",
+      "exchange": "NYSE",
+      "name": "State Street Health Care Select Sector SPDR ETF",
+      "quote_currency": "USD",
+      "sector": "equity_us",
+      "symbol": "XLV"
+    },
+    {
+      "asset_class": "etf",
+      "country": "US",
+      "exchange": "NYSE",
+      "name": "State Street Consumer Discretionary Select Sector SPDR ETF",
+      "quote_currency": "USD",
+      "sector": "equity_us",
+      "symbol": "XLY"
+    },
+    {
+      "asset_class": "etf",
+      "country": "US",
+      "exchange": "NYSE",
+      "name": "URTH",
+      "quote_currency": "USD",
+      "sector": "benchmark",
+      "symbol": "URTH"
+    }
+  ]
+}

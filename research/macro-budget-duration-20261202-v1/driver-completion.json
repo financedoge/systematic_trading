@@ -1,0 +1,32 @@
+{
+  "artifact_hashes_verified": 216,
+  "calibration_cases": 72,
+  "completed_at": "2026-12-02T15:59:38.833177+00:00",
+  "evaluation_cases": 144,
+  "focused_tests_passed": 63,
+  "grid_sha256": "a6e691ecf47a8bca9cd731e02a3c971bb6570660a50d585c99a78dd17d1923bf",
+  "implementation_amendment_sha256": "54a8409d32d1e53ed9fccc5b32ca3075a42c7f68e56df56cd2f9d3b063b435ae",
+  "implementation_seal_sha256": "171cc1c58642b3d39b8c41c40c8e9df4ef6a2d64fe2d00d7a8446bbb3f21c549",
+  "native_report_validation": "separate root-owned stages",
+  "protocol_sha256": "d5d928d7e7065f69f4b56ea14ff80776a0d0b683baaccf0de081ef4bbc0733d1",
+  "ruff": "passed",
+  "scope": "frozen driver, target identities, exact control and complete finite replay surface",
+  "selected_timings": {
+    "availability_only": "availability_only__monthly",
+    "duration_1_5pct": "duration_1_5pct__monthly",
+    "duration_2pct": "duration_2pct__monthly",
+    "duration_3pct": "duration_3pct__monthly",
+    "old_strategic": "old_strategic__monthly",
+    "seven_sleeves": "seven_sleeves__monthly"
+  },
+  "source_parameters_unchanged_after_v2_seal": true,
+  "status": "passed",
+  "test_files": {
+    "test_macro_budget_duration_cadence.py": "c51c7946f719be0e26d49866345af0c396513a6576b357a3f5d9a7f2fe6911f8",
+    "test_macro_budget_duration_core.py": "1418377b195a3b9565be365fdd8880cef30261eb1c8845810e46f02204ee7fc2",
+    "test_macro_budget_duration_core_v2.py": "004609c6838f7ef9daf4f1d5135ab0c5b57fb1ce09e49d46de11d70d1b07421f",
+    "test_macro_budget_duration_report.py": "5e436709f2c6f6ecd5cf381c0e0520a0610d9e580ca58468d34bc17782ce4e67",
+    "test_macro_duration_inputs.py": "85767166502494c071e1f046bef0c539ee765a8c3a18829a5617ea356dc954f2",
+    "test_macro_group_exposures.py": "38b2ed67cdbc078fa1b79438bd4bedea4d2be8bab1f73a390429857baaab7d98"
+  }
+}

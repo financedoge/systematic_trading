@@ -1,0 +1,15 @@
+{
+  "all_source_hashes_verified": true,
+  "currency_parser_revision": "v2",
+  "focused_tests_passed": 23,
+  "implementation_hashes": {
+    "scripts/audit_p424_listing_cases.py": "880ee671f4a78ace8dd50d215516e00a790f6922c722d0219ab48c2ac8a90c06",
+    "scripts/audit_p424_listing_cases_v2.py": "a746cd6cf2313946e08165164a1f9c3099e75fcf539b2eb6f075fd76ce597a1a",
+    "scripts/capture_p424_listing_cases.py": "90e45026549a9b9182b24a718d8f15833cca5a39ebab5a3b21ea10e365441a79",
+    "tests/test_p424_listing_cases.py": "efc668d77809d6681cbd4acfdcf8e88f7dc47615df50b013c764d3170363f8aa"
+  },
+  "new_tests": 4,
+  "no_mapping_admission": true,
+  "source_receipts": 6,
+  "source_runner_unused_import": "One F401 unused Counter import retained to preserve the already frozen capture runner; no functional effect."
+}
