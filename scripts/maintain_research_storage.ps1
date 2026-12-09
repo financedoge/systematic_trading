@@ -57,6 +57,11 @@ foreach ($Scope in @('tracked','models','closed_studies','governance')) {
     }
     & $Python @PlanArgs
     if ($LASTEXITCODE -ne 0) { throw 'Could not establish safe retention protection set.' }
+    $PlanData = Get-Content -LiteralPath $Manifest -Raw | ConvertFrom-Json
+    if (@($PlanData.candidates).Count -eq 0) {
+        Remove-Item -LiteralPath $Manifest -Force -ErrorAction SilentlyContinue
+        continue
+    }
     & (Join-Path $PSScriptRoot 'apply_research_retention.ps1') -Manifest $Manifest
     if ($LASTEXITCODE -ne 0) { throw 'Guarded research retention did not complete.' }
 }

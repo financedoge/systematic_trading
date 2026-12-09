@@ -1,6 +1,7 @@
 param([Parameter(Mandatory=$true)][string]$Manifest)
 $ErrorActionPreference = 'Stop'
 $RepoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+. (Join-Path $PSScriptRoot 'service_process.ps1')
 $Python = Join-Path $RepoRoot '.venv\Scripts\python.exe'
 $Cli = Join-Path $PSScriptRoot 'retire_research_artifacts.py'
 $AllowedRoot = [IO.Path]::GetFullPath((Join-Path $RepoRoot 'var\tracked_strategies'))
@@ -21,11 +22,23 @@ try {
     }
     # Old application versions do not acquire this lock. The initial CLI is an
     # offline maintenance operation, including after upgrades.
-    foreach ($PidName in @('operator_dashboard', 'event_outbox_dispatcher', 'market_data_recorder', 'system_backup', 'database_sync')) {
+    $ServiceScripts = @{
+        operator_dashboard = 'serve_operator_dashboard.py'
+        analytics_worker = 'run_analytics_worker.py'
+        event_outbox_dispatcher = 'dispatch_event_outbox.py'
+        market_data_recorder = 'run_market_data_recorder_service.py'
+        system_backup = 'system_backup.py'
+        database_sync = 'sync_databases.py'
+    }
+    foreach ($PidName in @('operator_dashboard', 'analytics_worker', 'event_outbox_dispatcher', 'market_data_recorder', 'system_backup', 'database_sync')) {
         $PidPath = Join-Path $RepoRoot "var\run\$PidName.pid"
         if (Test-Path -LiteralPath $PidPath) {
-            $ServiceProcessId = [int](Get-Content -LiteralPath $PidPath -Raw).Trim()
-            if (Get-Process -Id $ServiceProcessId -ErrorAction SilentlyContinue) { throw "Stop $PidName before applying retirement." }
+            $ServiceProcessId = 0
+            $PidText = (Get-Content -LiteralPath $PidPath -Raw).Trim()
+            if ($PidText -and [int]::TryParse($PidText, [ref]$ServiceProcessId)) {
+                $State = Get-ServiceProcessState -ProcessId $ServiceProcessId -ExpectedScript $ServiceScripts[$PidName]
+                if ($State.Exists -and $State.Matches -ne $false) { throw "Stop $PidName before applying retirement." }
+            }
         }
     }
     if (Get-NetTCPConnection -State Listen -LocalPort 8000 -ErrorAction SilentlyContinue) { throw 'Stop the operator API before retirement.' }

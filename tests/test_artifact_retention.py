@@ -192,3 +192,64 @@ def test_new_protocol_dependency_is_pinned_and_changes_invalidate_retirement(tmp
     protocol.write_text(json.dumps({'input':'var/tracked_strategies/'+'d'*64+'/bundle'}))
     changed,_=cli.protection(settings)
     assert changed!=guard and 'd'*64 in changed['protected_revisions']
+
+
+def test_governance_protection_ignores_receipted_retired_direct_references_and_fails_on_unreceipted(tmp_path, monkeypatch):
+    from hashlib import sha256
+    from types import SimpleNamespace
+    from scripts import retire_research_artifacts as cli
+
+    data_dir = tmp_path / 'var'
+    gov_root = data_dir / 'governance'
+    intact_dir = gov_root / 'listed-2026-12-07-111111111111'
+    quarantine_dir = gov_root / 'listed-2026-12-07-222222222222'
+    retired_dir = gov_root / 'listed-2026-12-07-600ca251d212'
+    intact_dir.mkdir(parents=True)
+    quarantine_dir.mkdir(parents=True)
+    (intact_dir / 'manifest.json').write_text('{}', encoding='utf-8')
+    intact_batch = sha256((intact_dir / 'manifest.json').read_bytes()).hexdigest()
+
+    export_dir = data_dir / 'maintenance/windows-cutover'
+    export_dir.mkdir(parents=True)
+    (export_dir / 'native-export-final-v2.json').write_text(
+        json.dumps({'sha256': 'e' * 64, 'catalogs': [intact_batch]}),
+        encoding='utf-8',
+    )
+    record_retirement(
+        data_dir,
+        {'manifest_sha256': 'f' * 64, 'guard': {}},
+        {'path': str(retired_dir), 'reason': 'retired governance batch', 'inventory': {}},
+        status='retired',
+    )
+
+    (tmp_path / 'config').mkdir()
+    (tmp_path / 'research').mkdir()
+    cat_pub = {'version': intact_batch, 'provenance': json.dumps({'root': str(intact_dir)})}
+    analytics = SimpleNamespace(
+        publications=lambda source: [cat_pub] if source == 'governance/catalog' else [],
+        latest=lambda source: cat_pub if source == 'governance/catalog' else None,
+        pinned_rows=lambda *args: [],
+    )
+    monkeypatch.setattr(cli, 'ROOT', tmp_path)
+    monkeypatch.setattr(cli, 'protection', lambda _s: (dict(protected_revisions=[]), []))
+    monkeypatch.setattr(cli.AnalyticsStore, 'from_settings', lambda _s: analytics)
+
+    direct_refs = {'listed-2026-12-07-600ca251d212', 'listed-2026-12-07-222222222222'}
+    monkeypatch.setattr(
+        cli,
+        'operational_references',
+        lambda _s, _p, marker: set(direct_refs) if marker == 'governance' else set(),
+    )
+
+    settings = SimpleNamespace(data_dir=data_dir)
+    guard, _, protected = cli.ancillary_protection(settings, 'governance')
+    assert str(intact_dir.resolve()) in protected
+    assert str(quarantine_dir) in protected
+    assert str(retired_dir) not in protected
+    assert str(intact_dir.resolve()) in guard['protected_governance_manifests']
+    assert str(retired_dir) not in guard['protected_governance_manifests']
+
+    # An unreceipted missing direct reference must still fail closed.
+    direct_refs.add('listed-2026-12-07-999999999999')
+    with pytest.raises(FileNotFoundError, match='Unretired protected governance directory missing'):
+        cli.ancillary_protection(settings, 'governance')
