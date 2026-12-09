@@ -1,5 +1,12 @@
 # Project Log
 
+## 2026-12-09 — Startup hotfix: external-worker `/health` 500 and governed catalog head protection
+
+Diagnosed and fixed two bugs hit on the first full-stack restart after Track A/retention drain:
+- Fixed `GET /health` HTTP 500 in `ST_ANALYTICS_WORKER_MODE=external` (`RemoteAnalyticsServiceProxy.alert_notifier` was `None`, causing `app.py` `/health` to raise `AttributeError`): initialized `AutomationAlertNotifier` on `RemoteAnalyticsServiceProxy`, guarded `alert_notifier is not None` in `app.py`, cleaned up unhealthy spawned dashboard processes on `/health` timeout in `start_operator_dashboard.ps1`, and reduced `maintain_research_storage.ps1` default startup batch cap from `200` to `25` per scope (`-Full` still unlimited).
+- Protected `analytics.latest('governance/catalog')` and the two most recent live on-disk catalog publications in `scripts/retire_research_artifacts.py`, and added receipt-verified auto-heal (`NativeAnalyticsStore._heal_retired_governed_head` in `market_data/native_analytics.py`) so a previously retired head (`listed-2026-12-07-600ca251d212`) with a valid retirement receipt advances atomically to the newest intact verified `GovernedInputs` batch while unreceipted missing files remain fail-closed.
+- Added regression tests in `tests/test_analytics_worker_split.py`, stopped the stale half-started processes via `stop_local_platform.ps1`, and verified 25 passed / 1 skipped, Ruff exit 0, and PowerShell AST 0 parse errors.
+
 ## 2026-12-08 — Phase 2 quant engine math fixes and declarative auto-research pipeline
 
 Completed Track B Phase 2 (isolated under `src/systematic_trading/experiments/` outside `CALCULATION_PACKAGES`):

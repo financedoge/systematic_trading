@@ -1,5 +1,5 @@
 param(
-    [int]$MaxCandidatesPerScope = 200,
+    [int]$MaxCandidatesPerScope = 25,
     [switch]$Full
 )
 $ErrorActionPreference = 'Stop'

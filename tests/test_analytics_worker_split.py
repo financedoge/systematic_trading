@@ -123,7 +123,70 @@ def test_create_app_uses_remote_proxy_in_external_mode(tmp_path, monkeypatch):
     )
     with TestClient(create_app(settings)) as client:
         assert isinstance(client.app.state.analytics_service, module.RemoteAnalyticsServiceProxy)
+        health_res = client.get("/health")
+        assert health_res.status_code == 200
+        assert "alert_delivery" in [s["service_id"] for s in health_res.json()["services"]]
         res = client.post("/api/v1/strategies/refresh")
         assert res.status_code == 200
         assert res.json() == {"queued": True, "owner": "application"}
         assert (tmp_path / "run/analytics_refresh_request.json").exists()
+
+
+def test_native_analytics_heals_receipted_retired_governed_head_only(tmp_path):
+    from systematic_trading.lean.contracts import sha256
+    from systematic_trading.market_data.native_analytics import NativeAnalyticsStore
+    from systematic_trading.storage.artifact_retention import record_retirement
+
+    gov_dir = tmp_path / "governance"
+    fallback_dir = gov_dir / "listed-2026-12-07-aaaaaaaaaaaa"
+    fallback_dir.mkdir(parents=True)
+    (fallback_dir / "manifest.json").write_text("{}", encoding="utf-8")
+    fallback_version = sha256(fallback_dir / "manifest.json")
+
+    retired_dir = gov_dir / "listed-2026-12-07-bbbbbbbbbbbb"
+    missing_head_row = {
+        "source_id": "governance/catalog",
+        "version": "1" * 64,
+        "provenance": json.dumps({"root": str(retired_dir)}),
+    }
+    fallback_row = {
+        "source_id": "governance/catalog",
+        "version": fallback_version,
+        "provenance": json.dumps({"root": str(fallback_dir)}),
+    }
+
+    published_calls = []
+
+    class FakeStore(NativeAnalyticsStore):
+        def __init__(self):
+            self.workspace = "ws"
+
+        def publications(self, source_id):
+            assert source_id == "governance/catalog"
+            return [missing_head_row, fallback_row]
+
+        def publish(self, source_id, version, observations, documents=(), *, provenance=None):
+            published_calls.append((source_id, version, observations))
+            return True
+
+        def publication(self, source_id, version=None, *, connection=None):
+            if version == fallback_version:
+                return fallback_row
+            return missing_head_row
+
+    store = FakeStore()
+
+    # Without a retirement receipt, unreceipted missing directory is never masked.
+    assert store._heal_retired_governed_head(missing_head_row) is missing_head_row
+    assert published_calls == []
+
+    # With a valid retirement receipt, the head advances atomically to the verified fallback.
+    record_retirement(
+        tmp_path,
+        {"manifest_sha256": "c" * 64, "guard": {}},
+        {"path": str(retired_dir), "reason": "retired test head", "inventory": {}},
+        status="retired",
+    )
+    healed = store._heal_retired_governed_head(missing_head_row)
+    assert healed is fallback_row
+    assert published_calls == [("governance/catalog", fallback_version, [])]

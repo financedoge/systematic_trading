@@ -220,7 +220,11 @@ def create_app(settings: AppSettings | None = None) -> FastAPI:
                 service_type="embedded", implementation_status="active", required=True, checked_at=checked_at,
                 status="degraded" if readiness['severity'] != 'ok' else "ok",
                 message=readiness['message'] + ' ' + state.get('progress', {}).get('summary', ''), details=state))
-        notifiers = [s.alert_notifier for s in (service, analytics) if s is not None]
+        notifiers = [
+            s.alert_notifier
+            for s in (service, analytics)
+            if s is not None and getattr(s, "alert_notifier", None) is not None
+        ]
         if notifiers:
             deliveries = [notifier.delivery_status() for notifier in notifiers]
             delivery = next((d for d in deliveries if d['status'] == 'failed'), deliveries[0])

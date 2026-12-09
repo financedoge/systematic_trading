@@ -610,9 +610,11 @@ class RemoteAnalyticsServiceProxy:
     """Read-only proxy used by the FastAPI process when analytics runs in a separate worker."""
 
     def __init__(self, settings, analytics):
+        from systematic_trading.live.alerts import AutomationAlertNotifier
+
         self.settings = settings
         self.analytics = analytics
-        self.alert_notifier = None
+        self.alert_notifier = AutomationAlertNotifier(settings, service_name="analytics-service")
         self._lock = Lock()
         self._cached_perf_version: str | None = None
         self._cached_perf_base = None

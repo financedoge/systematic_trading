@@ -18,7 +18,7 @@ from systematic_trading.portfolio.strategy_allocation import control_state
 from systematic_trading.research.strategy_lifecycle import membership
 from systematic_trading.runtime_io import atomic_json, exclusive_lock
 from systematic_trading.storage.artifact_retention import (
-    REVISION, canonical, fingerprint, inventory, record_retirement, validate_manifest,
+    REVISION, canonical, fingerprint, inventory, record_retirement, retirement_for_path, validate_manifest,
     CLOSED_STUDIES,DISPOSABLE_STUDY_FOLDERS,active_research_metadata,
 )
 from systematic_trading.storage.postgres import PostgresStore
@@ -246,6 +246,23 @@ def ancillary_protection(settings,scope):
         export=json.loads(export_path.read_text(encoding='utf8'))
         catalogs={p['version']:p for p in analytics.publications('governance/catalog')}
         batches=set(export['catalogs'])
+        latest_cat=analytics.latest('governance/catalog')
+        if latest_cat and latest_cat.get('version'):
+            batches.add(latest_cat['version'])
+        live_recent=0
+        for pub in analytics.publications('governance/catalog'):
+            ver=pub.get('version')
+            if not ver:
+                continue
+            try:
+                pub_root=Path(json.loads(pub.get('provenance') or '{}').get('root',''))
+            except (ValueError,TypeError):
+                continue
+            if (pub_root/'manifest.json').is_file():
+                batches.add(ver)
+                live_recent+=1
+                if live_recent>=2:
+                    break
         batches.update(operational_references(settings,r'([a-f0-9]{64})','batch') & catalogs.keys())
         direct=operational_references(settings,r'governance[\\/]+((?:listed|research)-\d{4}-\d{2}-\d{2}-[a-f0-9]{12})','governance')
         for value in texts:
@@ -254,7 +271,10 @@ def ancillary_protection(settings,scope):
         protected={str(root/name) for name in direct}
         for batch in batches:
             if batch not in catalogs:continue
-            reader=GovernedInputs(Path(json.loads(catalogs[batch]['provenance'])['root']),batch)
+            batch_root=Path(json.loads(catalogs[batch]['provenance'])['root'])
+            if not (batch_root/'manifest.json').is_file() and retirement_for_path(settings.data_dir,str(batch_root)) is not None:
+                continue
+            reader=GovernedInputs(batch_root,batch)
             while reader:
                 protected.add(str(reader.root.resolve()));reader=reader.parent
         guard.update(export_plan_sha256=export['sha256'],export_plan_path=str(export_path.resolve()),protected_governance_batches=sorted(batches & catalogs.keys()),

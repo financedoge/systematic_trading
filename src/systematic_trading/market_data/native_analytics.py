@@ -1,6 +1,7 @@
 """Native analytical publications backed by PostgreSQL and immutable Parquet."""
 from datetime import UTC, datetime
 import json
+from pathlib import Path
 
 from psycopg.types.json import Jsonb
 
@@ -45,7 +46,38 @@ class NativeAnalyticsStore:
         if connection is not None:
             return read(connection)
         with self.catalog.connect() as c:
-            return read(c)
+            row = read(c)
+        if version is None and source_id == 'governance/catalog' and row is not None:
+            return self._heal_retired_governed_head(row)
+        return row
+
+    def _heal_retired_governed_head(self, row):
+        try:
+            head_root = Path(json.loads(row.get('provenance') or '{}').get('root', ''))
+        except (ValueError, TypeError):
+            return row
+        if not str(head_root) or (head_root / 'manifest.json').is_file():
+            return row
+        from systematic_trading.research.governed_inputs import GovernedInputs
+        from systematic_trading.storage.artifact_retention import retirement_for_path
+        if retirement_for_path(head_root.parent.parent, str(head_root)) is None:
+            return row
+        for cand in self.publications('governance/catalog'):
+            if cand['version'] == row['version']:
+                continue
+            try:
+                cand_root = Path(json.loads(cand.get('provenance') or '{}').get('root', ''))
+            except (ValueError, TypeError):
+                continue
+            if not (cand_root / 'manifest.json').is_file():
+                continue
+            try:
+                GovernedInputs(cand_root, cand['version'])
+            except (OSError, ValueError):
+                continue
+            self.publish('governance/catalog', cand['version'], [])
+            return self.publication('governance/catalog', cand['version'])
+        return row
 
     def latest(self, source_id):
         return self.publication(source_id)

@@ -1,5 +1,13 @@
 # Execution Kanban
 
+## Startup hotfix: external-worker `/health` & `governance/catalog` head protection — December 9, 2026 (completed)
+
+Resolved startup failure in `start_operator_dashboard.ps1` following the first Phase 1B + full storage-retention restart:
+- Initialized `AutomationAlertNotifier` on `RemoteAnalyticsServiceProxy` in `src/systematic_trading/research/analytics_service.py` and guarded `getattr(s, "alert_notifier", None) is not None` in `src/systematic_trading/app.py` (`/health` previously threw `AttributeError: 'NoneType' object has no attribute 'delivery_status'`).
+- Updated `scripts/start_operator_dashboard.ps1` to stop its newly spawned dashboard process and remove `operator_dashboard.pid` if `/health` times out, and lowered `scripts/maintain_research_storage.ps1` default startup cap from `-MaxCandidatesPerScope 200` to `25` (`-Full` remains unlimited).
+- Protected `analytics.latest('governance/catalog')` plus the two latest live on-disk catalog publications in `scripts/retire_research_artifacts.py` (`ancillary_protection`), and added `NativeAnalyticsStore._heal_retired_governed_head` in `src/systematic_trading/market_data/native_analytics.py` so a previously retired head with a verified retirement receipt advances cleanly to the newest intact `GovernedInputs` publication (unreceipted missing directories still fail closed).
+- Stopped the half-started processes via `stop_local_platform.ps1` and verified `pytest tests/test_analytics_worker_split.py tests/test_artifact_retention.py tests/test_parquet_lake.py tests/test_operator_scripts.py` (`25 passed, 1 skipped`), Ruff (`exit 0`), and PowerShell AST (`0` parse errors).
+
 ## Phase 2 quant engine math & declarative auto-research pipeline — December 8, 2026 (completed)
 
 Completed Track B Phase 2 following Track A completion (`158b82e`):

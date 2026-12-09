@@ -331,6 +331,12 @@ do {
     }
 } while ((Get-Date) -lt $deadline)
 
+if (-not $process.HasExited) {
+    Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
+}
+if (Test-Path $PidPath) {
+    Remove-Item -LiteralPath $PidPath -Force -ErrorAction SilentlyContinue
+}
 throw "Dashboard process started but health did not respond before timeout. Check $ErrLog"
 
 } finally {
