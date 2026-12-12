@@ -167,3 +167,6 @@ def _signal_vol_scaled_tsmom_v1(
             weights[t, j] = slot_budget * strength * (target_asset_vol / v_ann)
 
     return weights
+
+
+from systematic_trading.experiments import alpha_sleeves as _alpha_sleeves  # noqa: F401,E402

@@ -16,6 +16,7 @@ from systematic_trading.research import current_sota_definition
 EXPECTED_HEADER_LINKS = [
     ("/operator", "Trading"),
     ("/strategies", "Strategies"),
+    ("/strategy-assets", "Strategy assets"),
     ("/platform", "System"),
     ("/platform/market-data-audit", "Market Data"),
 ]
@@ -371,3 +372,26 @@ def test_operational_pages_share_one_control_free_header(tmp_path) -> None:
         assert header is not None
         assert "<button" not in header.group(1)
         assert "status-line" not in header.group(1)
+
+
+def test_ui_polish_injects_scroll_and_pagination_contracts(tmp_path) -> None:
+    settings = AppSettings(database_path=tmp_path / "ui_polish.db", data_dir=tmp_path)
+    with TestClient(create_app(settings)) as client:
+        for path in [
+            "/operator",
+            "/strategies",
+            "/strategy-assets",
+            "/platform",
+            "/platform/market-data-audit",
+        ]:
+            html = client.get(path).text
+            assert 'id="application-ui-polish-style"' in html, path
+            assert 'id="application-ui-polish-script"' in html, path
+            assert "st-pager-bar" in html, path
+            assert "st-quick-jump" in html, path
+            assert "localStorage" not in html.split('id="application-ui-polish-script"', 1)[1], path
+
+        market_html = client.get("/platform/market-data-audit").text
+        assert 'id="governed-catalog-search"' in market_html
+        assert 'id="governed-catalog-prev"' in market_html
+        assert 'id="research-first"' in market_html

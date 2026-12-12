@@ -1,0 +1,105 @@
+schema_version = 1
+experiment_id = "phase3_all_weather_trend_v1"
+title = "Phase 3 Round 2B: Permanent Macro Cluster-Budgeted GTAA Trend + BIL Sweep"
+hypothesis = "Allocating explicit unlevered macro cluster budgets gated by 200-session SMA and excess-over-BIL momentum eliminates cross-sectional rank churn and bond vol distortion while sweeping broken asset classes into BIL."
+
+[mandate]
+long_only = true
+max_gross_exposure = 1.0
+max_single_risky_weight = 0.25
+allow_leveraged_etfs = false
+base_currency = "USD"
+
+[data]
+governed_root = "var/governance/listed-2026-12-08-ee091175b336"
+governed_batch = "ce5409741db87e968b92668f8c96318179d0cf1e7efdb25673e9f59618c3caa4"
+start_date = 2008-01-02
+end_date = 2026-12-07
+allow_subset_universe = false
+min_adjusted_history_sessions = 253
+min_raw_activity_sessions = 63
+min_median_dollar_volume_63d = 5000000.0
+min_daily_dollar_volume_63d = 500000.0
+recorder_config_path = "config/research-etf-recorders.json"
+
+[cash_sweep]
+enabled = true
+sweep_symbol = "BIL"
+fallback_sweep_symbol = "SGOV"
+cash_reserve = 0.01
+include_zero_cash_ablation = true
+
+[walk_forward]
+mode = "expanding"
+warmup_sessions = 260
+min_train_sessions = 1008
+test_sessions = 252
+rolling_train_sessions = 1260
+purge_sessions = 21
+holdout_start = 2025-06-02
+
+[walk_forward.guardrails]
+min_excess_sharpe = 0.0
+min_excess_cagr = -0.005
+max_drawdown = 0.25
+
+[friction]
+mode = "tiered_adv"
+account_capital_usd = 150000.0
+integer_shares = true
+cost_multipliers = [1.0, 1.5, 2.0]
+execution_delays = [1, 2]
+
+[[signal_candidates]]
+name = "all_weather_pure_sweep"
+family = "all_weather_cluster_trend_v1"
+[signal_candidates.params]
+budget_us_equities = 0.40
+budget_intl_equities = 0.20
+budget_precious_metals = 0.15
+budget_commodities = 0.10
+budget_fixed_income_credit = 0.15
+sma_window = 200
+redistribute_frac = 0.0
+
+[[signal_candidates]]
+name = "all_weather_half_redist"
+family = "all_weather_cluster_trend_v1"
+[signal_candidates.params]
+budget_us_equities = 0.40
+budget_intl_equities = 0.20
+budget_precious_metals = 0.15
+budget_commodities = 0.10
+budget_fixed_income_credit = 0.15
+sma_window = 200
+redistribute_frac = 0.50
+
+[[signal_candidates]]
+name = "all_weather_balanced_150"
+family = "all_weather_cluster_trend_v1"
+[signal_candidates.params]
+budget_us_equities = 0.35
+budget_intl_equities = 0.20
+budget_precious_metals = 0.15
+budget_commodities = 0.10
+budget_fixed_income_credit = 0.20
+sma_window = 150
+redistribute_frac = 0.25
+
+[[rebalance_candidates]]
+name = "monthly_fixed"
+mode = "monthly"
+drift_threshold = 0.15
+min_sessions_between_trades = 5
+
+[[rebalance_candidates]]
+name = "l1_drift_20"
+mode = "l1_drift"
+drift_threshold = 0.20
+min_sessions_between_trades = 10
+
+[[rebalance_candidates]]
+name = "monthly_or_l1_25"
+mode = "monthly_or_l1_drift"
+drift_threshold = 0.25
+min_sessions_between_trades = 10

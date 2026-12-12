@@ -234,7 +234,7 @@ def test_decay_route_is_registered_before_the_strategy_detail_route():
 def test_decay_job_is_registered_in_the_research_lane():
     import inspect
     from systematic_trading.research import analytics_service
-    source = inspect.getsource(analytics_service.AnalyticsService.refresh)
+    source = inspect.getsource(analytics_service.AnalyticsService._refresh)
     assert "signal-decay" in source
     assert "refresh_signal_decay" in source
     # the job must be classified in the research lane, not left unowned

@@ -51,10 +51,14 @@ def run_benchmark_controls(
         ("equal_weight_pool", SignalCandidateSpec(name="ctrl_ew", family="equal_weight_pool"), monthly),
     ]
 
+    # Benchmark controls (e.g. 100% SPY, 60/40 SPY/IEF) must not be clipped by a strategy's
+    # single-name diversification cap while preserving long-only, unlevered, non-leveraged rules.
+    ctrl_mandate = spec.mandate.model_copy(update={"max_single_risky_weight": 1.0})
+
     results: dict[str, Any] = {}
     for label, sig, reb in control_specs:
         raw = compute_raw_risky_weights(panel, sig, sweep_symbols=sweep_symbols)
-        projected, _ = apply_long_only_and_cash_sweep(raw, panel, spec.mandate, spec.cash_sweep)
+        projected, _ = apply_long_only_and_cash_sweep(raw, panel, ctrl_mandate, spec.cash_sweep)
         adoptions, _ = select_adoption_schedule(projected, panel.days, reb, start_idx=oos_start, end_idx=oos_end)
         sim = simulate_portfolio(
             panel,

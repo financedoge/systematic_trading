@@ -39,7 +39,7 @@ GOVERNED_HTML = r'''
  </form>
  <details class="market-debug-only"><summary id="governed-catalog-summary">All underlyings and unresolved work</summary>
   <label>Coverage filter <select id="governed-catalog-filter" aria-label="Governed coverage filter"><option value="all">All underlyings</option><option value="unavailable">No governed history</option><option value="raw">Raw coverage incomplete</option><option value="gaps">Internal gaps</option><option value="identity">Historical identity review</option><option value="prelisting">Earlier identity era quarantined</option><option value="stale">Stale / delisted endpoint</option><option value="conflicts">Source price disagreements</option></select></label>
-  <span id="governed-catalog-count"></span><button type="button" id="governed-catalog-next">Next 100</button><div id="governed-catalog-table" class="table-wrap"></div>
+  <label>Search <input id="governed-catalog-search" type="search" placeholder="Ticker or name…" aria-label="Filter governed catalog"></label> <span id="governed-catalog-count"></span><button type="button" id="governed-catalog-prev" disabled>Prev 100</button><button type="button" id="governed-catalog-next">Next 100</button><div id="governed-catalog-table" class="table-wrap"></div>
  </details>
  <div class="history-summary">
   <div class="history-identity"><strong id="governed-title"></strong><div id="governed-basis-note">Select a series to view its historical daily prices.</div><div id="governed-availability-note"></div></div>
@@ -166,12 +166,12 @@ GOVERNED_HTML = r'''
  function error(e){$('governed-status').textContent='Unavailable';$('governed-availability-note').textContent=e.message}
  function download(name,value){const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
  function renderCatalog(){
-  const key=$('governed-catalog-filter').value,filtered=catalog.filter(r=>key==='all'||key==='unavailable'&&!r.rows||key==='raw'&&(r.raw_rows||0)<(r.rows||0)||key==='gaps'&&r.internal_gaps>0||key==='identity'&&r.unresolved_historical_names?.length||key==='prelisting'&&r.pre_listing_source_observations>0||key==='stale'&&r.tail_status==='stale_or_delisted_unverified'||key==='conflicts'&&r.conflict_dates>0);
-  $('governed-catalog-count').textContent=` ${fmt(filtered.length)} match · ${catalogOffset+1}–${Math.min(catalogOffset+100,filtered.length)}`;
-  $('governed-catalog-next').disabled=filtered.length<=100;
+  const key=$('governed-catalog-filter').value,q=($('governed-catalog-search')?.value||'').trim().toLowerCase(),filtered=catalog.filter(r=>(!q||(r.symbol||'').toLowerCase().includes(q)||(r.name||'').toLowerCase().includes(q))&&(key==='all'||key==='unavailable'&&!r.rows||key==='raw'&&(r.raw_rows||0)<(r.rows||0)||key==='gaps'&&r.internal_gaps>0||key==='identity'&&r.unresolved_historical_names?.length||key==='prelisting'&&r.pre_listing_source_observations>0||key==='stale'&&r.tail_status==='stale_or_delisted_unverified'||key==='conflicts'&&r.conflict_dates>0));
+  if(catalogOffset>=filtered.length)catalogOffset=0;$('governed-catalog-count').textContent=filtered.length?` ${fmt(filtered.length)} match · ${catalogOffset+1}–${Math.min(catalogOffset+100,filtered.length)}`:' 0 match';
+  if($('governed-catalog-prev'))$('governed-catalog-prev').disabled=catalogOffset<=0;$('governed-catalog-next').disabled=catalogOffset+100>=filtered.length;
   $('governed-catalog-table').innerHTML='<table><thead><tr><th>Ticker</th><th class="asset-name">Asset name (provider)</th><th>Start</th><th>End</th><th>Sessions</th><th>Raw supported</th><th>Gaps</th><th>Status</th></tr></thead><tbody>'+filtered.slice(catalogOffset,catalogOffset+100).map(r=>`<tr><td><button type="button" data-governed-symbol="${esc(r.symbol)}">${esc(r.symbol)}</button></td>${AssetNames.cell(r.symbol, r.name || 'Identity unresolved')}<td>${esc(r.first||'—')}</td><td>${esc(r.last||'—')}</td><td>${fmt(r.rows)}</td><td>${fmt(r.raw_rows)}</td><td>${fmt(r.internal_gaps)}</td><td>${esc(r.status)}</td></tr>`).join('')+'</tbody></table>';
   $('governed-catalog-table').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('governed-symbol').value=b.dataset.governedSymbol;load().catch(error)});
-  $('governed-catalog-next').onclick=()=>{catalogOffset=catalogOffset+100>=filtered.length?0:catalogOffset+100;renderCatalog()};
+  if($('governed-catalog-prev'))$('governed-catalog-prev').onclick=()=>{catalogOffset=Math.max(0,catalogOffset-100);renderCatalog()};$('governed-catalog-next').onclick=()=>{if(catalogOffset+100<filtered.length){catalogOffset+=100;renderCatalog()}};
  }
  function chart(id,rows,key,title,second=[]){
   if(!extent){$(id).innerHTML='<div class="note">No dated history is available.</div>';return}
@@ -276,7 +276,7 @@ GOVERNED_HTML = r'''
   download(loadedSymbol+'-daily-history.json',data);
  };
  $('governed-catalog-export').onclick=()=>{if(batch)download('governed-audit-catalog-'+batch.slice(0,12)+'.json',{batch,series:catalog})};
- $('governed-catalog-filter').onchange=()=>{catalogOffset=0;renderCatalog()};
+ $('governed-catalog-filter').onchange=()=>{catalogOffset=0;renderCatalog()};if($('governed-catalog-search'))$('governed-catalog-search').oninput=()=>{catalogOffset=0;renderCatalog()};
  $('governed-actions-load').onclick=async()=>{if(!page||!audit)return;try{const actionGeneration=generation;const r=await get('actions',{batch,symbol:loadedSymbol});if(actionGeneration!==generation)return;$('governed-actions').textContent=r.basis_note+'\n\n'+JSON.stringify(r.actions,null,2)}catch(e){error(e)}};
  $('governed-source-download').onclick=async()=>{if(!page||!$('governed-source').value)return;try{const r=await get('source',{batch,symbol:loadedSymbol,source_id:$('governed-source').value});download(loadedSymbol+'-source.json',r)}catch(e){error(e)}};
  window.MarketHistory.register('history',()=>{if(page||loadingCatalog)return;loadingCatalog=true;refresh().catch(error).finally(()=>{loadingCatalog=false})});

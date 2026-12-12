@@ -68,16 +68,13 @@ def _strategy_portal_html() -> str:
     )
 
     html = _STRATEGIES_HTML.replace("<script>", HTML + "<script>" + JS, 1)
-    # Placed at the top of the workspace: signal health is the first thing an
-    # operator should see before acting on any strategy row below it.
-    html = html.replace("<main>", "<main>" + DECAY_HTML, 1)
-    html = html.replace("<main>", "<main>" + SIGNAL_HTML, 1)
+    from systematic_trading.web.calculation_progress_panel import CALCULATION_PROGRESS_HTML
+
+    html = html.replace("<main>", "<main>" + CALCULATION_PROGRESS_HTML, 1)
+    html = html.replace("</main>", DECAY_HTML + SIGNAL_HTML + DEPENDENCY_HTML + "</main>", 1)
     html = html.replace("<script>", "<script>" + DECAY_JS, 1)
-    html = html.replace("</main>", DEPENDENCY_HTML + "</main>", 1)
     html = html.replace("</script>", DEPENDENCY_JS + "</script>", 1)
     html = html.replace("</script>", SIGNAL_JS + "</script>", 1)
-    from systematic_trading.web.calculation_progress_panel import CALCULATION_PROGRESS_HTML
-    html = html.replace("<main>", "<main>" + CALCULATION_PROGRESS_HTML, 1)
     return with_app_shell(html, "strategies")
 
 

@@ -1,0 +1,102 @@
+schema_version = 1
+experiment_id = "phase3_cluster_dual_tsmom_v1"
+title = "Phase 3 Sleeve 1: Cluster-Capped Excess-over-BIL Dual TSMOM"
+hypothesis = "Excess-over-BIL multi-horizon TSMOM with macro cluster caps, inverse-vol sizing, smooth SPY stress throttling, and automatic BIL sweep improves net excess Sharpe and 2022 drawdown protection across the full 52-ETF audited pool."
+
+[mandate]
+long_only = true
+max_gross_exposure = 1.0
+max_single_risky_weight = 0.25
+allow_leveraged_etfs = false
+base_currency = "USD"
+
+[data]
+governed_root = "var/governance/listed-2026-12-08-ee091175b336"
+governed_batch = "ce5409741db87e968b92668f8c96318179d0cf1e7efdb25673e9f59618c3caa4"
+start_date = 2008-01-02
+end_date = 2026-12-07
+allow_subset_universe = false
+min_adjusted_history_sessions = 253
+min_raw_activity_sessions = 63
+min_median_dollar_volume_63d = 5000000.0
+min_daily_dollar_volume_63d = 500000.0
+recorder_config_path = "config/research-etf-recorders.json"
+
+[cash_sweep]
+enabled = true
+sweep_symbol = "BIL"
+fallback_sweep_symbol = "SGOV"
+cash_reserve = 0.01
+include_zero_cash_ablation = true
+
+[walk_forward]
+mode = "expanding"
+warmup_sessions = 260
+min_train_sessions = 1008
+test_sessions = 252
+rolling_train_sessions = 1260
+purge_sessions = 21
+holdout_start = 2025-06-02
+
+[walk_forward.guardrails]
+min_excess_sharpe = 0.0
+min_excess_cagr = -0.005
+max_drawdown = 0.25
+
+[friction]
+mode = "tiered_adv"
+account_capital_usd = 150000.0
+integer_shares = true
+cost_multipliers = [1.0, 1.5, 2.0]
+execution_delays = [1, 2]
+
+[[signal_candidates]]
+name = "dual_tsmom_k6_c2"
+family = "cluster_dual_tsmom_v1"
+[signal_candidates.params]
+lookbacks = [63, 126, 252]
+skip_sessions = 5
+top_k = 6
+max_per_cluster = 2
+target_asset_vol = 0.13
+stress_throttle = 0.70
+
+[[signal_candidates]]
+name = "dual_tsmom_k8_c2"
+family = "cluster_dual_tsmom_v1"
+[signal_candidates.params]
+lookbacks = [63, 126, 252]
+skip_sessions = 5
+top_k = 8
+max_per_cluster = 2
+target_asset_vol = 0.15
+stress_throttle = 0.75
+
+[[signal_candidates]]
+name = "dual_tsmom_k6_c1"
+family = "cluster_dual_tsmom_v1"
+[signal_candidates.params]
+lookbacks = [63, 126, 252]
+skip_sessions = 5
+top_k = 6
+max_per_cluster = 1
+target_asset_vol = 0.14
+stress_throttle = 0.70
+
+[[rebalance_candidates]]
+name = "monthly_fixed"
+mode = "monthly"
+drift_threshold = 0.15
+min_sessions_between_trades = 5
+
+[[rebalance_candidates]]
+name = "l1_drift_12"
+mode = "l1_drift"
+drift_threshold = 0.12
+min_sessions_between_trades = 5
+
+[[rebalance_candidates]]
+name = "monthly_or_l1_15"
+mode = "monthly_or_l1_drift"
+drift_threshold = 0.15
+min_sessions_between_trades = 5

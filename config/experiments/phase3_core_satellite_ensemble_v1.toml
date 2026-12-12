@@ -1,0 +1,93 @@
+schema_version = 1
+experiment_id = "phase3_core_satellite_ensemble_v1"
+title = "Phase 3 Sleeve 4: Multi-Sleeve Core-Satellite Ensemble (TSMOM + Carry + Overnight)"
+hypothesis = "Combining Cluster Dual TSMOM, Causal Carry+Trend, and Structural Overnight Drift using fixed interpretable weights with automatic BIL cash sweep improves risk-adjusted consistency, drawdown profile, and winner resilience over any single sleeve."
+
+[mandate]
+long_only = true
+max_gross_exposure = 1.0
+max_single_risky_weight = 0.25
+allow_leveraged_etfs = false
+base_currency = "USD"
+
+[data]
+governed_root = "var/governance/listed-2026-12-08-ee091175b336"
+governed_batch = "ce5409741db87e968b92668f8c96318179d0cf1e7efdb25673e9f59618c3caa4"
+start_date = 2008-01-02
+end_date = 2026-12-07
+allow_subset_universe = false
+min_adjusted_history_sessions = 253
+min_raw_activity_sessions = 63
+min_median_dollar_volume_63d = 5000000.0
+min_daily_dollar_volume_63d = 500000.0
+recorder_config_path = "config/research-etf-recorders.json"
+
+[cash_sweep]
+enabled = true
+sweep_symbol = "BIL"
+fallback_sweep_symbol = "SGOV"
+cash_reserve = 0.01
+include_zero_cash_ablation = true
+
+[walk_forward]
+mode = "expanding"
+warmup_sessions = 260
+min_train_sessions = 1008
+test_sessions = 252
+rolling_train_sessions = 1260
+purge_sessions = 21
+holdout_start = 2025-06-02
+
+[walk_forward.guardrails]
+min_excess_sharpe = 0.0
+min_excess_cagr = -0.005
+max_drawdown = 0.25
+
+[friction]
+mode = "tiered_adv"
+account_capital_usd = 150000.0
+integer_shares = true
+cost_multipliers = [1.0, 1.5, 2.0]
+execution_delays = [1, 2]
+
+[[signal_candidates]]
+name = "ensemble_50_30_20"
+family = "multi_sleeve_core_satellite_v1"
+[signal_candidates.params]
+w_tsmom = 0.50
+w_carry = 0.30
+w_overnight = 0.20
+
+[[signal_candidates]]
+name = "ensemble_60_25_15"
+family = "multi_sleeve_core_satellite_v1"
+[signal_candidates.params]
+w_tsmom = 0.60
+w_carry = 0.25
+w_overnight = 0.15
+
+[[signal_candidates]]
+name = "ensemble_40_35_25"
+family = "multi_sleeve_core_satellite_v1"
+[signal_candidates.params]
+w_tsmom = 0.40
+w_carry = 0.35
+w_overnight = 0.25
+
+[[rebalance_candidates]]
+name = "monthly_fixed"
+mode = "monthly"
+drift_threshold = 0.15
+min_sessions_between_trades = 5
+
+[[rebalance_candidates]]
+name = "l1_drift_12"
+mode = "l1_drift"
+drift_threshold = 0.12
+min_sessions_between_trades = 5
+
+[[rebalance_candidates]]
+name = "monthly_or_l1_15"
+mode = "monthly_or_l1_drift"
+drift_threshold = 0.15
+min_sessions_between_trades = 5

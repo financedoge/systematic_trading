@@ -5,10 +5,6 @@ MARKET_HISTORY_UI_HTML = r'''
  html:not([data-market-debug="true"]) .market-debug-only{display:none!important}
  [data-market-view][hidden]{display:none!important}
  body.market-data-page{background:#f4f6fa;-webkit-font-smoothing:antialiased}
- body.market-data-page>header{min-height:60px;padding:12px 28px;flex-direction:row;flex-wrap:wrap;gap:12px}
- body.market-data-page>header h1{font-size:14px;letter-spacing:.025em}
- body.market-data-page>header .actions{flex-wrap:nowrap;gap:4px}
- body.market-data-page>header .button{flex:0 0 auto;width:auto;min-height:32px;padding:6px 11px;font-size:12px}
  body.market-data-page main{max-width:1440px;padding:28px 32px 48px}
  #market-history-section{--focus:#315bc2;line-height:1.5}
  #market-history-section h2{font-size:16px;letter-spacing:-.02em;font-weight:650}

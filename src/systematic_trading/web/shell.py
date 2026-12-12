@@ -33,4 +33,6 @@ def with_app_shell(html: str, page: str) -> str:
     nav = ''.join(f'<a class="button" href="{url}"'+(' aria-current="page"' if key == page else '')+f'>{label}</a>' for key,label,url in links)
     header = f'<header><h1>SYSTEMATIC / {titles[page]}</h1><nav class="actions" aria-label="Application">{nav}</nav></header>'
     html = re.sub(r'<header\b[^>]*>.*?</header>', lambda _:header, html, count=1, flags=re.S)
-    return html.replace('</head>', '<style id="application-shell-style">'+CSS+'</style></head>', 1)
+    html = html.replace('</head>', '<style id="application-shell-style">'+CSS+'</style></head>', 1)
+    from systematic_trading.web.ui_polish import with_ui_polish
+    return with_ui_polish(html, page)

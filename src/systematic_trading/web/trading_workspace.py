@@ -4,10 +4,10 @@ WORKSPACE_CSS = """
 :root { --bg:#edf1f6; --text:#1b2b42; --line:#dfe6ee; --focus:#255bce; }
 [hidden] { display:none !important; }
 body { font-family:"Segoe UI",system-ui,sans-serif; font-variant-numeric:tabular-nums; }
-header { background:#13243b; color:#fff; height:68px; padding:0 28px; }
-header h1 { font-size:17px; letter-spacing:.02em; }
-header .button { background:transparent; color:#c5d2e5; border-color:transparent; }
-header .button[href="/operator"] { background:#28415e; color:#fff; }
+
+
+
+
 .shell { display:block; max-width:1920px; margin:auto; }
 main { padding:26px; }
 aside { background:#f8fafc; border-left:1px solid var(--line); top:0; height:calc(100vh - 68px); }

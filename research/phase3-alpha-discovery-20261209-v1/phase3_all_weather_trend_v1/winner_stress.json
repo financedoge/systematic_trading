@@ -1,0 +1,96 @@
+{
+  "cases": {
+    "withhold_top_1": {
+      "metrics": {
+        "annual_cost_drag_bps": 50.23651453307537,
+        "annual_one_way_turnover": 5.536778225462861,
+        "annual_vol": 0.11818611485936581,
+        "avg_idle_cash_weight": 0.05141429910229126,
+        "avg_risky_weight": 0.7937032641993004,
+        "avg_sweep_weight": 0.15488243669840834,
+        "cagr": 0.044447984194466716,
+        "calmar": 0.17125600037178373,
+        "excess_cagr": 0.03003976456903623,
+        "excess_sharpe": 0.30613621941072783,
+        "excess_sortino": 0.28180805767778383,
+        "execution_count": 232,
+        "final_nav_usd": 255758.1570945831,
+        "max_drawdown": 0.2595411786913949,
+        "min_cash_usd": 1456.750907469148,
+        "raw_sharpe_zero_rf": 0.42730455855032623,
+        "rf_cagr": 0.014408219625430485,
+        "sessions": 3092,
+        "total_cost_usd": 11378.808620224252
+      },
+      "removed": [
+        "IBB"
+      ]
+    },
+    "withhold_top_3": {
+      "metrics": {
+        "annual_cost_drag_bps": 47.10707023636746,
+        "annual_one_way_turnover": 4.898889591447177,
+        "annual_vol": 0.10133930373779199,
+        "avg_idle_cash_weight": 0.15257080512145832,
+        "avg_risky_weight": 0.6925126997865904,
+        "avg_sweep_weight": 0.15491649509195124,
+        "cagr": 0.031145335077493064,
+        "calmar": 0.14212708612696281,
+        "excess_cagr": 0.01673711545206258,
+        "excess_sharpe": 0.2121016103026681,
+        "excess_sortino": 0.19637964064047653,
+        "execution_count": 232,
+        "final_nav_usd": 218536.55322242258,
+        "max_drawdown": 0.2191372237778152,
+        "min_cash_usd": 1494.5283581450894,
+        "raw_sharpe_zero_rf": 0.353436656951636,
+        "rf_cagr": 0.014408219625430485,
+        "sessions": 3092,
+        "total_cost_usd": 10212.023096678513
+      },
+      "removed": [
+        "IBB",
+        "XLK",
+        "GLD"
+      ]
+    }
+  },
+  "rule": "Unchanged other targets and adoption dates; removed weight held uninvested in cash without refitting or rescaling.",
+  "top_contributors": [
+    {
+      "avg_held_weight": 0.040514794862413,
+      "cumulative_net_contribution": 0.1812023921558713,
+      "invested_sessions": 637,
+      "invested_sleeve_return": 1.2671474453107079,
+      "symbol": "IBB"
+    },
+    {
+      "avg_held_weight": 0.053282352883359314,
+      "cumulative_net_contribution": 0.09341212216923853,
+      "invested_sessions": 828,
+      "invested_sleeve_return": 0.7088956702915392,
+      "symbol": "XLK"
+    },
+    {
+      "avg_held_weight": 0.04825240352838168,
+      "cumulative_net_contribution": 0.08460542941065227,
+      "invested_sessions": 996,
+      "invested_sleeve_return": 0.8153218628986161,
+      "symbol": "GLD"
+    },
+    {
+      "avg_held_weight": 0.024879302399448692,
+      "cumulative_net_contribution": 0.08048940754162871,
+      "invested_sessions": 387,
+      "invested_sleeve_return": 0.5101407464880716,
+      "symbol": "XLV"
+    },
+    {
+      "avg_held_weight": 0.08472443191734186,
+      "cumulative_net_contribution": 0.07517861102467233,
+      "invested_sessions": 1327,
+      "invested_sleeve_return": 0.24652260991212271,
+      "symbol": "SOXX"
+    }
+  ]
+}

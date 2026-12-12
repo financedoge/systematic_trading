@@ -36,6 +36,9 @@ class GovernedPanel:
     daily_returns: np.ndarray
     rolling_vol_20: np.ndarray
     rolling_vol_63: np.ndarray
+    trailing_carry_256: np.ndarray
+    overnight_returns: np.ndarray
+    intraday_returns: np.ndarray
     adv_dollars_20: np.ndarray
     median_dollars_63: np.ndarray
     min_dollars_63: np.ndarray
@@ -60,6 +63,77 @@ def _has_governed_symbol(reader: GovernedInputs, symbol: str) -> bool:
             has_audit = True
         cursor = cursor.parent
     return has_bar and has_audit
+
+
+def compute_causal_carry_and_session_returns(
+    adj_open: np.ndarray,
+    adj_close: np.ndarray,
+    raw_close: np.ndarray,
+    daily_returns: np.ndarray,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Compute strictly causal trailing distribution carry and overnight/intraday returns.
+
+    Cash-distribution yield is extracted from the ratio of adjusted to raw daily return:
+    on ex-dividend sessions `(1 + r_adj) / (1 + r_raw) - 1 ≈ D / (P_{t-1} - D)`.
+    Filtering `1e-5 < ratio < 0.15` captures ETF cash distributions while excluding
+    forward splits (ratio >= 0.25) and reverse splits (ratio < 0).
+    """
+    n_days, n_syms = adj_close.shape
+    raw_ret = np.full((n_days, n_syms), np.nan, dtype=np.float64)
+    valid_raw = (
+        np.isfinite(raw_close[1:])
+        & np.isfinite(raw_close[:-1])
+        & (raw_close[1:] > 0.0)
+        & (raw_close[:-1] > 0.0)
+    )
+    raw_ret[1:] = np.where(
+        valid_raw,
+        (raw_close[1:] / np.where(valid_raw, raw_close[:-1], 1.0)) - 1.0,
+        np.nan,
+    )
+
+    valid_dist = np.isfinite(daily_returns) & np.isfinite(raw_ret) & ((1.0 + raw_ret) > 0.0)
+    denom = np.where(valid_dist, 1.0 + raw_ret, 1.0)
+    dist_ratio = np.where(valid_dist, ((1.0 + np.where(valid_dist, daily_returns, 0.0)) / denom) - 1.0, np.nan)
+    daily_div = np.where(
+        valid_dist,
+        np.where((dist_ratio > 1e-5) & (dist_ratio < 0.15), dist_ratio, 0.0),
+        np.nan,
+    )
+    div_df = pd.DataFrame(daily_div)
+    div_sum = div_df.rolling(256, min_periods=63).sum().to_numpy(dtype=np.float64)
+    div_cnt = div_df.rolling(256, min_periods=63).count().to_numpy(dtype=np.float64)
+    trailing_carry_256 = np.where(
+        np.isfinite(div_sum) & (div_cnt >= 63.0),
+        div_sum * (256.0 / np.maximum(div_cnt, 1.0)),
+        np.nan,
+    )
+
+    overnight_returns = np.full((n_days, n_syms), np.nan, dtype=np.float64)
+    valid_on = (
+        np.isfinite(adj_open[1:])
+        & np.isfinite(adj_close[:-1])
+        & (adj_open[1:] > 0.0)
+        & (adj_close[:-1] > 0.0)
+    )
+    overnight_returns[1:] = np.where(
+        valid_on,
+        (adj_open[1:] / np.where(valid_on, adj_close[:-1], 1.0)) - 1.0,
+        np.nan,
+    )
+
+    valid_id = (
+        np.isfinite(adj_close)
+        & np.isfinite(adj_open)
+        & (adj_close > 0.0)
+        & (adj_open > 0.0)
+    )
+    intraday_returns = np.where(
+        valid_id,
+        (adj_close / np.where(valid_id, adj_open, 1.0)) - 1.0,
+        np.nan,
+    )
+    return trailing_carry_256, overnight_returns, intraday_returns
 
 
 def _consecutive_true(mask: np.ndarray, window: int) -> np.ndarray:
@@ -194,6 +268,12 @@ def load_governed_panel(
 
     raw_close = arrays["raw_close"]
     raw_volume = arrays["raw_volume"]
+    trailing_carry_256, overnight_returns, intraday_returns = compute_causal_carry_and_session_returns(
+        arrays["adj_open"],
+        adj_close,
+        raw_close,
+        daily_returns,
+    )
     dollar_vol = np.where(
         np.isfinite(raw_close) & np.isfinite(raw_volume) & (raw_close > 0.0) & (raw_volume > 0.0),
         raw_close * raw_volume,
@@ -267,6 +347,9 @@ def load_governed_panel(
         daily_returns=daily_returns,
         rolling_vol_20=rolling_vol_20,
         rolling_vol_63=rolling_vol_63,
+        trailing_carry_256=trailing_carry_256,
+        overnight_returns=overnight_returns,
+        intraday_returns=intraday_returns,
         adv_dollars_20=adv_dollars_20,
         median_dollars_63=median_dollars_63,
         min_dollars_63=min_dollars_63,
