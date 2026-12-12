@@ -1,0 +1,120 @@
+{
+  "selection_criterion": "lowest cumulative OOS net contribution in primary evaluation/cost/delay case, excluding cash/T-bill sweep references",
+  "records": [
+    {
+      "era": "oos",
+      "chart_file": "weakest_oos.png",
+      "json_file": "weakest_oos.json",
+      "csv_file": "weakest_oos.csv",
+      "window": [
+        "2013-02-14",
+        "2025-05-30"
+      ],
+      "symbol": "DBMF",
+      "invested_sessions": 643,
+      "avg_held_weight": 0.03829120870448916,
+      "cumulative_net_contribution": -0.01226534408801426,
+      "invested_sleeve_return": -0.10769236848358477,
+      "trade_outcomes": {
+        "fill_count": 33,
+        "buys": 20,
+        "sells": 13,
+        "total_cost_usd": 307.272255070114,
+        "ending_shares": 1556.0,
+        "ending_price": 23.608943939208984
+      }
+    },
+    {
+      "era": "2012_2019_pre_covid",
+      "chart_file": "weakest_2012_2019_pre_covid.png",
+      "json_file": "weakest_2012_2019_pre_covid.json",
+      "csv_file": "weakest_2012_2019_pre_covid.csv",
+      "window": [
+        "2013-02-14",
+        "2019-12-31"
+      ],
+      "symbol": "EWH",
+      "invested_sessions": 152,
+      "avg_held_weight": 0.0032282038552777573,
+      "cumulative_net_contribution": -0.008610614869741892,
+      "invested_sleeve_return": -0.20466825165532954,
+      "trade_outcomes": {
+        "fill_count": 17,
+        "buys": 8,
+        "sells": 9,
+        "total_cost_usd": 50.414276392956985,
+        "ending_shares": 0.0,
+        "ending_price": 19.267147064208984
+      }
+    },
+    {
+      "era": "2020_2021_covid",
+      "chart_file": "weakest_2020_2021_covid.png",
+      "json_file": "weakest_2020_2021_covid.json",
+      "csv_file": "weakest_2020_2021_covid.csv",
+      "window": [
+        "2020-01-02",
+        "2021-12-31"
+      ],
+      "symbol": "VGK",
+      "invested_sessions": 8,
+      "avg_held_weight": 0.0006594809205449026,
+      "cumulative_net_contribution": -0.0044929482317734295,
+      "invested_sleeve_return": -0.10204407996899156,
+      "trade_outcomes": {
+        "fill_count": 3,
+        "buys": 2,
+        "sells": 1,
+        "total_cost_usd": 9.69629653526841,
+        "ending_shares": 0.0,
+        "ending_price": 58.60682678222656
+      }
+    },
+    {
+      "era": "2022_rate_shock",
+      "chart_file": "weakest_2022_rate_shock.png",
+      "json_file": "weakest_2022_rate_shock.json",
+      "csv_file": "weakest_2022_rate_shock.csv",
+      "window": [
+        "2022-01-03",
+        "2022-12-30"
+      ],
+      "symbol": "QUAL",
+      "invested_sessions": 251,
+      "avg_held_weight": 0.13993058827445545,
+      "cumulative_net_contribution": -0.026410849463738575,
+      "invested_sleeve_return": -0.204986415349525,
+      "trade_outcomes": {
+        "fill_count": 14,
+        "buys": 7,
+        "sells": 7,
+        "total_cost_usd": 101.04027534498906,
+        "ending_shares": 1267.0,
+        "ending_price": 27.37458038330078
+      }
+    },
+    {
+      "era": "2023_2026_high_rates",
+      "chart_file": "weakest_2023_2026_high_rates.png",
+      "json_file": "weakest_2023_2026_high_rates.json",
+      "csv_file": "weakest_2023_2026_high_rates.csv",
+      "window": [
+        "2023-01-03",
+        "2025-05-30"
+      ],
+      "symbol": "CTA",
+      "invested_sessions": 84,
+      "avg_held_weight": 0.016711942618019855,
+      "cumulative_net_contribution": -0.009315916020639605,
+      "invested_sleeve_return": -0.05286138265737361,
+      "trade_outcomes": {
+        "fill_count": 5,
+        "buys": 4,
+        "sells": 1,
+        "total_cost_usd": 49.53804396319885,
+        "ending_shares": 2050.0,
+        "ending_price": 25.031999588012695
+      }
+    }
+  ]
+}

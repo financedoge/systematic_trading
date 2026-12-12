@@ -1,5 +1,18 @@
 # Execution Kanban
 
+## Phase 3 Round 3: 58-ETF Core-Satellite + Managed Futures alpha study — December 12, 2026 (completed)
+
+Completed Phase 3 Round 3 across the newly published audited 58-ETF pool (`var/governance/research-2026-12-11-24c90deb68e0`, SHA-256 `945d3fab0c1d6576be52912e97e894c95dd4f328209aa5c63b097cc8ba4e4255`) including `CTA`, `DBMF`, `KMLM`, `QUAL`, `SGOV`, and `USMV`:
+- Added optional `fallback_sweep_symbol` fallback to `risk_free_slice` in `src/systematic_trading/experiments/metrics.py` (`SGOV` -> `BIL` prior to mid-2020 admission).
+- Implemented 4 causal unlevered sleeves in `src/systematic_trading/experiments/core_mf_sleeves.py` (`core_satellite_mf_v1`, `canary_mf_dual_momentum_v1`, `risk_balanced_mf_all_weather_v1`, `core_mf_ensemble_v1`), registered in `signals.py`, plus 4 declarative specs (`config/experiments/phase3_r3_*.toml`) and `scripts/run_phase3_r3_58etf_tournament.py`.
+- Retained compact report + weakest-ETF PNG charts in `research/phase3-r3-58etf-core-mf-20261212-v1/` (4.04 MB, 39 files), keeping bulky outputs in disposable `var/experiments/phase3_r3/`.
+- Key empirical findings (`$150k` tiered-ADV friction, expanding WF 2013-02-14..2025-05-30, reused 2025-06-02..2026-12-07 later evaluation):
+  - All 4 Round 3 sleeves **passed** the `<= 25%` OOS max drawdown gate (`18.51%–21.11%`).
+  - Top full-OOS sleeve `phase3_r3_core_satellite_mf_v1` achieved **`0.667` OOS Excess Sharpe (`0.816` raw), `7.66%` CAGR, `20.93%` Max DD, `2.36x/yr` turnover** (holding `0.644` ExSh at 2.0× costs and `0.559` Ex-Top1, worst OOS ETF `DBMF` `-1.23 pp`), vs `60/40 SPY/IEF` (`0.746` / `8.73%` / `20.98%` DD), `100% SPY` (`0.744` / `13.50%` / `33.41%` DD), and `58-ETF Equal-Weight` (`0.454` / `6.34%` / `28.00%` DD).
+  - In the **Managed-Futures-Active Era (2020-06-01..2025-05-30)** where `DBMF`/`KMLM`/`CTA`/`SGOV` are live, `phase3_r3_core_mf_ensemble_v1` delivered **`0.670` Excess Sharpe / `9.90%` CAGR / `12.54%` Max DD**, `phase3_r3_all_weather_mf_v1` **`0.631` / `9.46%` / `11.22%` DD**, and `phase3_r3_core_satellite_mf_v1` **`0.629` / `8.89%` / `11.44%` DD** — all three outperforming `60/40` (`0.523` / `8.09%` / `20.96%` DD) and `Equal-Weight` (`0.559` / `8.92%` / `19.13%` DD) with nearly half the drawdown.
+
+Verification: 15 pytest tests passed (`test_phase3_r3_core_mf.py`, `test_phase3_alpha_sleeves.py`, `test_experiments_math_and_sim.py`, `test_experiments_pipeline_and_ledger.py`), Ruff exit 0, `check_strategy_dependencies.py --contracts-only` & `check_strategy_assets.py --contracts-only` exit 0. Next: Option 2 / Phase 4 (Python `keyring` + IBC paper-only IB Gateway launcher, automated paper-shadow tracking, PostgreSQL migration `008_experiment_ledger.sql`, and mini-PC/Mac mini migration readiness).
+
 ## Orthogonal unlevered ETF onboarding (DBMF, KMLM, CTA, SGOV, USMV, QUAL) — December 12, 2026 (completed)
 
 Onboarded six unlevered orthogonal ETFs (`CTA`, `DBMF`, `KMLM`, `QUAL`, `SGOV`, `USMV`) through `config/research-etf-recorders.json` and `src/systematic_trading/recorders/research_etfs.py`:

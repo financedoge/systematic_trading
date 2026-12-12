@@ -1,5 +1,16 @@
 # Project Log
 
+## 2026-12-12 — Phase 3 Round 3: 58-ETF Core-Satellite + Unlevered Managed Futures tournament
+
+Executed Phase 3 Round 3 (`research/phase3-r3-58etf-core-mf-20261212-v1/report.md`) on the newly published 58-ETF audited catalog batch (`var/governance/research-2026-12-11-24c90deb68e0`, `945d3fab0c1d6576be52912e97e894c95dd4f328209aa5c63b097cc8ba4e4255`) incorporating `CTA`, `DBMF`, `KMLM`, `QUAL`, `SGOV`, and `USMV`:
+- **Quant & Feature Additions**: Added `fallback_sweep_symbol` (`SGOV` -> `BIL`) to `risk_free_slice` (`experiments/metrics.py`); implemented 4 causal long-only unlevered sleeves in `experiments/core_mf_sleeves.py` (`core_satellite_mf_v1`, `canary_mf_dual_momentum_v1`, `risk_balanced_mf_all_weather_v1`, `core_mf_ensemble_v1`) with pre-2020 point-in-time haven fallback before Managed Futures inception and post-2020 equal-weighted `DBMF`/`KMLM`/`CTA` crisis alpha; created 4 declarative specs (`config/experiments/phase3_r3_*.toml`) and `scripts/run_phase3_r3_58etf_tournament.py`.
+- **Empirical Findings (Expanding WF OOS `2013-02-14..2025-05-30`, `$150k` tiered-ADV friction)**:
+  - All 4 sleeves passed the `<= 25%` max drawdown gate (`18.51%–21.11%`).
+  - `phase3_r3_core_satellite_mf_v1`: `0.667` Excess Sharpe (`0.816` raw), `7.66%` CAGR, `20.93%` Max DD, `2.36x/yr` turnover (2.0× cost `0.644` ExSh, Ex-Top1 `0.559`, reused later `2025-06..2026-12` `0.908` ExSh / `14.42%` CAGR, worst OOS ETF `DBMF` `-1.23 pp`), vs `60/40 SPY/IEF` (`0.746` / `8.73%` / `20.98%` DD), `100% SPY` (`0.744` / `13.50%` / `33.41%` DD), and `58-ETF Equal-Weight` (`0.454` / `6.34%` / `28.00%` DD).
+  - During the **Managed-Futures-Active Era (`2020-06-01..2025-05-30`)**, `phase3_r3_core_mf_ensemble_v1` achieved `0.670` ExSh / `9.90%` CAGR / `12.54%` DD, `phase3_r3_all_weather_mf_v1` `0.631` / `9.46%` / `11.22%` DD, and `phase3_r3_core_satellite_mf_v1` `0.629` / `8.89%` / `11.44%` DD — all beating `60/40` (`0.523` / `8.09%` / `20.96%` DD) and `Equal-Weight` (`0.559` / `8.92%` / `19.13%` DD) at roughly half the drawdown.
+  - Note: Later `2025-06-02..2026-12-07` window is explicitly recorded as reused development context (already inspected in Phase 3 Rounds 1–2), not a fresh holdout.
+- **Verification**: 15 pytest tests passed, Ruff exited `0`, strategy dependency/asset contracts exited `0`.
+
 ## 2026-12-12 — Audited onboarding of six orthogonal unlevered ETFs (`CTA`, `DBMF`, `KMLM`, `QUAL`, `SGOV`, `USMV`)
 
 Added the six orthogonal unlevered ETFs identified in Phase 3 into the audited research-ETF recorder pipeline (outside `CALCULATION_PACKAGES`):

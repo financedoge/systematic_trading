@@ -1,0 +1,595 @@
+{
+  "benchmarks": {
+    "bil_cash": {
+      "metrics": {
+        "annual_cost_drag_bps": 0.6878542063840856,
+        "annual_one_way_turnover": 0.0404340572094088,
+        "annual_vol": 0.0026529960149644554,
+        "avg_idle_cash_weight": 0.010604461610863767,
+        "avg_risky_weight": 0.0,
+        "avg_sweep_weight": 0.9893955383891363,
+        "cagr": 0.014172361011450585,
+        "calmar": 3.666516216294963,
+        "excess_cagr": -0.00023585861397990016,
+        "excess_sharpe": -0.9332028539537639,
+        "excess_sortino": -0.624807943178755,
+        "execution_count": 148,
+        "final_nav_usd": 178271.41631652234,
+        "max_drawdown": 0.0038653479694061854,
+        "min_cash_usd": 1401.7823700571025,
+        "raw_sharpe_zero_rf": 5.305994678664401,
+        "rf_cagr": 0.014408219625430485,
+        "sessions": 3092,
+        "total_cost_usd": 126.60210121348217
+      },
+      "vs_primary_bootstrap": {
+        "annual_return_diff": 0.06435892739230159,
+        "annual_return_diff_ci95": [
+          0.01439171940010852,
+          0.1112691898796511
+        ],
+        "excess_sharpe_diff": 1.5997953889016308,
+        "excess_sharpe_diff_ci95": [
+          1.1645126793189398,
+          6.8892142167060175
+        ],
+        "p_value_one_sided": 0.0
+      }
+    },
+    "equal_weight_pool": {
+      "metrics": {
+        "annual_cost_drag_bps": 3.4606588643836536,
+        "annual_one_way_turnover": 0.3080931280118003,
+        "annual_vol": 0.11973273153272351,
+        "avg_idle_cash_weight": 0.017237354323855304,
+        "avg_risky_weight": 0.9827626456761447,
+        "avg_sweep_weight": 0.0,
+        "cagr": 0.06342268011535612,
+        "calmar": 0.22654530049356905,
+        "excess_cagr": 0.04901446048992564,
+        "excess_sharpe": 0.454220416417701,
+        "excess_sortino": 0.41977585093766895,
+        "execution_count": 148,
+        "final_nav_usd": 318983.80906903296,
+        "max_drawdown": 0.27995584096063164,
+        "min_cash_usd": 2371.813256018449,
+        "raw_sharpe_zero_rf": 0.5738077384738902,
+        "rf_cagr": 0.014408219625430485,
+        "sessions": 3092,
+        "total_cost_usd": 887.5464493069054
+      },
+      "vs_primary_bootstrap": {
+        "annual_return_diff": 0.00973214222812735,
+        "annual_return_diff_ci95": [
+          -0.019378128310763534,
+          0.040592382140571065
+        ],
+        "excess_sharpe_diff": 0.21237211853016597,
+        "excess_sharpe_diff_ci95": [
+          -0.029234481964736568,
+          0.47408038571920336
+        ],
+        "p_value_one_sided": 0.052
+      }
+    },
+    "sixty_forty_spy_ief": {
+      "metrics": {
+        "annual_cost_drag_bps": 0.800581154789756,
+        "annual_one_way_turnover": 0.14209375410612693,
+        "annual_vol": 0.09970793288397771,
+        "avg_idle_cash_weight": 0.010935264710567803,
+        "avg_risky_weight": 0.9890647352894321,
+        "avg_sweep_weight": 0.0,
+        "cagr": 0.08728588082194699,
+        "calmar": 0.41609851086525884,
+        "excess_cagr": 0.07287766119651651,
+        "excess_sharpe": 0.7455852681588226,
+        "excess_sortino": 0.7088218163299393,
+        "execution_count": 148,
+        "final_nav_usd": 418816.0183232781,
+        "max_drawdown": 0.20977215381146108,
+        "min_cash_usd": 1599.9722797850409,
+        "raw_sharpe_zero_rf": 0.8893326438232998,
+        "rf_cagr": 0.014408219625430485,
+        "sessions": 3092,
+        "total_cost_usd": 218.43971916527167
+      },
+      "vs_primary_bootstrap": {
+        "annual_return_diff": -0.010237809431643163,
+        "annual_return_diff_ci95": [
+          -0.03634534689087812,
+          0.015374098091080996
+        ],
+        "excess_sharpe_diff": -0.07899273321095568,
+        "excess_sharpe_diff_ci95": [
+          -0.34859949424693953,
+          0.19690564493812662
+        ],
+        "p_value_one_sided": 0.675
+      }
+    },
+    "spy_buy_hold": {
+      "metrics": {
+        "annual_cost_drag_bps": 0.17097086223776484,
+        "annual_one_way_turnover": 0.04246629282885145,
+        "annual_vol": 0.1704674049885721,
+        "avg_idle_cash_weight": 0.010664333940277972,
+        "avg_risky_weight": 0.9893356660597221,
+        "avg_sweep_weight": 0.0,
+        "cagr": 0.13500638077674743,
+        "calmar": 0.40413921699000177,
+        "excess_cagr": 0.12059816115131694,
+        "excess_sharpe": 0.744414577015294,
+        "excess_sortino": 0.700056919319506,
+        "execution_count": 148,
+        "final_nav_usd": 709433.5249454919,
+        "max_drawdown": 0.3340590942454551,
+        "min_cash_usd": 1566.1956728445948,
+        "raw_sharpe_zero_rf": 0.8285137702576068,
+        "rf_cagr": 0.014408219625430485,
+        "sessions": 3092,
+        "total_cost_usd": 33.74274511755702
+      },
+      "vs_primary_bootstrap": {
+        "annual_return_diff": -0.06279888228289136,
+        "annual_return_diff_ci95": [
+          -0.11017287361971415,
+          -0.015510166155450335
+        ],
+        "excess_sharpe_diff": -0.07782204206742704,
+        "excess_sharpe_diff_ci95": [
+          -0.33970352008737015,
+          0.18165914547356204
+        ],
+        "p_value_one_sided": 0.728
+      }
+    }
+  },
+  "correlations": {
+    "SPY_excess": {
+      "SPY_excess": 1.0,
+      "phase3_r3_all_weather_mf_v1": 0.6786,
+      "phase3_r3_canary_mf_v1": 0.6006,
+      "phase3_r3_core_mf_ensemble_v1": 0.7954,
+      "phase3_r3_core_satellite_mf_v1": 0.8871
+    },
+    "phase3_r3_all_weather_mf_v1": {
+      "SPY_excess": 0.6786,
+      "phase3_r3_all_weather_mf_v1": 1.0,
+      "phase3_r3_canary_mf_v1": 0.8281,
+      "phase3_r3_core_mf_ensemble_v1": 0.929,
+      "phase3_r3_core_satellite_mf_v1": 0.849
+    },
+    "phase3_r3_canary_mf_v1": {
+      "SPY_excess": 0.6006,
+      "phase3_r3_all_weather_mf_v1": 0.8281,
+      "phase3_r3_canary_mf_v1": 1.0,
+      "phase3_r3_core_mf_ensemble_v1": 0.9137,
+      "phase3_r3_core_satellite_mf_v1": 0.7831
+    },
+    "phase3_r3_core_mf_ensemble_v1": {
+      "SPY_excess": 0.7954,
+      "phase3_r3_all_weather_mf_v1": 0.929,
+      "phase3_r3_canary_mf_v1": 0.9137,
+      "phase3_r3_core_mf_ensemble_v1": 1.0,
+      "phase3_r3_core_satellite_mf_v1": 0.9414
+    },
+    "phase3_r3_core_satellite_mf_v1": {
+      "SPY_excess": 0.8871,
+      "phase3_r3_all_weather_mf_v1": 0.849,
+      "phase3_r3_canary_mf_v1": 0.7831,
+      "phase3_r3_core_mf_ensemble_v1": 0.9414,
+      "phase3_r3_core_satellite_mf_v1": 1.0
+    }
+  },
+  "dbmf_2020_2025_corr": {
+    "SPY_excess": 0.1001,
+    "phase3_r3_all_weather_mf_v1": 0.3956,
+    "phase3_r3_canary_mf_v1": 0.3993,
+    "phase3_r3_core_mf_ensemble_v1": 0.3889,
+    "phase3_r3_core_satellite_mf_v1": 0.3212
+  },
+  "governed_batch": "945d3fab0c1d6576be52912e97e894c95dd4f328209aa5c63b097cc8ba4e4255",
+  "governed_root": "var\\governance\\research-2026-12-11-24c90deb68e0",
+  "mf_era_2020_2025": {
+    "phase3_r3_all_weather_mf_v1": {
+      "cagr": 0.09463995622524202,
+      "end": "2025-05-30",
+      "excess_cagr": 0.06848371682090759,
+      "excess_sharpe": 0.6311361806277999,
+      "max_drawdown": 0.11218691910692791,
+      "raw_sharpe_zero_rf": 0.8612677500919077,
+      "rf_cagr": 0.026156239404334425,
+      "start": "2020-06-01"
+    },
+    "phase3_r3_canary_mf_v1": {
+      "cagr": 0.1007220199600376,
+      "end": "2025-05-30",
+      "excess_cagr": 0.07456578055570318,
+      "excess_sharpe": 0.5881812808938147,
+      "max_drawdown": 0.2111280711284521,
+      "raw_sharpe_zero_rf": 0.7798531949530001,
+      "rf_cagr": 0.026156239404334425,
+      "start": "2020-06-01"
+    },
+    "phase3_r3_core_mf_ensemble_v1": {
+      "cagr": 0.09898343534237397,
+      "end": "2025-05-30",
+      "excess_cagr": 0.07282719593803955,
+      "excess_sharpe": 0.6701115379051588,
+      "max_drawdown": 0.12540198365053057,
+      "raw_sharpe_zero_rf": 0.9016057564827368,
+      "rf_cagr": 0.026156239404334425,
+      "start": "2020-06-01"
+    },
+    "phase3_r3_core_satellite_mf_v1": {
+      "cagr": 0.08888819793138358,
+      "end": "2025-05-30",
+      "excess_cagr": 0.06273195852704916,
+      "excess_sharpe": 0.6293090513959294,
+      "max_drawdown": 0.11443873122408055,
+      "raw_sharpe_zero_rf": 0.8810757411701371,
+      "rf_cagr": 0.026156239404334425,
+      "start": "2020-06-01"
+    }
+  },
+  "mf_era_controls_2020_2025": {
+    "bil_cash": {
+      "annual_cost_drag_bps": 0.8943738435159438,
+      "annual_one_way_turnover": 0.0994222768181984,
+      "annual_vol": 0.0026340630579139786,
+      "avg_idle_cash_weight": 0.011003825535223015,
+      "avg_risky_weight": 0.0,
+      "avg_sweep_weight": 0.988996174464777,
+      "cagr": 0.025771753649455054,
+      "calmar": 13.375227592774694,
+      "excess_cagr": -0.0003844857548793712,
+      "excess_sharpe": -1.8142169679903113,
+      "excess_sortino": -1.362883611874105,
+      "execution_count": 60,
+      "final_nav_usd": 170299.50357973544,
+      "max_drawdown": 0.001926827298503464,
+      "min_cash_usd": 1459.85784637701,
+      "raw_sharpe_zero_rf": 9.661883371821276,
+      "rf_cagr": 0.026156239404334425,
+      "sessions": 1257,
+      "total_cost_usd": 66.92194478725276
+    },
+    "equal_weight_pool": {
+      "annual_cost_drag_bps": 4.082171292925007,
+      "annual_one_way_turnover": 0.38564600806389665,
+      "annual_vol": 0.11944467714982693,
+      "avg_idle_cash_weight": 0.020204708222751496,
+      "avg_risky_weight": 0.9797952917772484,
+      "avg_sweep_weight": 0.0,
+      "cagr": 0.08921779272679164,
+      "calmar": 0.4663480329057342,
+      "excess_cagr": 0.06306155332245722,
+      "excess_sharpe": 0.5590543386299103,
+      "excess_sortino": 0.539397185545268,
+      "execution_count": 60,
+      "final_nav_usd": 229732.82463851088,
+      "max_drawdown": 0.1913116094237408,
+      "min_cash_usd": 2844.1222958316243,
+      "raw_sharpe_zero_rf": 0.7753130435059294,
+      "rf_cagr": 0.026156239404334425,
+      "sessions": 1257,
+      "total_cost_usd": 372.8532507426143
+    },
+    "sixty_forty_spy_ief": {
+      "annual_cost_drag_bps": 1.0109903463203098,
+      "annual_one_way_turnover": 0.19435604358924058,
+      "annual_vol": 0.1112950375690732,
+      "avg_idle_cash_weight": 0.01225774806393152,
+      "avg_risky_weight": 0.9877422519360686,
+      "avg_sweep_weight": 0.0,
+      "cagr": 0.0808881825141825,
+      "calmar": 0.3859893562554863,
+      "excess_cagr": 0.05473194310984808,
+      "excess_sharpe": 0.5225005208329707,
+      "excess_sortino": 0.5094212989291055,
+      "execution_count": 60,
+      "final_nav_usd": 221102.14222331313,
+      "max_drawdown": 0.20956065550326375,
+      "min_cash_usd": 1739.2207650512428,
+      "raw_sharpe_zero_rf": 0.7545808392629698,
+      "rf_cagr": 0.026156239404334425,
+      "sessions": 1257,
+      "total_cost_usd": 81.81530490752073
+    },
+    "spy_buy_hold": {
+      "annual_cost_drag_bps": 0.41119926959716524,
+      "annual_one_way_turnover": 0.10155825354347713,
+      "annual_vol": 0.17693373184769953,
+      "avg_idle_cash_weight": 0.011667576264168988,
+      "avg_risky_weight": 0.988332423735831,
+      "avg_sweep_weight": 0.0,
+      "cagr": 0.15508931763595868,
+      "calmar": 0.6395056511017067,
+      "excess_cagr": 0.12893307823162425,
+      "excess_sharpe": 0.7573278805531046,
+      "excess_sortino": 0.7309971806478843,
+      "execution_count": 60,
+      "final_nav_usd": 307909.91443413164,
+      "max_drawdown": 0.2425143818022233,
+      "min_cash_usd": 1652.5733090439462,
+      "raw_sharpe_zero_rf": 0.9034272086657017,
+      "rf_cagr": 0.026156239404334425,
+      "sessions": 1257,
+      "total_cost_usd": 31.073648315425636
+    }
+  },
+  "reused_holdout_controls": {
+    "bil_cash": {
+      "metrics": {
+        "annual_cost_drag_bps": 1.3076669124985796,
+        "annual_one_way_turnover": 0.3266429299343235,
+        "annual_vol": 0.003252518437368565,
+        "avg_idle_cash_weight": 0.012861680970644773,
+        "avg_risky_weight": 0.0,
+        "avg_sweep_weight": 0.9871383190293552,
+        "cagr": 0.03557195122020973,
+        "calmar": 11.764769123997821,
+        "excess_cagr": -0.0007070423943698056,
+        "excess_sharpe": -2.369847438540372,
+        "excess_sortino": -2.0736539125926807,
+        "execution_count": 19,
+        "final_nav_usd": 158162.17704433025,
+        "max_drawdown": 0.003023599600237792,
+        "min_cash_usd": 1512.2143830252753,
+        "raw_sharpe_zero_rf": 10.749082783923097,
+        "rf_cagr": 0.036278993614579536,
+        "sessions": 382,
+        "total_cost_usd": 29.734033502762376
+      },
+      "vs_primary_bootstrap": {
+        "annual_return_diff": 0.0,
+        "annual_return_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "excess_sharpe_diff": 0.0,
+        "excess_sharpe_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value_one_sided": 1.0
+      }
+    },
+    "equal_weight_pool": {
+      "metrics": {
+        "annual_cost_drag_bps": 5.949367941670729,
+        "annual_one_way_turnover": 0.6236175968683353,
+        "annual_vol": 0.10016374639942818,
+        "avg_idle_cash_weight": 0.027437686934205067,
+        "avg_risky_weight": 0.9725623130657949,
+        "avg_sweep_weight": 0.0,
+        "cagr": 0.1571248081932879,
+        "calmar": 1.6476418086206919,
+        "excess_cagr": 0.12084581457870835,
+        "excess_sharpe": 1.1482671691044255,
+        "excess_sortino": 1.0720905861834098,
+        "execution_count": 19,
+        "final_nav_usd": 187140.42057871755,
+        "max_drawdown": 0.09536345058203122,
+        "min_cash_usd": 3350.123241415429,
+        "raw_sharpe_zero_rf": 1.507456564853911,
+        "rf_cagr": 0.036278993614579536,
+        "sessions": 382,
+        "total_cost_usd": 150.5932183495347
+      },
+      "vs_primary_bootstrap": {
+        "annual_return_diff": -0.1160309071306694,
+        "annual_return_diff_ci95": [
+          -0.2474018795605581,
+          0.022960313094256606
+        ],
+        "excess_sharpe_diff": -3.5181146076447973,
+        "excess_sharpe_diff_ci95": [
+          -21.272870091476346,
+          -2.348989182478717
+        ],
+        "p_value_one_sided": 1.0
+      }
+    },
+    "sixty_forty_spy_ief": {
+      "metrics": {
+        "annual_cost_drag_bps": 1.6259354348597455,
+        "annual_one_way_turnover": 0.4026388262344916,
+        "annual_vol": 0.0856274915806952,
+        "avg_idle_cash_weight": 0.01495434313218968,
+        "avg_risky_weight": 0.9850456568678102,
+        "avg_sweep_weight": 0.0,
+        "cagr": 0.09459378305527699,
+        "calmar": 1.3731980927892886,
+        "excess_cagr": 0.058314789440697457,
+        "excess_sharpe": 0.6806857720005035,
+        "excess_sortino": 0.67305387331619,
+        "execution_count": 19,
+        "final_nav_usd": 172025.87990569786,
+        "max_drawdown": 0.06888575184599532,
+        "min_cash_usd": 1732.2529332590723,
+        "raw_sharpe_zero_rf": 1.098434164627307,
+        "rf_cagr": 0.036278993614579536,
+        "sessions": 382,
+        "total_cost_usd": 37.938442164592736
+      },
+      "vs_primary_bootstrap": {
+        "annual_return_diff": -0.0590945722440618,
+        "annual_return_diff_ci95": [
+          -0.17008265897674413,
+          0.05390149171970699
+        ],
+        "excess_sharpe_diff": -3.0505332105408756,
+        "excess_sharpe_diff_ci95": [
+          -20.843764585421265,
+          -1.9653664103797734
+        ],
+        "p_value_one_sided": 1.0
+      }
+    },
+    "spy_buy_hold": {
+      "metrics": {
+        "annual_cost_drag_bps": 1.3149757871240597,
+        "annual_one_way_turnover": 0.32544375907210765,
+        "annual_vol": 0.13654569053122162,
+        "avg_idle_cash_weight": 0.013712170171201219,
+        "avg_risky_weight": 0.9862878298287988,
+        "avg_sweep_weight": 0.0,
+        "cagr": 0.14895123581252778,
+        "calmar": 1.3127467752210784,
+        "excess_cagr": 0.11267224219794825,
+        "excess_sharpe": 0.8226118371196635,
+        "excess_sortino": 0.8072234027091787,
+        "execution_count": 19,
+        "final_nav_usd": 185140.2399075136,
+        "max_drawdown": 0.11346532219623473,
+        "min_cash_usd": 1970.6761868104804,
+        "raw_sharpe_zero_rf": 1.0853195829241717,
+        "rf_cagr": 0.036278993614579536,
+        "sessions": 382,
+        "total_cost_usd": 29.90004468341612
+      },
+      "vs_primary_bootstrap": {
+        "annual_return_diff": -0.11323412195792756,
+        "annual_return_diff_ci95": [
+          -0.2893345703646326,
+          0.06607943379031062
+        ],
+        "excess_sharpe_diff": -3.1924592756600356,
+        "excess_sharpe_diff_ci95": [
+          -21.1689957587774,
+          -2.138858745938788
+        ],
+        "p_value_one_sided": 1.0
+      }
+    }
+  },
+  "rows": [
+    {
+      "bil_sweep_cagr_pickup": 0.0005904251147150763,
+      "dynamic_vs_fixed_sharpe_delta": -0.05327618963088632,
+      "experiment_id": "phase3_r3_core_satellite_mf_v1",
+      "gate_passed": true,
+      "later_eval_cagr": 0.14421876714249704,
+      "later_eval_excess_cagr": 0.1079397735279175,
+      "later_eval_excess_sharpe": 0.9079229520483096,
+      "later_eval_frozen_cell": "core55_mf20_g10_sat15__monthly_fixed",
+      "later_eval_max_dd": 0.09690371743527326,
+      "oos_avg_sweep_weight": 0.09760652215911007,
+      "oos_cagr": 0.07657054773582805,
+      "oos_calmar": 0.3658831625772927,
+      "oos_end": "2025-05-30",
+      "oos_excess_cagr": 0.06216232811039757,
+      "oos_excess_sharpe": 0.666592534947867,
+      "oos_max_dd": 0.20927595354883965,
+      "oos_raw_sharpe": 0.8155701188864981,
+      "oos_rf_cagr": 0.014408219625430485,
+      "oos_start": "2013-02-14",
+      "oos_turnover": 2.3581081340781815,
+      "promotion_stage": "wf_pass",
+      "stress_15x_excess_sharpe": 0.6548496967067003,
+      "stress_20x_excess_sharpe": 0.644285178816707,
+      "stress_delay2_excess_sharpe": 0.667183930480148,
+      "title": "Phase 3 Round 3A: 58-ETF Permanent Core (USMV/QUAL/SPY) + Managed Futures + Hysteresis Satellite",
+      "weakest_oos_contrib": -0.01226534408801426,
+      "weakest_oos_symbol": "DBMF",
+      "withhold_top1_excess_sharpe": 0.5585553658065217,
+      "withhold_top3_excess_sharpe": 0.07973844958112107
+    },
+    {
+      "bil_sweep_cagr_pickup": 0.0010523740746708476,
+      "dynamic_vs_fixed_sharpe_delta": 0.0,
+      "experiment_id": "phase3_r3_core_mf_ensemble_v1",
+      "gate_passed": true,
+      "later_eval_cagr": 0.1905071256218962,
+      "later_eval_excess_cagr": 0.15422813200731667,
+      "later_eval_excess_sharpe": 0.9598447650335405,
+      "later_eval_frozen_cell": "r3_ens_50_25_25__monthly_fixed",
+      "later_eval_max_dd": 0.11968364334740733,
+      "oos_avg_sweep_weight": 0.10045143470782011,
+      "oos_cagr": 0.07236633425459016,
+      "oos_calmar": 0.353288332658058,
+      "oos_end": "2025-05-30",
+      "oos_excess_cagr": 0.057958114629159674,
+      "oos_excess_sharpe": 0.5969289191499293,
+      "oos_max_dd": 0.2048364680206758,
+      "oos_raw_sharpe": 0.7376551270519197,
+      "oos_rf_cagr": 0.014408219625430485,
+      "oos_start": "2013-02-14",
+      "oos_turnover": 3.459040777952378,
+      "promotion_stage": "wf_pass",
+      "stress_15x_excess_sharpe": 0.5819117345897091,
+      "stress_20x_excess_sharpe": 0.5668807324058049,
+      "stress_delay2_excess_sharpe": 0.6231569658380697,
+      "title": "Phase 3 Round 3D: 58-ETF Core-Satellite + Managed Futures + All-Weather Ensemble",
+      "weakest_oos_contrib": -0.01789140846246147,
+      "weakest_oos_symbol": "EWH",
+      "withhold_top1_excess_sharpe": 0.5374515040776803,
+      "withhold_top3_excess_sharpe": 0.38517500671203736
+    },
+    {
+      "bil_sweep_cagr_pickup": 0.0008790074204303444,
+      "dynamic_vs_fixed_sharpe_delta": -0.06938694572494386,
+      "experiment_id": "phase3_r3_all_weather_mf_v1",
+      "gate_passed": true,
+      "later_eval_cagr": 0.1845538500948296,
+      "later_eval_excess_cagr": 0.14827485648025007,
+      "later_eval_excess_sharpe": 0.9352707498020334,
+      "later_eval_frozen_cell": "aw_mf25_pure_sweep__monthly_fixed",
+      "later_eval_max_dd": 0.15874074120883708,
+      "oos_avg_sweep_weight": 0.1577339140930883,
+      "oos_cagr": 0.06122958824907476,
+      "oos_calmar": 0.3308233981229729,
+      "oos_end": "2025-05-30",
+      "oos_excess_cagr": 0.04682136862364428,
+      "oos_excess_sharpe": 0.501712429297041,
+      "oos_max_dd": 0.18508239923922987,
+      "oos_raw_sharpe": 0.6452637207892641,
+      "oos_rf_cagr": 0.014408219625430485,
+      "oos_start": "2013-02-14",
+      "oos_turnover": 4.712088766655267,
+      "promotion_stage": "wf_pass",
+      "stress_15x_excess_sharpe": 0.48077159948206344,
+      "stress_20x_excess_sharpe": 0.46000200917977047,
+      "stress_delay2_excess_sharpe": 0.5055331096264224,
+      "title": "Phase 3 Round 3C: 58-ETF 6-Pillar Risk-Balanced All-Weather + Always-On Managed Futures",
+      "weakest_oos_contrib": -0.04939428974685394,
+      "weakest_oos_symbol": "SLV",
+      "withhold_top1_excess_sharpe": 0.46932651280420856,
+      "withhold_top3_excess_sharpe": 0.2812541878106446
+    },
+    {
+      "bil_sweep_cagr_pickup": 0.0016801073609762351,
+      "dynamic_vs_fixed_sharpe_delta": 0.0,
+      "experiment_id": "phase3_r3_canary_mf_v1",
+      "gate_passed": true,
+      "later_eval_cagr": 0.14410762654546483,
+      "later_eval_excess_cagr": 0.1078286329308853,
+      "later_eval_excess_sharpe": 0.5648193750453208,
+      "later_eval_frozen_cell": "canary_mf_k6_buf5__monthly_fixed",
+      "later_eval_max_dd": 0.18456274502077286,
+      "oos_avg_sweep_weight": 0.11935132359730047,
+      "oos_cagr": 0.06188889016034227,
+      "oos_calmar": 0.2931343512473457,
+      "oos_end": "2025-05-30",
+      "oos_excess_cagr": 0.047480670534911784,
+      "oos_excess_sharpe": 0.4547492780258286,
+      "oos_max_dd": 0.2111280711284521,
+      "oos_raw_sharpe": 0.5789136215508304,
+      "oos_rf_cagr": 0.014408219625430485,
+      "oos_start": "2013-02-14",
+      "oos_turnover": 6.432546086137745,
+      "promotion_stage": "wf_pass",
+      "stress_15x_excess_sharpe": 0.4303987039403287,
+      "stress_20x_excess_sharpe": 0.4054769289642617,
+      "stress_delay2_excess_sharpe": 0.45294306343748236,
+      "title": "Phase 3 Round 3B: 58-ETF Canary Dual Momentum + Managed Futures Havens + Hysteresis",
+      "weakest_oos_contrib": -0.0594226708221766,
+      "weakest_oos_symbol": "PPLT",
+      "withhold_top1_excess_sharpe": 0.3865507176492198,
+      "withhold_top3_excess_sharpe": 0.2702475031313306
+    }
+  ],
+  "schema_version": 1
+}

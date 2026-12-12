@@ -1,0 +1,38 @@
+# Experiment Report: Phase 3 Round 3D: 58-ETF Core-Satellite + Managed Futures + All-Weather Ensemble (`phase3_r3_core_mf_ensemble_v1`)
+
+- **Run ID**: `phase3_r3_core_mf_ensemble_v1-20261212T152702Z-785b34e3`
+- **Spec SHA-256**: `4e3e0b32c760dfa616a3e2c30144a3ca0d8e697dacad9e77a27d019e0ea8acf8`
+- **Governed Batch**: `945d3fab0c1d6576be52912e97e894c95dd4f328209aa5c63b097cc8ba4e4255`
+- **OOS Window**: `2013-02-14` to `2025-05-30` (3092 sessions)
+- **Walk-Forward Gate**: `PASS` | Stage: `wf_pass`
+
+## Primary OOS vs Controls (Net of Tiered Costs, Excess over RF)
+
+| Policy | Excess Sharpe | Raw Sharpe | CAGR | RF CAGR | Excess CAGR | Max DD | Turnover/yr |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Stitched OOS Primary | 0.597 | 0.738 | 7.24% | 1.44% | 5.80% | 20.48% | 3.46x |
+| Matched Fixed-Interval (monthly_fixed) | 0.597 | 0.738 | 7.24% | 1.44% | 5.80% | 20.48% | 3.46x |
+| Zero-Cash-Sweep Ablation (0% idle cash) | 0.587 | 0.728 | 7.13% | 1.44% | 5.69% | 20.49% | 2.96x |
+| Control: `bil_cash` | -0.933 | 5.306 | 1.42% | 1.44% | -0.02% | 0.39% | 0.04x |
+| Control: `spy_buy_hold` | 0.744 | 0.829 | 13.50% | 1.44% | 12.06% | 33.41% | 0.04x |
+| Control: `sixty_forty_spy_ief` | 0.746 | 0.889 | 8.73% | 1.44% | 7.29% | 20.98% | 0.14x |
+| Control: `equal_weight_pool` | 0.454 | 0.574 | 6.34% | 1.44% | 4.90% | 28.00% | 0.31x |
+
+## Walk-Forward Gate Checks
+
+- `governed_batch_verified`: **PASS** (`{"passed": true, "actual": "945d3fab0c1d6576be52912e97e894c95dd4f328209aa5c63b097cc8ba4e4255"}`)
+- `weakest_etf_inspected`: **PASS** (`{"passed": true, "actual": 5}`)
+- `dynamic_vs_fixed_evaluated`: **PASS** (`{"passed": true, "actual": "monthly_fixed"}`)
+- `oos_excess_sharpe`: **PASS** (`{"passed": true, "actual": 0.5969289191499293, "threshold": "> 0.0"}`)
+- `oos_excess_cagr_positive`: **PASS** (`{"passed": true, "actual": 0.057958114629159674, "threshold": "> 0.0 (beats BIL net)"}`)
+- `oos_max_drawdown`: **PASS** (`{"passed": true, "actual": 0.2048364680206758, "threshold": "<= 0.25"}`)
+- `cost_1_5x_delay2_robust`: **PASS** (`{"passed": true, "actual_cagr": 0.07371023659061926, "actual_excess_sharpe": 0.6087003431019319}`)
+- `winner_withholding_top1`: **PASS** (`{"passed": true, "actual_excess_sharpe": 0.5374515040776803}`)
+
+## Weakest Risky ETFs (Mandatory Inspection)
+
+- `oos` -> `EWH` | Net contrib: `-1.79 pp` | Chart: `weakest_oos.png`
+- `2012_2019_pre_covid` -> `SLV` | Net contrib: `-2.16 pp` | Chart: `weakest_2012_2019_pre_covid.png`
+- `2020_2021_covid` -> `VGK` | Net contrib: `-1.63 pp` | Chart: `weakest_2020_2021_covid.png`
+- `2022_rate_shock` -> `XLU` | Net contrib: `-2.14 pp` | Chart: `weakest_2022_rate_shock.png`
+- `2023_2026_high_rates` -> `SLV` | Net contrib: `-1.54 pp` | Chart: `weakest_2023_2026_high_rates.png`

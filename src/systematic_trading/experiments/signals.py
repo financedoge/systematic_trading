@@ -170,3 +170,4 @@ def _signal_vol_scaled_tsmom_v1(
 
 
 from systematic_trading.experiments import alpha_sleeves as _alpha_sleeves  # noqa: F401,E402
+from systematic_trading.experiments import core_mf_sleeves as _core_mf_sleeves  # noqa: F401,E402

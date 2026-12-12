@@ -64,16 +64,22 @@ def risk_free_slice(
     panel: GovernedPanel,
     *,
     sweep_symbol: str,
+    fallback_sweep_symbol: str | None = None,
     start_idx: int,
     end_idx: int,
 ) -> np.ndarray:
-    """Extract causal daily risk-free ETF returns (falling back to 0.0 on missing pre-admission)."""
+    """Extract causal daily risk-free ETF returns (falling back via fallback_sweep_symbol, then 0.0)."""
     rf_idx = panel.symbol_index.get(sweep_symbol)
     horizon = end_idx - start_idx + 1
-    if rf_idx is None:
-        return np.zeros(horizon, dtype=np.float64)
-    raw = panel.daily_returns[start_idx : end_idx + 1, rf_idx]
-    return np.where(np.isfinite(raw), raw, 0.0)
+    out = np.full(horizon, np.nan, dtype=np.float64)
+    if rf_idx is not None:
+        out = panel.daily_returns[start_idx : end_idx + 1, rf_idx].astype(np.float64, copy=True)
+    if fallback_sweep_symbol:
+        fb_idx = panel.symbol_index.get(fallback_sweep_symbol)
+        if fb_idx is not None:
+            fb_raw = panel.daily_returns[start_idx : end_idx + 1, fb_idx]
+            out = np.where(np.isfinite(out), out, fb_raw)
+    return np.where(np.isfinite(out), out, 0.0)
 
 
 def compute_performance_metrics(

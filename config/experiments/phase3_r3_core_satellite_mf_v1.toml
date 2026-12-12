@@ -1,0 +1,106 @@
+schema_version = 1
+experiment_id = "phase3_r3_core_satellite_mf_v1"
+title = "Phase 3 Round 3A: 58-ETF Permanent Core (USMV/QUAL/SPY) + Managed Futures + Hysteresis Satellite"
+hypothesis = "Combining a permanent low-turnover Quality/MinVol/SPY equity core, gold + 1x unlevered Managed Futures crisis alpha (DBMF/KMLM/CTA), and a hysteresis multi-asset momentum satellite beats Round 2 risk-adjusted consistency while keeping OOS max drawdown <= 25%."
+
+[mandate]
+long_only = true
+max_gross_exposure = 1.0
+max_single_risky_weight = 0.25
+allow_leveraged_etfs = false
+base_currency = "USD"
+
+[data]
+governed_root = "var/governance/research-2026-12-11-24c90deb68e0"
+governed_batch = "945d3fab0c1d6576be52912e97e894c95dd4f328209aa5c63b097cc8ba4e4255"
+start_date = 2008-01-02
+end_date = 2026-12-07
+universe_symbols = ["AGG", "BIL", "CORN", "CPER", "CTA", "DBA", "DBB", "DBC", "DBMF", "EEM", "EFA", "EMB", "EWA", "EWC", "EWG", "EWH", "EWJ", "EWT", "EWU", "EWY", "GLD", "HYG", "IAT", "IBB", "IBND", "IEF", "IGOV", "INDA", "ITA", "IWM", "KMLM", "LEMB", "LQD", "MBB", "MCHI", "MDY", "PPLT", "QUAL", "SGOV", "SHY", "SLV", "SOXX", "SPY", "TIP", "TLT", "USMV", "USO", "VGK", "WEAT", "XLB", "XLC", "XLE", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY"]
+allow_subset_universe = false
+min_adjusted_history_sessions = 253
+min_raw_activity_sessions = 63
+min_median_dollar_volume_63d = 5000000.0
+min_daily_dollar_volume_63d = 500000.0
+recorder_config_path = "config/research-etf-recorders.json"
+
+[cash_sweep]
+enabled = true
+sweep_symbol = "BIL"
+fallback_sweep_symbol = "SGOV"
+cash_reserve = 0.01
+include_zero_cash_ablation = true
+
+[walk_forward]
+mode = "expanding"
+warmup_sessions = 260
+min_train_sessions = 1008
+test_sessions = 252
+rolling_train_sessions = 1260
+purge_sessions = 21
+holdout_start = 2025-06-02
+
+[walk_forward.guardrails]
+min_excess_sharpe = 0.0
+min_excess_cagr = -0.005
+max_drawdown = 0.25
+
+[friction]
+mode = "tiered_adv"
+account_capital_usd = 150000.0
+integer_shares = true
+cost_multipliers = [1.0, 1.5, 2.0]
+execution_delays = [1, 2]
+
+[[signal_candidates]]
+name = "core50_mf20_g10_sat20"
+family = "core_satellite_mf_v1"
+[signal_candidates.params]
+core_equity_weight = 0.50
+gold_weight = 0.10
+mf_weight = 0.20
+satellite_weight = 0.20
+core_stress_cut = 0.65
+sat_top_k = 4
+sat_buffer_slots = 4
+
+[[signal_candidates]]
+name = "core55_mf20_g10_sat15"
+family = "core_satellite_mf_v1"
+[signal_candidates.params]
+core_equity_weight = 0.55
+gold_weight = 0.10
+mf_weight = 0.20
+satellite_weight = 0.15
+core_stress_cut = 0.65
+sat_top_k = 4
+sat_buffer_slots = 4
+
+[[signal_candidates]]
+name = "core45_mf25_g10_sat20"
+family = "core_satellite_mf_v1"
+[signal_candidates.params]
+core_equity_weight = 0.45
+gold_weight = 0.10
+mf_weight = 0.25
+satellite_weight = 0.20
+core_stress_cut = 0.65
+sat_top_k = 4
+sat_buffer_slots = 4
+
+[[rebalance_candidates]]
+name = "monthly_fixed"
+mode = "monthly"
+drift_threshold = 0.15
+min_sessions_between_trades = 5
+
+[[rebalance_candidates]]
+name = "l1_drift_18"
+mode = "l1_drift"
+drift_threshold = 0.18
+min_sessions_between_trades = 10
+
+[[rebalance_candidates]]
+name = "monthly_or_l1_22"
+mode = "monthly_or_l1_drift"
+drift_threshold = 0.22
+min_sessions_between_trades = 10
