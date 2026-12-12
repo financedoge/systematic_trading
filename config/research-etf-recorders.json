@@ -1,5 +1,5 @@
 {
-  "version": "research-etf-recorders-v3",
+  "version": "research-etf-recorders-v4",
   "enabled": true,
   "funds": [
     {
@@ -877,6 +877,130 @@
       "rights": "Public source evidence for internal research; no redistribution or paid entitlement assumed",
       "historical_availability": "Reconstructed price history; capture/audit do not certify historical publication, fund membership or complete mandate history",
       "listing_date": "1998-12-22"
+    },
+    {
+      "symbol": "CTA",
+      "name": "Simplify Managed Futures Strategy ETF",
+      "isin": "US82889N6994",
+      "currency": "USD",
+      "inception": "2022-03-07",
+      "required_start": "2022-03-08",
+      "primary_exchange": "ARCA",
+      "purpose": "Approved Phase 3 orthogonal unlevered ETF expansion; research capture only, no trading authority",
+      "issuer_url": "https://www.simplify.us/etfs/cta-simplify-managed-futures-strategy-etf",
+      "issuer_required_text": [
+        "CTA",
+        "82889N699",
+        "03/07/2022",
+        "Managed Futures"
+      ],
+      "identity_references": [],
+      "candidate_id": "candidate-4fb3da0d-8c16-58bd-b9e7-fccde106c02b",
+      "duplicate_review_group": "alternatives.managed_futures.simplify_cta",
+      "rights": "Public source evidence for internal research; no redistribution or paid entitlement assumed",
+      "historical_availability": "Reconstructed price history; capture/audit do not certify historical publication, fund membership or complete mandate history"
+    },
+    {
+      "symbol": "DBMF",
+      "name": "iMGP DBi Managed Futures Strategy ETF",
+      "isin": "US53700T8273",
+      "currency": "USD",
+      "inception": "2019-05-07",
+      "required_start": "2019-05-08",
+      "primary_exchange": "ARCA",
+      "purpose": "Approved Phase 3 orthogonal unlevered ETF expansion; research capture only, no trading authority",
+      "issuer_url": "https://www.sec.gov/Archives/edgar/data/1020425/000119312524123339/d773687d497k.htm",
+      "issuer_required_text": [
+        "DBMF",
+        "iMGP DBi Managed Futures Strategy ETF",
+        "NYSE Arca"
+      ],
+      "identity_references": [],
+      "candidate_id": "candidate-9a921035-09b9-595a-8ee0-ef21c56dbef2",
+      "duplicate_review_group": "alternatives.managed_futures.imgp_dbmf",
+      "rights": "Public source evidence for internal research; no redistribution or paid entitlement assumed",
+      "historical_availability": "Reconstructed price history; capture/audit do not certify historical publication, fund membership or complete mandate history"
+    },
+    {
+      "symbol": "KMLM",
+      "name": "KraneShares Mount Lucas Managed Futures Index Strategy ETF",
+      "isin": "US5007676522",
+      "currency": "USD",
+      "inception": "2020-12-01",
+      "required_start": "2020-12-02",
+      "primary_exchange": "ARCA",
+      "purpose": "Approved Phase 3 orthogonal unlevered ETF expansion; research capture only, no trading authority",
+      "issuer_url": "https://www.sec.gov/Archives/edgar/data/1547576/000182912625005542/kraneshares_497k.htm",
+      "issuer_required_text": [
+        "KMLM",
+        "KraneShares Mount Lucas Managed Futures Index Strategy ETF",
+        "NYSE Arca"
+      ],
+      "identity_references": [],
+      "candidate_id": "candidate-c1852dd9-1c56-59b3-8640-6b0c8f1a6afd",
+      "duplicate_review_group": "alternatives.managed_futures.kraneshares_kmlm",
+      "rights": "Public source evidence for internal research; no redistribution or paid entitlement assumed",
+      "historical_availability": "Reconstructed price history; capture/audit do not certify historical publication, fund membership or complete mandate history"
+    },
+    {
+      "symbol": "QUAL",
+      "name": "iShares MSCI USA Quality Factor ETF",
+      "isin": "US46432F3394",
+      "currency": "USD",
+      "inception": "2013-07-16",
+      "required_start": "2013-07-18",
+      "primary_exchange": "BATS",
+      "purpose": "Approved Phase 3 orthogonal unlevered ETF expansion; research capture only, no trading authority",
+      "issuer_url": "https://www.ishares.com/us/products/256101/ishares-msci-usa-quality-factor-etf",
+      "issuer_required_text": [
+        "QUAL",
+        "46432F339"
+      ],
+      "identity_references": [],
+      "candidate_id": "candidate-9a0ca83f-9996-5a40-a842-544db5fe54de",
+      "duplicate_review_group": "equity.us.quality_factor",
+      "rights": "Public source evidence for internal research; no redistribution or paid entitlement assumed",
+      "historical_availability": "Reconstructed price history; capture/audit do not certify historical publication, fund membership or complete mandate history"
+    },
+    {
+      "symbol": "SGOV",
+      "name": "iShares 0-3 Month Treasury Bond ETF",
+      "isin": "US46436E7182",
+      "currency": "USD",
+      "inception": "2020-05-26",
+      "required_start": "2020-06-01",
+      "primary_exchange": "ARCA",
+      "purpose": "Approved Phase 3 orthogonal unlevered ETF expansion; research capture only, no trading authority",
+      "issuer_url": "https://www.ishares.com/us/products/314116/ishares-0-3-month-treasury-bond-etf",
+      "issuer_required_text": [
+        "SGOV",
+        "46436E718"
+      ],
+      "identity_references": [],
+      "candidate_id": "candidate-02f41719-b585-5b65-a31d-5c0171af1ac7",
+      "duplicate_review_group": "cash.us.tbill_0_3m",
+      "rights": "Public source evidence for internal research; no redistribution or paid entitlement assumed",
+      "historical_availability": "Reconstructed price history; capture/audit do not certify historical publication, fund membership or complete mandate history"
+    },
+    {
+      "symbol": "USMV",
+      "name": "iShares MSCI USA Min Vol Factor ETF",
+      "isin": "US46429B6974",
+      "currency": "USD",
+      "inception": "2011-10-18",
+      "required_start": "2012-01-05",
+      "primary_exchange": "BATS",
+      "purpose": "Approved Phase 3 orthogonal unlevered ETF expansion; research capture only, no trading authority",
+      "issuer_url": "https://www.ishares.com/us/products/239695/ishares-msci-usa-min-vol-factor-etf",
+      "issuer_required_text": [
+        "USMV",
+        "46429B697"
+      ],
+      "identity_references": [],
+      "candidate_id": "candidate-5e4eb303-630b-54eb-91ac-a5bad4778c07",
+      "duplicate_review_group": "equity.us.min_vol_factor",
+      "rights": "Public source evidence for internal research; no redistribution or paid entitlement assumed",
+      "historical_availability": "Reconstructed price history; capture/audit do not certify historical publication, fund membership or complete mandate history"
     }
   ]
 }

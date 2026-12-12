@@ -1,5 +1,14 @@
 # Project Log
 
+## 2026-12-12 — Audited onboarding of six orthogonal unlevered ETFs (`CTA`, `DBMF`, `KMLM`, `QUAL`, `SGOV`, `USMV`)
+
+Added the six orthogonal unlevered ETFs identified in Phase 3 into the audited research-ETF recorder pipeline (outside `CALCULATION_PACKAGES`):
+- **`src/systematic_trading/recorders/research_etfs.py`**: Added SEC EDGAR Fair-Access `User-Agent` handling (`ST_SEC_USER_AGENT` for `sec.gov` / `*.sec.gov` issuer references such as 497K prospectuses) and optional keyword-only `symbols` filter in `refresh_research_etfs` with unknown-symbol validation.
+- **`config/research-etf-recorders.json` (`research-etf-recorders-v4`)**: Registered `CTA` (Simplify 1x Managed Futures, `US82889N6994`), `DBMF` (iMGP DBi 1x Managed Futures, `US53700T8273`, SEC 497K reference), `KMLM` (KraneShares Mount Lucas 1x Managed Futures, `US5007676522`, SEC 497K reference), `QUAL` (iShares MSCI USA Quality Factor, `US46432F3394`), `SGOV` (iShares 0-3 Month Treasury, `US46436E7182`), and `USMV` (iShares MSCI USA Min Vol, `US46429B6974`), preserving `BWX` and `XOP` admission holds.
+- **`scripts/onboard_research_etfs.py`**: Added `--dry-run` preflight validator (works offline from Postgres) and live targeted `governance/catalog` publication CLI.
+- **`experiments/`**: Added `ORTHOGONAL_ONBOARDED_6_ETFS` and `SUPPORTED_58_ETF_POOL` in `experiments/spec.py` plus cluster mappings (`managed_futures`, `cash_sweep`, `us_equities`) in `experiments/alpha_sleeves.py` while leaving `SUPPORTED_52_ETF_POOL` and Phase 3 Round 1/2 formulas untouched.
+- **Verification**: `scripts/onboard_research_etfs.py --dry-run` passed all 6 symbols against live issuer documents and live Yahoo Finance consolidation (`CTA` 1,197 rows from `2022-03-08`, `DBMF` 1,911 from `2019-05-08`, `KMLM` 1,514 from `2020-12-02`, `QUAL` 3,372 from `2013-07-18`, `SGOV` 1,643 from `2020-06-01`, `USMV` 3,808 from `2011-10-20`, all through `2026-12-11`, `0` gaps, `0` distribution-audit errors); 63 pytest tests passed; Ruff exited `0`; `check_strategy_dependencies.py --contracts-only` and `check_strategy_assets.py --contracts-only` exited `0`. Host Postgres (`127.0.0.1:5432`) is blocked inside the sandbox, so host publication runs via `.\.venv\Scripts\python.exe scripts\onboard_research_etfs.py` (or automatically on the next `analytics_worker` refresh).
+
 ## 2026-12-12 — Phase 3 unlevered ETF alpha discovery tournament & web UI scroll/pagination polish
 
 Completed Track B Phase 3 and full web UI pagination/scroll polish:

@@ -66,6 +66,19 @@ SUPPORTED_52_ETF_POOL: tuple[str, ...] = (
     "XLY",
 )
 
+ORTHOGONAL_ONBOARDED_6_ETFS: tuple[str, ...] = (
+    "CTA",
+    "DBMF",
+    "KMLM",
+    "QUAL",
+    "SGOV",
+    "USMV",
+)
+
+SUPPORTED_58_ETF_POOL: tuple[str, ...] = tuple(
+    sorted((*SUPPORTED_52_ETF_POOL, *ORTHOGONAL_ONBOARDED_6_ETFS))
+)
+
 LEVERAGED_INVERSE_ETF_BLOCKLIST: frozenset[str] = frozenset(
     {
         "TQQQ",

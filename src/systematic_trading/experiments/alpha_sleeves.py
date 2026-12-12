@@ -76,6 +76,13 @@ ETF_CLUSTER_MAP: dict[str, str] = {
     "DBA": "commodities",
     "CORN": "commodities",
     "WEAT": "commodities",
+    # Orthogonal Phase 3 onboarded sleeves (Managed Futures, Defensive Equity Factors, T-Bill Sweep)
+    "CTA": "managed_futures",
+    "DBMF": "managed_futures",
+    "KMLM": "managed_futures",
+    "SGOV": "cash_sweep",
+    "QUAL": "us_equities",
+    "USMV": "us_equities",
 }
 
 

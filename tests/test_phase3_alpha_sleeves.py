@@ -12,6 +12,7 @@ from systematic_trading.experiments.spec import (
     CashSweepSpec,
     MandateSpec,
     SUPPORTED_52_ETF_POOL,
+    SUPPORTED_58_ETF_POOL,
     SignalCandidateSpec,
 )
 from systematic_trading.live.trading_calendar import is_us_trading_day
@@ -110,8 +111,15 @@ def _make_phase3_panel(n_days: int = 360) -> GovernedPanel:
 
 
 def test_cluster_map_covers_entire_52_etf_pool() -> None:
-    assert set(ETF_CLUSTER_MAP.keys()) == set(SUPPORTED_52_ETF_POOL)
+    assert set(SUPPORTED_52_ETF_POOL) <= set(ETF_CLUSTER_MAP.keys())
+    assert set(ETF_CLUSTER_MAP.keys()) == set(SUPPORTED_58_ETF_POOL)
     assert cluster_of("BIL") == "cash_sweep"
+    assert cluster_of("SGOV") == "cash_sweep"
+    assert cluster_of("DBMF") == "managed_futures"
+    assert cluster_of("KMLM") == "managed_futures"
+    assert cluster_of("CTA") == "managed_futures"
+    assert cluster_of("USMV") == "us_equities"
+    assert cluster_of("QUAL") == "us_equities"
     assert cluster_of("SPY") == "us_equities"
     assert cluster_of("HYG") == "credit_em_debt"
     assert cluster_of("GLD") == "precious_metals"

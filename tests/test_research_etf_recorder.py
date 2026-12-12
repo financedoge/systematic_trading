@@ -247,3 +247,70 @@ def test_recorder_state_records_code_level_hold_evidence(setup):
     held = recorder.recorder_status(settings)["funds"][1]
     assert held["status"] == "quarantined" and held["admission_held"]
     assert held["hold_record"]["evidence"].startswith("var/governance/")
+
+
+def test_fetch_issuer_uses_sec_fair_access_user_agent(monkeypatch):
+    seen_headers = []
+
+    def fake_read_bytes(request, **kwargs):
+        del kwargs
+        seen_headers.append(dict(request.header_items()))
+        return b"ok"
+
+    monkeypatch.setattr(recorder, "read_bytes", fake_read_bytes)
+    recorder.fetch_issuer("https://www.sec.gov/Archives/edgar/data/1020425/d773687d497k.htm")
+    recorder.fetch_issuer("https://www.ishares.com/us/products/314116/ishares-0-3-month-treasury-bond-etf")
+    assert seen_headers[0]["User-agent"] != "Mozilla/5.0"
+    assert "@" in seen_headers[0]["User-agent"]
+    assert seen_headers[1]["User-agent"] == "Mozilla/5.0"
+
+
+def test_refresh_research_etfs_symbols_filter_and_unknown_rejection(setup):
+    settings, analytics, fetch, _ = setup
+    path = settings.research_etf_recorder_config_path
+    config = json.loads(path.read_text(encoding="utf8"))
+    config["funds"].append(dict(config["funds"][0], symbol="OTHER"))
+    producer._write(path.parent, path.name, config)
+
+    with pytest.raises(ValueError, match="Unknown research ETF symbols"):
+        recorder.refresh_research_etfs(
+            settings,
+            analytics,
+            fetch=fetch,
+            issuer_fetch=lambda u: b"<p>BIL TESTID</p>",
+            symbols=["MISSING"],
+            now=datetime(2026, 8, 4, 22, tzinfo=UTC),
+        )
+
+    assert recorder.refresh_research_etfs(
+        settings,
+        analytics,
+        fetch=fetch,
+        issuer_fetch=lambda u: b"<p>BIL TESTID</p>",
+        symbols=["BIL"],
+        now=datetime(2026, 8, 4, 22, tzinfo=UTC),
+    )
+    statuses = {f["symbol"]: f["status"] for f in recorder.recorder_status(settings)["funds"]}
+    assert statuses["BIL"] == "published"
+    assert statuses["OTHER"] == "pending"
+
+
+def test_repo_research_etf_recorder_config_schema_and_onboarded_etfs():
+    import re
+    config_path = Path("config/research-etf-recorders.json")
+    cfg = json.loads(config_path.read_text(encoding="utf-8"))
+    funds = cfg["funds"]
+    symbols = [f["symbol"] for f in funds]
+    assert len(symbols) == len(set(symbols))
+    by_sym = {f["symbol"]: f for f in funds}
+    for sym in ("CTA", "DBMF", "KMLM", "QUAL", "SGOV", "USMV"):
+        assert sym in by_sym
+        entry = by_sym[sym]
+        assert re.fullmatch(r"US[A-Z0-9]{10}", entry["isin"])
+        assert entry["inception"] <= entry["required_start"]
+        assert entry["issuer_url"].startswith("https://")
+        assert len(entry["issuer_required_text"]) >= 2
+    from systematic_trading.research.etf_admission import admission_hold
+    assert "admission_hold" in by_sym["XOP"]
+    assert admission_hold("XOP", by_sym["XOP"].get("admission_hold")) is not None
+    assert admission_hold("BWX", by_sym["BWX"].get("admission_hold")) is not None

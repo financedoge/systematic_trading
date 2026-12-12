@@ -5,8 +5,11 @@ do not prevent the active ETF producer from refreshing on the next cycle.
 """
 from datetime import UTC, datetime
 import json
+import os
 from pathlib import Path
 import re
+from collections.abc import Iterable
+from urllib.parse import urlparse
 from urllib.request import Request
 from uuid import uuid4
 
@@ -22,8 +25,12 @@ from systematic_trading.research.price_governance import names_agree
 
 
 def fetch_issuer(url):
-    return read_bytes(Request(url, headers={"User-Agent": "Mozilla/5.0"}),
-                      timeout=30, max_bytes=8_000_000)
+    host = (urlparse(url).hostname or "").lower()
+    if host == "sec.gov" or host.endswith(".sec.gov"):
+        ua = os.getenv("ST_SEC_USER_AGENT") or "SystematicTradingResearch/1.0 (research@systematic-trading.local)"
+    else:
+        ua = "Mozilla/5.0"
+    return read_bytes(Request(url, headers={"User-Agent": ua}), timeout=30, max_bytes=8_000_000)
 
 
 def validate_admission(fund, source, rows, audit, sessions, cutoff):
@@ -56,7 +63,15 @@ def recorder_status(settings):
         for f in config["funds"]])
 
 
-def refresh_research_etfs(settings, analytics, *, now=None, fetch=acquire, issuer_fetch=fetch_issuer):
+def refresh_research_etfs(
+    settings,
+    analytics,
+    *,
+    now=None,
+    fetch=acquire,
+    issuer_fetch=fetch_issuer,
+    symbols: Iterable[str] | None = None,
+):
     path = settings.research_etf_recorder_config_path
     if not settings.governed_refresh_enabled or not path.exists():
         return False
@@ -64,9 +79,17 @@ def refresh_research_etfs(settings, analytics, *, now=None, fetch=acquire, issue
     if not config["enabled"]:
         return False
     funds = config["funds"]
-    symbols = [f["symbol"] for f in funds]
-    if len(set(symbols)) != len(symbols) or any(not re.fullmatch("[A-Z]{1,10}", s) for s in symbols):
+    configured_symbols = [f["symbol"] for f in funds]
+    if len(set(configured_symbols)) != len(configured_symbols) or any(
+        not re.fullmatch("[A-Z]{1,10}", s) for s in configured_symbols
+    ):
         raise ValueError("Invalid research recorder universe")
+    if symbols is not None:
+        wanted = {str(s).strip().upper() for s in symbols if str(s).strip()}
+        unknown = sorted(wanted - set(configured_symbols))
+        if unknown:
+            raise ValueError(f"Unknown research ETF symbols requested: {unknown}")
+        funds = [f for f in funds if f["symbol"] in wanted]
     now = now or datetime.now(UTC)
     day = now.astimezone(NY).date()
     if not completed_session(day, now=now):

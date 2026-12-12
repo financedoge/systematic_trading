@@ -1,5 +1,15 @@
 # Execution Kanban
 
+## Orthogonal unlevered ETF onboarding (DBMF, KMLM, CTA, SGOV, USMV, QUAL) — December 12, 2026 (completed)
+
+Onboarded six unlevered orthogonal ETFs (`CTA`, `DBMF`, `KMLM`, `QUAL`, `SGOV`, `USMV`) through `config/research-etf-recorders.json` and `src/systematic_trading/recorders/research_etfs.py`:
+- Added SEC EDGAR Fair-Access `User-Agent` handling (`ST_SEC_USER_AGENT` for `*.sec.gov`) and optional `symbols` filter in `src/systematic_trading/recorders/research_etfs.py`.
+- Registered all six live-verified ETFs in `config/research-etf-recorders.json` (`research-etf-recorders-v4`, 47 configured funds total) while preserving `BWX` and `XOP` admission holds.
+- Created `scripts/onboard_research_etfs.py` supporting offline-from-Postgres `--dry-run` preflight verification (`validate_admission` + live issuer tokens) and targeted live `governance/catalog` publication.
+- Added `ORTHOGONAL_ONBOARDED_6_ETFS` and `SUPPORTED_58_ETF_POOL` in `src/systematic_trading/experiments/spec.py` plus cluster mappings (`managed_futures`, `cash_sweep`, `us_equities`) in `src/systematic_trading/experiments/alpha_sleeves.py`.
+
+Verification: `scripts/onboard_research_etfs.py --dry-run` passed all 6 funds (`CTA` 1,197 rows, `DBMF` 1,911 rows, `KMLM` 1,514 rows, `QUAL` 3,372 rows, `SGOV` 1,643 rows, `USMV` 3,808 rows through `2026-12-11`, `0` gaps, `0` distribution-audit errors); 63 pytest tests passed (`test_research_etf_recorder.py`, `test_http_acquisition.py`, `test_phase3_alpha_sleeves.py`, `test_experiments_math_and_sim.py`, `test_experiments_pipeline_and_ledger.py`); Ruff exit 0; `check_strategy_dependencies.py --contracts-only` and `check_strategy_assets.py --contracts-only` exit 0. Next: run `.\.venv\Scripts\python.exe scripts\onboard_research_etfs.py` on host with live Postgres to publish immediately into `governance/catalog` and run Phase 3 Round 3 (`SUPPORTED_58_ETF_POOL` Core-Satellite + Managed Futures).
+
 ## Phase 3 unlevered ETF alpha discovery & web UI pagination/scroll polish — December 12, 2026 (completed)
 
 Completed Track B Phase 3 alpha research and Web UI scroll/pagination polish following startup hotfix (`404a02e`):
