@@ -20,7 +20,7 @@ def test_every_executable_strategy_has_a_valid_pinned_contract_and_resolvable_de
     registry = deps.load_registry()
     assert set(registry['strategies']) == {d.key for d in registered_strategy_definitions()}
     receipt = deps.validate_required(registry['strategies'])
-    assert len(receipt['definitions']) == 15
+    assert len(receipt['definitions']) == 16
     assert 'observed-fx' in receipt['services']
 
 

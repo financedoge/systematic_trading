@@ -11,7 +11,7 @@ def numerical_provenance(provenance):
     value = deepcopy(provenance)
     # These are catalog identities, not model batches, availability, or hashes.
     value.pop('batch', None)
-    for family in ('m1_14', 'broadtrend'):
+    for family in ('m1_14', 'broadtrend', 'core_mf_58'):
         if family in value:
             value[family].pop('batch', None)
     return value

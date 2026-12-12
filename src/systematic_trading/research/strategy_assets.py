@@ -12,7 +12,7 @@ from systematic_trading.market_data.analytics_store import digest, encode
 
 REGISTRY = Path(__file__).with_name('strategy_assets.json')
 SCOPE = 'strategy-assets-v1'
-MONITORS = {'evidence_gap', 'm1_rank_ic', 'broadtrend_time_series'}
+MONITORS = {'evidence_gap', 'm1_rank_ic', 'broadtrend_time_series', 'core_mf_time_series'}
 
 
 def load_registry():

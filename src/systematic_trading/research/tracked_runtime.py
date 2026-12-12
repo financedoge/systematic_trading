@@ -284,12 +284,15 @@ def _refresh_tracked_strategies(settings, store, analytics, *, progress=None):
     from systematic_trading.research import broadtrend
     broadtrend_definitions = [d for d in definitions if d.key == broadtrend.KEY]
     definitions = [d for d in definitions if d.key != broadtrend.KEY]
+    from systematic_trading.research import core_mf_strategy
+    core_mf_definitions = [d for d in definitions if d.key == core_mf_strategy.KEY]
+    definitions = [d for d in definitions if d.key != core_mf_strategy.KEY]
     from systematic_trading.research.fr25_lifecycle_conditional import KEY as FR25_CONDITIONAL_KEY
     conditional_definitions = [d for d in definitions if d.key == FR25_CONDITIONAL_KEY]
     definitions = [d for d in definitions if d.key != FR25_CONDITIONAL_KEY]
     if any(d.universe_key not in ("multi_asset", "multi_asset_14") or d.scheduler != "static_monthly" for d in definitions):
         raise ValueError("Tracked definitions must implement the monthly multi-asset contract")
-    requested_definitions = [*definitions, *conditional_definitions, *broadtrend_definitions]
+    requested_definitions = [*definitions, *conditional_definitions, *broadtrend_definitions, *core_mf_definitions]
     # The 14-candidate family shares one universe, one model recipe and one set of pinned inputs.
     # A new 14-ETF recipe must join this set, or it is prepared against the 12-ETF pool and fails.
     m1_family = {'research_m1_14_v1', 'research_fr25_14_v1', 'research_fr25_alpha_tilt_5_v1'}
@@ -309,11 +312,15 @@ def _refresh_tracked_strategies(settings, store, analytics, *, progress=None):
             ('usd', 'USD strategy family', usd_definitions),
             ('m1', 'M1 / FR25 strategy family', m1_definitions),
             ('conditional', 'Conditional FR25 strategy', conditional_definitions),
-            ('broadtrend', 'BroadTrend strategy', broadtrend_definitions)):
+            ('broadtrend', 'BroadTrend strategy', broadtrend_definitions),
+            ('core_mf_58', 'Core-MF 58-ETF strategy', core_mf_definitions)):
         if members:
             queue.append(queue_row(key, label, members))
     if not broadtrend_definitions and 'broadtrend-signals-v1' in asset_plan['jobs']:
         queue.append(dict(key='broadtrend', label='Shared BroadTrend signals',
+            strategy_keys=[], strategy_names=[], dependency_only=True))
+    if not core_mf_definitions and 'core-mf-ensemble-58-signals-v1' in asset_plan['jobs']:
+        queue.append(dict(key='core_mf_58', label='Shared Core-MF 58-ETF signals',
             strategy_keys=[], strategy_names=[], dependency_only=True))
     progress.queue(queue)
     progress('loading_inputs')
@@ -365,6 +372,12 @@ def _refresh_tracked_strategies(settings, store, analytics, *, progress=None):
         if broadtrend_inputs['provenance']['batch'] != inputs['provenance']['batch']:
             raise ValueError('BroadTrend and parent price publications differ')
         inputs['provenance']['broadtrend'] = broadtrend_inputs['provenance']
+    core_mf_inputs = None
+    if 'core-mf-ensemble-58-signals-v1' in asset_plan['jobs']:
+        core_mf_inputs = core_mf_strategy.load_inputs(settings, analytics, config)
+        if core_mf_inputs['provenance']['batch'] != inputs['provenance']['batch']:
+            raise ValueError('Core-MF 58 and parent price publications differ')
+        inputs['provenance']['core_mf_58'] = core_mf_inputs['provenance']
     needs_fx_bridge = bool(usd_definitions or m1_definitions)
     fx_publication=analytics.latest('governance/fx-usd-cnh') if needs_fx_bridge else None
     revision=digest(encode([calculation_revision(config, inputs, requested_definitions),
@@ -392,6 +405,8 @@ def _refresh_tracked_strategies(settings, store, analytics, *, progress=None):
             raise ValueError("Conditional input files changed before publication")
         if broadtrend_inputs is not None and broadtrend.load_inputs(settings, analytics, config)['provenance'] != inputs['provenance']['broadtrend']:
             raise ValueError('BroadTrend governed inputs changed before publication')
+        if core_mf_inputs is not None and core_mf_strategy.load_inputs(settings, analytics, config)['provenance'] != inputs['provenance']['core_mf_58']:
+            raise ValueError('Core-MF 58 governed inputs changed before publication')
         if inputs.get('economic'):
             from systematic_trading.research.economic_tracking import economic_inputs
             if economic_inputs(analytics,inputs['latest_bars'],p['start'])['provenance'] != inputs['provenance']['economic']:
@@ -643,6 +658,19 @@ def _refresh_tracked_strategies(settings, store, analytics, *, progress=None):
             asset_doc, asset_rows = broadtrend_publication(signal_data, broadtrend_inputs['provenance'], cost_bp=float(p['transaction_cost_bps']))
             documents.append(asset_doc); observations.extend(asset_rows)
         progress.job('broadtrend', 'completed')
+    if core_mf_inputs is not None:
+        progress('replaying_core_mf_58')
+        progress.job('core_mf_58', 'running')
+        if core_mf_definitions:
+            from systematic_trading.research.core_mf_monitoring import calculate as calculate_core_mf
+            cmf_documents, cmf_observations, _ = calculate_core_mf(settings, config, root, core_mf_inputs, documents)
+            documents.extend(cmf_documents); observations.extend(cmf_observations)
+        else:
+            from systematic_trading.research.strategy_asset_monitoring import core_mf_publication
+            signal_data = core_mf_strategy.signal_history(core_mf_inputs, cost_bp=float(p['transaction_cost_bps']))
+            asset_doc, asset_rows = core_mf_publication(signal_data, core_mf_inputs['provenance'], cost_bp=float(p['transaction_cost_bps']))
+            documents.append(asset_doc); observations.extend(asset_rows)
+        progress.job('core_mf_58', 'completed')
     progress('validating_publication')
     documents, observations, archive_keys = retain_archived_reports(
         documents, observations, published_strategies(analytics), keys, dependency_plan['dependency_only'])

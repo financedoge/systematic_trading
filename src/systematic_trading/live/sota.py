@@ -92,7 +92,7 @@ def build_sota_live_rebalance_plan(
     pricing_instruments = dict(valuation_instruments or instruments)
     if any(pricing_instruments.get(s) != i for s, i in instruments.items()):
         raise ValueError('Valuation universe must contain identical strategy instruments')
-    needs_raw = any(s.kind == 'audited_etf_activity' for s in definition.overlays)
+    needs_raw = any(s.kind in ('audited_etf_activity', 'core_mf_ensemble_58') for s in definition.overlays)
     if needs_raw and not broker.settings.require_governed_decision_inputs:
         raise ValueError('Audited activity execution requires published governed inputs')
     bars_by_symbol = {} if broker.settings.require_governed_decision_inputs else {
@@ -109,7 +109,7 @@ def build_sota_live_rebalance_plan(
             execution_marks, valuation_receipt = decision_session.marks(pricing_instruments)
             input_receipt['valuation_inputs'] = valuation_receipt
         for overlay, spec in zip(overlays, definition.overlays, strict=True):
-            if spec.kind == 'audited_etf_activity':
+            if spec.kind in ('audited_etf_activity', 'core_mf_ensemble_58'):
                 overlay.raw = raw_bars
     effective_decision_date = decision_date or account_snapshot.as_of or _latest_trade_date(bars_by_symbol)
     latest_available_trade_date = _latest_trade_date(bars_by_symbol)

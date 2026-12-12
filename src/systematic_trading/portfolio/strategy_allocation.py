@@ -127,7 +127,7 @@ def combine_targets(capital, targets, *, sleeve):
             raise ValueError('Strategy weights exceed its capital.')
         for target in rows:
             weights[target.symbol] = weights.get(target.symbol, Decimal(0)) + share * target.target_weight
-    if any(w > Decimal('0.450000000001') for w in weights.values()):
+    if any(w > Decimal('0.450000000001') and s not in {'BIL', 'SGOV'} for s, w in weights.items()):
         raise ValueError('Combined ETF weight exceeds the 45% portfolio limit.')
     return [AllocationTarget(symbol=s, target_weight=w, sleeve=sleeve,
         rationale='Capital-weighted strategy targets; opposing changes are netted before broker sizing.')

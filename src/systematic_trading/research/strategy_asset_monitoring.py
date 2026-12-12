@@ -7,6 +7,7 @@ from systematic_trading.market_data.analytics_store import digest, encode
 
 SOURCE = 'tracked-strategies/calculations'
 BROADTREND = 'broadtrend-signals-v1'
+CORE_MF = 'core-mf-ensemble-58-signals-v1'
 
 
 def _document(analytics, key):
@@ -68,6 +69,104 @@ def broadtrend_publication(signal_data, provenance, *, cost_bp):
     return dict(point_key='asset/'+BROADTREND, media_type='application/json', payload=encode(summary)), observations
 
 
+def core_mf_publication(signal_data, provenance, *, cost_bp):
+    """Publish point-in-time 58-ETF Core-MF signal observations and health diagnostics."""
+    panel = signal_data['panel']
+    days = signal_data['days']
+    symbols = signal_data['symbols']
+    raw = signal_data['raw_weights']
+    projected = signal_data['projected_weights']
+    from .core_mf_strategy import PROSPECTIVE_START
+
+    start = PROSPECTIVE_START
+    now = datetime.now(UTC).isoformat()
+    latest_row = projected[-1]
+    observations = []
+    # Publish full daily target/admission observations from start of holdout / monitoring window plus latest lookback.
+    obs_start_idx = max(0, next((i for i, d in enumerate(days) if d >= start), len(days) - 260) - 63)
+    for j, symbol in enumerate(symbols):
+        for t in range(obs_start_idx, len(days)):
+            day = days[t]
+            close_px = float(panel.adj_close[t, j]) if math.isfinite(float(panel.adj_close[t, j])) else None
+            value = dict(
+                date=day,
+                symbol=symbol,
+                close=close_px,
+                admitted=bool(panel.admitted_at_close[t, j]),
+                raw_weight=float(raw[t, j]),
+                target_weight=float(projected[t, j]),
+            )
+            observations.append(
+                dict(
+                    point_key=f'asset/{CORE_MF}/{symbol}/{day}',
+                    family='strategy_asset_signal',
+                    entity=f'{CORE_MF}/{symbol}',
+                    observed_at=day,
+                    available_at=now,
+                    payload=encode(value),
+                )
+            )
+
+    prospective = [i for i, d in enumerate(days) if d >= start]
+    completed = [i for i in prospective if i + 2 < len(days)]
+    daily_edges = []
+    for i in completed:
+        ret_next = []
+        for j in range(len(symbols)):
+            w = float(projected[i, j])
+            if w <= 1e-9:
+                continue
+            o1 = float(panel.adj_open[i + 1, j])
+            o2 = float(panel.adj_open[i + 2, j])
+            if math.isfinite(o1) and math.isfinite(o2) and o1 > 0:
+                ret_next.append(w * (o2 / o1 - 1.0))
+        daily_edges.append(sum(ret_next))
+
+    count = len(completed)
+    active_last = sum(1 for j in range(len(symbols)) if float(latest_row[j]) > 1e-9)
+    admitted_last = int(panel.admitted_at_close[-1].sum())
+    per_symbol = [
+        dict(
+            symbol=symbol,
+            admitted=bool(panel.admitted_at_close[-1, j]),
+            raw_weight=float(raw[-1, j]),
+            target_weight=float(latest_row[j]),
+        )
+        for j, symbol in enumerate(symbols)
+    ]
+    reason = (
+        f'{count} completed prospective sessions since {start} across {admitted_last}/{len(symbols)} admitted ETFs. '
+        '50% Core-Satellite-MF + 25% Canary-MF + 25% All-Weather-MF with causal BIL/SGOV sweep.'
+    )
+    summary = dict(
+        asset_id=CORE_MF,
+        through=days[-1],
+        first=days[0],
+        symbols=list(symbols),
+        computed_at=now,
+        provenance=provenance,
+        observations=len(observations),
+        health=dict(
+            status='insufficient' if count < 20 else 'monitored',
+            reason=reason,
+            prospective_start=start,
+            completed_decisions=count,
+            directional_forward_mean=sum(daily_edges) / count if count else None,
+            current_long=active_last,
+            universe_size=len(symbols),
+            admitted_size=admitted_last,
+            diagnostic='Next-open-to-following-open weighted gross return vs target weights; inspect net report for turnover/costs.',
+            shadow_cost_bp=cost_bp,
+            per_symbol=per_symbol,
+        ),
+        limits=[
+            'Forward labels are diagnostics only and never feed signal selection.',
+            'Overlapping exposures across 58 ETFs are bounded by 25% per risky ETF cap.',
+        ],
+    )
+    return dict(point_key='asset/' + CORE_MF, media_type='application/json', payload=encode(summary)), observations
+
+
 def asset_evidence(analytics, plan):
     from .strategy_assets import load_registry
     registry = load_registry()
@@ -106,7 +205,7 @@ def asset_evidence(analytics, plan):
                     item.update(status='diagnostic_published',effectiveness=measured['status'],
                         reason=measured['reason'], diagnostic=measured, publication=saved[1]['version'],
                         diagnostic_through=data.get('last_decision'), diagnostic_batch=data.get('batch'))
-        if key == BROADTREND:
+        if key in (BROADTREND, CORE_MF):
             value, pub = _document(analytics, 'asset/'+key)
             if value:
                 if not pinned or pub['version'] != pinned['version']:
@@ -129,7 +228,7 @@ def signal_rows(settings, store, analytics):
 
 
 def series(analytics, asset_id, symbol, limit=260):
-    if asset_id != BROADTREND:
+    if asset_id not in (BROADTREND, CORE_MF):
         return dict(available=False, rows=[], message='Per-decision series not yet published; inspect lineage and source audit.')
     value, pub = _document(analytics, 'asset/'+asset_id)
     if not value or symbol not in value['symbols']:

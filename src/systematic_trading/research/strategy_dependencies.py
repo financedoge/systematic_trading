@@ -35,6 +35,8 @@ SERVICES = {
         provider='systematic_trading.research.fr25_lifecycle_conditional:verified_input_provenance', contract='frozen-conditional-input-v1'),
     'broadtrend-models': dict(name='Pinned BroadTrend model pack and full-pool inputs',
         provider='systematic_trading.research.broadtrend:load_inputs', contract='broadtrend-full-pool-v1'),
+    'core-mf-58-inputs': dict(name='Pinned Core-MF 58-ETF adjusted and raw audited histories',
+        provider='systematic_trading.research.core_mf_strategy:load_inputs', contract='core-mf-ensemble-58-v1'),
 }
 
 

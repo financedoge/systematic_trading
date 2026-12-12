@@ -246,6 +246,19 @@
         "research_fr25_14_v1"
       ],
       "benchmarks": []
+    },
+    "phase3_r3_core_mf_ensemble_v1": {
+      "definition_sha256": "f39f51ba65a15ae1ef8b1f3b09e22c7b30a579e7595e73b032f9d275aeb3af22",
+      "parents": [],
+      "services": [
+        "audited-prices",
+        "core-mf-58-inputs"
+      ],
+      "requires_monitoring": [],
+      "optional_comparisons": [
+        "research_fr25_14_v1"
+      ],
+      "benchmarks": []
     }
   }
 }

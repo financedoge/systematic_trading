@@ -37,7 +37,8 @@ def replay_supported(key):
     try:
         d = registered_strategy_definition(key)
         return (d.universe_key in ('multi_asset','multi_asset_14') and d.scheduler=='static_monthly') or (
-            d.key=='broadtrend_full_pool_v1' and d.universe_key=='broadtrend_51_v1' and d.scheduler=='monthly_capital_daily_signals')
+            d.key=='broadtrend_full_pool_v1' and d.universe_key=='broadtrend_51_v1' and d.scheduler=='monthly_capital_daily_signals') or (
+            d.key=='phase3_r3_core_mf_ensemble_v1' and d.universe_key=='core_mf_58_v1' and d.scheduler=='static_monthly')
     except ValueError:
         return False
 
@@ -139,7 +140,7 @@ def decorate_catalog(payload, settings, store):
         definition=registered_strategy_definition(key)
         payload['strategies'].append(dict(strategy_id=key,name=definition.name,lifecycle='monitored',
             app_tracking=False,report_available=False,report_url=None,allocation=[],
-            accounting_currency='USD' if key in {'research_fallback_f3_v1','research_economic_context_ridge_v1','research_m1_14_v1','research_fr25_14_v1','research_fr25_alpha_tilt_5_v1','fr25_lifecycle_conditional_v1','broadtrend_full_pool_v1'} else 'CNH'))
+            accounting_currency='USD' if key in {'research_fallback_f3_v1','research_economic_context_ridge_v1','research_m1_14_v1','research_fr25_14_v1','research_fr25_alpha_tilt_5_v1','fr25_lifecycle_conditional_v1','broadtrend_full_pool_v1','phase3_r3_core_mf_ensemble_v1'} else 'CNH'))
     from systematic_trading.storage.artifact_retention import retirements_for_paths
     artifact_paths = [row['artifact_path'] for row in payload['strategies'] if row.get('artifact_path')]
     retirements = retirements_for_paths(settings.data_dir, artifact_paths) if artifact_paths else {}

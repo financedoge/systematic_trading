@@ -1,5 +1,9 @@
 # Execution Kanban
 
+## Register phase3_r3_core_mf_ensemble_v1 as full allocatable tracked strategy — December 12, 2026 (completed)
+
+- Promote `phase3_r3_core_mf_ensemble_v1` (`r3_ens_50_25_25__monthly_fixed`) from Phase 3 exploratory research into a full, app-calculated, capital-allocatable tracked strategy (`core-mf-58-inputs`, `core-mf-ensemble-58-signals-v1`, full SOTA-format report, paper `ExecutionRegistry` admission CLI `scripts/admit_paper_execution_registry.py`, and integration tests).
+
 ## Phase 3 Round 3: 58-ETF Core-Satellite + Managed Futures alpha study — December 12, 2026 (completed)
 
 Completed Phase 3 Round 3 across the newly published audited 58-ETF pool (`var/governance/research-2026-12-11-24c90deb68e0`, SHA-256 `945d3fab0c1d6576be52912e97e894c95dd4f328209aa5c63b097cc8ba4e4255`) including `CTA`, `DBMF`, `KMLM`, `QUAL`, `SGOV`, and `USMV`:

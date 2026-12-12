@@ -1,5 +1,22 @@
 # Project Log
 
+## 2026-12-12 — Promote `phase3_r3_core_mf_ensemble_v1` to full allocatable tracked strategy
+
+Registered the Phase 3 Round 3 frozen 58-ETF Core-Satellite + Unlevered Managed Futures ensemble (`phase3_r3_core_mf_ensemble_v1`, `50% Core-Satellite-MF + 25% Canary-MF + 25% All-Weather-MF`, `static_monthly`, USD accounting) as a first-class, app-calculated, capital-allocatable strategy:
+- **Frozen Signal Pack & Runtime Modules**:
+  - Froze the exact Round 3 signal/cash-sweep math into `src/systematic_trading/research/core_mf_signals.py` (`core_mf_ensemble_v1`, `apply_long_only_and_cash_sweep`, `risk_free_slice`) with zero imports from `experiments/` so isolated LEAN/worker sandboxes remain self-contained.
+  - Added `src/systematic_trading/research/core_mf_strategy.py` (`KEY = "phase3_r3_core_mf_ensemble_v1"`, `universe_instruments()` reusing exact `MULTI_ASSET_ETF_UNIVERSE` and `RESEARCH_SECTOR_ETFS` `Instrument`s plus static entries for all 58 symbols, `definition()`, `load_inputs`, `signal_history`, `replay` via `DailyBacktestEngine` + local whole-share `independent_ledger`, `CoreMfEnsemble58Overlay`, and `diagram()`).
+  - Added `src/systematic_trading/research/core_mf_monitoring.py` (`calculate`, `current_allocation`, matched SPY USD & T-Bill benchmarks, SOTA-format report/detail docs, `tracked_strategy_nav` + `tracked_strategy_allocation` observations) and extended `src/systematic_trading/research/strategy_asset_monitoring.py` (`core_mf_publication`, `evidence`, `series` for `core-mf-ensemble-58-signals-v1`).
+- **Catalog, Allocation & Paper Execution Wiring**:
+  - Wired `strategy_catalog.py`, `strategy_lifecycle.py` (`replay_supported` + USD currency), `tracked_runtime.py`, `calculation_reuse.py`, `execution/registry.py` (`CAPABILITIES` += `'core_mf_ensemble_58'`), `live/sota.py` (`needs_raw` + `overlay.raw`), and `portfolio/strategy_allocation.py` (`combine_targets` exempts `BIL`/`SGOV` cash-sweep ETFs from the 45% single-symbol limit while keeping 45% strictly enforced on all risky ETFs and <= 25% inside `core_mf_ensemble_58`).
+  - Pinned `phase3_r3_core_mf_ensemble_v1` (`f39f51ba65a15ae1ef8b1f3b09e22c7b30a579e7595e73b032f9d275aeb3af22`) in `strategy_dependencies.json/.py` (`core-mf-58-inputs`), pinned `core-mf-ensemble-58-signals-v1` (`e155453647fde7c833156e22b17847c465004aa6d46de4f8e0d0edd7ee29b69f`) + `reuse_reviews` in `strategy_assets.json/.py`, and added `"phase3_r3_core_mf_ensemble_v1"` to `config/strategy-monitoring.json`.
+  - Created paper-only CLI `scripts/admit_paper_execution_registry.py` (`--account DU*`, `--dry-run`, IB `qualify_funds` + `whatIf=True` `preview_permissions` + `publish_registry`).
+- **Verification**:
+  - `pytest` across 12 test modules (`test_core_mf_strategy_integration.py`, `test_tracked_runtime.py`, `test_broadtrend.py`, `test_broadtrend_monitoring.py`, `test_strategy_dependencies.py`, `test_strategy_assets.py`, `test_strategy_lifecycle.py`, `test_strategy_control.py`, `test_execution_registry.py`, `test_operator_ui.py`, `test_phase3_r3_core_mf.py`, `test_experiments_math_and_sim.py`): **123 passed, 7 skipped** (DB/Docker gated). The single failure `test_python_engine_runs_frozen_definition_without_native_claim` failed at `lean/resources.py` `import ctypes` (`DLL load failed while importing _ctypes`) inside the agent's nested Windows AppContainer sandbox after completing `run_reference` calculations; re-verify natively on host.
+  - `ruff check` on all 16 touched/new Python files: exit `0`.
+  - `scripts/check_strategy_dependencies.py --contracts-only` and `scripts/check_strategy_assets.py --contracts-only`: exit `0`.
+  - `scripts/admit_paper_execution_registry.py --dry-run` against real `var/governance/research-2026-12-11-7b05b0a29347`: exit `0` (verified 58/58 ETFs: 14 already admitted, 44 ready for IB paper qualification/preview on `DU8959779`).
+
 ## 2026-12-12 — Phase 3 Round 3: 58-ETF Core-Satellite + Unlevered Managed Futures tournament
 
 Executed Phase 3 Round 3 (`research/phase3-r3-58etf-core-mf-20261212-v1/report.md`) on the newly published 58-ETF audited catalog batch (`var/governance/research-2026-12-11-24c90deb68e0`, `945d3fab0c1d6576be52912e97e894c95dd4f328209aa5c63b097cc8ba4e4255`) incorporating `CTA`, `DBMF`, `KMLM`, `QUAL`, `SGOV`, and `USMV`:

@@ -228,10 +228,12 @@ def registered_strategy_definition(key: str) -> StrategyDefinition:
 def registered_strategy_definitions() -> list[StrategyDefinition]:
     """One inventory for runtime registration and dependency coverage checks."""
     from .broadtrend import definition
+    from .core_mf_strategy import definition as core_mf_definition
     parents = [legacy_sota_definition(), etf_activity_lag20_definition(), rolling_xgboost_1y_definition()]
     return [*parents, *(usd_strategy_definition(d) for d in parents), risk_parity_definition(),
             rolling_xgboost_1y_definition(activity=False), defensive_cash_definition(), economic_context_definition(),
-            m1_14_definition(), fr25_definition(), alpha101_tilt_definition(), fr25_lifecycle_conditional_definition(), definition()]
+            m1_14_definition(), fr25_definition(), alpha101_tilt_definition(), fr25_lifecycle_conditional_definition(),
+            definition(), core_mf_definition()]
 
 
 def rolling_xgboost_1y_definition(*, activity=True) -> StrategyDefinition:
@@ -919,6 +921,11 @@ def instantiate_overlays(definition: StrategyDefinition) -> list[TargetOverlay]:
                     reallocate_survivors=_bool(params["reallocateSurvivors"]),
                 )
             )
+        elif spec.kind == "core_mf_ensemble_58":
+            from systematic_trading.research.core_mf_strategy import CoreMfEnsemble58Overlay, FROZEN_PARAMS
+            if dict(params) != FROZEN_PARAMS:
+                raise ValueError("Unsupported Core-MF 58 ensemble recipe")
+            overlays.append(CoreMfEnsemble58Overlay(params))
         else:
             raise ValueError(f"Unsupported overlay spec: {spec.kind}")
     return overlays
@@ -1037,6 +1044,14 @@ def _overlay_layer(overlay: OverlaySpec, index: int) -> dict[str, str]:
             f"{params['longMomentumBars']}d momentum, momentum per volatility, "
             f"{params['consistencyBars']}d consistency, and {params['drawdownLookbackBars']}d drawdown quality; "
             f"select top {params['topN']} with minimum {params['minSelected']}; {mode}."
+        )
+        title = "Trend-quality filter overlay"
+    elif overlay.kind == "core_mf_ensemble_58":
+        title = "58-ETF Core-Satellite + Managed Futures ensemble"
+        detail = (
+            f"Blend {float(params['wCoreSat']):.0%} Core-Satellite-MF + {float(params['wCanaryMf']):.0%} Canary-MF "
+            f"+ {float(params['wAwMf']):.0%} All-Weather-MF; cap each risky ETF at {float(params['maxSingleRiskyWeight']):.0%}; "
+            f"sweep unused capital into {params['sweepSymbol']}/{params['fallbackSweepSymbol']} with {float(params['cashReserve']):.0%} cash reserve."
         )
         title = "Trend-quality filter overlay"
     elif overlay.kind == "decision_tree":

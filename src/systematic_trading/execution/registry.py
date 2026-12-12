@@ -19,7 +19,7 @@ CAPABILITIES = {'financial_rank_selection', 'audited_etf_activity', 'rolling_mod
                 'adaptive_trend', 'sleeve_capped_momentum', 'etf_activity',
                 'technical_tree_allocator', 'decision_tree', 'asset_pool_filter',
                 'time_series_momentum', 'trend_quality_filter', 'commodity_guard',
-                'basket_risk_control', 'country_factor'}
+                'basket_risk_control', 'country_factor', 'core_mf_ensemble_58'}
 
 
 def _validate_entry(symbol, entry):

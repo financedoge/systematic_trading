@@ -483,6 +483,40 @@
       "limitations": [
         "Audited histories do not certify historical dissemination availability."
       ]
+    },
+    "core-mf-ensemble-58-signals-v1": {
+      "name": "Core-Satellite + Managed Futures 58-ETF daily signal & sweep weights",
+      "contract": {
+        "kind": "signal",
+        "provider": "systematic_trading.research.core_mf_strategy:signal_history",
+        "inputs": {
+          "prices-adjusted-v1": "95820f8d59b4b1a0dde448f7d99f1956d29a1a2fe1cd91144b4a28516ab6b17c",
+          "activity-raw-v1": "29c24b0ad948a89d39d1c280a05f4da684b15a412f609d9744dee8b48862b4e8"
+        },
+        "basis": "adjusted_and_raw",
+        "cadence": "daily",
+        "parameters": {
+          "universe_size": 58,
+          "w_core_sat": 0.5,
+          "w_canary_mf": 0.25,
+          "w_aw_mf": 0.25,
+          "max_single_risky_weight": 0.25,
+          "cash_reserve": 0.01,
+          "sweep_symbol": "BIL",
+          "fallback_sweep_symbol": "SGOV",
+          "execution": "next open",
+          "prospective_start": "2025-06-02"
+        },
+        "availability": "Completed audited sessions only; ETFs require 253 adjusted sessions, 63 raw activity sessions, and liquidity floors before admission.",
+        "missing": "Exclude unadmitted ETFs strictly point-in-time and fail closed if governance/catalog or required audit files are missing.",
+        "monitor": "core_mf_time_series"
+      },
+      "sha256": "e155453647fde7c833156e22b17847c465004aa6d46de4f8e0d0edd7ee29b69f",
+      "source": null,
+      "limitations": [
+        "Unlevered, long-only 58-ETF monthly ensemble with 25% max risky ETF weight and BIL/SGOV sweep; pre-2020 Managed Futures routes to positive-trend havens.",
+        "Signals and T-bill sweep confer no broker execution authority without active paper ExecutionRegistry admission."
+      ]
     }
   },
   "composites": {
@@ -593,6 +627,11 @@
     "broadtrend_full_pool_v1": {
       "prices-adjusted-v1": "95820f8d59b4b1a0dde448f7d99f1956d29a1a2fe1cd91144b4a28516ab6b17c",
       "broadtrend-signals-v1": "35a3723c6f4fcfeb5f026ce427ca6b83bcfe197b80bb2d3bbe5f9bf54a43e137"
+    },
+    "phase3_r3_core_mf_ensemble_v1": {
+      "prices-adjusted-v1": "95820f8d59b4b1a0dde448f7d99f1956d29a1a2fe1cd91144b4a28516ab6b17c",
+      "activity-raw-v1": "29c24b0ad948a89d39d1c280a05f4da684b15a412f609d9744dee8b48862b4e8",
+      "core-mf-ensemble-58-signals-v1": "e155453647fde7c833156e22b17847c465004aa6d46de4f8e0d0edd7ee29b69f"
     }
   },
   "reuse_reviews": {
@@ -823,6 +862,20 @@
         "broadtrend-signals-v1"
       ],
       "decision": "Initial migration: reuse the existing application providers and frozen recipes; no model refit or parameter change."
+    },
+    "phase3_r3_core_mf_ensemble_v1": {
+      "search_terms": [
+        "prices-adjusted-v1",
+        "activity-raw-v1",
+        "broadtrend-signals-v1"
+      ],
+      "inspected_assets": [
+        "prices-adjusted-v1",
+        "activity-raw-v1",
+        "broadtrend-signals-v1",
+        "core-mf-ensemble-58-signals-v1"
+      ],
+      "decision": "Reuse governed prices-adjusted-v1 and activity-raw-v1 histories; introduce new signal asset core-mf-ensemble-58-signals-v1 because BroadTrend covers 51 ETFs with Kalman/HMM daily switches whereas Round 3 requires the 58-ETF Core-Satellite + Managed Futures (DBMF/KMLM/CTA) + BIL/SGOV sweep contract."
     }
   }
 }
