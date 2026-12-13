@@ -1,5 +1,16 @@
 # Project Log
 
+## 2026-12-13 — Fix `core_mf_strategy.load_inputs` dict parsing, zero-volume handling, and common-session tail alignment
+
+Fixed `tracked-strategies` calculation failure (`'dict' object has no attribute 'trade_date'`) on the real 58-ETF governed catalog:
+- **`src/systematic_trading/research/core_mf_strategy.py`**:
+  - Replaced `candidate_pool.audited_bar` (which returns a `dict` and raises on early historical zero-volume sessions such as `CPER`/`DBMF`/`INDA`/`KMLM`/`QUAL`/`WEAT`) with direct `adjusted_*` / `raw_*` numeric parsing matching `experiments/data.py` while keeping zero-volume / unsupported sessions un-admitted in `GovernedPanel`.
+  - Trimmed all 58 symbols in `load_inputs` to `common_end = min(latest_by_symbol.values())` and recorded `latest_by_symbol` in `provenance` so one lagging ETF (e.g. `USO` ending `2026-12-07` vs 57 ETFs at `2026-12-11` when `listed-daily-recorder` has not yet advanced `USO`) never causes `DailyBacktestEngine` to fail valuing held positions past their last bar; added common-session warning in `src/systematic_trading/research/core_mf_monitoring.py`.
+- **EIA Energy Recorder (`energy-recorder`) Diagnosis**: Verified live against `ir.eia.gov` that `wpsr/table1.csv` and `wpsr/table9.csv` return external upstream `HTTP 403 Forbidden` (non-blocking for all strategies; `psw00.json` and `natural-gas` return `200`).
+- **Verification**:
+  - End-to-end smoke check of `load_inputs` -> `core_mf_monitoring.calculate` against real governance batch `var/governance/research-2026-12-11-7b05b0a29347` (`4c3c98e4...`): completed cleanly through `2026-12-07` (`$2,658,868.17` final USD NAV from `$1,000,000`, `9.39%` CAGR, `0.832` Sharpe, `-20.55%` max DD, `0` independent ledger discrepancies, max NAV error `$0.04`).
+  - Added governed dict/zero-volume/tail-alignment regression test in `tests/test_core_mf_strategy_integration.py`; `pytest` across 5 modules **83 passed, 1 skipped**, `ruff check` **exit 0**, `check_strategy_dependencies.py --contracts-only` & `check_strategy_assets.py --contracts-only` **exit 0**.
+
 ## 2026-12-13 — Platform stability fixes (API JSON errors, NATS JetStream 5 GB cap, outbox log bloat, SMTP TLS)
 
 Diagnosed live platform logs (`var/log/operator_dashboard.err.log`, `var/log/analytics_worker.err.log`, `var/log/native-nats.log`, `var/log/event_outbox_dispatcher.out.log`, `var/log/automation_alert_email_errors.log`) and fixed four operational bugs:

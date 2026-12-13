@@ -4,6 +4,7 @@ from __future__ import annotations
 from datetime import date, timedelta
 from decimal import Decimal
 import json
+import math
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
@@ -17,7 +18,6 @@ from systematic_trading.domain.market import Instrument, PriceBar
 from systematic_trading.domain.portfolio import AllocationTarget, CashBalance
 from systematic_trading.live.trading_calendar import is_us_trading_day, latest_completed_us_session
 from systematic_trading.market_data.analytics_store import digest, encode
-from systematic_trading.research.candidate_pool import audited_bar
 from systematic_trading.research.core_mf_signals import (
     SUPPORTED_58_ETF_POOL,
     CoreMfPanel,
@@ -400,6 +400,13 @@ class CoreMfEnsemble58Overlay:
         return out
 
 
+def _pos_float(value: Any) -> float | None:
+    if value is None:
+        return None
+    fval = float(value)
+    return fval if math.isfinite(fval) and fval > 0.0 else None
+
+
 def load_inputs(settings: Any, analytics: Any, config: Mapping[str, Any] | None = None) -> dict[str, Any]:
     """Load audited 58-ETF adjusted and raw histories from governed publication."""
     publication = analytics.latest("governance/catalog") if analytics is not None else None
@@ -417,7 +424,7 @@ def load_inputs(settings: Any, analytics: Any, config: Mapping[str, Any] | None 
     adjusted_bars: dict[str, list[dict[str, Any]]] = {}
     raw_bars: dict[str, list[dict[str, Any]]] = {}
     audits: dict[str, dict[str, Any]] = {}
-    end_dates: list[str] = []
+    latest_by_symbol: dict[str, str] = {}
 
     for symbol in SUPPORTED_58_ETF_POOL:
         audit = reader.audit(symbol)
@@ -434,38 +441,59 @@ def load_inputs(settings: Any, analytics: Any, config: Mapping[str, Any] | None 
         adj_rows: list[dict[str, Any]] = []
         raw_rows: list[dict[str, Any]] = []
         for row in rows:
-            adj = audited_bar(row, raw=False)
-            raw = audited_bar(row, raw=True)
-            if adj is not None:
+            day_str = str(row.get("trade_date", ""))
+            adj_o = _pos_float(row.get("adjusted_open"))
+            adj_h = _pos_float(row.get("adjusted_high"))
+            adj_l = _pos_float(row.get("adjusted_low"))
+            adj_c = _pos_float(row.get("adjusted_close"))
+            raw_vol_val = row.get("raw_volume")
+            if raw_vol_val is None:
+                raw_vol_val = row.get("source_volume")
+            vol_f = float(raw_vol_val) if raw_vol_val is not None else math.nan
+            if adj_o is not None and adj_h is not None and adj_l is not None and adj_c is not None:
                 adj_rows.append(
                     {
-                        "trade_date": adj.trade_date.isoformat(),
-                        "open": float(adj.open),
-                        "high": float(adj.high),
-                        "low": float(adj.low),
-                        "close": float(adj.close),
-                        "volume": int(adj.volume),
+                        "trade_date": day_str,
+                        "open": adj_o,
+                        "high": adj_h,
+                        "low": adj_l,
+                        "close": adj_c,
+                        "volume": int(vol_f) if math.isfinite(vol_f) and vol_f >= 0.0 else 0,
                     }
                 )
-            if raw is not None:
+            raw_c = _pos_float(row.get("raw_close"))
+            if raw_c is not None and math.isfinite(vol_f) and vol_f > 0.0:
+                raw_o = _pos_float(row.get("raw_open"))
+                raw_h = _pos_float(row.get("raw_high"))
+                raw_l = _pos_float(row.get("raw_low"))
                 raw_rows.append(
                     {
-                        "trade_date": raw.trade_date.isoformat(),
-                        "open": float(raw.open),
-                        "high": float(raw.high),
-                        "low": float(raw.low),
-                        "close": float(raw.close),
-                        "volume": int(raw.volume),
+                        "trade_date": day_str,
+                        "open": raw_o if raw_o is not None else math.nan,
+                        "high": raw_h if raw_h is not None else math.nan,
+                        "low": raw_l if raw_l is not None else math.nan,
+                        "close": raw_c,
+                        "volume": float(vol_f),
                     }
                 )
         adjusted_bars[symbol] = adj_rows
         raw_bars[symbol] = raw_rows
         if adj_rows:
-            end_dates.append(adj_rows[-1]["trade_date"])
+            latest_by_symbol[symbol] = adj_rows[-1]["trade_date"]
 
-    if not end_dates:
-        raise ValueError("Core-MF 58 requires completed audited sessions")
-    latest_end = max(end_dates)
+    if len(latest_by_symbol) != len(SUPPORTED_58_ETF_POOL):
+        missing = [s for s in SUPPORTED_58_ETF_POOL if s not in latest_by_symbol]
+        raise ValueError(f"Core-MF 58 requires completed audited sessions for all symbols; missing: {missing[:5]}")
+    common_end = min(latest_by_symbol.values())
+    if len(set(latest_by_symbol.values())) > 1:
+        adjusted_bars = {
+            sym: [row for row in bars if row["trade_date"] <= common_end]
+            for sym, bars in adjusted_bars.items()
+        }
+        raw_bars = {
+            sym: [row for row in bars if row["trade_date"] <= common_end]
+            for sym, bars in raw_bars.items()
+        }
 
     provenance = {
         "batch": batch,
@@ -473,7 +501,8 @@ def load_inputs(settings: Any, analytics: Any, config: Mapping[str, Any] | None 
         "model_version": FROZEN_PARAMS["version"],
         "signal_asset_id": SIGNAL_ASSET_ID,
         "warmup_start": warmup_start,
-        "end_date": latest_end,
+        "end_date": common_end,
+        "latest_by_symbol": latest_by_symbol,
         "price_basis": "dividend_split_adjusted",
         "volume_basis": "audited_raw_volume",
         "files": dict(reader.used),

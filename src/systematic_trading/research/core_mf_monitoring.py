@@ -224,6 +224,10 @@ def calculate(
         "Whole-share next-session open execution on USD cash/positions with causal BIL/SGOV cash sweep and 1% cash reserve.",
         current["notes"],
     ]
+    if len(set((inputs["provenance"].get("latest_by_symbol") or {}).values())) > 1:
+        warnings.append(
+            "Full-pool calculation ends at the last common complete session; later observations of individual ETFs are not substituted."
+        )
 
     generation = config.get("monitoring_generations", {}).get(c.KEY, 0)
     computed_at = datetime.now(UTC).isoformat()

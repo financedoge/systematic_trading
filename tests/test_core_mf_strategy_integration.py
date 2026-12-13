@@ -411,3 +411,86 @@ def test_frozen_signals_match_experiments_round3_engine() -> None:
     )
     _, frozen_proj, _ = core_mf_strategy._compute_targets_matrix(core_panel)
     assert np.max(np.abs(frozen_proj - exp_proj)) < 1e-12
+
+
+def test_load_inputs_handles_governed_dict_rows_and_zero_volume_sessions(tmp_path: Path) -> None:
+    import gzip
+    from systematic_trading.lean.contracts import sha256
+    from systematic_trading.market_data.analytics_store import encode
+
+    gov_root = tmp_path / "gov"
+    (gov_root / "audits").mkdir(parents=True, exist_ok=True)
+    (gov_root / "bars").mkdir(parents=True, exist_ok=True)
+    days: list[str] = []
+    cur = date(2024, 1, 2)
+    while len(days) < 80:
+        if is_us_trading_day(cur):
+            days.append(cur.isoformat())
+        cur += timedelta(days=1)
+
+    manifest_files: dict[str, str] = {}
+    for sym in core_mf_strategy.universe_instruments():
+        audit_rel = f"audits/{sym}.json"
+        bars_rel = f"bars/{sym}.jsonl.gz"
+        (gov_root / audit_rel).write_text(encode({"symbol": sym, "status": "audited_with_limitations"}), encoding="utf-8")
+        manifest_files[audit_rel] = sha256(gov_root / audit_rel)
+        with gzip.open(gov_root / bars_rel, "wt", encoding="utf-8") as fh:
+            # USO ends 2 sessions earlier to test common-session tail alignment.
+            sym_days = days[:-2] if sym == "USO" else days
+            for idx, day_str in enumerate(sym_days):
+                # Early zero-volume day for DBMF/CPER should be preserved as unadmitted, never crash load_inputs.
+                vol = 0 if (sym in {"DBMF", "CPER"} and idx == 0) else 200_000
+                fh.write(
+                    json.dumps(
+                        {
+                            "trade_date": day_str,
+                            "symbol": sym,
+                            "adjusted_open": 100.0,
+                            "adjusted_high": 101.0,
+                            "adjusted_low": 99.0,
+                            "adjusted_close": 100.5,
+                            "raw_open": 100.0,
+                            "raw_high": 101.0,
+                            "raw_low": 99.0,
+                            "raw_close": 100.5,
+                            "raw_volume": vol,
+                        }
+                    )
+                    + "\n"
+                )
+        manifest_files[bars_rel] = sha256(gov_root / bars_rel)
+
+    manifest_path = gov_root / "manifest.json"
+    manifest_path.write_text(encode(manifest_files), encoding="utf-8")
+    batch = sha256(manifest_path)
+
+    class _FakeAnalytics:
+        def latest(self, source: str):
+            assert source == "governance/catalog"
+            return {"version": batch, "provenance": json.dumps({"root": str(gov_root)})}
+
+    inputs = core_mf_strategy.load_inputs(
+        AppSettings(data_dir=tmp_path),
+        _FakeAnalytics(),
+        {"calculation": {"warmup_start": days[0], "end_date": days[-1]}},
+    )
+    assert inputs["provenance"]["end_date"] == days[-3]
+    assert inputs["provenance"]["latest_by_symbol"]["USO"] == days[-3]
+    assert inputs["provenance"]["latest_by_symbol"]["SPY"] == days[-1]
+    assert all(bars[-1]["trade_date"] == days[-3] for bars in inputs["adjusted_bars"].values())
+    assert len(inputs["adjusted_bars"]["DBMF"]) == len(days) - 2
+    assert len(inputs["raw_bars"]["DBMF"]) == len(days) - 3
+    assert len(inputs["raw_bars"]["SPY"]) == len(days) - 2
+    panel = core_mf_strategy.build_panel_from_rows(
+        inputs["adjusted_bars"],
+        inputs["raw_bars"],
+        min_adjusted_history_sessions=10,
+        min_raw_activity_sessions=5,
+        min_median_dollar_volume_63d=1_000_000.0,
+        min_daily_dollar_volume_63d=100_000.0,
+    )
+    dbmf_j = panel.symbol_index["DBMF"]
+    spy_j = panel.symbol_index["SPY"]
+    # Zero-volume on day 0 prevents DBMF from completing 63-session median liquidity/raw window on day 62 while SPY passes.
+    assert bool(panel.admitted_at_close[62, spy_j]) is True
+    assert bool(panel.admitted_at_close[62, dbmf_j]) is False
