@@ -1,5 +1,9 @@
 # Execution Kanban
 
+## Platform stability bug fixes (API JSON errors, NATS 5GB cap, outbox log spam, SMTP TLS) — December 13, 2026 (completed)
+
+- Harden `/api/*` JSON error handling (`app.py`, `strategy_control.py`, `strategy_control_ui.py`), enforce NATS JetStream retention caps (`scripts/configure_nats_stream.py`), compact & back off outbox dispatcher logs (`scripts/dispatch_event_outbox.py`), and harden Gmail SMTP TLS/retries (`config.py`, `live/alerts.py`).
+
 ## Register phase3_r3_core_mf_ensemble_v1 as full allocatable tracked strategy — December 12, 2026 (completed)
 
 - Promote `phase3_r3_core_mf_ensemble_v1` (`r3_ens_50_25_25__monthly_fixed`) from Phase 3 exploratory research into a full, app-calculated, capital-allocatable tracked strategy (`core-mf-58-inputs`, `core-mf-ensemble-58-signals-v1`, full SOTA-format report, paper `ExecutionRegistry` admission CLI `scripts/admit_paper_execution_registry.py`, and integration tests).

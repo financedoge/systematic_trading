@@ -368,3 +368,28 @@ def test_unclassified_withdrawal_funds_zero_reserve_without_resetting_strategy_w
     assert book_value(book['A'],{}, {'USD':D(1)})==594
     assert book_value(book['B'],{}, {'USD':D(1)})==396
     assert sum(book_value(b,{}, {'USD':D(1)}) for b in book.values())==990
+
+
+def test_strategy_control_degrades_gracefully_when_monitored_key_not_registered(tmp_path, monkeypatch) -> None:
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from systematic_trading.config import AppSettings
+    from systematic_trading.web.strategy_control import router as strategy_control_router
+
+    db_store = SQLiteStore(tmp_path / "control.db")
+    db_store.initialize()
+    app = FastAPI()
+    app.state.store = db_store
+    app.state.settings = AppSettings(data_dir=tmp_path)
+    app.state.analytics = None
+    monkeypatch.setattr(
+        "systematic_trading.web.strategy_control.membership",
+        lambda settings, store: {"monitored": ["missing_unregistered_strategy_v99"]},
+    )
+    app.include_router(strategy_control_router)
+    with TestClient(app) as client:
+        response = client.get("/api/v1/portfolio/strategy-control?summary=true")
+        assert response.status_code == 200
+        payload = response.json()
+        assert payload["candidates"] == []
+        assert any("missing_unregistered_strategy_v99" in msg for msg in payload["routing_warnings"])

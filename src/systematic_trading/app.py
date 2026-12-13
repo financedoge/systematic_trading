@@ -3,7 +3,8 @@ from __future__ import annotations
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
 
 from systematic_trading import __version__
 from systematic_trading.config import AppSettings, get_settings
@@ -234,6 +235,18 @@ def create_app(settings: AppSettings | None = None) -> FastAPI:
                 message=delivery.get("error") or delivery.get("configuration_issue") or "Delivery channel configured; see delivery receipts.", details=delivery))
         result.status = _overall_status(result.services)
         return result
+
+    @app.exception_handler(Exception)
+    async def api_unhandled_exception_handler(request: Request, exc: Exception):
+        if not request.url.path.startswith("/api/"):
+            raise exc
+        operation_logger.error(
+            "api_unhandled_exception",
+            message=f"{type(exc).__name__}: {exc}",
+            path=request.url.path,
+            method=request.method,
+        )
+        return JSONResponse(status_code=500, content={"detail": f"{type(exc).__name__}: {exc}"})
 
     from systematic_trading.web.strategy_control import router as strategy_control_router
     app.include_router(strategy_control_router)

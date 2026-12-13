@@ -1359,3 +1359,18 @@ def _seed_matched_reconciliation(client: TestClient) -> None:
     response = client.post("/api/v1/dashboard/reconciliation/interactive-brokers")
     assert response.status_code == 200
     assert response.json()["has_breaks"] is False
+
+
+def test_api_unhandled_exception_returns_json_detail_never_plain_text(tmp_path) -> None:
+    settings = AppSettings(database_path=tmp_path / "err.db", data_dir=tmp_path, automation_enabled=False)
+    app = create_app(settings)
+
+    @app.get("/api/v1/_test_unhandled_boom")
+    def _boom() -> dict[str, str]:
+        raise RuntimeError("boom during api call")
+
+    with TestClient(app, raise_server_exceptions=False) as client:
+        response = client.get("/api/v1/_test_unhandled_boom")
+        assert response.status_code == 500
+        payload = response.json()
+        assert payload["detail"] == "RuntimeError: boom during api call"

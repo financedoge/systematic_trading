@@ -70,6 +70,8 @@ def main(argv: list[str] | None = None) -> int:
 
     started_at = datetime.now(tz=UTC)
     iterations = 0
+    consecutive_failure_batches = 0
+    last_failure_sig: str | None = None
     last_result: EventOutboxDispatchResult | None = None
     exit_code = 0
     logger = OperationalLogger(path=operation_log_path, service_id=SERVICE_ID)
@@ -122,7 +124,6 @@ def main(argv: list[str] | None = None) -> int:
                     progress=record_progress,
                 )
                 last_error = _dispatch_error(last_result)
-                print(json.dumps(last_result.model_dump(mode="json"), sort_keys=True))
             except Exception as exc:
                 last_error = f"{type(exc).__name__}: {exc}"
                 print(json.dumps({"error": last_error}, sort_keys=True))
@@ -149,10 +150,25 @@ def main(argv: list[str] | None = None) -> int:
                     break
             else:
                 exit_code = 1 if last_result.failed else 0
+                summary = _summarize_dispatch_result(last_result)
+                failure_sig = "|".join(summary["error_samples"]) if last_result.failed else None
+                if last_result.failed > 0 and last_result.published == 0:
+                    consecutive_failure_batches += 1
+                else:
+                    consecutive_failure_batches = 0
+                should_emit = (
+                    not args.loop
+                    or last_result.published > 0
+                    or failure_sig != last_failure_sig
+                    or (iterations % args.log_heartbeat_every_iterations == 0)
+                )
+                if should_emit:
+                    print(json.dumps(summary, sort_keys=True))
                 if _should_log_dispatch_result(
                     last_result,
                     iteration=iterations,
                     heartbeat_every=args.log_heartbeat_every_iterations,
+                    failure_changed=(failure_sig != last_failure_sig),
                 ):
                     level = "error" if last_result.failed else "info"
                     logger.write(
@@ -163,9 +179,10 @@ def main(argv: list[str] | None = None) -> int:
                             "iteration": iterations,
                             "publisher": args.publisher,
                             "nats_url": args.nats_url if args.publisher == "nats" else None,
-                            "result": last_result.model_dump(mode="json"),
+                            "result": summary,
                         },
                     )
+                last_failure_sig = failure_sig
 
             _write_dispatcher_state(
                 state_path=state_path,
@@ -222,7 +239,8 @@ def main(argv: list[str] | None = None) -> int:
                     last_error=last_error,
                 )
                 break
-            time.sleep(args.interval_seconds)
+            sleep_seconds = _next_poll_sleep_seconds(args.interval_seconds, consecutive_failure_batches)
+            time.sleep(sleep_seconds)
     except KeyboardInterrupt:
         logger.warning(
             "dispatcher_interrupted",
@@ -259,13 +277,41 @@ def _dispatch_error(result: EventOutboxDispatchResult) -> str | None:
     return f"{result.failed} platform event publish failure(s)."
 
 
+def _summarize_dispatch_result(result: EventOutboxDispatchResult, *, max_error_samples: int = 3) -> dict[str, object]:
+    failures = getattr(result, "failures", ()) or ()
+    seen: list[str] = []
+    for err in failures:
+        msg = err.get("error") if isinstance(err, dict) else getattr(err, "error", err)
+        text = str(msg or "")[:180]
+        if text and text not in seen:
+            seen.append(text)
+        if len(seen) >= max_error_samples:
+            break
+    return {
+        "attempted": result.attempted,
+        "published": result.published,
+        "failed": result.failed,
+        "error_count": len(failures),
+        "error_samples": seen,
+    }
+
+
+def _next_poll_sleep_seconds(base_interval: float, consecutive_failure_batches: int) -> float:
+    if consecutive_failure_batches <= 0:
+        return base_interval
+    return min(60.0, float(base_interval) * (2 ** min(consecutive_failure_batches, 4)))
+
+
 def _should_log_dispatch_result(
     result: EventOutboxDispatchResult,
     *,
     iteration: int,
     heartbeat_every: int,
+    failure_changed: bool = True,
 ) -> bool:
-    if result.attempted or result.failed:
+    if result.published > 0:
+        return True
+    if result.failed > 0 and failure_changed:
         return True
     return iteration % heartbeat_every == 0
 
@@ -303,7 +349,7 @@ def _write_dispatcher_state(
             "output_path": str(output_path),
             "publisher": publisher_name,
             "nats_url": nats_url if publisher_name == "nats" else None,
-            "last_dispatch": last_result.model_dump(mode="json") if last_result is not None else None,
+            "last_dispatch": _summarize_dispatch_result(last_result) if last_result is not None else None,
         },
     )
 

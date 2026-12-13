@@ -50,7 +50,9 @@ JS = r"""
     const timer=controller?setTimeout(()=>controller.abort(),20000):null;
     try{const r=await fetch('/api/v1/portfolio/strategy-control'+(path||'?summary=true'),
       body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{signal:controller.signal});
-      const d=await r.json();if(!r.ok){const error=Error(errorText(d.detail));error.detail=d.detail;throw error}return d
+      const raw=await r.text();let d;
+      try{d=raw?JSON.parse(raw):{}}catch{throw Error(`Server error (${r.status}): ${(raw||'Unexpected non-JSON response').slice(0,200)}`)}
+      if(!r.ok){const error=Error(errorText(d.detail));error.detail=d.detail;throw error}return d
     }catch(e){if(controller?.signal.aborted)throw Error('Status request timed out after 20 seconds. Freshness cannot be verified; inspect service health.');throw e}
     finally{if(timer!==null)clearTimeout(timer)}
   };

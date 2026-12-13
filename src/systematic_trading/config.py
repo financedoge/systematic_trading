@@ -102,7 +102,7 @@ class AppSettings(BaseSettings):
     automation_alert_smtp_username: str | None = None
     automation_alert_smtp_password: str | None = None
     automation_alert_smtp_use_tls: bool = True
-    automation_alert_smtp_timeout_seconds: int = 10
+    automation_alert_smtp_timeout_seconds: int = 25
     automation_alert_email_from: str | None = None
     automation_alert_email_to: str | None = None
 

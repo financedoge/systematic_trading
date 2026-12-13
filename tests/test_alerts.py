@@ -139,3 +139,93 @@ def test_automation_alert_notifier_requires_password_when_smtp_username_set(tmp_
 class _FailingAlertEventStore:
     def append_platform_event(self, event):
         raise RuntimeError("outbox unavailable")
+
+
+def test_smtp_starttls_ehlo_retry_and_port_465_ssl(tmp_path, monkeypatch) -> None:
+    import smtplib
+
+    calls: list[str] = []
+    attempts = {"count": 0}
+
+    class _FakeSmtp:
+        def __init__(self, host, port, timeout=None):
+            calls.append(f"SMTP:{port}:{timeout}")
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def ehlo(self):
+            calls.append("ehlo")
+
+        def starttls(self):
+            calls.append("starttls")
+
+        def login(self, user, pw):
+            calls.append(f"login:{user}")
+
+        def send_message(self, msg):
+            attempts["count"] += 1
+            if attempts["count"] == 1:
+                raise smtplib.SMTPServerDisconnected("transient drop")
+            calls.append("send_message")
+
+    class _FakeSmtpSsl:
+        def __init__(self, host, port, timeout=None):
+            calls.append(f"SMTP_SSL:{port}:{timeout}")
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def login(self, user, pw):
+            calls.append(f"ssl_login:{user}")
+
+        def send_message(self, msg):
+            calls.append("ssl_send")
+
+    monkeypatch.setattr(smtplib, "SMTP", _FakeSmtp)
+    monkeypatch.setattr(smtplib, "SMTP_SSL", _FakeSmtpSsl)
+    monkeypatch.setattr("systematic_trading.live.alerts.time.sleep", lambda s: calls.append(f"sleep:{s}"))
+
+    event = TradingServiceEvent(
+        timestamp=datetime(2026, 12, 13, 2, tzinfo=UTC),
+        event_type="broker_health",
+        status="warning",
+        message="Retry check.",
+    )
+    n587 = AutomationAlertNotifier(
+        AppSettings(
+            data_dir=tmp_path,
+            database_path=tmp_path / "a1.db",
+            automation_alert_email_to="defeng.wu@gmail.com",
+            automation_alert_smtp_host="smtp.gmail.com",
+            automation_alert_smtp_port=587,
+            automation_alert_smtp_username="defeng.wu@gmail.com",
+            automation_alert_smtp_password="app-password",
+            automation_alert_smtp_use_tls=True,
+        )
+    )
+    n587._send_email(event)
+    assert calls[:5] == ["SMTP:587:25", "ehlo", "starttls", "ehlo", "login:defeng.wu@gmail.com"]
+    assert "sleep:1.0" in calls
+    assert "send_message" in calls
+
+    calls.clear()
+    n465 = AutomationAlertNotifier(
+        AppSettings(
+            data_dir=tmp_path,
+            database_path=tmp_path / "a2.db",
+            automation_alert_email_to="defeng.wu@gmail.com",
+            automation_alert_smtp_host="smtp.gmail.com",
+            automation_alert_smtp_port=465,
+            automation_alert_smtp_username="defeng.wu@gmail.com",
+            automation_alert_smtp_password="app-password",
+        )
+    )
+    n465._send_email(event)
+    assert calls == ["SMTP_SSL:465:25", "ssl_login:defeng.wu@gmail.com", "ssl_send"]

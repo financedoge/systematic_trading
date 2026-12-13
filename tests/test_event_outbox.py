@@ -327,3 +327,98 @@ class _FlakyPublisher:
         if event.event_id in self.fail_first_for and event.event_id not in self.failed:
             self.failed.add(event.event_id)
             raise RuntimeError("simulated publish failure")
+
+
+def test_dispatch_outbox_summary_and_backoff_cap_log_growth() -> None:
+    from scripts.dispatch_event_outbox import _next_poll_sleep_seconds, _summarize_dispatch_result
+    from systematic_trading.messaging.outbox import EventOutboxDispatchResult
+
+    failures = [
+        {"event_id": f"e{i}", "subject": "sub", "error": f"ServiceUnavailableError: code=503 ({i % 2})"}
+        for i in range(100)
+    ]
+    res = EventOutboxDispatchResult(attempted=100, published=0, failed=100, failures=failures)
+    summary = _summarize_dispatch_result(res)
+    assert summary["failed"] == 100
+    assert summary["error_count"] == 100
+    assert len(summary["error_samples"]) <= 3
+    assert _next_poll_sleep_seconds(5.0, 0) == 5.0
+    assert _next_poll_sleep_seconds(5.0, 1) == 10.0
+    assert _next_poll_sleep_seconds(5.0, 10) == 60.0
+
+
+def test_configure_nats_stream_sets_retention_and_updates_unbounded_stream(monkeypatch) -> None:
+    import asyncio
+    import sys
+    from types import SimpleNamespace
+    from scripts.configure_nats_stream import configure_stream
+
+    created: list[object] = []
+    updated: list[object] = []
+
+    class _JetStream:
+        def __init__(self, existing=None):
+            self.existing = existing
+
+        async def stream_info(self, name):
+            if self.existing is None:
+                raise RuntimeError("not found")
+            return self.existing
+
+        async def add_stream(self, **kwargs):
+            created.append(kwargs["config"])
+
+        async def update_stream(self, **kwargs):
+            updated.append(kwargs["config"])
+
+    class _Conn:
+        def __init__(self, js):
+            self._js = js
+
+        def jetstream(self):
+            return self._js
+
+        async def drain(self):
+            return None
+
+    async def _connect_new(**kwargs):
+        return _Conn(_JetStream(existing=None))
+
+    monkeypatch.setattr("nats.connect", _connect_new)
+    res_new = asyncio.run(
+        configure_stream(
+            nats_url="nats://127.0.0.1:4222",
+            stream_name="ST_EVENTS",
+            subjects=["systematic_trading.events.v1.>"],
+            max_bytes=2_000_000_000,
+            max_age_days=30,
+        )
+    )
+    assert res_new["action"] == "created"
+    assert created[0].max_bytes == 2_000_000_000
+
+    unbounded = SimpleNamespace(
+        config=SimpleNamespace(
+            subjects=["systematic_trading.events.v1.>"],
+            max_bytes=-1,
+            max_age=0,
+            discard="limits",
+        )
+    )
+
+    async def _connect_old(**kwargs):
+        return _Conn(_JetStream(existing=unbounded))
+
+    monkeypatch.setattr("nats.connect", _connect_old)
+    res_upd = asyncio.run(
+        configure_stream(
+            nats_url="nats://127.0.0.1:4222",
+            stream_name="ST_EVENTS",
+            subjects=["systematic_trading.events.v1.>"],
+            max_bytes=2_000_000_000,
+            max_age_days=30,
+        )
+    )
+    assert res_upd["action"] == "updated"
+    assert updated[0].max_bytes == 2_000_000_000
+    assert sys.modules["nats"] is not None

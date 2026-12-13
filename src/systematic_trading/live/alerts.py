@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import smtplib
+import time
 from datetime import UTC, datetime
 from email.message import EmailMessage
 from threading import Lock, Thread
@@ -204,17 +205,59 @@ class AutomationAlertNotifier:
         message["To"] = ", ".join(recipients)
         message["Subject"] = f"[{self.settings.app_name}] automation {event.status}: {event.event_type}"
         message.set_content(_email_body(event))
+        self._deliver_smtp(message)
 
-        with smtplib.SMTP(
-            self.settings.automation_alert_smtp_host,
-            self.settings.automation_alert_smtp_port,
-            timeout=self.settings.automation_alert_smtp_timeout_seconds,
-        ) as smtp:
-            if self.settings.automation_alert_smtp_use_tls:
-                smtp.starttls()
-            if self.settings.automation_alert_smtp_username and self.settings.automation_alert_smtp_password:
-                smtp.login(self.settings.automation_alert_smtp_username, self.settings.automation_alert_smtp_password)
-            smtp.send_message(message)
+
+
+
+
+
+
+
+
+
+
+
+    def _deliver_smtp(self, message: EmailMessage) -> None:
+        retryable = (smtplib.SMTPServerDisconnected, TimeoutError, OSError)
+        last_exc: Exception | None = None
+        for attempt in range(2):
+            try:
+                if self.settings.automation_alert_smtp_port == 465:
+                    with smtplib.SMTP_SSL(
+                        self.settings.automation_alert_smtp_host,
+                        self.settings.automation_alert_smtp_port,
+                        timeout=self.settings.automation_alert_smtp_timeout_seconds,
+                    ) as smtp:
+                        if self.settings.automation_alert_smtp_username and self.settings.automation_alert_smtp_password:
+                            smtp.login(
+                                self.settings.automation_alert_smtp_username,
+                                self.settings.automation_alert_smtp_password,
+                            )
+                        smtp.send_message(message)
+                else:
+                    with smtplib.SMTP(
+                        self.settings.automation_alert_smtp_host,
+                        self.settings.automation_alert_smtp_port,
+                        timeout=self.settings.automation_alert_smtp_timeout_seconds,
+                    ) as smtp:
+                        smtp.ehlo()
+                        if self.settings.automation_alert_smtp_use_tls:
+                            smtp.starttls()
+                            smtp.ehlo()
+                        if self.settings.automation_alert_smtp_username and self.settings.automation_alert_smtp_password:
+                            smtp.login(
+                                self.settings.automation_alert_smtp_username,
+                                self.settings.automation_alert_smtp_password,
+                            )
+                        smtp.send_message(message)
+                return
+            except retryable as exc:
+                last_exc = exc
+                if attempt == 0:
+                    time.sleep(1.0)
+        assert last_exc is not None
+        raise last_exc
 
     def _append_email_error(self, exc: Exception) -> None:
         line = f"{datetime.now(tz=UTC).isoformat()} {type(exc).__name__}: {exc}\n"

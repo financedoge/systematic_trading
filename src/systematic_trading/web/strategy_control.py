@@ -60,11 +60,19 @@ def status(request: Request, summary: bool = False):
     state = control_state(store)
     monitoring = membership(settings,store)
     candidates = []
+    skew_warnings = []
     analytics = getattr(request.app.state,'analytics',None)
     publication=analytics.latest('tracked-strategies/calculations') if analytics else None
     through=json.loads(publication['provenance']).get('inputs',{}).get('price_through') if publication else None
     for key in monitoring['monitored']:
-        definition = registered_strategy_definition(key)
+        try:
+            definition = registered_strategy_definition(key)
+        except ValueError as exc:
+            skew_warnings.append(
+                f"Monitored strategy {key} is unavailable in the running process ({exc}); "
+                "restart the platform to load updated strategy code."
+            )
+            continue
         saved=analytics.document('tracked-strategies/calculations','detail/'+key) if analytics else None
         detail=json.loads(saved[0]['payload']) if saved else {}
         if detail and calculation_ready(detail,monitoring,through) and not allocation_contract_issue(definition,settings):
@@ -114,7 +122,7 @@ def status(request: Request, summary: bool = False):
     return dict(state=state, candidates=candidates, history=history, capital=capital, pending_status=pending_status,
         pending_phase=pending_phase, calculation_status=calculations,
         suggested_close=str(next_handover(now)), activation_blockers=activation_issues(settings, store, now),
-        routing_warnings=submission_reconciliation_issues(settings, now=now),
+        routing_warnings=[*submission_reconciliation_issues(settings, now=now), *skew_warnings],
         rules=dict(capital_rebalance='Monthly; actual sleeve weights drift between capital rebalances.',
             reserve='Unassigned capital remains reserve cash; each strategy also retains its own cash.',
             history='Earlier dates without verified assignment evidence are labelled Legacy / unknown.',

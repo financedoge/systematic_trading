@@ -1,5 +1,13 @@
 # Project Log
 
+## 2026-12-13 — Platform stability fixes (API JSON errors, NATS JetStream 5 GB cap, outbox log bloat, SMTP TLS)
+
+Diagnosed live platform logs (`var/log/operator_dashboard.err.log`, `var/log/analytics_worker.err.log`, `var/log/native-nats.log`, `var/log/event_outbox_dispatcher.out.log`, `var/log/automation_alert_email_errors.log`) and fixed four operational bugs:
+- **Stale runtime + API JSON 500s (`Unexpected token 'I'`)**: The running `operator_dashboard` / `analytics_worker` processes dated from `2026-12-12 23:30:37` (before commit `885ef76`), holding the old 15-strategy catalog in memory while reading updated `config/strategy-monitoring.json`. Added a `/api/*` unhandled exception JSON handler in `src/systematic_trading/app.py` (returning JSON `{"detail": ...}`), wrapped `registered_strategy_definition(key)` inside `src/systematic_trading/web/strategy_control.py` so missing keys degrade to `routing_warnings` instead of HTTP 500, and updated `src/systematic_trading/web/strategy_control_ui.py` to read `r.text()` and surface HTTP/non-JSON server errors cleanly.
+- **NATS JetStream 5 GB saturation (`err_code=10023`) & outbox 195 MB log bloat**: Updated `scripts/configure_nats_stream.py` to configure `ST_EVENTS` with `max_bytes=2_000_000_000`, `max_age=30d`, `discard=DiscardPolicy.OLD` (and call `update_stream` if an existing stream is unbounded), and updated `scripts/dispatch_event_outbox.py` to summarize failures to at most 3 unique samples (`_summarize_dispatch_result`) with exponential backoff up to 60s on consecutive failure batches and throttled stdout logging.
+- **Gmail SMTP alert drops**: Increased default `automation_alert_smtp_timeout_seconds` to `25` in `src/systematic_trading/config.py`, added `ehlo -> starttls -> ehlo` (plus port `465` `SMTP_SSL` support) and 1 retry on transient `(SMTPServerDisconnected, TimeoutError, OSError)` in `src/systematic_trading/live/alerts.py`.
+- **Verification**: Added regression tests in `tests/test_api.py`, `tests/test_strategy_control.py`, `tests/test_event_outbox.py`, and `tests/test_alerts.py`; ran `pytest` across 7 modules (**104 passed, 1 skipped**), `ruff check` (**exit 0**), `check_strategy_dependencies.py --contracts-only` (**exit 0**), and `check_strategy_assets.py --contracts-only` (**exit 0**).
+
 ## 2026-12-12 — Promote `phase3_r3_core_mf_ensemble_v1` to full allocatable tracked strategy
 
 Registered the Phase 3 Round 3 frozen 58-ETF Core-Satellite + Unlevered Managed Futures ensemble (`phase3_r3_core_mf_ensemble_v1`, `50% Core-Satellite-MF + 25% Canary-MF + 25% All-Weather-MF`, `static_monthly`, USD accounting) as a first-class, app-calculated, capital-allocatable strategy:
