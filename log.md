@@ -1,5 +1,13 @@
 # Project Log
 
+## 2026-12-13 — Fix startup IB Paper Gateway auto-launch & operator dashboard cold-start timeout
+
+Resolved startup failures where IB Paper Gateway was not launched during startup and `start_operator_dashboard.ps1` timed out after 12 seconds under startup backup/worker load:
+- **`scripts/start_local_platform.ps1`**: Updated Stage 06 (`Update-IbTwsHealthState`) to check `AppSettings().ib_gateway_auto_reload_enabled` when the initial IB probe fails (unless `-SkipIbGatewayAutoLaunch` is passed), launch `scripts/start_ib_paper_gateway.py --reload`, and re-probe IB API before Stage 07/08. Passed `-SkipIbProbe` to `start_operator_dashboard.ps1` in Stage 08 so the dashboard does not repeat a 12s failing probe.
+- **`scripts/start_operator_dashboard.ps1` & `scripts/serve_operator_dashboard.py`**: Raised `/health` wait timeout from `12s` (`TimeoutSec 2`) to `45s` (`-HealthTimeoutSeconds`, `TimeoutSec 5`) to survive cold-start PostgreSQL dump / worker disk contention, resolved real child PID in `Start-AnalyticsWorker` instead of the `.venv` shim PID, guarded timeout cleanup of the child `serve_operator_dashboard.py` PID via `Get-ServiceProcessState` with explicit `$lastHealthError` diagnostics, and added a flushed startup banner before `uvicorn.run(...)`.
+- **`tests/test_operator_scripts.py`**: Extended contract checks for the new startup switches and child-PID cleanup helper.
+- **Verification**: PowerShell AST parse (`0` errors on both `.ps1` files); `pytest tests/test_operator_scripts.py tests/test_startup_console.py tests/test_ib_paper_gateway.py -v` (**17 passed, 8 skipped**); `ruff check` (**exit 0**); strategy dependency & asset contracts (**exit 0**); `scripts/start_ib_paper_gateway.py --check` (`ready_to_reload: true`).
+
 ## 2026-12-13 — Fix `phase3_r3_core_mf_ensemble_v1` allocation zero-volume rejection
 
 Resolved `Unsupported audited observation: ('CPER', '2012-01-09')` when previewing or scheduling an allocation to `phase3_r3_core_mf_ensemble_v1`:

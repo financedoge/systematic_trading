@@ -13,7 +13,9 @@ param(
     [ValidateSet("sqlite", "clickhouse", "parquet")]
     [string]$MarketDataStoreBackend = "parquet",
     [string]$OperationLogPath = "var\log\platform_operations.jsonl",
-    [int]$DispatcherLogHeartbeatEveryIterations = 120
+    [int]$DispatcherLogHeartbeatEveryIterations = 120,
+    [switch]$SkipIbProbe,
+    [int]$HealthTimeoutSeconds = 45
 )
 
 $ErrorActionPreference = "Stop"
@@ -122,13 +124,25 @@ function Start-AnalyticsWorker {
         -WindowStyle Hidden `
         -PassThru
 
+    $analyticsPid = $analyticsProcess.Id
     $analyticsDeadline = (Get-Date).AddSeconds(5)
     do {
         Start-Sleep -Milliseconds 200
+        $workerPid = $analyticsPid
+        if (Test-Path $AnalyticsPidPath) {
+            try {
+                $pidText = (Get-Content -LiteralPath $AnalyticsPidPath -Raw).Trim()
+                if ($pidText -and [int]::TryParse($pidText, [ref]$workerPid)) {
+                    $analyticsPid = $workerPid
+                }
+            } catch {
+                # PID file may be mid-write; retry briefly.
+            }
+        }
         if (Test-Path $AnalyticsStatePath) {
             try {
                 $analyticsState = Get-Content -LiteralPath $AnalyticsStatePath -Raw | ConvertFrom-Json
-                if ([int]$analyticsState.worker_pid -eq $analyticsProcess.Id) {
+                if ([int]$analyticsState.worker_pid -eq $analyticsPid) {
                     break
                 }
             } catch {
@@ -137,7 +151,7 @@ function Start-AnalyticsWorker {
         }
     } while ((Get-Date) -lt $analyticsDeadline)
     Write-Output "Analytics worker started."
-    Write-Output "Analytics worker PID: $($analyticsProcess.Id)"
+    Write-Output "Analytics worker PID: $analyticsPid"
     Write-Output "Analytics worker state: $AnalyticsStatePath"
     Write-Output "Analytics worker logs: $AnalyticsOutLog"
     Write-Output "Analytics worker errors: $AnalyticsErrLog"
@@ -272,7 +286,9 @@ if (Test-Path $PidPath) {
     Remove-Item -LiteralPath $PidPath -Force
 }
 
-Update-IbTwsHealthState
+if (-not $SkipIbProbe) {
+    Update-IbTwsHealthState
+}
 Start-AnalyticsWorker
 
 try {
@@ -306,11 +322,12 @@ $process = Start-Process `
     -PassThru
 
 $healthUrl = "http://$HostName`:$Port/health"
-$deadline = (Get-Date).AddSeconds(12)
+$deadline = (Get-Date).AddSeconds($HealthTimeoutSeconds)
+$lastHealthError = $null
 do {
     Start-Sleep -Milliseconds 500
     try {
-        $health = Invoke-WebRequest -Uri $healthUrl -UseBasicParsing -TimeoutSec 2
+        $health = Invoke-WebRequest -Uri $healthUrl -UseBasicParsing -TimeoutSec 5
         if ($health.StatusCode -eq 200) {
             $serverPid = if (Test-Path $PidPath) { (Get-Content -LiteralPath $PidPath -Raw).Trim() } else { [string]$process.Id }
             Write-Output "Operator dashboard started."
@@ -325,19 +342,30 @@ do {
             exit 0
         }
     } catch {
+        $lastHealthError = $_.Exception.Message
         if ($process.HasExited) {
             throw "Dashboard process exited during startup. Check $ErrLog"
         }
     }
 } while ((Get-Date) -lt $deadline)
 
+if (Test-Path $PidPath) {
+    $childPid = 0
+    $childPidText = (Get-Content -LiteralPath $PidPath -Raw -ErrorAction SilentlyContinue)
+    if ($childPidText -and [int]::TryParse($childPidText.Trim(), [ref]$childPid) -and $childPid -ne $process.Id) {
+        $childState = Get-ServiceProcessState -ProcessId $childPid -ExpectedScript "serve_operator_dashboard.py"
+        if ($childState.Exists -and $childState.Matches -ne $false) {
+            Stop-Process -Id $childPid -Force -ErrorAction SilentlyContinue
+        }
+    }
+}
 if (-not $process.HasExited) {
     Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
 }
 if (Test-Path $PidPath) {
     Remove-Item -LiteralPath $PidPath -Force -ErrorAction SilentlyContinue
 }
-throw "Dashboard process started but health did not respond before timeout. Check $ErrLog"
+throw "Dashboard process started but health did not respond before timeout (${HealthTimeoutSeconds}s). Last error: $lastHealthError. Check $ErrLog"
 
 } finally {
     if (-not $Recovery) {

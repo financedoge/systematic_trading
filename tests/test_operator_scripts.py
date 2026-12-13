@@ -206,3 +206,10 @@ def test_operator_dashboard_scripts_manage_pid_logs_and_health() -> None:
     assert "reconcile_ib_paper_account" in ib_reconcile_script
     assert "--record-pnl-reset-baseline" in ib_reconcile_script
     assert "--confirm-paper-reset" in ib_reconcile_script
+    assert "start_ib_paper_gateway.py" in local_start_script
+    assert "--reload" in local_start_script
+    assert "SkipIbGatewayAutoLaunch" in local_start_script
+    assert "-SkipIbProbe" in local_start_script
+    assert "SkipIbProbe" in start_script
+    assert "HealthTimeoutSeconds" in start_script
+    assert "Get-ServiceProcessState" in start_script

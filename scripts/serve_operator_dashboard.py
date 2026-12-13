@@ -29,6 +29,7 @@ def main() -> None:
         pid_path = REPO_ROOT / pid_path
     pid_path.parent.mkdir(parents=True, exist_ok=True)
     pid_path.write_text(str(os.getpid()), encoding="ascii")
+    print(f"Starting operator dashboard (pid={os.getpid()}) on http://{args.host}:{args.port} ...", flush=True)
     try:
         uvicorn.run(
             "systematic_trading.app:app",

@@ -33,7 +33,8 @@ param(
     [switch]$NoColor,
     [switch]$NoProgress,
     [switch]$SkipRetention,
-    [switch]$ForceRetention
+    [switch]$ForceRetention,
+    [switch]$SkipIbGatewayAutoLaunch
 )
 
 $ErrorActionPreference = "Stop"
@@ -199,10 +200,40 @@ function Update-IbTwsHealthState {
     if ($LASTEXITCODE -eq 0) {
         Write-StartupMessage "IB TWS API health probe OK."
         Write-OperationLog -Event "ib_tws_health_ok" -Message "IB TWS API health probe passed." -Details @{ state_path = $statePath }
-    } else {
-        Write-StartupMessage -Level WARN "IB TWS API health probe failed. Check $statePath and the platform health page."
-        Write-OperationLog -Event "ib_tws_health_failed" -Level "warning" -Message "IB TWS API health probe failed." -Details @{ state_path = $statePath; exit_code = $LASTEXITCODE }
+        return
     }
+    if (-not $SkipIbGatewayAutoLaunch) {
+        $prevPythonPath = $env:PYTHONPATH
+        $env:PYTHONPATH = Join-Path $RepoRoot "src"
+        try {
+            & $Python -c "import sys; sys.path.insert(0, 'src'); from systematic_trading.config import AppSettings; raise SystemExit(0 if AppSettings().ib_gateway_auto_reload_enabled else 1)"
+            $autoReloadEnabled = ($LASTEXITCODE -eq 0)
+        } finally {
+            $env:PYTHONPATH = $prevPythonPath
+        }
+        if ($autoReloadEnabled) {
+            Write-StartupMessage "IB TWS API unavailable; attempting paper IB Gateway launch via IBC..."
+            Write-OperationLog -Event "ib_gateway_startup_launch_requested" -Message "Paper IB Gateway auto-launch requested during startup." -Details @{ state_path = $statePath }
+            Invoke-StartupProcess -FilePath $Python -ArgumentList @('.\scripts\start_ib_paper_gateway.py', '--reload') -Activity 'Launching IB Paper Gateway via IBC (up to 90s)'
+            $reloadExit = $LASTEXITCODE
+            if ($reloadExit -eq 0) {
+                Invoke-StartupProcess -FilePath $Python -ArgumentList @('.\scripts\probe_ib_tws_health.py', '--state-path', $statePath) -Activity 'Verifying IB API handshake after IBC launch'
+                if ($LASTEXITCODE -eq 0) {
+                    Write-StartupMessage "IB TWS API health probe OK after IBC launch."
+                    Write-OperationLog -Event "ib_tws_health_ok" -Message "IB TWS API health probe passed after paper Gateway launch." -Details @{ state_path = $statePath; reloaded = $true }
+                    return
+                }
+                Write-StartupMessage -Level WARN "Paper IB Gateway started, but IB API handshake still failed. Check $statePath and var/log/ib_paper_gateway.out.log."
+                Write-OperationLog -Event "ib_tws_health_failed" -Level "warning" -Message "IB TWS API health probe still failed after IBC launch." -Details @{ state_path = $statePath; exit_code = $LASTEXITCODE; reloaded = $true }
+                return
+            }
+            Write-StartupMessage -Level WARN "Paper IB Gateway auto-launch did not complete cleanly (exit $reloadExit). Continuing startup; check var/log/ib_paper_gateway.out.log and $statePath."
+            Write-OperationLog -Event "ib_gateway_startup_launch_failed" -Level "warning" -Message "Paper IB Gateway auto-launch exited with $reloadExit." -Details @{ state_path = $statePath; exit_code = $reloadExit }
+            return
+        }
+    }
+    Write-StartupMessage -Level WARN "IB TWS API health probe failed. Check $statePath and the platform health page."
+    Write-OperationLog -Event "ib_tws_health_failed" -Level "warning" -Message "IB TWS API health probe failed." -Details @{ state_path = $statePath; exit_code = $LASTEXITCODE }
 }
 
 function Start-RecorderService {
@@ -409,7 +440,8 @@ try {
             '-EventPublisher', $EventPublisher, '-NatsUrl', $NatsUrl,
             '-TransactionalStoreBackend', $TransactionalStoreBackend,
             '-MarketDataStoreBackend', $MarketDataStoreBackend,
-            '-OperationLogPath', $ResolvedOperationLogPath
+            '-OperationLogPath', $ResolvedOperationLogPath,
+            '-SkipIbProbe'
         )
     }
 

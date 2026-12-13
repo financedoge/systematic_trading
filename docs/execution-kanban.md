@@ -1,5 +1,15 @@
 # Execution Kanban
 
+## Fix startup IB Paper Gateway auto-launch & operator dashboard timeout — December 13, 2026 (completed)
+
+- Fixed platform startup timeout and missing IB Paper Gateway launch:
+  - **`scripts/start_local_platform.ps1`**: Added optional `-SkipIbGatewayAutoLaunch` switch; updated Stage 06 (`Update-IbTwsHealthState`) so when the initial IB API probe fails and `ST_IB_GATEWAY_AUTO_RELOAD_ENABLED=true`, startup automatically invokes `scripts/start_ib_paper_gateway.py --reload` and re-probes before proceeding; passed `-SkipIbProbe` to `start_operator_dashboard.ps1` in Stage 08 to eliminate a redundant 12s failing probe.
+  - **`scripts/start_operator_dashboard.ps1`**: Added `-SkipIbProbe` and `-HealthTimeoutSeconds` (default `45`, probe `-TimeoutSec 5`), fixed `Start-AnalyticsWorker` to match `$AnalyticsPidPath` child PID rather than the `.venv` shim PID (eliminating a guaranteed 5s stall), added timeout error-detail reporting (`$lastHealthError`), and added `Get-ServiceProcessState`-guarded cleanup of any spawned child `serve_operator_dashboard.py` PID alongside the shim PID.
+  - **`scripts/serve_operator_dashboard.py`**: Added a flushed startup banner before `uvicorn.run(...)` so `operator_dashboard.out.log` captures the bound PID and URL immediately.
+  - **`tests/test_operator_scripts.py`**: Added script contract assertions covering `start_ib_paper_gateway.py`, `--reload`, `SkipIbGatewayAutoLaunch`, `-SkipIbProbe`, `HealthTimeoutSeconds`, and `Get-ServiceProcessState`.
+
+Verification: PowerShell AST check (`0` parse errors on both scripts), `pytest` (`17 passed, 8 skipped` across `test_operator_scripts.py`, `test_startup_console.py`, `test_ib_paper_gateway.py`), `ruff check` (`exit 0`), `check_strategy_dependencies.py --contracts-only` & `check_strategy_assets.py --contracts-only` (`exit 0`), and `start_ib_paper_gateway.py --check` (`ready_to_reload: true`). Next: stop half-started processes and run a clean restart (`stop_local_platform.ps1` -> `start_local_platform.ps1`).
+
 ## Fix `phase3_r3_core_mf_ensemble_v1` allocation zero-volume rejection — December 13, 2026 (completed)
 
 - Fixed `Unsupported audited observation: ('CPER', '2012-01-09')` during allocation preview/handover for `phase3_r3_core_mf_ensemble_v1`:
