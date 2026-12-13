@@ -193,6 +193,23 @@ def main(argv: list[str] | None = None) -> int:
         client_id=args.qualify_client_id,
     )
     new_identities = {sym: qualified["funds"][sym] for sym in missing_symbols}
+    unverified = []
+    for sym, identity in new_identities.items():
+        if identity.get("status") != "identity_verified":
+            ib_details = identity.get("details") or []
+            ib_exchanges = [
+                f"{row.get('contract', {}).get('symbol')}@{row.get('contract', {}).get('primaryExchange')}"
+                for row in ib_details
+                if isinstance(row, dict)
+            ]
+            unverified.append(
+                f"{sym} (expected primary_exchange={funds[sym]['primary_exchange']}, "
+                f"reason={identity.get('reason')}, ib_details={ib_exchanges})"
+            )
+    if unverified:
+        raise ValueError(
+            "IB paper qualification failed for: " + "; ".join(unverified)
+        )
     previews = preview_permissions(
         settings,
         new_identities,
@@ -209,7 +226,9 @@ def main(argv: list[str] | None = None) -> int:
             entries[sym] = updated
             continue
         identity = new_identities[sym]
-        perm = previews["results"][sym]
+        perm = previews[sym]
+        if perm.get("errors"):
+            raise ValueError(f"IB paper permission preview errors for {sym}: {perm['errors']}")
         entries[sym] = {
             "calendar": "XNYS",
             "fund": funds[sym],
@@ -224,7 +243,7 @@ def main(argv: list[str] | None = None) -> int:
 
     new_version = publish_registry(settings, entries, account=account, reason=args.reason)
     receipt = ExecutionRegistry(settings).resolve(instruments, account=account)
-    print(f"Published paper ExecutionRegistry version={new_version} covering {len(receipt['symbols'])} symbols.")
+    print(f"Published paper ExecutionRegistry version={new_version} covering {len(receipt)} symbols.")
     return 0
 
 

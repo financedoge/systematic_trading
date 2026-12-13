@@ -342,6 +342,104 @@ def test_admit_paper_execution_registry_dry_run_and_paper_guard(tmp_path: Path) 
     assert rc == 0
 
 
+def test_admit_paper_execution_registry_publishes_all_58_symbols_with_real_schemas(
+    tmp_path: Path, monkeypatch
+) -> None:
+    from datetime import UTC, datetime
+    import gzip
+    import scripts.admit_paper_execution_registry as admit_mod
+    from systematic_trading.lean.contracts import sha256
+    from systematic_trading.market_data.analytics_store import encode
+
+    gov_root = tmp_path / "governance"
+    (gov_root / "audits").mkdir(parents=True, exist_ok=True)
+    (gov_root / "bars").mkdir(parents=True, exist_ok=True)
+    manifest_files: dict[str, str] = {}
+    for sym in core_mf_strategy.universe_instruments():
+        audit_rel = f"audits/{sym}.json"
+        bars_rel = f"bars/{sym}.jsonl.gz"
+        (gov_root / audit_rel).write_text(encode({"symbol": sym, "status": "audited_with_limitations"}), encoding="utf-8")
+        manifest_files[audit_rel] = sha256(gov_root / audit_rel)
+        row = json.dumps({
+            "trade_date": "2026-12-10",
+            "symbol": sym,
+            "adjusted_open": 100.0,
+            "adjusted_high": 101.0,
+            "adjusted_low": 99.0,
+            "adjusted_close": 100.5,
+            "raw_open": 100.0,
+            "raw_high": 101.0,
+            "raw_low": 99.0,
+            "raw_close": 100.5,
+            "raw_volume": 100000,
+        }) + "\n"
+        with gzip.open(gov_root / bars_rel, "wt", encoding="utf-8") as fh:
+            fh.write(row)
+        manifest_files[bars_rel] = sha256(gov_root / bars_rel)
+
+    manifest_path = gov_root / "manifest.json"
+    manifest_path.write_text(encode(manifest_files), encoding="utf-8")
+    batch = sha256(manifest_path)
+
+    test_settings = AppSettings(data_dir=tmp_path)
+    monkeypatch.setattr(admit_mod, "AppSettings", lambda: test_settings)
+
+    def fake_qualify(settings, funds_list, *, client_id=281):
+        out = {}
+        for idx, fund in enumerate(funds_list, start=1):
+            sym = fund["symbol"]
+            out[sym] = {
+                "status": "identity_verified",
+                "lookup": {"secIdType": "ISIN", "secId": fund["isin"]},
+                "details": {
+                    "contract": {
+                        "conId": 5000 + idx,
+                        "symbol": sym,
+                        "secType": "STK",
+                        "currency": "USD",
+                        "primaryExchange": fund["primary_exchange"],
+                    },
+                    "validExchanges": "SMART,ARCA,NYSE",
+                    "minSize": "1",
+                    "sizeIncrement": "1",
+                    "minTick": "0.01",
+                    "orderTypes": "LMT,MKT",
+                    "timeZoneId": "US/Eastern",
+                    "stockType": "ETF",
+                },
+            }
+        return {"funds": out}
+
+    now_iso = datetime.now(UTC).isoformat()
+
+    def fake_preview(settings, identities, *, account, client_id=283):
+        return {
+            sym: {
+                "kind": "ib_paper_what_if",
+                "what_if": True,
+                "account": account,
+                "con_id": ident["details"]["contract"]["conId"],
+                "captured_at": now_iso,
+                "state": {"status": "PreSubmitted", "initMarginAfter": "100.0", "maintMarginAfter": "100.0", "warningText": ""},
+                "errors": [],
+            }
+            for sym, ident in identities.items()
+        }
+
+    monkeypatch.setattr(admit_mod, "qualify_funds", fake_qualify)
+    monkeypatch.setattr(admit_mod, "preview_permissions", fake_preview)
+
+    rc = admit_mod.main([
+        "--account", "DU8959779",
+        "--governed-root", str(gov_root),
+        "--governed-batch", batch,
+    ])
+    assert rc == 0
+    reg = ExecutionRegistry(test_settings)
+    assert reg.document["entries"]["SGOV"]["fund"]["primary_exchange"] == "NYSE"
+    assert len(reg.resolve(core_mf_strategy.universe_instruments(), account="DU8959779")) == 58
+
+
 def test_frozen_signals_match_experiments_round3_engine() -> None:
     import numpy as np
     from systematic_trading.experiments import signals as exp_signals

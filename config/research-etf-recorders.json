@@ -969,7 +969,7 @@
       "currency": "USD",
       "inception": "2020-05-26",
       "required_start": "2020-06-01",
-      "primary_exchange": "ARCA",
+      "primary_exchange": "NYSE",
       "purpose": "Approved Phase 3 orthogonal unlevered ETF expansion; research capture only, no trading authority",
       "issuer_url": "https://www.ishares.com/us/products/314116/ishares-0-3-month-treasury-bond-etf",
       "issuer_required_text": [
