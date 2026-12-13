@@ -85,7 +85,11 @@ def create_app(settings: AppSettings | None = None) -> FastAPI:
                     app.state.analytics_service.request_refresh(reason="broker_reconnected")
                 if trading_management_service is not None:
                     trading_management_service.request_broker_recovery(result.checked_at)
-            app.state.broker_health = BrokerHealthMonitor(resolved_settings, on_available=broker_available)
+            app.state.broker_health = BrokerHealthMonitor(
+                resolved_settings,
+                on_available=broker_available,
+                alert_notifier=getattr(app.state.analytics_service, "alert_notifier", None),
+            )
         app.state.broker = broker
         app.state.twap_benchmarks = TwapBenchmarkService(resolved_settings)
         app.state.benchmark_collector = ExecutionBenchmarkCollector(

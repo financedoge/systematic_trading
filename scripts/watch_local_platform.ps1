@@ -285,7 +285,23 @@ try {
         -Repaired $postgresRepaired `
         -Details $postgresDetails
 
-    $checks += Test-IbTwsState
+    $ibCheck = Test-IbTwsState
+    if ($ibCheck.status -ne "ok" -and $Repair -and (Test-Path $Python)) {
+        $shouldReload = $false
+        if ($env:ST_IB_GATEWAY_AUTO_RELOAD_ENABLED -match "^(?i:true|1|yes)$") {
+            $shouldReload = $true
+        } elseif (-not $env:ST_IB_GATEWAY_AUTO_RELOAD_ENABLED) {
+            & $Python -c "import sys; sys.path.insert(0, 'src'); from systematic_trading.config import AppSettings; raise SystemExit(0 if AppSettings().ib_gateway_auto_reload_enabled else 1)" | Out-Null
+            if ($LASTEXITCODE -eq 0) { $shouldReload = $true }
+        }
+        if ($shouldReload) {
+            Write-OperationLog -Event "ib_gateway_reload_requested" -Level "warning" -Message "IB TWS API check failed; attempting bounded paper IB Gateway reload via IBC." -Details @{ error = $ibCheck.message }
+            & $Python ".\scripts\start_ib_paper_gateway.py" --reload --json | Out-Null
+            $ibCheck = Test-IbTwsState
+            $ibCheck.repaired = $true
+        }
+    }
+    $checks += $ibCheck
 
     $marketDataBackend = if ($env:ST_MARKET_DATA_STORE_BACKEND) { [string]$env:ST_MARKET_DATA_STORE_BACKEND } else { "parquet" }
     $clickhouseRequired = $marketDataBackend -eq "clickhouse"

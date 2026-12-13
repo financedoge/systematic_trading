@@ -35,6 +35,7 @@ rolling-research = [
 ib = [
     # Install the matching official SDK with scripts/install_ib_api.py.
     "protobuf==5.29.5",
+    "keyring>=25.0.0",
 ]
 queue = [
     "nats-py>=2.8.0,<3",

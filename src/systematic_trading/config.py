@@ -32,6 +32,14 @@ class AppSettings(BaseSettings):
     ib_host: str = "127.0.0.1"
     ib_paper_port: int = 7497
     ib_live_port: int = 7496
+    ib_paper_username: str | None = None
+    ib_gateway_auto_reload_enabled: bool = False
+    ib_gateway_path: Path | None = None
+    ib_ibc_path: Path = Path("C:/IBC")
+    ib_gateway_reload_cooldown_seconds: int = Field(default=300, ge=60)
+    ib_gateway_max_reloads_per_hour: int = Field(default=3, ge=1, le=6)
+    ib_gateway_startup_timeout_seconds: int = Field(default=90, ge=15, le=300)
+    ib_gateway_auto_restart_time: str = "23:45"
     ib_client_id: int = 101
     ib_market_data_client_id: int | None = None
     ib_execution_sync_client_id: int | None = None

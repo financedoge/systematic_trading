@@ -221,6 +221,12 @@ class ExperimentLedger:
     def from_postgres(cls, settings: AppSettings) -> "ExperimentLedger":
         return cls(backend="postgres", settings=settings)
 
+    @classmethod
+    def from_settings(cls, settings: AppSettings) -> "ExperimentLedger":
+        if settings.transactional_store_backend == "postgres":
+            return cls.from_postgres(settings)
+        return cls.from_sqlite(settings.data_dir / "experiments" / "ledger.db")
+
     def _sql(self, statement: str) -> str:
         if self.backend == "sqlite":
             return statement
@@ -373,6 +379,17 @@ class ExperimentLedger:
             return None
         parsed = row["payload"]
         return json.loads(parsed) if isinstance(parsed, str) else parsed
+
+    def list_states(self) -> list[dict[str, Any]]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                self._sql("SELECT payload FROM strategy_promotion_state ORDER BY updated_at DESC")
+            ).fetchall()
+        out = []
+        for row in rows:
+            parsed = row["payload"]
+            out.append(json.loads(parsed) if isinstance(parsed, str) else parsed)
+        return out
 
     def list_runs(self, *, experiment_id: str | None = None) -> list[dict[str, Any]]:
         with self._connect() as conn:

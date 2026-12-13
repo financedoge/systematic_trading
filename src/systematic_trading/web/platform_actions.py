@@ -4,9 +4,14 @@ import subprocess
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
+
+from systematic_trading.config import AppSettings
+from systematic_trading.domain.enums import OrderEnvironment
+from systematic_trading.execution.ib_gateway_launcher import gateway_readiness
 
 router = APIRouter(prefix="/api/v1")
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -59,8 +64,31 @@ _DISABLED_REASONS = {
 }
 
 
+def _active_settings(request: Request | None = None) -> AppSettings:
+    if request is not None:
+        state = getattr(getattr(request, "app", None), "state", None)
+        found = getattr(state, "settings", None)
+        if found is not None:
+            return found
+    return AppSettings()
+
+
+def _ib_gateway_restart_spec(settings: AppSettings) -> dict[str, Any] | None:
+    if settings.default_environment != OrderEnvironment.PAPER or not settings.ib_gateway_auto_reload_enabled:
+        return None
+    if not gateway_readiness(settings)["ready_to_reload"]:
+        return None
+    return {
+        "commands": [
+            [sys.executable, str(REPO_ROOT / "scripts" / "start_ib_paper_gateway.py"), "--reload", "--json"],
+        ]
+    }
+
+
 @router.get("/platform/service-actions", response_model=ServiceActionCatalog)
-def platform_service_actions() -> ServiceActionCatalog:
+def platform_service_actions(request: Request) -> ServiceActionCatalog:
+    settings = _active_settings(request)
+    ib_spec = _ib_gateway_restart_spec(settings)
     service_ids = [
         "nats_jetstream",
         "postgres_transactional",
@@ -75,8 +103,12 @@ def platform_service_actions() -> ServiceActionCatalog:
         services=[
             ServiceActionInfo(
                 service_id=service_id,
-                restartable=service_id in _RESTARTABLE_SERVICES,
-                reason=None if service_id in _RESTARTABLE_SERVICES else _DISABLED_REASONS.get(service_id, "No local restart action is configured."),
+                restartable=(service_id in _RESTARTABLE_SERVICES) or (service_id == "ib_tws_api" and ib_spec is not None),
+                reason=(
+                    None
+                    if (service_id in _RESTARTABLE_SERVICES or (service_id == "ib_tws_api" and ib_spec is not None))
+                    else _DISABLED_REASONS.get(service_id, "No local restart action is configured.")
+                ),
             )
             for service_id in service_ids
         ]
@@ -84,10 +116,13 @@ def platform_service_actions() -> ServiceActionCatalog:
 
 
 @router.post("/platform/services/{service_id}/restart", response_model=ServiceActionResult)
-def restart_platform_service(service_id: str) -> ServiceActionResult:
+def restart_platform_service(service_id: str, request: Request) -> ServiceActionResult:
     if service_id=='clickhouse_columnar':
         raise HTTPException(status_code=400,detail='ClickHouse is retired in the native platform profile.')
+    settings = _active_settings(request)
     spec = _RESTARTABLE_SERVICES.get(service_id)
+    if service_id == "ib_tws_api":
+        spec = _ib_gateway_restart_spec(settings)
     if spec is None:
         reason = _DISABLED_REASONS.get(service_id, "No local restart action is configured.")
         raise HTTPException(status_code=400, detail=reason)
@@ -132,3 +167,31 @@ def restart_platform_service(service_id: str) -> ServiceActionResult:
         stdout=stdout,
         stderr=stderr,
     )
+
+
+@router.get("/broker/gateway-status")
+def broker_gateway_status(request: Request) -> dict[str, Any]:
+    return gateway_readiness(_active_settings(request))
+
+
+@router.get("/experiments/ledger")
+def experiment_ledger_status(request: Request, limit: int = 50) -> dict[str, Any]:
+    settings = _active_settings(request)
+    try:
+        from systematic_trading.experiments.ledger import ExperimentLedger
+
+        ledger = ExperimentLedger.from_settings(settings)
+        capped = max(1, min(limit, 200))
+        return {
+            "available": True,
+            "backend": ledger.backend,
+            "runs": ledger.list_runs()[:capped],
+            "promotions": ledger.list_states(),
+        }
+    except Exception as exc:
+        return {
+            "available": False,
+            "reason": f"{type(exc).__name__}: {exc}",
+            "runs": [],
+            "promotions": [],
+        }
