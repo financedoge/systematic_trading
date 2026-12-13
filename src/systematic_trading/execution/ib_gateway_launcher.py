@@ -107,6 +107,7 @@ def detect_ib_gateway(settings: AppSettings, *, is_windows: bool | None = None) 
             "found": False,
             "root": None,
             "tws_path": None,
+            "settings_path": None,
             "major_version": None,
             "executable": None,
             "platform": plat,
@@ -115,10 +116,15 @@ def detect_ib_gateway(settings: AppSettings, *, is_windows: bool | None = None) 
     candidates.sort(key=lambda item: (item[0], str(item[1])), reverse=True)
     _, best_dir, major_ver, tws_path = candidates[0]
     exe_candidate = best_dir / ("ibgateway.exe" if win else "ibgateway")
+    if (best_dir / "jts.ini").is_file() and not (tws_path / "jts.ini").is_file():
+        settings_path = best_dir
+    else:
+        settings_path = tws_path
     return {
         "found": True,
         "root": str(best_dir),
         "tws_path": str(tws_path),
+        "settings_path": str(settings_path),
         "major_version": major_ver or None,
         "executable": str(exe_candidate) if exe_candidate.is_file() else None,
         "platform": plat,
@@ -274,7 +280,6 @@ def _build_ibc_command(
     gw: dict[str, Any],
     ibc: dict[str, Any],
     cfg_path: Path,
-    log_dir: Path,
     *,
     is_windows: bool | None = None,
 ) -> list[str]:
@@ -282,6 +287,7 @@ def _build_ibc_command(
     major = str(gw.get("major_version") or "")
     if not major:
         raise ValueError("IB Gateway major version could not be determined.")
+    settings_path = gw.get("settings_path") or gw["tws_path"]
     if win:
         return [
             "cmd",
@@ -290,20 +296,35 @@ def _build_ibc_command(
             major,
             "/Gateway",
             f"/TwsPath:{gw['tws_path']}",
+            f"/TwsSettingsPath:{settings_path}",
             f"/IbcPath:{ibc['root']}",
-            f"/IbcIni:{cfg_path}",
+            f"/Config:{cfg_path}",
             "/Mode:paper",
-            f"/LogPath:{log_dir}",
         ]
     return [
         str(ibc["script"]),
         major,
         "--gateway",
         f"--tws-path={gw['tws_path']}",
+        f"--tws-settings-path={settings_path}",
         f"--ibc-path={ibc['root']}",
         f"--ibc-ini={cfg_path}",
         "--mode=paper",
     ]
+
+
+def _read_log_tail(log_path: Path, *, offset: int = 0, max_chars: int = 600) -> str:
+    if not log_path.exists():
+        return ""
+    try:
+        raw = log_path.read_bytes()
+        snippet = raw[offset:] if 0 <= offset < len(raw) else raw
+        text = snippet.decode("utf-8", errors="replace").strip()
+        lines = [line.strip() for line in text.splitlines() if line.strip()]
+        joined = " | ".join(lines[-6:])
+        return joined[-max_chars:]
+    except OSError:
+        return ""
 
 
 def _default_spawn_process(command: list[str], log_path: Path) -> Any:
@@ -372,6 +393,21 @@ def reload_paper_gateway(
                     "message": current.message,
                 }
 
+        out_log = settings.data_dir.resolve() / "log" / "ib_paper_gateway.out.log"
+
+        if dry_run:
+            preview_cfg = settings.data_dir.resolve() / "run" / "ibc_ephemeral" / "<ephemeral>" / "config.ini"
+            return {
+                "status": "dry_run",
+                "reloaded": False,
+                "trading_mode": "paper",
+                "port": settings.ib_paper_port,
+                "username_hint": mask_username(settings.ib_paper_username),
+                "command": _build_ibc_command(gw, ibc, preview_cfg, is_windows=is_windows),
+                "gateway": gw,
+                "ibc": ibc,
+            }
+
         now = now_clock()
         state = _load_reload_state(settings)
         recent_attempts = [
@@ -402,23 +438,6 @@ def reload_paper_gateway(
                     ),
                 }
 
-        log_dir = settings.data_dir.resolve() / "log" / "ibc"
-        log_dir.mkdir(parents=True, exist_ok=True)
-        out_log = settings.data_dir.resolve() / "log" / "ib_paper_gateway.out.log"
-
-        if dry_run:
-            preview_cfg = settings.data_dir.resolve() / "run" / "ibc_ephemeral" / "<ephemeral>" / "config.ini"
-            return {
-                "status": "dry_run",
-                "reloaded": False,
-                "trading_mode": "paper",
-                "port": settings.ib_paper_port,
-                "username_hint": mask_username(settings.ib_paper_username),
-                "command": _build_ibc_command(gw, ibc, preview_cfg, log_dir, is_windows=is_windows),
-                "gateway": gw,
-                "ibc": ibc,
-            }
-
         username = str(settings.ib_paper_username).strip()
         password = get_paper_password(username, keyring_backend=keyring_backend)
 
@@ -435,8 +454,9 @@ def reload_paper_gateway(
 
         try:
             with _ephemeral_ibc_config(settings, username=username, password=password) as cfg_path:
-                command = _build_ibc_command(gw, ibc, cfg_path, log_dir, is_windows=is_windows)
-                spawn(command, out_log)
+                command = _build_ibc_command(gw, ibc, cfg_path, is_windows=is_windows)
+                log_offset = out_log.stat().st_size if out_log.exists() else 0
+                proc = spawn(command, out_log)
 
                 deadline = time.monotonic() + settings.ib_gateway_startup_timeout_seconds
                 last_probe: IBTwsHealthProbeResult | None = None
@@ -462,6 +482,13 @@ def reload_paper_gateway(
                             "port": settings.ib_paper_port,
                             "message": last_probe.message,
                         }
+                    if proc is not None and hasattr(proc, "poll"):
+                        rc = proc.poll()
+                        if rc is not None:
+                            tail = _read_log_tail(out_log, offset=log_offset)
+                            raise RuntimeError(
+                                f"IBC process exited early (code={rc}): {tail or 'see var/log/ib_paper_gateway.out.log'}"
+                            )
                     if time.monotonic() >= deadline:
                         detail = last_probe.message if last_probe else "no response"
                         raise TimeoutError(

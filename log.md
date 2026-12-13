@@ -1,5 +1,11 @@
 # Project Log
 
+## 2026-12-13 — Fix Windows `StartIBC.bat` flags, `/TwsSettingsPath`, and early-exit detection
+
+Fixed live auto-reload failure observed against `C:\IBC\scripts\StartIBC.bat` (`Error: Invalid parameter '/LogPath:...'`):
+- **`src/systematic_trading/execution/ib_gateway_launcher.py`**: Replaced `/IbcIni:` and `/LogPath:` with IBC 3.x Windows switches (`/Config:` and `/TwsSettingsPath:`), auto-detected `settings_path` (`C:\Jts\ibgateway\1050` when `jts.ini` resides inside the version folder rather than `C:\Jts`), evaluated `dry_run` before cooldown gating, and added immediate `proc.poll()` early-exit failure reporting with `ib_paper_gateway.out.log` tail diagnostics instead of waiting the full 90s timeout.
+- **`tests/test_ib_paper_gateway.py` & `tests/test_api.py`**: Added Windows `/Config:`/`/TwsSettingsPath:`, `settings_path`, and early-exit unit tests, and pinned `ib_gateway_auto_reload_enabled=False` in `test_platform_service_actions_catalog_marks_safe_restart_targets` so host `.env` overrides never leak into the default-disabled API test.
+
 ## 2026-12-13 — Phase 4: Paper-only IB Gateway `keyring` credential vault, IBC auto-reload & readiness control plane
 
 Implemented Phase 4 paper-only IBKR Gateway automation and control-plane endpoints while keeping live trading disabled and paper-first invariants strictly enforced:

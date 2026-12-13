@@ -55,7 +55,7 @@ def test_platform_service_graph_endpoint_returns_manifest_edges(tmp_path) -> Non
 
 
 def test_platform_service_actions_catalog_marks_safe_restart_targets(tmp_path) -> None:
-    settings = AppSettings(database_path=tmp_path / "actions.db", data_dir=tmp_path, automation_enabled=False)
+    settings = AppSettings(database_path=tmp_path / "actions.db", data_dir=tmp_path, automation_enabled=False, ib_gateway_auto_reload_enabled=False)
     with TestClient(create_app(settings)) as client:
         response = client.get("/api/v1/platform/service-actions")
 

@@ -101,10 +101,12 @@ def test_detect_gateway_picks_highest_version_and_supports_posix(tmp_path: Path)
     assert ib_gateway_launcher.detect_ibc(settings_win, is_windows=True)["found"] is True
 
     gw_posix, ibc_posix = _setup_paper_dirs(tmp_path / "mac", win=False)
+    (gw_posix / "jts.ini").write_text("[IBGateway]\n", encoding="utf-8")
     settings_posix = AppSettings(data_dir=tmp_path, ib_gateway_path=gw_posix, ib_ibc_path=ibc_posix)
     detected_posix = ib_gateway_launcher.detect_ib_gateway(settings_posix, is_windows=False)
     assert detected_posix["found"] is True
     assert detected_posix["major_version"] == "1050"
+    assert Path(detected_posix["settings_path"]) == gw_posix
     assert ib_gateway_launcher.detect_ibc(settings_posix, is_windows=False)["found"] is True
 
 
@@ -144,7 +146,32 @@ def test_reload_paper_gateway_happy_path_cooldown_cap_and_non_du_rejection(tmp_p
     assert dry["status"] == "dry_run"
     assert dry["trading_mode"] == "paper"
     assert "/Mode:paper" in dry["command"]
+    assert any(part.startswith("/Config:") for part in dry["command"])
+    assert any(part.startswith("/TwsSettingsPath:") for part in dry["command"])
+    assert not any(part.startswith("/LogPath:") or part.startswith("/IbcIni:") for part in dry["command"])
     assert not (tmp_path / "run" / "ibc_ephemeral").exists()
+
+    # Early-exit IBC process fails fast with log diagnostics instead of waiting full timeout
+    def failing_spawn(cmd, log_path):
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        log_path.write_text("Error: Invalid parameter '/Bogus'\n", encoding="utf-8")
+        return SimpleNamespace(poll=lambda: 1003)
+
+    with pytest.raises(RuntimeError, match="exited early \\(code=1003\\).*Invalid parameter"):
+        ib_gateway_launcher.reload_paper_gateway(
+            settings,
+            ignore_cooldown=True,
+            keyring_backend=kr,
+            probe_fn=lambda _: IBTwsHealthProbeResult(
+                environment=OrderEnvironment.PAPER, host="127.0.0.1", port=4002, client_id=151, ok=False, message="down"
+            ),
+            spawn_fn=failing_spawn,
+            sleep_fn=lambda _: None,
+            now_fn=lambda: datetime(2026, 12, 13, 14, 0, tzinfo=UTC),
+            is_windows=True,
+        )
+    # Reset reload state so cooldown/cap test starts clean
+    ib_gateway_launcher.reload_state_path(settings).unlink(missing_ok=True)
 
     # Non-DU account on live port is rejected immediately
     bad_probe = lambda s: IBTwsHealthProbeResult(  # noqa: E731
