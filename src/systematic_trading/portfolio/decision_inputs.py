@@ -1,12 +1,33 @@
 """Pinned, reusable decision input session; signal and broker units stay separate."""
 import json
 from datetime import date
+from decimal import Decimal
 from pathlib import Path
 from math import isfinite
 
 from systematic_trading.domain.market import PriceBar
 from systematic_trading.market_data.analytics_store import AnalyticsStore, digest, encode
 from systematic_trading.research.governed_inputs import GovernedInputs, etf_bar
+
+
+def _audited_bar_allow_zero_volume(row, *, raw=False):
+    """Require supported non-negative raw volume and explicit adjusted/raw prices. Never fill."""
+    prefix = "raw_" if raw else "adjusted_"
+    price_keys = [prefix + k for k in ("open", "high", "low", "close")]
+    if any(row.get(k) is None or not isfinite(float(row[k])) or float(row[k]) <= 0 for k in price_keys):
+        raise ValueError("Unsupported audited observation: " + str((row.get("symbol"), row.get("trade_date"))))
+    raw_vol = row.get("raw_volume")
+    if raw_vol is None or not isfinite(float(raw_vol)) or float(raw_vol) < 0:
+        raise ValueError("Unsupported audited observation: " + str((row.get("symbol"), row.get("trade_date"))))
+    volume = Decimal(str(raw_vol))
+    if volume != volume.to_integral_value():
+        raise ValueError("Fractional raw volume unsupported; no rounding")
+    return dict(
+        symbol=row["symbol"],
+        trade_date=row["trade_date"],
+        **{k: str(row[prefix + k]) for k in ("open", "high", "low", "close")},
+        volume=int(volume),
+    )
 
 
 class DecisionInputSession:
@@ -26,7 +47,7 @@ class DecisionInputSession:
         self.through = str(through or date.today())
         self.rows, self.audits, self.files, self.typed = {}, {}, {}, {}
 
-    def load(self, symbols, *, raw_activity=False, marks_only=False):
+    def load(self, symbols, *, raw_activity=False, marks_only=False, allow_zero_volume=False):
         from systematic_trading.research.candidate_pool import audited_bar
         from systematic_trading.research.etf_admission import admission_hold
         signal, raw_bars, prices, used = {}, {}, {}, {}
@@ -47,11 +68,15 @@ class DecisionInputSession:
                 if admission_hold(symbol) or audit.get("status") != "audited_with_limitations":
                     raise ValueError(f"Audited raw activity admission requires review: {symbol}")
             if not marks_only:
-                key = (symbol, raw_activity)
+                key = (symbol, raw_activity, allow_zero_volume)
                 if key not in self.typed:
-                    adjusted = ([PriceBar.model_validate(audited_bar(r)) for r in rows] if raw_activity else
-                        [PriceBar.model_validate(etf_bar(r)) for r in rows])
-                    raw = [PriceBar.model_validate(audited_bar(r, raw=True)) for r in rows] if raw_activity else []
+                    if raw_activity:
+                        bar_fn = _audited_bar_allow_zero_volume if allow_zero_volume else audited_bar
+                        adjusted = [PriceBar.model_validate(bar_fn(r)) for r in rows]
+                        raw = [PriceBar.model_validate(bar_fn(r, raw=True)) for r in rows]
+                    else:
+                        adjusted = [PriceBar.model_validate(etf_bar(r)) for r in rows]
+                        raw = []
                     self.typed[key] = (adjusted, raw)
                 signal[symbol], raw = self.typed[key]
                 if raw_activity:

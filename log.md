@@ -1,5 +1,12 @@
 # Project Log
 
+## 2026-12-13 — Fix `phase3_r3_core_mf_ensemble_v1` allocation zero-volume rejection
+
+Resolved `Unsupported audited observation: ('CPER', '2012-01-09')` when previewing or scheduling an allocation to `phase3_r3_core_mf_ensemble_v1`:
+- **Root cause**: `DecisionInputSession.load(..., raw_activity=True)` in `src/systematic_trading/portfolio/decision_inputs.py` unconditionally routed all rows through `candidate_pool.audited_bar()`, which rejects `raw_volume <= 0`. Twelve of the 58 ETFs (`CPER` 329 early post-inception days starting `2011-11-17`/`2012-01-09`, `DBMF`, `KMLM`, `INDA`, `WEAT`, `USMV`, `MCHI`, `IGOV`, `LEMB`, `IBND`, `EMB`, `QUAL`) carry genuine audited `raw_volume=0.0` bars (`zero_volume_observed`), which `core_mf_strategy.py` preserves as `volume >= 0` while enforcing 63-session non-zero dollar-volume gating.
+- **Changes**: Added `_audited_bar_allow_zero_volume` and `allow_zero_volume=False` to `DecisionInputSession.load()` (with `(symbol, raw_activity, allow_zero_volume)` cache keying) in `src/systematic_trading/portfolio/decision_inputs.py`, and set `allow_zero_volume=True` for `core_mf_ensemble_58` (when not paired with `audited_etf_activity`) in `src/systematic_trading/live/sota.py`, keeping legacy `candidate_pool.audited_bar` untouched and fail-closed. Added regression test `test_decision_input_session_and_live_rebalance_allow_zero_volume_for_core_mf_58` in `tests/test_core_mf_strategy_integration.py`.
+- **Verification**: Unpatched `build_allocated_plan` dry-run against host catalog `924292bb5094` succeeded (`16` orders, `validation_issues: []`); `pytest` across 6 suites (`test_core_mf_strategy_integration.py`, `test_candidate_pool.py`, `test_governed_refresh.py`, `test_strategy_control.py`, `test_live_sota.py`, `test_initial_allocation.py`): **108 passed, 2 skipped in 92.26s**; `ruff check`: **exit 0**; `check_strategy_dependencies.py --contracts-only` & `check_strategy_assets.py --contracts-only`: **exit 0**.
+
 ## 2026-12-13 — Remediate 4 degraded health-check services
 
 Resolved the 4 `degraded` service findings reported on `/health` while preserving all audit, point-in-time, reconciliation, and fail-closed backup invariants:

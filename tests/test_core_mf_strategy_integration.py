@@ -592,3 +592,144 @@ def test_load_inputs_handles_governed_dict_rows_and_zero_volume_sessions(tmp_pat
     # Zero-volume on day 0 prevents DBMF from completing 63-session median liquidity/raw window on day 62 while SPY passes.
     assert bool(panel.admitted_at_close[62, spy_j]) is True
     assert bool(panel.admitted_at_close[62, dbmf_j]) is False
+
+
+def test_decision_input_session_and_live_rebalance_allow_zero_volume_for_core_mf_58(tmp_path: Path) -> None:
+    import gzip
+    import math
+    from systematic_trading.domain.enums import OrderType
+    from systematic_trading.domain.market import FXRate
+    from systematic_trading.domain.portfolio import CashBalance
+    from systematic_trading.execution.broker import InteractiveBrokersAdapter
+    from systematic_trading.lean.contracts import sha256
+    from systematic_trading.live import LiveAccountSnapshotInput, build_sota_live_rebalance_plan
+    from systematic_trading.market_data.analytics_store import encode
+    from systematic_trading.portfolio.decision_inputs import DecisionInputSession
+
+    gov_root = tmp_path / "governance"
+    (gov_root / "audits").mkdir(parents=True, exist_ok=True)
+    (gov_root / "bars").mkdir(parents=True, exist_ok=True)
+
+    days: list[str] = []
+    cur = date(2024, 1, 2)
+    while len(days) < 300:
+        if is_us_trading_day(cur):
+            days.append(cur.isoformat())
+        cur += timedelta(days=1)
+
+    instruments = core_mf_strategy.universe_instruments()
+    manifest_files: dict[str, str] = {}
+    for sym_idx, sym in enumerate(instruments):
+        audit_rel = f"audits/{sym}.json"
+        bars_rel = f"bars/{sym}.jsonl.gz"
+        (gov_root / audit_rel).write_text(encode({"symbol": sym, "status": "audited_with_limitations"}), encoding="utf-8")
+        manifest_files[audit_rel] = sha256(gov_root / audit_rel)
+        with gzip.open(gov_root / bars_rel, "wt", encoding="utf-8") as fh:
+            drift = 0.0007 if sym in {"SPY", "QUAL", "USMV", "GLD", "DBMF", "KMLM", "CTA"} else 0.0002
+            price = 100.0
+            for d_idx, day_str in enumerate(days):
+                # Mirror live CPER / DBMF / KMLM early post-inception zero-volume sessions.
+                vol = 0.0 if (sym in {"CPER", "DBMF", "KMLM"} and d_idx < 5) else 200_000.0
+                ret = drift + 0.008 * math.sin(0.37 * d_idx + sym_idx)
+                price = round(price * (1.0 + ret), 4)
+                px = price
+                fh.write(
+                    json.dumps(
+                        {
+                            "trade_date": day_str,
+                            "symbol": sym,
+                            "adjusted_open": px,
+                            "adjusted_high": px * 1.005,
+                            "adjusted_low": px * 0.995,
+                            "adjusted_close": px,
+                            "raw_open": px,
+                            "raw_high": px * 1.005,
+                            "raw_low": px * 0.995,
+                            "raw_close": px,
+                            "raw_volume": vol,
+                            "source_volume": vol,
+                        }
+                    )
+                    + "\n"
+                )
+        manifest_files[bars_rel] = sha256(gov_root / bars_rel)
+
+    manifest_path = gov_root / "manifest.json"
+    manifest_path.write_text(encode(manifest_files), encoding="utf-8")
+    batch = sha256(manifest_path)
+
+    class _FakeAnalytics:
+        def latest(self, source: str):
+            assert source == "governance/catalog"
+            return {"version": batch, "provenance": json.dumps({"root": str(gov_root)})}
+
+    mon_cfg = tmp_path / "monitoring.json"
+    mon_cfg.write_text(json.dumps({"calculation": {"warmup_start": days[0]}}), encoding="utf-8")
+    settings = AppSettings(
+        database_path=tmp_path / "live.db",
+        data_dir=tmp_path,
+        strategy_monitoring_config_path=mon_cfg,
+        require_governed_decision_inputs=True,
+    )
+
+    session = DecisionInputSession(settings, days[-1], analytics=_FakeAnalytics())
+    # 1. Default strict mode preserves fail-closed rejection for legacy audited_etf_activity strategies.
+    with pytest.raises(ValueError, match="Unsupported audited observation: \\('CPER'"):
+        session.load(["CPER"], raw_activity=True, allow_zero_volume=False)
+
+    # 2. allow_zero_volume=True accepts genuine zero-volume historical bars for Core-MF 58...
+    adj, marks, receipt, raw = session.load(list(instruments), raw_activity=True, allow_zero_volume=True)
+    assert len(adj["CPER"]) == len(days)
+    assert raw["CPER"][0].volume == 0
+    assert receipt["raw_activity_contract"] == "raw_dollar_adjusted_direction_v1"
+
+    # ...while still failing closed on missing, negative, fractional, or invalid-price rows.
+    from systematic_trading.portfolio.decision_inputs import _audited_bar_allow_zero_volume
+
+    valid_row = {
+        "symbol": "CPER",
+        "trade_date": days[0],
+        "adjusted_open": 24.4,
+        "adjusted_high": 24.5,
+        "adjusted_low": 24.3,
+        "adjusted_close": 24.42,
+        "raw_open": 24.4,
+        "raw_high": 24.5,
+        "raw_low": 24.3,
+        "raw_close": 24.42,
+        "raw_volume": 0.0,
+    }
+    assert _audited_bar_allow_zero_volume(valid_row, raw=True)["volume"] == 0
+    for bad_key, bad_val in [("raw_volume", None), ("raw_volume", -1), ("raw_close", 0)]:
+        bad = dict(valid_row, **{bad_key: bad_val})
+        with pytest.raises(ValueError, match="Unsupported audited observation"):
+            _audited_bar_allow_zero_volume(bad, raw=True)
+    with pytest.raises(ValueError, match="Fractional raw volume unsupported"):
+        _audited_bar_allow_zero_volume(dict(valid_row, raw_volume=1.5), raw=True)
+
+    # 3. End-to-end live rebalance plan succeeds for phase3_r3_core_mf_ensemble_v1 without errors.
+    store = SQLiteStore(settings.database_path)
+    store.initialize()
+    as_of = date.fromisoformat(days[-1])
+    store.upsert_fx_rate(FXRate(rate_date=as_of, base_currency=Currency.USD, rate=Decimal("7.20")))
+    publish_registry(
+        settings,
+        _paper_entries_for(instruments, account="DU8959779"),
+        account="DU8959779",
+        reason="Test 58-ETF paper admission",
+    )
+    snapshot = LiveAccountSnapshotInput(cash=[CashBalance(currency=Currency.CNH, amount=Decimal("1000000"))])
+    plan = build_sota_live_rebalance_plan(
+        store=store,
+        broker=InteractiveBrokersAdapter(settings),
+        account_snapshot=snapshot,
+        decision_date=as_of,
+        environment=OrderEnvironment.PAPER,
+        order_type=OrderType.TWAP,
+        queue=False,
+        definition=core_mf_strategy.definition(),
+        decision_session=session,
+    )
+    assert plan.validation_issues == []
+    assert any(t.target_weight > 0 for t in plan.proposal.targets)
+    assert plan.proposal.orders

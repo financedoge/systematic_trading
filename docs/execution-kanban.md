@@ -1,5 +1,14 @@
 # Execution Kanban
 
+## Fix `phase3_r3_core_mf_ensemble_v1` allocation zero-volume rejection — December 13, 2026 (completed)
+
+- Fixed `Unsupported audited observation: ('CPER', '2012-01-09')` during allocation preview/handover for `phase3_r3_core_mf_ensemble_v1`:
+  - **`src/systematic_trading/portfolio/decision_inputs.py`**: Added `_audited_bar_allow_zero_volume(row, *, raw=False)` (requiring finite `> 0` OHLC and finite integral `raw_volume >= 0`) and `allow_zero_volume=False` on `DecisionInputSession.load(..., raw_activity=..., allow_zero_volume=...)` with cache key `(symbol, raw_activity, allow_zero_volume)`, leaving `candidate_pool.audited_bar` strictly fail-closed for legacy `audited_etf_activity` strategies.
+  - **`src/systematic_trading/live/sota.py`**: Enabled `allow_zero_volume=True` only when `core_mf_ensemble_58` overlays are present without `audited_etf_activity`.
+  - **`tests/test_core_mf_strategy_integration.py`**: Added `test_decision_input_session_and_live_rebalance_allow_zero_volume_for_core_mf_58` verifying fail-closed `allow_zero_volume=False`, valid zero-volume loading and malformed-bar rejection under `allow_zero_volume=True`, and end-to-end `build_sota_live_rebalance_plan` execution.
+
+Verification: unpatched live `build_allocated_plan` dry-run against catalog `924292bb5094` succeeded (`16` orders, `validation_issues: []`); `pytest` across 6 suites (`108 passed, 2 skipped` in `92.26s`, Postgres-bin skips); `ruff check` (`exit 0`); `check_strategy_dependencies.py --contracts-only` & `check_strategy_assets.py --contracts-only` (`exit 0`). Next: restart the local platform cleanly (`stop_local_platform.ps1` -> `start_local_platform.ps1`) so live allocation previews pick up the fix along with commit `a6245d5`.
+
 ## Remediate 4 degraded health-check services — December 13, 2026 (completed)
 
 - **`market_data_recorder`** (`src/systematic_trading/market_data/backfill.py`, `__init__.py`, `scripts/backfill_clickhouse_daily_bars.py`, `tests/test_golden_market_data.py`): Added `RETIRED_SERVING_SYMBOLS` (`HYXU` → `EUHY`, lineage `hyxu-euhy-2025`, last bar `2026-05-22`) and filtered retired symbols from default `_resolve_symbols()` queries while preserving historical `daily_bars` rows and explicit `--symbols` CLI overrides.
