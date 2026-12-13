@@ -129,7 +129,7 @@ def _refresh_product(settings, analytics, config, product, fetch, clock):
         old, pin = load_product(analytics, product["id"])
         status = json.loads(status_path.read_text(encoding="utf-8")) if status_path.exists() else {}
         config_hash = digest(encode(config))
-        if old and old["config_sha256"] != config_hash:
+        if old and old["config_sha256"] != config_hash and old["config_sha256"] not in set(config.get("migrated_from_config_sha256", ())):
             raise ValueError("Energy registry changed; explicit migration required")
         if old and status.get("batch") == pin["batch"] and status.get("last_checked_at"):
             # Verify the last capture even on an unchanged/cooldown path.

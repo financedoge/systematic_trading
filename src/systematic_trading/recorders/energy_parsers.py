@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import csv
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal, InvalidOperation
 from html import unescape
 import json
@@ -55,6 +55,27 @@ def _one(rows, predicate):
     return found[0]
 
 
+def _parse_stocks_series(points, current):
+    history = []
+    for point in points:
+        day = date.fromisoformat(point["date"])
+        if day.weekday() != 4 or str(day) > current:
+            raise ValueError("EIA rolling history date is invalid")
+        flag = point["suppression_flag"]
+        if flag not in {None, "-", "--"}:
+            raise ValueError("Unknown EIA suppression flag")
+        val = number(point["value"])
+        if flag is not None and val is not None:
+            raise ValueError("Conflicting EIA suppression flag and value")
+        history.append(dict(date=str(day), value=None if val is None else str(Decimal(val) / 1000), suppression_flag=flag))
+    history.sort(key=lambda r: r["date"])
+    if not history or history[-1]["date"] != current or any(
+            (date.fromisoformat(b["date"]) - date.fromisoformat(a["date"])).days != 7
+            for a, b in zip(history, history[1:])):
+        raise ValueError("EIA rolling history has gaps, duplicates or wrong endpoint")
+    return history
+
+
 def petroleum(files):
     stocks = json.loads(files["stocks.json"].decode("utf-8-sig"))
     metadata, us = stocks["metadata"], stocks["data"]["U.S."]
@@ -65,6 +86,63 @@ def petroleum(files):
         raise ValueError("EIA crude stock source identity or units changed")
     released = release_time(metadata["release_date"], metadata["release_time"])
     current = metadata["time_period"]["end_date"]
+    history = _parse_stocks_series(us["time_series"], current)
+
+    if "balance.csv" not in files and "estimates.csv" not in files:
+        if len(history) < 2:
+            raise ValueError("EIA crude stock history requires at least two weekly points")
+        previous = history[-2]["date"]
+        _dates(current, previous, released)
+        by_date = {r["date"]: r["value"] for r in history}
+        year_ago_date = (date.fromisoformat(current) - timedelta(days=364)).isoformat()
+        value, prior = history[-1]["value"], history[-2]["value"]
+        metrics = [dict(
+            id="crude-ex-spr",
+            name="Commercial (Excluding SPR) stocks",
+            units="million barrels",
+            value=value,
+            previous_value=prior,
+            previous_date=previous,
+            change=difference(value, prior),
+            year_ago_value=by_date.get(year_ago_date),
+            year_ago_date=year_ago_date if year_ago_date in by_date else None,
+            source_row=us["time_series"][-1],
+        )]
+        by_padd = stocks["data"].get("by_padd")
+        if isinstance(by_padd, dict):
+            for padd_id, padd in sorted(by_padd.items()):
+                if padd.get("sourcekey") != f"WCESTP{padd_id}1" or padd.get("units") != "thousand barrels":
+                    raise ValueError(f"EIA PADD {padd_id} source identity or units changed")
+                padd_hist = _parse_stocks_series(padd["time_series"], current)
+                if len(padd_hist) < 2 or padd_hist[-2]["date"] != previous:
+                    raise ValueError(f"EIA PADD {padd_id} period mismatch")
+                padd_by_date = {r["date"]: r["value"] for r in padd_hist}
+                pv, pp = padd_hist[-1]["value"], padd_hist[-2]["value"]
+                label = padd.get("padd_description") or f"PADD {padd_id}"
+                metrics.append(dict(
+                    id=f"padd-{padd_id}",
+                    name=f"{label} Commercial (Excluding SPR) stocks",
+                    units="million barrels",
+                    value=pv,
+                    previous_value=pp,
+                    previous_date=previous,
+                    change=difference(pv, pp),
+                    year_ago_value=padd_by_date.get(year_ago_date),
+                    year_ago_date=year_ago_date if year_ago_date in padd_by_date else None,
+                    source_row=padd["time_series"][-1],
+                ))
+        return dict(
+            report_date=current,
+            source_release_at=released.isoformat(),
+            metrics=metrics,
+            reference_history=dict(
+                series="crude-ex-spr",
+                units="million barrels",
+                rows=history,
+                availability="All rows belong to this captured release, not their observation dates.",
+            ),
+        )
+
     balance, estimates = _csv(files["balance.csv"]), _csv(files["estimates.csv"])
     stock_header = _one(balance, lambda r: r[0] == "STUB_1" and r[1] != "STUB_2")
     flow_header = _one(balance, lambda r: r[:2] == ["STUB_1", "STUB_2"])
@@ -116,23 +194,6 @@ def petroleum(files):
                         previous_value=prior, previous_date=previous, change=difference(value, prior),
                         year_ago_value=number(row[4]), year_ago_date=_iso(estimate_header[4]),
                         four_week_average=number(row[6]), source_row=row))
-    history = []
-    for point in us["time_series"]:
-        day = date.fromisoformat(point["date"])
-        if day.weekday() != 4 or str(day) > current:
-            raise ValueError("EIA rolling history date is invalid")
-        flag = point["suppression_flag"]
-        if flag not in {None, "-", "--"}:
-            raise ValueError("Unknown EIA suppression flag")
-        val = number(point["value"])
-        if flag is not None and val is not None:
-            raise ValueError("Conflicting EIA suppression flag and value")
-        history.append(dict(date=str(day), value=None if val is None else str(Decimal(val)/1000), suppression_flag=flag))
-    history.sort(key=lambda r: r["date"])
-    if not history or history[-1]["date"] != current or any(
-            (date.fromisoformat(b["date"]) - date.fromisoformat(a["date"])).days != 7
-            for a, b in zip(history, history[1:])):
-        raise ValueError("EIA rolling history has gaps, duplicates or wrong endpoint")
     if number(history[-1]["value"]) != number(metrics[0]["value"]):
         if history[-1]["value"] is None or metrics[0]["value"] is None or Decimal(history[-1]["value"]) != Decimal(metrics[0]["value"]):
             raise ValueError("EIA crude stock JSON / balance table mismatch")

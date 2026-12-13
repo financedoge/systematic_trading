@@ -1,5 +1,8 @@
 {
-  "version": "eia-energy-first-seen-v1",
+  "version": "eia-energy-first-seen-v2",
+  "migrated_from_config_sha256": [
+    "bd30e84390a2fa9d4e24916c377b6a0dc3a64a9c0453ffd29176ffebb6af001a"
+  ],
   "enabled": true,
   "refresh_seconds": 3600,
   "max_age_days": 14,
@@ -17,9 +20,7 @@
       "name": "Weekly petroleum balances",
       "source_page": "https://www.eia.gov/petroleum/supply/weekly/",
       "files": {
-        "stocks.json": "https://ir.eia.gov/wpsr/psw00.json",
-        "balance.csv": "https://ir.eia.gov/wpsr/table1.csv",
-        "estimates.csv": "https://ir.eia.gov/wpsr/table9.csv"
+        "stocks.json": "https://ir.eia.gov/wpsr/psw00.json"
       }
     },
     {

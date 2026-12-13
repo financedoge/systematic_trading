@@ -1,5 +1,13 @@
 # Project Log
 
+## 2026-12-13 — Migrate EIA `petroleum` recorder to working `psw00.json` endpoint
+
+Updated the EIA `petroleum` recorder after `ir.eia.gov/wpsr/table1.csv` and `table9.csv` began returning upstream `HTTP 403 Forbidden`:
+- **`config/energy-recorders.json` (`eia-energy-first-seen-v2`)**: Removed the 403 CSV URLs from `petroleum` (`stocks.json` -> `https://ir.eia.gov/wpsr/psw00.json` only) and recorded `"migrated_from_config_sha256": ["bd30e84390a2fa9d4e24916c377b6a0dc3a64a9c0453ffd29176ffebb6af001a"]`.
+- **`src/systematic_trading/recorders/energy.py`**: Allowed explicitly declared prior `config_sha256` entries in `migrated_from_config_sha256` during `_refresh_product` so existing local `eia-energy` catalogs preserve all prior captures cleanly while undeclared registry edits still fail closed.
+- **`src/systematic_trading/recorders/energy_parsers.py`**: Extracted shared `_parse_stocks_series` and added JSON-only `petroleum({"stocks.json": ...})` parsing for `crude-ex-spr` (with 52-week `year_ago_value` lookup) and regional `padd-1`..`padd-5` (`by_padd`) series while keeping legacy CSV cross-check support when CSV files are supplied.
+- **Verification**: Live fetch + parse of `https://ir.eia.gov/wpsr/psw00.json` succeeded (`report_date: 2026-12-04`, `crude-ex-spr: 424.555` million barrels, change `+2.361`, plus PADD 1–5); `pytest tests/test_energy_recorder.py` **16 passed**; `ruff check` **exit 0**; `check_strategy_dependencies.py --contracts-only` & `check_strategy_assets.py --contracts-only` **exit 0**.
+
 ## 2026-12-13 — Fix `core_mf_strategy.load_inputs` dict parsing, zero-volume handling, and common-session tail alignment
 
 Fixed `tracked-strategies` calculation failure (`'dict' object has no attribute 'trade_date'`) on the real 58-ETF governed catalog:

@@ -134,13 +134,13 @@ def test_publication_first_seen_idempotency_and_revision_asof(setup):
 
 def test_raw_evidence_precedes_audit_and_independent_product_survives(setup):
     settings, analytics, files = setup
-    files["https://ir.eia.gov/wpsr/table1.csv"] = b"broken schema"
+    files["https://ir.eia.gov/wpsr/psw00.json"] = b"broken schema"
     with pytest.raises(ValueError):
         refresh_energy(settings, analytics, fetch=files.__getitem__, clock=lambda: NOW)
     assert analytics.latest(PREFIX+"petroleum") is None
     assert analytics.latest(PREFIX+"natural-gas") is not None
     roots = list((settings.data_dir/"governance/eia-energy/petroleum/captures").iterdir())
-    assert (roots[0]/"balance.csv").read_bytes() == b"broken schema"
+    assert (roots[0]/"stocks.json").read_bytes() == b"broken schema"
     assert (roots[0]/"failure.json").exists()
 
 
@@ -153,7 +153,7 @@ def test_capture_time_follows_all_responses(setup):
         return files[url]
     refresh_energy(settings, analytics, fetch=fetch, clock=lambda: current)
     data, _ = load_product(analytics, "petroleum")
-    assert data["captures"][0]["first_seen_at"] == (NOW+timedelta(seconds=3)).isoformat()
+    assert data["captures"][0]["first_seen_at"] == (NOW+timedelta(seconds=1)).isoformat()
 
 
 def test_publication_failure_retains_last_good_pin_and_retries(setup):
@@ -175,7 +175,7 @@ def test_reader_and_cooldown_reject_tampered_source(setup):
     settings, analytics, files = setup
     refresh_energy(settings, analytics, fetch=files.__getitem__, clock=lambda: NOW)
     data, pin = load_product(analytics, "petroleum")
-    Path(data["captures"][0]["root"], "balance.csv").write_bytes(b"tampered")
+    Path(data["captures"][0]["root"], "stocks.json").write_bytes(b"tampered")
     with pytest.raises(ValueError, match="hash"):
         EnergyInputs(**pin).snapshot(decision_at=NOW+timedelta(seconds=1))
     with pytest.raises(ValueError, match="hash"):
@@ -186,7 +186,10 @@ def test_future_release_and_stale_or_missing_captures_cannot_enter_features(setu
     settings, analytics, files = setup
     with pytest.raises(ValueError, match="future"):
         refresh_energy(settings, analytics, fetch=files.__getitem__, clock=lambda: NOW-timedelta(days=10))
-    files["https://ir.eia.gov/wpsr/table1.csv"] = files["https://ir.eia.gov/wpsr/table1.csv"].replace(b'"13,979"', b'"--"')
+    stocks_payload = json.loads(files["https://ir.eia.gov/wpsr/psw00.json"])
+    stocks_payload["data"]["U.S."]["time_series"][-1]["value"] = None
+    stocks_payload["data"]["U.S."]["time_series"][-1]["suppression_flag"] = "--"
+    files["https://ir.eia.gov/wpsr/psw00.json"] = json.dumps(stocks_payload).encode("utf-8")
     refresh_energy(settings, analytics, fetch=files.__getitem__, clock=lambda: NOW)
     _, pin = load_product(analytics, "petroleum")
     with pytest.raises(ValueError, match="missing"):
@@ -206,7 +209,57 @@ def test_api_requires_pinned_capture_and_portal_exposes_view(setup, monkeypatch)
     assert response.status_code == 200
     product = response.json()["products"][0]
     params = dict(product="petroleum", capture=product["captures"][0]["batch"], catalog_batch=product["pin"]["batch"])
-    assert len(client.get("/api/v1/market-data/energy/history", params=params).json()["metrics"]) == 12
+    assert client.get("/api/v1/market-data/energy/history", params=params).json()["metrics"][0]["id"] == "crude-ex-spr"
     assert client.get("/api/v1/market-data/energy/history", params=dict(params, catalog_batch="0"*64)).status_code == 409
     assert client.get("/api/v1/market-data/energy/history", params=dict(params, capture="0"*64)).status_code == 503
     assert 'data-market-view="energy"' in market_data_audit_portal().body.decode()
+
+
+def test_petroleum_json_only_parses_padds_and_supports_explicit_v1_to_v2_migration(tmp_path):
+    stocks = json.loads((FIXTURES / "stocks.json").read_text(encoding="utf-8"))
+    stocks["data"]["by_padd"] = {
+        "1": {
+            "sourcekey": "WCESTP11",
+            "units": "thousand barrels",
+            "padd_description": "East Coast (PADD 1)",
+            "time_series": [
+                {"date": "2026-09-18", "value": 8100.0, "suppression_flag": None},
+                {"date": "2026-09-25", "value": 8200.0, "suppression_flag": None},
+                {"date": "2026-10-02", "value": 8050.0, "suppression_flag": None},
+            ],
+        }
+    }
+    parsed = petroleum({"stocks.json": json.dumps(stocks).encode("utf-8")})
+    by_id = {m["id"]: m for m in parsed["metrics"]}
+    assert by_id["crude-ex-spr"]["value"] == "424.134"
+    assert by_id["crude-ex-spr"]["change"] == "-3.186"
+    assert by_id["padd-1"]["value"] == "8.05"
+    assert by_id["padd-1"]["change"] == "-0.15"
+
+    # Explicit v1 -> v2 migration preserves prior captures while undeclared config changes still fail.
+    from systematic_trading.market_data.analytics_store import digest
+    cfg_v1 = json.loads(Path("config/energy-recorders.json").read_text(encoding="utf-8"))
+    cfg_v1["version"] = "eia-energy-first-seen-v1"
+    cfg_v1.pop("migrated_from_config_sha256", None)
+    cfg_v1_sha = digest(encode(cfg_v1))
+    cfg_path = tmp_path / "energy.json"
+    cfg_path.write_text(json.dumps(cfg_v1), encoding="utf-8")
+    settings = SimpleNamespace(energy_recorder_config_path=cfg_path, data_dir=tmp_path, governed_refresh_enabled=True)
+    analytics = MemoryAnalytics()
+    files_v1 = {"https://ir.eia.gov/wpsr/psw00.json": (FIXTURES / "stocks.json").read_bytes(), "https://ir.eia.gov/ngs/wngsr.json": (FIXTURES / "storage.json").read_bytes(), "https://ir.eia.gov/ngs/ngs.html": (FIXTURES / "release.html").read_bytes()}
+    assert refresh_energy(settings, analytics, fetch=files_v1.__getitem__, clock=lambda: NOW)
+
+    cfg_unlisted = json.loads(Path("config/energy-recorders.json").read_text(encoding="utf-8"))
+    cfg_unlisted["migrated_from_config_sha256"] = ["0" * 64]
+    cfg_path.write_text(json.dumps(cfg_unlisted), encoding="utf-8")
+    with pytest.raises(ValueError, match="explicit migration required"):
+        refresh_energy(settings, analytics, fetch=files_v1.__getitem__, clock=lambda: NOW + timedelta(hours=2))
+
+    cfg_v2 = json.loads(Path("config/energy-recorders.json").read_text(encoding="utf-8"))
+    cfg_v2["migrated_from_config_sha256"] = [cfg_v1_sha]
+    cfg_path.write_text(json.dumps(cfg_v2), encoding="utf-8")
+    stocks["data"]["U.S."]["time_series"][-1]["value"] = 425000.0
+    files_v2 = dict(files_v1, **{"https://ir.eia.gov/wpsr/psw00.json": json.dumps(stocks).encode("utf-8")})
+    assert refresh_energy(settings, analytics, fetch=files_v2.__getitem__, clock=lambda: NOW + timedelta(hours=3))
+    oil_data, _ = load_product(analytics, "petroleum")
+    assert len(oil_data["captures"]) == 2
