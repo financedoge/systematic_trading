@@ -256,3 +256,68 @@ def test_ib_fetch_qualifies_identity_and_retains_volume_wap(monkeypatch, ambiguo
         assert result["bars"][0]["wap"] == "100.5"
         assert any(":2188:" in message for message in result["messages"])
         assert requested[0][5:8] == ("TRADES", 1, 2)
+
+
+def test_handshake_cooldown_and_error_transition_reset_backoff_streak(store, tmp_path):
+    from systematic_trading.execution.benchmark_archive import state_path
+    from systematic_trading.runtime_io import atomic_json
+
+    messages = iter([
+        "IB Gateway handshake cooldown active for 127.0.0.1:4002 (25.0s remaining).",
+        "Gateway benchmark connection unavailable.",
+    ])
+
+    class SwitchingProvider(Provider):
+        def fetch(self, *args):
+            self.calls.append(args)
+            raise ValueError(next(messages))
+
+    row = record(store)
+    service, _, _, provider = setup(tmp_path, [row], SwitchingProvider())
+    try:
+        key = service.get_session(row, now=NOW, schedule=False)["benchmark_key"]
+    finally:
+        service.close()
+
+    # Seed high prior attempt_count from an older persistent admission failure.
+    sp = state_path(tmp_path, key)
+    atomic_json(sp, dict(
+        attempt_id="prev",
+        attempt_count=678,
+        status="unavailable",
+        message="No execution admission: USO",
+        next_retry_at=0,
+    ))
+
+    # 1. Transient IB handshake cooldown should keep attempt_count=678 and schedule ~60s retry.
+    switching = SwitchingProvider()
+    service1 = TwapBenchmarkService(AppSettings(data_dir=tmp_path), switching)
+    try:
+        before = datetime.now(UTC).timestamp()
+        res1 = service1.get_session(row, now=datetime.now(UTC))
+        service1.pool.shutdown(wait=True)
+        res1 = service1.get_session(row, now=datetime.now(UTC))
+        st1 = retained_state(tmp_path, key)
+        assert st1["attempt_count"] == 678
+        assert st1["error_streak"] == 678
+        assert 40 <= res1["next_retry_at"] - before <= 90
+    finally:
+        service1.close()
+
+    # Expire retry timer and transition to a different error class.
+    st1["next_retry_at"] = 0
+    atomic_json(sp, st1)
+
+    service2 = TwapBenchmarkService(AppSettings(data_dir=tmp_path), switching)
+    try:
+        before = datetime.now(UTC).timestamp()
+        service2.get_session(row, now=datetime.now(UTC))
+        service2.pool.shutdown(wait=True)
+        res2 = service2.get_session(row, now=datetime.now(UTC))
+        st2 = retained_state(tmp_path, key)
+        assert st2["attempt_count"] == 679
+        assert st2["error_streak"] == 1
+        assert st2["message"] == "Gateway benchmark connection unavailable."
+        assert 250 <= res2["next_retry_at"] - before <= 330
+    finally:
+        service2.close()

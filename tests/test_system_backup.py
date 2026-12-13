@@ -506,3 +506,63 @@ def test_queue_native_snapshot_includes_consumers_and_acks_chunks(tmp_path, monk
     assert requests[1][1]["no_consumers"] is False
     assert requests[1][1]["jsck"] is True and ack == [b"", b""]
     assert result["ST_EVENTS"]["state"]["messages"] == 2
+
+
+def test_stale_pending_capture_with_missing_source_recaptures_fresh_state(backup, monkeypatch):
+    stale_dir = backup.workspace / "stale_retired_governance"
+    stale_dir.mkdir()
+    pending = fake_capture(backup)
+    pending["sources"].append(str(stale_dir))
+    write_json(backup.local / "pending.json", pending)
+    shutil.rmtree(stale_dir)
+    monkeypatch.setattr(backup, "initialize_repository", lambda: None)
+
+    capture_calls = []
+
+    def fresh_capture():
+        capture_calls.append("captured")
+        return fake_capture(backup)
+
+    monkeypatch.setattr(backup, "capture", fresh_capture)
+
+    def complete_publish(item):
+        assert all(Path(src).exists() for src in item["sources"])
+        backup.status("complete", error=None, snapshot="b" * 64)
+        (backup.local / "pending.json").unlink()
+        return "b" * 64
+
+    original_publish = backup.publish
+
+    def guarded_publish(item):
+        # Verify real publish() rejects the stale pending capture first with PendingSourceMissingError
+        if str(stale_dir) in item["sources"]:
+            return original_publish(item)
+        return complete_publish(item)
+
+    monkeypatch.setattr(backup, "publish", guarded_publish)
+    assert backup.once() == "b" * 64
+    assert capture_calls == ["captured"]
+    assert backup.state["status"] == "complete"
+    assert backup.state["error"] is None
+    assert not (backup.local / "pending.json").exists()
+
+
+def test_fresh_capture_with_missing_source_still_fails_closed(backup, monkeypatch):
+    missing_path = backup.workspace / "missing_live_source"
+    monkeypatch.setattr(backup, "initialize_repository", lambda: None)
+
+    capture_calls = []
+
+    def broken_capture():
+        capture_calls.append("captured")
+        item = fake_capture(backup)
+        item["sources"].append(str(missing_path))
+        write_json(backup.local / "pending.json", item)
+        return item
+
+    monkeypatch.setattr(backup, "capture", broken_capture)
+    assert backup.once() is None
+    assert capture_calls == ["captured"]
+    assert backup.state["status"] == "deferred"
+    assert "A required pending backup source is missing" in backup.state["error"]
+    assert str(missing_path) in backup.state["error"]

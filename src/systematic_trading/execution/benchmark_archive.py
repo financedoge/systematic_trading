@@ -72,13 +72,17 @@ def capture(provider, *, root, key, path, symbol, start, end):
             return dict(status="unavailable", message=previous.get("message", "Retained retry cooldown"),
                         next_retry_at=previous["next_retry_at"])
         attempt = uuid4().hex
-        count = previous.get("attempt_count", 0) + 1
+        prev_count = int(previous.get("attempt_count", 0))
+        prev_message = previous.get("message")
+        prev_streak = int(previous.get("error_streak", prev_count))
+        count = prev_count + 1
         folder = root / "execution_benchmark_attempts" / key
         request = dict(attempt_id=attempt, symbol=symbol, window_start=start.isoformat(),
                        window_end=end.isoformat(), started_at=now.isoformat(), source="IB historical TRADES",
                        bar_size="1 min", use_rth=True, paper_data_connection=True)
         atomic_json(folder / (attempt + ".request.json"), request)
-        state = dict(attempt_id=attempt, attempt_count=count, status="collecting", last_attempt_at=now.isoformat(),
+        state = dict(attempt_id=attempt, attempt_count=count, error_streak=prev_streak, status="collecting",
+                     last_attempt_at=now.isoformat(),
                      next_retry_at=now.timestamp() + 300, message="Collection in progress or interrupted")
         atomic_json(state_path(root, key), state)
         response = None
@@ -109,9 +113,20 @@ def capture(provider, *, root, key, path, symbol, start, end):
             if not raw_path.exists():
                 atomic_json(raw_path, dict(request=request, observed_at=datetime.now(UTC).isoformat(),
                                           error=str(exc), response=getattr(exc, "evidence", response)))
-            state.update(status="unavailable", message=str(exc),
-                         next_retry_at=datetime.now(UTC).timestamp() + min(3600, 300 * 2 ** min(count - 1, 4)))
-            result = dict(status="unavailable", message=str(exc), next_retry_at=state["next_retry_at"])
+            err_msg = str(exc)
+            is_handshake_cooldown = "IB Gateway handshake cooldown active" in err_msg
+            if is_handshake_cooldown:
+                attempt_count = prev_count
+                error_streak = prev_streak
+                retry_delay = 60
+            else:
+                attempt_count = count
+                error_streak = (prev_streak + 1) if (prev_message == err_msg) else 1
+                retry_delay = min(3600, 300 * 2 ** min(error_streak - 1, 4))
+            state.update(status="unavailable", message=err_msg, attempt_count=attempt_count,
+                         error_streak=error_streak,
+                         next_retry_at=datetime.now(UTC).timestamp() + retry_delay)
+            result = dict(status="unavailable", message=err_msg, next_retry_at=state["next_retry_at"])
         atomic_json(folder / (attempt + ".audit.json"), state)
         atomic_json(state_path(root, key), state)
         return result

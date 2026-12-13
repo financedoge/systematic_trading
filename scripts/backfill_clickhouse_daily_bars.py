@@ -16,7 +16,7 @@ from systematic_trading.data.ib import IbHistoricalDailyBarProvider
 from systematic_trading.data.tushare import TushareUsDailyProvider
 from systematic_trading.data.yahoo import YahooChartProvider
 from systematic_trading.domain.market import PriceBar
-from systematic_trading.market_data import ClickHouseMarketDataClient, backfill_clickhouse_daily_bars
+from systematic_trading.market_data import ClickHouseMarketDataClient, RETIRED_SERVING_SYMBOLS, backfill_clickhouse_daily_bars
 from systematic_trading.research import BENCHMARK_INSTRUMENTS, MULTI_ASSET_ETF_UNIVERSE
 
 
@@ -124,7 +124,11 @@ def _resolve_symbols(value: str | None, client: ClickHouseMarketDataClient) -> l
             raise SystemExit("--symbols did not contain any symbols.")
         return sorted(set(symbols))
     try:
-        symbols = [row["symbol"] for row in client.query_daily_bar_symbols()]
+        symbols = [
+            str(row["symbol"]).strip().upper()
+            for row in client.query_daily_bar_symbols()
+            if str(row["symbol"]).strip().upper() not in RETIRED_SERVING_SYMBOLS
+        ]
     except RuntimeError:
         symbols = []
     if symbols:

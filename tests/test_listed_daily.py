@@ -189,3 +189,36 @@ def test_listed_daily_fetches_chunk_concurrently(governed):
     assert all(state[s]['status'] == 'published' for s in ('URTH', 'X', 'Y', 'Z'))
     assert peak == 3
     assert len(written) == 8
+
+
+def test_repeated_identical_quarantine_backs_off_exponentially_up_to_168h_and_resets_on_new_error(governed):
+    settings, analytics, _, _ = prepare(governed)
+    now = datetime(2026, 8, 4, 22, tzinfo=UTC)
+    current_error = 'HTTP Error 404'
+
+    def failing(symbol, at):
+        raise module.ChartAcquisitionError(current_error, retryable=False)
+
+    # First quarantine -> 6h, streak 1
+    assert not module.refresh_listed_daily(settings, analytics, now=now, fetch=failing)
+    rec = module.load_state(settings)['symbols']['URTH']
+    assert rec['status'] == 'quarantined'
+    assert rec['quarantine_streak'] == 1
+    assert rec['retry_at'] == (now + timedelta(hours=6)).isoformat()
+
+    # Repeated identical errors -> 12h, 24h, 48h, 96h, 168h cap, 168h cap
+    t = now + timedelta(hours=6)
+    for expected_streak, expected_hours in [(2, 12), (3, 24), (4, 48), (5, 96), (6, 168), (7, 168)]:
+        assert not module.refresh_listed_daily(settings, analytics, now=t, fetch=failing)
+        rec = module.load_state(settings)['symbols']['URTH']
+        assert rec['quarantine_streak'] == expected_streak
+        assert rec['retry_at'] == (t + timedelta(hours=expected_hours)).isoformat()
+        t = t + timedelta(hours=expected_hours)
+
+    # Different quarantine error resets streak back to 1 (6h)
+    current_error = 'HTTP Error 410'
+    assert not module.refresh_listed_daily(settings, analytics, now=t, fetch=failing)
+    rec = module.load_state(settings)['symbols']['URTH']
+    assert rec['quarantine_streak'] == 1
+    assert rec['error'] == 'HTTP Error 410'
+    assert rec['retry_at'] == (t + timedelta(hours=6)).isoformat()

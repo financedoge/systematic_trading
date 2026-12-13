@@ -28,6 +28,10 @@ class BackupStopped(RuntimeError):
     pass
 
 
+class PendingSourceMissingError(FileNotFoundError):
+    pass
+
+
 def check_nas(repository: Path):
     value = str(repository)
     if value.startswith("\\\\"):
@@ -499,8 +503,12 @@ class SystemBackup:
             launch_profile=launch_profile, reprovision_fields=omitted, backup_excludes=self.config["exclude"],
             note="Review restored environment and paper policy before starting services."))
         paths = [capture, runtime_settings, *map(Path, pending["sources"])]
-        if any(not p.exists() for p in paths):
-            raise FileNotFoundError("A required pending backup source is missing")
+        missing = [p for p in paths if not p.exists()]
+        if missing:
+            sample = ", ".join(str(p) for p in missing[:3])
+            raise PendingSourceMissingError(
+                f"A required pending backup source is missing ({len(missing)} missing, e.g. {sample})"
+            )
         paths_file = self.local / "sources.txt"
         paths_file.write_text("\n".join(map(str, paths))+"\n", encoding="utf8")
         exclude_file = self.local / "exclude.txt"
@@ -570,8 +578,21 @@ class SystemBackup:
                 check_nas(self.repository)  # Before expensive capture or NAS filesystem operations.
                 self.initialize_repository()
                 pending_path = self.local / "pending.json"
-                pending = read_json(pending_path) if pending_path.exists() else self.capture()
-                return self.publish(pending)
+                resuming = pending_path.exists()
+                pending = read_json(pending_path) if resuming else self.capture()
+                try:
+                    return self.publish(pending)
+                except PendingSourceMissingError:
+                    if not resuming:
+                        raise
+                    # A deferred pending capture can reference superseded governance/artifact
+                    # paths retired while backup was offline. Discard only the stale pending
+                    # descriptor and recapture fresh consistent state from live PostgreSQL.
+                    # If the fresh capture still has a missing source, fail closed.
+                    if pending_path.exists():
+                        pending_path.unlink()
+                    fresh = self.capture()
+                    return self.publish(fresh)
             except BackupStopped:
                 self.status("paused", error=None)
                 return None

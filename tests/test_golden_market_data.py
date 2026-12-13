@@ -349,3 +349,15 @@ def test_default_daily_symbols_always_include_benchmarks() -> None:
     client = SimpleNamespace(query_daily_bar_symbols=lambda: [{"symbol": "SPY"}])
     assert module._resolve_symbols(None, client) == ["AOR", "SPY", "URTH"]
     assert module._resolve_symbols("spy", client) == ["SPY"]
+
+
+def test_default_daily_symbols_exclude_retired_serving_tickers_but_preserve_explicit_override() -> None:
+    import importlib.util
+    from pathlib import Path
+    from types import SimpleNamespace
+    spec = importlib.util.spec_from_file_location("daily_backfill_script", Path("scripts/backfill_clickhouse_daily_bars.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    client = SimpleNamespace(query_daily_bar_symbols=lambda: [{"symbol": "SPY"}, {"symbol": "HYXU"}, {"symbol": "TLT"}])
+    assert module._resolve_symbols(None, client) == ["AOR", "SPY", "TLT", "URTH"]
+    assert module._resolve_symbols("HYXU", client) == ["HYXU"]

@@ -50,7 +50,7 @@ def load_state(settings):
     return json.loads(path.read_text(encoding='utf8')) if path.exists() else {}
 
 
-def _acquire_and_validate_symbol(row, cutoff, now, fetch, sessions, prior, output):
+def _acquire_and_validate_symbol(row, cutoff, now, fetch, sessions, prior, output, *, previous=None):
     symbol = row['symbol']
     receipt = dict(status='acquiring', attempted_at=now.isoformat(), cutoff=cutoff,
                    retry_at=(now + timedelta(minutes=5)).isoformat(), evidence_root=str(output))
@@ -86,8 +86,14 @@ def _acquire_and_validate_symbol(row, cutoff, now, fetch, sessions, prior, outpu
         receipt['status'] = 'validated_pending_publication'
         return symbol, raw, old, receipt
     except Exception as exc:
-        receipt.update(status='quarantined', error=str(exc),
-                       retry_at=(now + timedelta(hours=6)).isoformat())
+        err_msg = str(exc)
+        if previous and previous.get('status') == 'quarantined' and previous.get('error') == err_msg:
+            streak = int(previous.get('quarantine_streak', 1)) + 1
+        else:
+            streak = 1
+        backoff_hours = min(168, 6 * (2 ** min(streak - 1, 5)))
+        receipt.update(status='quarantined', error=err_msg, quarantine_streak=streak,
+                       retry_at=(now + timedelta(hours=backoff_hours)).isoformat())
         return symbol, None, None, receipt
 
 
@@ -134,7 +140,8 @@ def refresh_listed_daily(settings, analytics, *, now=None, fetch=acquire, batch_
             accepted[symbol], old_rows[symbol] = raw, old
         dirty = True
 
-    _record_result(*_acquire_and_validate_symbol(chosen[0], cutoff, now, fetch, sessions, prior, output))
+    _record_result(*_acquire_and_validate_symbol(
+        chosen[0], cutoff, now, fetch, sessions, prior, output, previous=saved.get(chosen[0]['symbol'])))
     chunk_size = max(1, fetch_workers)
     for offset in range(1, len(chosen), chunk_size):
         # This lane must reach tracked calculations even during provider outages.
@@ -146,11 +153,16 @@ def refresh_listed_daily(settings, analytics, *, now=None, fetch=acquire, batch_
         if len(chunk) > 1 and chunk_size > 1:
             with ThreadPoolExecutor(max_workers=min(chunk_size, len(chunk)), thread_name_prefix='listed-daily') as pool:
                 outcomes = list(pool.map(
-                    lambda row: _acquire_and_validate_symbol(row, cutoff, now, fetch, sessions, prior, output),
+                    lambda row: _acquire_and_validate_symbol(
+                        row, cutoff, now, fetch, sessions, prior, output, previous=saved.get(row['symbol'])),
                     chunk,
                 ))
         else:
-            outcomes = [_acquire_and_validate_symbol(row, cutoff, now, fetch, sessions, prior, output) for row in chunk]
+            outcomes = [
+                _acquire_and_validate_symbol(
+                    row, cutoff, now, fetch, sessions, prior, output, previous=saved.get(row['symbol']))
+                for row in chunk
+            ]
         for outcome in outcomes:
             _record_result(*outcome)
         atomic_json(path, state)
@@ -169,6 +181,6 @@ def refresh_listed_daily(settings, analytics, *, now=None, fetch=acquire, batch_
         raise
     published = analytics.latest('governance/catalog')['version']
     for symbol in accepted:
-        saved[symbol].update(status='published', last=cutoff, batch=published, retry_at=None)
+        saved[symbol].update(status='published', last=cutoff, batch=published, retry_at=None, quarantine_streak=0)
     atomic_json(path, state)
     return True

@@ -12,7 +12,21 @@ from systematic_trading.market_data.golden import ClickHouseMarketDataClient, da
 
 # Coverage required by the Strategy workspace's research horizon. URTH starts
 # later because its first provider observation is 2012-01-12.
+# Coverage required by the Strategy workspace's research horizon. URTH starts
+# later because its first provider observation is 2012-01-12.
 BENCHMARK_HISTORY_STARTS = {"URTH": date(2012, 1, 12), "AOR": date(2012, 1, 3)}
+
+# Historical tickers kept in daily_bars for lineage/audit integrity whose listing
+# has retired or migrated and should not be polled during default daily backfill.
+RETIRED_SERVING_SYMBOLS: dict[str, dict[str, str]] = {
+    "HYXU": {
+        "reason": "Legacy ticker regime superseded by EUHY (lineage event hyxu-euhy-2025); last daily bar 2026-05-22.",
+        "cusip": "464286210",
+        "replacement": "EUHY",
+        "last_trade_date": "2026-05-22",
+        "lineage_event": "hyxu-euhy-2025",
+    },
+}
 
 
 def benchmark_backfill_start(client: ClickHouseMarketDataClient, symbol: str,
