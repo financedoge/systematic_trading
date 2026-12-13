@@ -145,3 +145,47 @@ def test_acquisition_budget_yields_to_calculations_and_resumes_queue(governed, m
     monkeypatch.setattr(module, 'monotonic', lambda: 0)
     assert module.refresh_listed_daily(settings, analytics, now=now, fetch=fetch)
     assert module.load_state(settings)['symbols']['X']['status'] == 'published'
+
+
+def test_listed_daily_fetches_chunk_concurrently(governed):
+    from threading import Barrier, Lock
+    settings, analytics, fetch, written = governed
+    settings = settings.model_copy(update={'governed_refresh_enabled': True})
+    root = settings.data_dir / 'original'
+    days, _ = governed_refresh.governed_sessions("2026-01-02", "2026-08-04")
+    sorted_days = sorted(days)
+    for sym in ('Y', 'Z'):
+        rows = [dict(symbol=sym, trade_date=d, **{"adjusted_" + f: 100 + i * .1 for f in ("open", "high", "low", "close")},
+                     raw_close=100 + i * .1, source_volume=1000) for i, d in enumerate(sorted_days[:-1])]
+        governed_refresh._rows(root, f"bars/{sym}.jsonl.gz", rows)
+        governed_refresh._write(root, f"audits/{sym}.json", dict(symbol=sym, name=sym + " Example ETF", status="audited_with_limitations"))
+    catalog = [dict(symbol=s, name=s + ' Example ETF', rows=140, last='2026-08-03',
+                    requested_cutoff='2026-08-03', status='review', listing_boundary={'date': '2026-01-02'})
+               for s in ('URTH', 'X', 'Y', 'Z')]
+    governed_refresh._write(root, 'catalog.json', catalog)
+    governed_refresh._write(root, 'manifest.json', {p.relative_to(root).as_posix(): sha256(p)
+        for p in root.rglob('*') if p.is_file() and p.name != 'manifest.json'})
+    analytics.publish('governance/catalog', sha256(root / 'manifest.json'), [], provenance={'root': str(root)})
+
+    barrier = Barrier(3)
+    lock = Lock()
+    active = 0
+    peak = 0
+
+    def concurrent_fetch(symbol, now):
+        nonlocal active, peak
+        if symbol != 'URTH':
+            with lock:
+                active += 1
+                peak = max(peak, active)
+            barrier.wait(timeout=5)
+            with lock:
+                active -= 1
+        return fetch(symbol, now)
+
+    now = datetime(2026, 8, 4, 22, tzinfo=UTC)
+    assert module.refresh_listed_daily(settings, analytics, now=now, fetch=concurrent_fetch, fetch_workers=4)
+    state = module.load_state(settings)['symbols']
+    assert all(state[s]['status'] == 'published' for s in ('URTH', 'X', 'Y', 'Z'))
+    assert peak == 3
+    assert len(written) == 8

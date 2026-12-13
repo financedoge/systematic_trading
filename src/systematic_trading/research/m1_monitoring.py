@@ -28,7 +28,7 @@ def validate_calendars(records,calendar,start,symbols):
         raise ValueError('M1/14 benchmark missing audited valuation sessions; no filling')
 
 
-def load_inputs(settings,analytics,config):
+def load_inputs(settings,analytics,config,*,reader=None):
     from systematic_trading.research.governed_inputs import GovernedInputs
     from systematic_trading.research.candidate_pool import audited_bar
     from systematic_trading.research import instruments_for_definition
@@ -37,7 +37,8 @@ def load_inputs(settings,analytics,config):
     from systematic_trading.daily_quality import completed_session
     publication=analytics.latest('governance/catalog')
     if not publication:raise ValueError('M1/14 requires published audited histories')
-    reader=GovernedInputs(Path(json.loads(publication['provenance'])['root']),publication['version'])
+    reader=reader if reader is not None else GovernedInputs(Path(json.loads(publication['provenance'])['root']),publication['version'])
+    if reader.batch!=publication['version']:raise ValueError('Governed batch mismatch')
     p=config['calculation'];symbols=list(instruments_for_definition(m1_14_definition()))
     records={s:reader.rows(s,p['warmup_start'],str(date.today())) for s in [*symbols,'URTH']}
     if any(not v for v in records.values()):raise ValueError('Incomplete M1/14 history')

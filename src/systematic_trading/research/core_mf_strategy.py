@@ -407,7 +407,7 @@ def _pos_float(value: Any) -> float | None:
     return fval if math.isfinite(fval) and fval > 0.0 else None
 
 
-def load_inputs(settings: Any, analytics: Any, config: Mapping[str, Any] | None = None) -> dict[str, Any]:
+def load_inputs(settings: Any, analytics: Any, config: Mapping[str, Any] | None = None, *, reader: GovernedInputs | None = None) -> dict[str, Any]:
     """Load audited 58-ETF adjusted and raw histories from governed publication."""
     publication = analytics.latest("governance/catalog") if analytics is not None else None
     if not publication:
@@ -419,7 +419,9 @@ def load_inputs(settings: Any, analytics: Any, config: Mapping[str, Any] | None 
 
     root = Path(json.loads(publication["provenance"])["root"])
     batch = str(publication["version"])
-    reader = GovernedInputs(root, batch)
+    reader = reader if reader is not None else GovernedInputs(root, batch)
+    if reader.batch != batch:
+        raise ValueError("Core-MF 58 governed batch mismatch")
 
     adjusted_bars: dict[str, list[dict[str, Any]]] = {}
     raw_bars: dict[str, list[dict[str, Any]]] = {}

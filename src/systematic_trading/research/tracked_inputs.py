@@ -69,14 +69,16 @@ def publish_observed_fx(settings, analytics):
     return observed, files
 
 
-def load_tracked_inputs(settings, analytics, config):
+def load_tracked_inputs(settings, analytics, config, *, reader=None):
     protocol = config["calculation"]
     publication = analytics.latest("governance/catalog")
     if not publication:
         raise ValueError("No published audited price history; tracked strategies cannot use raw bars")
     batch = publication["version"]
     root = Path(json.loads(publication["provenance"])["root"])
-    governed = GovernedInputs(root, batch)
+    governed = reader if reader is not None else GovernedInputs(root, batch)
+    if governed.batch != batch:
+        raise ValueError("Governed batch mismatch")
     symbols = list(instruments_for_definition(current_sota_definition()))
     raw = {symbol: governed.rows(symbol, protocol["warmup_start"], str(date.today())) for symbol in [*symbols, "URTH"]}
     if any(not rows for rows in raw.values()):

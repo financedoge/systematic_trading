@@ -4,9 +4,11 @@ No broker, proposal persistence, agent scheduler, or production promotion path.
 """
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
+import inspect
 import json
 import math
 from pathlib import Path
@@ -261,6 +263,26 @@ def _refresh_with_progress(settings, store, analytics):
         raise
 
 
+def _optional_shared_reader(analytics):
+    catalog_pub = analytics.latest("governance/catalog") if analytics is not None else None
+    if not catalog_pub or "provenance" not in catalog_pub:
+        return None
+    try:
+        root = Path(json.loads(catalog_pub["provenance"])["root"])
+    except (TypeError, ValueError, KeyError):
+        return None
+    if not (root / "manifest.json").is_file():
+        return None
+    from systematic_trading.research.governed_inputs import GovernedInputs
+    return GovernedInputs(root, catalog_pub["version"])
+
+
+def _call_with_reader(fn, settings, analytics, config, *, reader=None):
+    if reader is not None and "reader" in inspect.signature(fn).parameters:
+        return fn(settings, analytics, config, reader=reader)
+    return fn(settings, analytics, config)
+
+
 def _refresh_tracked_strategies(settings, store, analytics, *, progress=None):
     progress = progress or CalculationProgress(settings.data_dir / 'run/strategy-compute.json')
     compute = progress.data
@@ -324,14 +346,33 @@ def _refresh_tracked_strategies(settings, store, analytics, *, progress=None):
             strategy_keys=[], strategy_names=[], dependency_only=True))
     progress.queue(queue)
     progress('loading_inputs')
+    shared_reader = _optional_shared_reader(analytics)
+    if shared_reader is not None:
+        from systematic_trading.research import current_sota_definition
+        from systematic_trading.research.strategy_catalog import m1_14_definition
+        prefetch_symbols: list[str] = [*instruments_for_definition(current_sota_definition()), "URTH"]
+        if m1_definitions:
+            prefetch_symbols.extend([*instruments_for_definition(m1_14_definition()), "URTH"])
+        if 'broadtrend-signals-v1' in asset_plan['jobs']:
+            prefetch_symbols.extend(broadtrend.model_pack()['models'].keys())
+        if 'core-mf-ensemble-58-signals-v1' in asset_plan['jobs']:
+            prefetch_symbols.extend(core_mf_strategy.SUPPORTED_58_ETF_POOL)
+        need_audits = bool(
+            m1_definitions
+            or 'broadtrend-signals-v1' in asset_plan['jobs']
+            or 'core-mf-ensemble-58-signals-v1' in asset_plan['jobs']
+        )
+        shared_reader.prefetch(prefetch_symbols, audits=need_audits)
     has_usd = any(a.startswith('usd-ridge-') for a in asset_plan['jobs'])
     if definitions:
-        inputs = load_tracked_inputs(settings, analytics, config)
+        inputs = _call_with_reader(load_tracked_inputs, settings, analytics, config,
+            reader=shared_reader.fork() if shared_reader is not None else None)
     else:
         from systematic_trading.research.usd_monitored import load_inputs
         from systematic_trading.research.tracked_inputs import publish_observed_fx
         publish_observed_fx(settings, analytics)
-        inputs=dict(load_inputs(settings,analytics,config),fx={})
+        inputs=dict(_call_with_reader(load_inputs, settings, analytics, config,
+            reader=shared_reader.fork() if shared_reader is not None else None), fx={})
     inputs['provenance']['dependencies'] = dependency_plan['receipt']
     inputs['provenance']['strategy_assets'] = asset_plan
     usd_models = None
@@ -355,7 +396,8 @@ def _refresh_tracked_strategies(settings, store, analytics, *, progress=None):
     m1_inputs = None
     if m1_definitions:
         from systematic_trading.research.m1_monitoring import load_inputs as load_m1_inputs
-        m1_inputs = load_m1_inputs(settings,analytics,config)
+        m1_inputs = _call_with_reader(load_m1_inputs, settings, analytics, config,
+            reader=shared_reader.fork() if shared_reader is not None else None)
         if m1_inputs['provenance']['batch'] != inputs['provenance']['batch']:
             raise ValueError('Candidate and parent price publications differ')
         if any(d.key in {'research_fr25_14_v1', 'research_fr25_alpha_tilt_5_v1'} for d in m1_definitions):
@@ -368,13 +410,15 @@ def _refresh_tracked_strategies(settings, store, analytics, *, progress=None):
         inputs["provenance"]["fr25_conditional"] = verified_input_provenance()
     broadtrend_inputs = None
     if 'broadtrend-signals-v1' in asset_plan['jobs']:
-        broadtrend_inputs = broadtrend.load_inputs(settings, analytics, config)
+        broadtrend_inputs = _call_with_reader(broadtrend.load_inputs, settings, analytics, config,
+            reader=shared_reader.fork() if shared_reader is not None else None)
         if broadtrend_inputs['provenance']['batch'] != inputs['provenance']['batch']:
             raise ValueError('BroadTrend and parent price publications differ')
         inputs['provenance']['broadtrend'] = broadtrend_inputs['provenance']
     core_mf_inputs = None
     if 'core-mf-ensemble-58-signals-v1' in asset_plan['jobs']:
-        core_mf_inputs = core_mf_strategy.load_inputs(settings, analytics, config)
+        core_mf_inputs = _call_with_reader(core_mf_strategy.load_inputs, settings, analytics, config,
+            reader=shared_reader.fork() if shared_reader is not None else None)
         if core_mf_inputs['provenance']['batch'] != inputs['provenance']['batch']:
             raise ValueError('Core-MF 58 and parent price publications differ')
         inputs['provenance']['core_mf_58'] = core_mf_inputs['provenance']
@@ -403,10 +447,19 @@ def _refresh_tracked_strategies(settings, store, analytics, *, progress=None):
             raise ValueError('Observed FX publication changed during calculation; retry CNH conversion')
         if conditional_definitions and verified_input_provenance() != inputs["provenance"]["fr25_conditional"]:
             raise ValueError("Conditional input files changed before publication")
-        if broadtrend_inputs is not None and broadtrend.load_inputs(settings, analytics, config)['provenance'] != inputs['provenance']['broadtrend']:
-            raise ValueError('BroadTrend governed inputs changed before publication')
-        if core_mf_inputs is not None and core_mf_strategy.load_inputs(settings, analytics, config)['provenance'] != inputs['provenance']['core_mf_58']:
-            raise ValueError('Core-MF 58 governed inputs changed before publication')
+        if broadtrend_inputs is not None:
+            if shared_reader is not None and getattr(broadtrend.load_inputs, '__module__', '') == broadtrend.__name__:
+                from systematic_trading.research.governed_inputs import verify_used_files
+                broadtrend.model_pack()
+                verify_used_files(shared_reader.root, inputs['provenance']['batch'], inputs['provenance']['broadtrend']['governed_files'])
+            elif broadtrend.load_inputs(settings, analytics, config)['provenance'] != inputs['provenance']['broadtrend']:
+                raise ValueError('BroadTrend governed inputs changed before publication')
+        if core_mf_inputs is not None:
+            if shared_reader is not None and getattr(core_mf_strategy.load_inputs, '__module__', '') == core_mf_strategy.__name__:
+                from systematic_trading.research.governed_inputs import verify_used_files
+                verify_used_files(shared_reader.root, inputs['provenance']['batch'], inputs['provenance']['core_mf_58']['files'])
+            elif core_mf_strategy.load_inputs(settings, analytics, config)['provenance'] != inputs['provenance']['core_mf_58']:
+                raise ValueError('Core-MF 58 governed inputs changed before publication')
         if inputs.get('economic'):
             from systematic_trading.research.economic_tracking import economic_inputs
             if economic_inputs(analytics,inputs['latest_bars'],p['start'])['provenance'] != inputs['provenance']['economic']:
@@ -605,9 +658,12 @@ def _refresh_tracked_strategies(settings, store, analytics, *, progress=None):
         defer_usd=selected_sota.universe_key!='multi_asset'
         if defer_usd and not any(d.key==selected_sota.key for d in m1_definitions):
             raise ValueError('Current SOTA must be calculated by its own monitored family')
-        usd_result=calculate_usd(settings,analytics,config,usd_definitions,
-            selected_sota,root,_LOADED_CODE_HASHES,economic_inputs=inputs.get('economic'),defer_reports=defer_usd,
+        usd_kwargs=dict(economic_inputs=inputs.get('economic'),defer_reports=defer_usd,
             progress=lambda message: progress.job('usd', 'running', message=message))
+        if shared_reader is not None and 'reader' in inspect.signature(calculate_usd).parameters:
+            usd_kwargs['reader']=shared_reader.fork()
+        usd_result=calculate_usd(settings,analytics,config,usd_definitions,
+            selected_sota,root,_LOADED_CODE_HASHES,**usd_kwargs)
         if defer_usd:
             prepared_usd=usd_result;usd_provenance=prepared_usd['inputs']['provenance']
         else:
@@ -639,38 +695,57 @@ def _refresh_tracked_strategies(settings, store, analytics, *, progress=None):
         if cond_provenance.get("manifest_sha256") != inputs["provenance"]["fr25_conditional"]["manifest_sha256"]:
             raise ValueError("Conditional candidate provenance changed")
         progress.job('conditional', 'completed')
+    peer_docs = tuple(documents)
+    tail_tasks = []
     if prepared_usd is not None:
-        progress('building_cross_pool_reports')
-        from systematic_trading.research.usd_monitored import complete_cross_pool_reports
-        usd_documents,usd_observations,_=complete_cross_pool_reports(prepared_usd,root/'m1_14',m1_inputs)
-        documents.extend(usd_documents);observations.extend(usd_observations)
-        progress.job('usd', 'completed', message='Replay and cross-pool reports complete.')
+        def _run_usd_cross_pool():
+            from systematic_trading.research.usd_monitored import complete_cross_pool_reports
+            usd_docs, usd_obs, _ = complete_cross_pool_reports(prepared_usd, root / 'm1_14', m1_inputs)
+            progress.job('usd', 'completed', message='Replay and cross-pool reports complete.')
+            return usd_docs, usd_obs
+        tail_tasks.append(('usd', 'building_cross_pool_reports', _run_usd_cross_pool))
     if broadtrend_inputs is not None:
-        progress('replaying_broadtrend')
-        progress.job('broadtrend', 'running')
-        if broadtrend_definitions:
-            from systematic_trading.research.broadtrend_monitoring import calculate as calculate_broadtrend
-            bt_documents, bt_observations, _ = calculate_broadtrend(settings, config, root, broadtrend_inputs, documents)
-            documents.extend(bt_documents); observations.extend(bt_observations)
-        else:
-            from systematic_trading.research.strategy_asset_monitoring import broadtrend_publication
-            signal_data = broadtrend.signal_history(broadtrend_inputs, cost_bp=float(p['transaction_cost_bps']))
-            asset_doc, asset_rows = broadtrend_publication(signal_data, broadtrend_inputs['provenance'], cost_bp=float(p['transaction_cost_bps']))
-            documents.append(asset_doc); observations.extend(asset_rows)
-        progress.job('broadtrend', 'completed')
+        def _run_broadtrend():
+            progress.job('broadtrend', 'running')
+            if broadtrend_definitions:
+                from systematic_trading.research.broadtrend_monitoring import calculate as calculate_broadtrend
+                bt_docs, bt_obs, _ = calculate_broadtrend(settings, config, root, broadtrend_inputs, peer_docs)
+            else:
+                from systematic_trading.research.strategy_asset_monitoring import broadtrend_publication
+                signal_data = broadtrend.signal_history(broadtrend_inputs, cost_bp=float(p['transaction_cost_bps']))
+                asset_doc, bt_obs = broadtrend_publication(signal_data, broadtrend_inputs['provenance'], cost_bp=float(p['transaction_cost_bps']))
+                bt_docs = [asset_doc]
+            progress.job('broadtrend', 'completed')
+            return bt_docs, bt_obs
+        tail_tasks.append(('broadtrend', 'replaying_broadtrend', _run_broadtrend))
     if core_mf_inputs is not None:
-        progress('replaying_core_mf_58')
-        progress.job('core_mf_58', 'running')
-        if core_mf_definitions:
-            from systematic_trading.research.core_mf_monitoring import calculate as calculate_core_mf
-            cmf_documents, cmf_observations, _ = calculate_core_mf(settings, config, root, core_mf_inputs, documents)
-            documents.extend(cmf_documents); observations.extend(cmf_observations)
-        else:
-            from systematic_trading.research.strategy_asset_monitoring import core_mf_publication
-            signal_data = core_mf_strategy.signal_history(core_mf_inputs, cost_bp=float(p['transaction_cost_bps']))
-            asset_doc, asset_rows = core_mf_publication(signal_data, core_mf_inputs['provenance'], cost_bp=float(p['transaction_cost_bps']))
-            documents.append(asset_doc); observations.extend(asset_rows)
-        progress.job('core_mf_58', 'completed')
+        def _run_core_mf():
+            progress.job('core_mf_58', 'running')
+            if core_mf_definitions:
+                from systematic_trading.research.core_mf_monitoring import calculate as calculate_core_mf
+                cmf_docs, cmf_obs, _ = calculate_core_mf(settings, config, root, core_mf_inputs, peer_docs)
+            else:
+                from systematic_trading.research.strategy_asset_monitoring import core_mf_publication
+                signal_data = core_mf_strategy.signal_history(core_mf_inputs, cost_bp=float(p['transaction_cost_bps']))
+                asset_doc, cmf_obs = core_mf_publication(signal_data, core_mf_inputs['provenance'], cost_bp=float(p['transaction_cost_bps']))
+                cmf_docs = [asset_doc]
+            progress.job('core_mf_58', 'completed')
+            return cmf_docs, cmf_obs
+        tail_tasks.append(('core_mf_58', 'replaying_core_mf_58', _run_core_mf))
+    if len(tail_tasks) > 1:
+        progress('replaying_tail_families')
+        with ThreadPoolExecutor(max_workers=len(tail_tasks), thread_name_prefix='tail-family') as pool:
+            futures = [(key, pool.submit(fn)) for key, _, fn in tail_tasks]
+            for _, fut in futures:
+                task_docs, task_obs = fut.result()
+                documents.extend(task_docs)
+                observations.extend(task_obs)
+    elif len(tail_tasks) == 1:
+        _, phase_name, fn = tail_tasks[0]
+        progress(phase_name)
+        task_docs, task_obs = fn()
+        documents.extend(task_docs)
+        observations.extend(task_obs)
     progress('validating_publication')
     documents, observations, archive_keys = retain_archived_reports(
         documents, observations, published_strategies(analytics), keys, dependency_plan['dependency_only'])

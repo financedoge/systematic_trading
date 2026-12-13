@@ -312,3 +312,52 @@ def test_job_skips_quietly_before_any_audited_batch_is_published():
         strategy_monitoring_config_path = None
 
     assert signal_decay_job.refresh_signal_decay(Settings(), NoCatalog()) is False
+
+
+def test_refresh_signal_decay_short_circuits_unchanged_and_recomputes_on_change(tmp_path, monkeypatch):
+    import json
+    from systematic_trading.research import signal_decay_job
+    from test_analytics_projection import MemoryAnalytics
+
+    config_path = tmp_path / "monitoring.json"
+    config_path.write_text(json.dumps({"calculation": {"start": "2016-01-04", "warmup_start": "2014-01-02"}}), encoding="utf8")
+
+    class Settings:
+        strategy_monitoring_config_path = config_path
+
+    analytics = MemoryAnalytics()
+    analytics.publish("governance/catalog", "batch-v1", [])
+
+    build_calls = []
+    def fake_build(settings, store, config):
+        build_calls.append(analytics.latest("governance/catalog")["version"])
+        return dict(
+            version="signal-decay-v1",
+            batch=analytics.latest("governance/catalog")["version"],
+            start=config["calculation"]["start"],
+            decisions=12,
+            last_decision="2026-12-11",
+            price_basis="Audited",
+            signals=[dict(
+                name="m1_total", label="M1", ic_curve={1: 0.1}, status="healthy",
+                long_run_ic=0.1, recent_ic=0.1, observations={"1": 12},
+            )],
+        )
+    monkeypatch.setattr(signal_decay_job, "build", fake_build)
+
+    assert signal_decay_job.refresh_signal_decay(Settings(), analytics) is True
+    assert len(build_calls) == 1
+
+    # Unchanged catalog + config must short-circuit before build().
+    assert signal_decay_job.refresh_signal_decay(Settings(), analytics) is False
+    assert len(build_calls) == 1
+
+    # Changed catalog batch must recompute.
+    analytics.publish("governance/catalog", "batch-v2", [])
+    assert signal_decay_job.refresh_signal_decay(Settings(), analytics) is True
+    assert len(build_calls) == 2
+
+    # Changed calculation.start must recompute.
+    config_path.write_text(json.dumps({"calculation": {"start": "2017-01-03", "warmup_start": "2014-01-02"}}), encoding="utf8")
+    assert signal_decay_job.refresh_signal_decay(Settings(), analytics) is True
+    assert len(build_calls) == 3

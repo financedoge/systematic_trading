@@ -3,6 +3,7 @@
 Provider bytes are evidence only. No consumer sees a new catalog until every
 symbol, action ledger, file hash and ClickHouse row has been verified.
 """
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 import gzip
 import json
@@ -140,7 +141,7 @@ def _build_publish(analytics, prior, publication, output, symbols, old_rows, cut
     _write(output, "policy.json", POLICY)
     _write(output, "calendar.json", dict(**calendar, sessions=sorted(sessions)))
     prepared, index = {}, []
-    for symbol in symbols:
+    def _process_symbol(symbol):
         raw = fetch(symbol, now)
         raw_path = output / "sources" / (symbol + ".json")
         raw_path.parent.mkdir(parents=True, exist_ok=True)
@@ -154,12 +155,13 @@ def _build_publish(analytics, prior, publication, output, symbols, old_rows, cut
         bars, audit, actions = consolidate(symbol, [source], sessions, cutoff)
         # Retain the failed audit as evidence even when admission is rejected.
         _write(output, f"audits/{symbol}.json", audit)
+        local_prior = prior.fork() if hasattr(prior, "fork") else prior
         if admissions and symbol in admissions:
             from systematic_trading.recorders.research_etfs import validate_admission
             validate_admission(admissions[symbol], source, bars, audit, sessions, cutoff)
             audit["research_recorder"] = admissions[symbol]
         if old_rows.get(symbol):
-            old_audit = prior.audit(symbol)
+            old_audit = local_prior.audit(symbol)
             validate_revision(symbol, old_rows[symbol], bars, old_audit, audit, cutoff)
             if "research_recorder" not in audit and old_audit.get("research_recorder"):
                 # An active strategy may share funds with the research recorder.
@@ -173,7 +175,7 @@ def _build_publish(analytics, prior, publication, output, symbols, old_rows, cut
             raise ValueError("New fund requires explicit admission: " + symbol)
         audit["requested_cutoff"] = cutoff
         if retain_prior_review:
-            old = prior.audit(symbol)
+            old = local_prior.audit(symbol)
             # A fresh single-source capture cannot resolve archived conflicts
             # or certify identity/publication availability retroactively.
             audit['previous_audit'] = old.get('previous_audit') or dict(
@@ -195,14 +197,29 @@ def _build_publish(analytics, prior, publication, output, symbols, old_rows, cut
         _write(output, f"audits/{symbol}.json", audit)
         compact = {k:v for k,v in audit.items() if k not in ("sources", "overlaps", "gaps", "seams")}
         compact.update(source_count=1, rejected_sources=0)
+        return symbol, compact, dict(symbol=symbol, path=str(raw_path), source_id=source_id, raw_sha256=source.raw_hash), (bars, comparisons, actions, audit, raw.decode("utf8"), source_id)
+
+    if len(symbols) > 1:
+        with ThreadPoolExecutor(max_workers=min(8, len(symbols)), thread_name_prefix="governed-publish") as pool:
+            processed = list(pool.map(_process_symbol, symbols))
+    else:
+        processed = [_process_symbol(symbol) for symbol in symbols]
+    for symbol, compact, idx_entry, prep_tuple in processed:
         inherited.append(compact)
-        index.append(dict(symbol=symbol, path=str(raw_path), source_id=source_id, raw_sha256=source.raw_hash))
-        prepared[symbol] = bars, comparisons, actions, audit, raw.decode("utf8"), source_id
+        index.append(idx_entry)
+        prepared[symbol] = prep_tuple
     _write(output, "source_index.json", index)
     _write(output, "catalog.json", sorted(inherited, key=lambda r:r["symbol"]))
     _write(output, "producer.json", dict(parent=publication["version"], published_policy=POLICY, cutoff=cutoff,
         source_hash=sha256(Path(__file__)), audit_code_hash=sha256(Path(__file__).with_name("price_governance.py"))))
-    manifest = {p.relative_to(output).as_posix():sha256(p) for p in output.rglob("*") if p.is_file()}
+    all_files = sorted(p for p in output.rglob("*") if p.is_file())
+    hash_workers = min(8, os.cpu_count() or 1, len(all_files))
+    if hash_workers > 1:
+        with ThreadPoolExecutor(max_workers=hash_workers, thread_name_prefix="governed-hash") as pool:
+            digests = list(pool.map(sha256, all_files))
+        manifest = {p.relative_to(output).as_posix(): d for p, d in zip(all_files, digests)}
+    else:
+        manifest = {p.relative_to(output).as_posix(): sha256(p) for p in all_files}
     _write(output, "manifest.json", manifest)
     batch = sha256(output / "manifest.json")
     governance = GovernanceStore(analytics)

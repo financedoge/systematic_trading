@@ -44,14 +44,16 @@ def native_attempt(root, key, image, cpus):
         'automatic refresh cannot reuse these failed attempts. Previous publication retained.')
 
 
-def load_inputs(settings, analytics, config):
+def load_inputs(settings, analytics, config, *, reader=None):
     from systematic_trading.research.governed_inputs import GovernedInputs, etf_bar
     from systematic_trading.research import instruments_for_definition, current_sota_definition
     from systematic_trading.live.trading_calendar import is_us_trading_day
     p=config['calculation'];publication=analytics.latest('governance/catalog')
     if not publication:
         raise ValueError('Published audited prices are required')
-    source=GovernedInputs(Path(json.loads(publication['provenance'])['root']),publication['version'])
+    source = reader if reader is not None else GovernedInputs(Path(json.loads(publication['provenance'])['root']),publication['version'])
+    if source.batch != publication['version']:
+        raise ValueError('Governed batch mismatch')
     symbols=list(instruments_for_definition(current_sota_definition()))
     raw={s:source.rows(s,p['warmup_start'],str(date.today())) for s in [*symbols,'URTH']}
     if any(not v for v in raw.values()):
@@ -79,11 +81,10 @@ def load_inputs(settings, analytics, config):
             first_missing_fx=None,fx_policy='No FX used in USD backtest'))
 
 
-def cnh_bridge(analytics, nav):
-    """Never manufacture or carry FX; the bridge is separate from USD history."""
+def _load_cnh_bridge_context(analytics):
     publication=analytics.latest('governance/fx-usd-cnh')
     if not publication:
-        return [],dict(status='unavailable',reason='No published observed USD/CNH')
+        return None,dict(status='unavailable',reason='No published observed USD/CNH')
     provenance=json.loads(publication['provenance'])
     for name,digest in provenance['files'].items():
         if sha256(Path(name))!=digest:
@@ -92,10 +93,23 @@ def cnh_bridge(analytics, nav):
     rates={r['point_key']:json.loads(r['payload'])['rate'] for r in records}
     if analytics.latest('governance/fx-usd-cnh')['version']!=publication['version']:
         raise ValueError('FX publication changed during conversion')
+    meta=dict(source='governance/fx-usd-cnh',version=publication['version'],files=provenance['files'],
+        policy='Exact observed FX dates only; missing dates omitted, never filled')
+    return rates,meta
+
+
+def _apply_cnh_bridge(nav, context):
+    rates,meta=context
+    if rates is None:
+        return [],dict(meta)
     rows=[dict(trade_date=r['trade_date'],nav_cnh=str(D(str(r['nav_cnh']))*D(rates[r['trade_date']])))
           for r in nav if r['trade_date'] in rates]
-    return rows,dict(source='governance/fx-usd-cnh',version=publication['version'],files=provenance['files'],
-        policy='Exact observed FX dates only; missing dates omitted, never filled')
+    return rows,dict(meta)
+
+
+def cnh_bridge(analytics, nav):
+    """Never manufacture or carry FX; the bridge is separate from USD history."""
+    return _apply_cnh_bridge(nav, _load_cnh_bridge_context(analytics))
 
 
 def worker_init(path):
@@ -208,7 +222,7 @@ def calculation_family(risk, definitions, sota):
     return comparisons
 
 
-def calculate(settings, analytics, config, definitions, sota, root, code_hashes, economic_inputs=None, *, defer_reports=False, progress=None):
+def calculate(settings, analytics, config, definitions, sota, root, code_hashes, economic_inputs=None, *, defer_reports=False, progress=None, reader=None):
     """Full-history replay also catches up every missed session after restore."""
     from systematic_trading.research.rolling_tracking import prepare_model_schedule
     from systematic_trading.research.usd_data import load_usd, refresh_usd
@@ -218,7 +232,7 @@ def calculate(settings, analytics, config, definitions, sota, root, code_hashes,
     from systematic_trading.domain.portfolio import AllocationTarget
     from systematic_trading.research.compute import available_resources
     if progress: progress('Loading audited inputs and USD vintages')
-    inputs=load_inputs(settings,analytics,config);p=config['calculation'];root=root/'usd'
+    inputs=load_inputs(settings,analytics,config,reader=reader);p=config['calculation'];root=root/'usd'
     risk=replace(risk_parity_definition(),universe_key='multi_asset')
     comparisons=calculation_family(risk,definitions,sota)
     if sota.key not in comparisons and not defer_reports:
@@ -358,13 +372,16 @@ def build_reports(settings,analytics,config,definitions,sota,root,inputs,compari
     documents=[];observations=[];end=inputs['provenance']['price_through']
     usd_receipt=frozen_input(root/'usd.models.json',usd)
     economic_receipt=frozen_input(root/'economic.models.json',economic_models) if economic_models else None
+    histories={s:[PriceBar.model_validate(r) for r in rows] for s,rows in inputs['bars'].items()}
+    prices_by_date={s:{date.fromisoformat(day):v for day,v in rows.items()} for s,rows in prices.items()}
+    fx_context=_load_cnh_bridge_context(analytics)
     for d in definitions:
         key=d.key;economic=economics[key]
         has_economic = any(o.kind=='economic_ridge' for o in d.overlays)
         has_raw_activity = any(o.kind=='audited_etf_activity' for o in d.overlays)
         has_selection = any(o.kind=='financial_rank_selection' for o in d.overlays)
         diagnostics=build_signal_diagnostics(baseline=results[sota.key],candidate=results[key],
-            prices_by_symbol={s:{date.fromisoformat(day):v for day,v in rows.items()} for s,rows in prices.items()},
+            prices_by_symbol=prices_by_date,
             split_date=date(2021,1,4) if has_raw_activity else date(2023,1,1),signal_name='FR25 selection and 14-candidate pipeline versus funded SOTA' if has_selection else 'Faster momentum and 14-candidate selection' if has_raw_activity else 'Economic ridge, final cap and defensive cash' if has_economic else 'Defensive ETF and cash fallback')
         selection_benchmarks=[dict(id=k,name=comparisons[k].name+' · USD',nav_series=results[k]['nav_series'])
             for k in ('research_m1_14_v1','fr25_cap_control') if has_selection and k in results]
@@ -376,7 +393,7 @@ def build_reports(settings,analytics,config,definitions,sota,root,inputs,compari
         allocation=latest_allocation(d,inputs,economic,quotes,rolling,usd_models=usd,economic_models=economic_models)
         allocation['currency_exposure_cnh']={'USD':allocation['gross_exposure_cnh']}
         generation=config.get('monitoring_generations',{}).get(key,0)
-        history,fx=cnh_bridge(analytics,results[key]['nav_series'])
+        history,fx=_apply_cnh_bridge(results[key]['nav_series'],fx_context)
         provenance=dict(inputs['provenance'],fx_bridge=fx,usd_replay_receipts=receipts,workers=workers)
         report.update(title=d.name,accountingCurrency='USD',database='Published audited continuous histories',
             allocationSource='Daily holdings reconstructed from simulated next-session orders and audited USD closes.',
@@ -392,8 +409,7 @@ def build_reports(settings,analytics,config,definitions,sota,root,inputs,compari
                 'Only three historical fallback episodes were observed; return differences were statistically inconclusive. Monitoring grants no trading authority.'])
         if has_economic:
             from systematic_trading.research.economic_tracking import prediction as economic_prediction, PARAMETERS
-            history_typed={s:[PriceBar.model_validate(r) for r in rows] for s,rows in inputs['bars'].items()}
-            current=economic_prediction(economic_models,history_typed,allocation['target_session'])
+            current=economic_prediction(economic_models,histories,allocation['target_session'])
             report['economicModel']=dict(parameters=PARAMETERS,receipt=economic_receipt,pin=economic_models['pin'],
                 latest=current,provenance=economic_models['provenance'],
                 historical_ready=sum(r['ready'] for day,r in economic_models['models'].items() if day in economic['decisions']),
@@ -414,7 +430,6 @@ def build_reports(settings,analytics,config,definitions,sota,root,inputs,compari
         if has_selection:
             from systematic_trading.research.fr25_tracking import enrich_report
             enrich_report(report,d,inputs,economic,economic_models,economic_receipt,rolling,days)
-        histories={s:[PriceBar.model_validate(r) for r in rows] for s,rows in inputs['bars'].items()}
         prediction=usd_prediction(usd,histories,date.fromisoformat(allocation['target_session']))
         report['usdModel']=dict(version=usd['version'],**prediction,receipt=usd_receipt,batch=inputs['provenance']['usd']['batch'],
             explanation='Monthly expanding per-ETF ridge; release-vintage inputs; causal completed labels. Preserves fallback cash budget.')

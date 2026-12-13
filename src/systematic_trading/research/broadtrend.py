@@ -47,14 +47,16 @@ def calendar(first, last):
         and (is_us_trading_day(d) or str(d) in opened)]
 
 
-def load_inputs(settings, analytics, config=None):
+def load_inputs(settings, analytics, config=None, *, reader=None):
     from .governed_inputs import GovernedInputs
     from .candidate_pool import audited_bar
     from systematic_trading.daily_quality import completed_session
     pub = analytics.latest('governance/catalog')
     if not pub:
         raise ValueError('BroadTrend requires published audited histories')
-    reader = GovernedInputs(Path(json.loads(pub['provenance'])['root']), pub['version'])
+    reader = reader if reader is not None else GovernedInputs(Path(json.loads(pub['provenance'])['root']), pub['version'])
+    if getattr(reader, 'batch', pub['version']) != pub['version']:
+        raise ValueError('Governed batch mismatch')
     pack = model_pack(); records = {}; identities = {}
     for s, m in pack['models'].items():
         audit = reader.audit(s)

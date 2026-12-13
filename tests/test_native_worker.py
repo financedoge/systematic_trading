@@ -137,3 +137,56 @@ time.sleep(90)
             assert kernel.WaitForSingleObject(handle,5000)==0
         finally:
             kernel.CloseHandle.argtypes=[ctypes.c_void_p];kernel.CloseHandle(handle)
+
+
+def test_acl_mutations_serialize_while_worker_execution_overlaps(tmp_path, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier, Lock
+    import time
+    from systematic_trading.lean import windows_worker as module
+
+    acl_lock = Lock()
+    acl_active = 0
+    acl_peak = 0
+    exec_lock = Lock()
+    exec_active = 0
+    exec_peak = 0
+    exec_barrier = Barrier(2)
+
+    monkeypatch.setattr(module, 'profile', lambda: (123, 'S-1-15-2-1', 'fake.profile'))
+    def fake_grant(path, sid_text, *, write=False):
+        nonlocal acl_active, acl_peak
+        with acl_lock:
+            acl_active += 1
+            acl_peak = max(acl_peak, acl_active)
+        time.sleep(0.03)
+        with acl_lock:
+            acl_active -= 1
+    monkeypatch.setattr(module, 'grant', fake_grant)
+    def fake_launch(*args, **kwargs):
+        nonlocal exec_active, exec_peak
+        with exec_lock:
+            exec_active += 1
+            exec_peak = max(exec_peak, exec_active)
+        exec_barrier.wait(timeout=5)
+        with exec_lock:
+            exec_active -= 1
+        return {'exit_code': 0}
+    monkeypatch.setattr(module, '_launch_isolated_process', fake_launch)
+    monkeypatch.setattr(module.subprocess, 'run', lambda *a, **k: None)
+    class FakeDll:
+        def __getattr__(self, _name):
+            return lambda *a, **k: None
+    real_windll = module.C.WinDLL
+    monkeypatch.setattr(module.C, 'WinDLL', lambda name, *a, **k: FakeDll() if name in ('userenv', 'advapi32') else real_windll(name, *a, **k))
+
+    ro = tmp_path / 'ro'; ro.mkdir()
+    def call(idx):
+        out = tmp_path / f'out_{idx}'; out.mkdir()
+        return run([sys.executable, '-c', 'pass'], output=out, read_roots=[ro], timeout=10)
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(call, range(2)))
+    assert all(r['exit_code'] == 0 for r in results)
+    assert acl_peak == 1
+    assert exec_peak == 2

@@ -146,9 +146,8 @@ def worker_slot(timeout):
 def run(command,*,output,read_roots,write_roots=(),environment=None,memory_bytes=None,cpus=2,timeout=900):
     if memory_bytes is not None and (type(memory_bytes) is not int or memory_bytes < 1):
         raise ValueError('Explicit worker memory limit must be a positive byte count')
-    with worker_slot(timeout):
-        return _profile_run(command, output=output, read_roots=read_roots, write_roots=write_roots,
-            environment=environment, memory_bytes=memory_bytes, cpus=cpus, timeout=timeout)
+    return _profile_run(command, output=output, read_roots=read_roots, write_roots=write_roots,
+        environment=environment, memory_bytes=memory_bytes, cpus=cpus, timeout=timeout)
 
 
 def _profile_run(command,*,output,read_roots,write_roots,environment,memory_bytes,cpus,timeout):
@@ -157,29 +156,47 @@ def _profile_run(command,*,output,read_roots,write_roots,environment,memory_byte
         return _run(command,output=output,read_roots=read_roots,write_roots=write_roots,environment=environment,
             memory_bytes=memory_bytes,cpus=cpus,timeout=timeout,sid=sid,sid_text=sid_text)
     finally:
-        for path in (*read_roots,*write_roots,output):
-            subprocess.run(['icacls',str(Path(path).resolve()),'/remove:g','*'+sid_text,'/Q'],
-                capture_output=True,creationflags=subprocess.CREATE_NO_WINDOW)
+        try:
+            with worker_slot(max(60, timeout)):
+                for path in (*read_roots,*write_roots,output):
+                    subprocess.run(['icacls',str(Path(path).resolve()),'/remove:g','*'+sid_text,'/Q'],
+                        capture_output=True,creationflags=subprocess.CREATE_NO_WINDOW)
+        except (TimeoutError, OSError):
+            pass
         userenv=C.WinDLL('userenv');userenv.DeleteAppContainerProfile.argtypes=[W.LPCWSTR]
         userenv.DeleteAppContainerProfile(name)
         advapi=C.WinDLL('advapi32');advapi.FreeSid.argtypes=[C.c_void_p];advapi.FreeSid(sid)
 
 
 def _run(command,*,output,read_roots,write_roots,environment,memory_bytes,cpus,timeout,sid,sid_text):
-    import msvcrt
-    kernel=api()
     output=Path(output).resolve(strict=True)
+    validated_read=[]
     for root in read_roots:
         path=Path(root).resolve(strict=True)
         if path==Path(path.anchor) or path in output.parents:
             raise ValueError('Research read grant is too broad')
-        grant(path,sid_text)
-    grant(output,sid_text,write=True)
+        validated_read.append(path)
+    validated_write=[]
     for root in write_roots:
         path=Path(root).resolve(strict=True)
         if path==Path(path.anchor) or any(Path(r).resolve().is_relative_to(path) for r in read_roots):
             raise ValueError('Research writable grant overlaps immutable inputs')
-        grant(path,sid_text,write=True)
+        validated_write.append(path)
+    allowed={'PYTHONPATH','PYTHONHOME','PYTHONNET_PYDLL','DOTNET_ROOT','ST_LEAN_INPUT_ROOT','ST_LEAN_OUTPUT_ROOT'}
+    if set(environment or {})-allowed: raise ValueError('Unapproved native worker environment key')
+    with worker_slot(timeout):
+        for path in validated_read:
+            grant(path,sid_text)
+        grant(output,sid_text,write=True)
+        for path in validated_write:
+            grant(path,sid_text,write=True)
+    return _launch_isolated_process(command,output=output,environment=environment,
+        memory_bytes=memory_bytes,cpus=cpus,timeout=timeout,sid=sid,sid_text=sid_text)
+
+
+def _launch_isolated_process(command,*,output,environment,memory_bytes,cpus,timeout,sid,sid_text):
+    import msvcrt
+    kernel=api()
     scratch=output/'scratch';scratch.mkdir(exist_ok=True)
     system=os.environ.get('SYSTEMROOT',r'C:\Windows')
     env=dict(SYSTEMROOT=system,WINDIR=system,TEMP=str(scratch),TMP=str(scratch),
@@ -188,8 +205,6 @@ def _run(command,*,output,read_roots,write_roots,environment,memory_bytes,cpus,t
         DOTNET_CLI_TELEMETRY_OPTOUT='1',DOTNET_NOLOGO='1',DOTNET_CLI_HOME=str(scratch))
     for key in ('SYSTEMDRIVE','USERPROFILE','LOCALAPPDATA','APPDATA','PROGRAMDATA','ALLUSERSPROFILE'):
         if key in os.environ:env[key]=os.environ[key]
-    allowed={'PYTHONPATH','PYTHONHOME','PYTHONNET_PYDLL','DOTNET_ROOT','ST_LEAN_INPUT_ROOT','ST_LEAN_OUTPUT_ROOT'}
-    if set(environment or {})-allowed: raise ValueError('Unapproved native worker environment key')
     env.update(environment or {})
     block=C.create_unicode_buffer('\0'.join(f'{k}={v}' for k,v in sorted(env.items()))+'\0\0')
     job=checked(kernel.CreateJobObjectW(None,None));info=ProcessInfo();attributes=None

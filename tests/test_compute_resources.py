@@ -25,15 +25,45 @@ def test_python_pool_respects_available_cpu_count_and_job_count():
 
 @pytest.mark.parametrize('available_gib',[0,1,5,9,10,32])
 def test_native_memory_pressure_does_not_reject_whole_calculation(monkeypatch,available_gib):
+    import os
     from systematic_trading.research import compute
     monkeypatch.setenv('ST_LEAN_RUNTIME_BACKEND','native')
     monkeypatch.setattr(compute,'host_available_memory',lambda:available_gib*1024**3)
     monkeypatch.setattr(compute.subprocess,'run',lambda *a,**k:pytest.fail('Native path must not query Docker'))
     plan=compute.available_resources(8,'lean')
-    assert plan['workers']==1 and plan['runtime']=='windows-native'
+    host_cpus=getattr(os,'process_cpu_count',os.cpu_count)() or 1
+    if available_gib in (0,1,5):
+        assert plan['workers']==1
+    elif host_cpus>=4:
+        assert plan['workers']>=2
+    else:
+        assert plan['workers']>=1
+    assert plan['runtime']=='windows-native'
+    assert plan['native_worker_slots']==plan['workers']
     assert plan['memory_policy']=='windows_managed'
     assert plan['memory_per_run_gib'] is None and plan['host_memory_reserve_gib'] is None
     assert plan['available_host_memory_bytes']==available_gib*1024**3
+
+
+@pytest.mark.parametrize('jobs,host_cpus,available_gib,expected_workers,expected_cpus_per_run',[
+    (5,16,14,5,3),
+    (8,16,32,6,2),
+    (3,16,32,3,5),
+    (5,4,32,2,2),
+    (5,2,32,1,2),
+    (5,1,32,1,1),
+    (5,16,5,1,16),
+])
+def test_native_scaling_respects_jobs_cpus_and_ram(monkeypatch,jobs,host_cpus,available_gib,expected_workers,expected_cpus_per_run):
+    from systematic_trading.research import compute
+    monkeypatch.setenv('ST_LEAN_RUNTIME_BACKEND','native')
+    monkeypatch.setattr(compute,'host_available_memory',lambda:available_gib*1024**3)
+    monkeypatch.setattr(compute.os,'process_cpu_count',lambda:host_cpus,raising=False)
+    monkeypatch.setattr(compute.os,'cpu_count',lambda:host_cpus)
+    plan=compute.available_resources(jobs,'lean')
+    assert plan['workers']==expected_workers
+    assert plan['native_worker_slots']==expected_workers
+    assert plan['cpus_per_run']==expected_cpus_per_run
 
 
 def test_explicit_legacy_docker_memory_gate_remains():

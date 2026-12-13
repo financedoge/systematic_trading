@@ -1,4 +1,5 @@
 """Pinned Windows LEAN replay, isolated independently from the Python oracle."""
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import shutil
@@ -61,7 +62,7 @@ def run_native_bundle(*,bundle,output,image=None,timeout_seconds=900,cpus='2',me
         engine=dict(runtime='windows-native-lean',source_commit=provenance['source_commit'],
             manifest_sha256=config['manifest_sha256'],patches=provenance['patches']),legacy_image_reference=image,
         resources=dict(cpus=str(cpus),memory=memory,memory_policy='windows_managed' if memory is None else 'explicit_limit',
-            numerical_threads=1,engines='sequential'))
+            numerical_threads=1,engines='parallel'))
     write_json(output/'run.json',receipt)
     native_config=lean_config()
     native_config.update({'algorithm-location':str(bundle/'source/systematic_trading'/algorithm),
@@ -70,28 +71,43 @@ def run_native_bundle(*,bundle,output,image=None,timeout_seconds=900,cpus='2',me
     write_json(output/'config.json',native_config)
     started=time.perf_counter()
     try:
-        before=time.perf_counter()
         oracle_command=[sys.executable,'-B','-m','systematic_trading.lean.reference',str(bundle),str(oracle/'reference.json')]
         if contract=='usd':
             oracle_command=[sys.executable,'-B','-c',
                 'import sys;from pathlib import Path;from systematic_trading.research.momentum_replay import run_usd_reference;'
                 'from systematic_trading.lean.contracts import write_json;write_json(Path(sys.argv[2]),run_usd_reference(Path(sys.argv[1])))',
                 str(bundle),str(oracle/'reference.json')]
-        isolated_run(oracle_command,
-            output=oracle,read_roots=[Path(sys.base_prefix),Path(sys.prefix),bundle],
-            environment={'PYTHONPATH':str(bundle/'source')},memory_bytes=memory_bytes,cpus=float(cpus),timeout=timeout_seconds)
-        receipt['reference_wall_seconds']=time.perf_counter()-before
-        shutil.copyfile(oracle/'reference.json',output/'reference.json')
         # The config is immutable input to the engine and sits outside its
         # writable output grant, alongside the separate oracle result.
         configuration=output/'configuration';configuration.mkdir()
         write_json(configuration/'config.json',native_config)
-        before=time.perf_counter()
-        isolated_run([str(dotnet/'dotnet.exe'),str(engine/'QuantConnect.Lean.Launcher.dll'),'--config',str(configuration/'config.json')],
-            output=lean,read_roots=[bundle,engine,data,python,dotnet,configuration],memory_bytes=memory_bytes,cpus=float(cpus),timeout=timeout_seconds,
-            environment=dict(DOTNET_ROOT=str(dotnet),PYTHONHOME=str(python),PYTHONNET_PYDLL=str(python/'python311.dll'),
-                PYTHONPATH=str(bundle/'source')+';'+str(engine),ST_LEAN_INPUT_ROOT=str(bundle),ST_LEAN_OUTPUT_ROOT=str(lean)))
-        receipt['lean_wall_seconds']=time.perf_counter()-before
+        lean_command=[str(dotnet/'dotnet.exe'),str(engine/'QuantConnect.Lean.Launcher.dll'),'--config',str(configuration/'config.json')]
+        lean_env=dict(DOTNET_ROOT=str(dotnet),PYTHONHOME=str(python),PYTHONNET_PYDLL=str(python/'python311.dll'),
+            PYTHONPATH=str(bundle/'source')+';'+str(engine),ST_LEAN_INPUT_ROOT=str(bundle),ST_LEAN_OUTPUT_ROOT=str(lean))
+        def _run_oracle():
+            before=time.perf_counter()
+            isolated_run(oracle_command,
+                output=oracle,read_roots=[Path(sys.base_prefix),Path(sys.prefix),bundle],
+                environment={'PYTHONPATH':str(bundle/'source')},memory_bytes=memory_bytes,cpus=float(cpus),timeout=timeout_seconds)
+            return time.perf_counter()-before
+        def _run_lean():
+            before=time.perf_counter()
+            isolated_run(lean_command,
+                output=lean,read_roots=[bundle,engine,data,python,dotnet,configuration],memory_bytes=memory_bytes,cpus=float(cpus),timeout=timeout_seconds,
+                environment=lean_env)
+            return time.perf_counter()-before
+        with ThreadPoolExecutor(max_workers=2,thread_name_prefix='native-engine') as pool:
+            oracle_future=pool.submit(_run_oracle)
+            lean_future=pool.submit(_run_lean)
+            errors=[]
+            for label,fut in (('reference_wall_seconds',oracle_future),('lean_wall_seconds',lean_future)):
+                try:
+                    receipt[label]=fut.result()
+                except BaseException as exc:
+                    errors.append(exc)
+            if errors:
+                raise errors[0]
+        shutil.copyfile(oracle/'reference.json',output/'reference.json')
         for name in ('economic.json','resources.json'):shutil.copyfile(lean/name,output/name)
         shutil.copyfile(lean/'worker.log',output/'lean.log')
         shutil.copyfile(oracle/'worker.log',output/'reference.log')

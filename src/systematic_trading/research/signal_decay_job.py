@@ -9,11 +9,15 @@ allocation, an approval or a broker record.
 """
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal as D
 import json
+import os
+from pathlib import Path
 
 import numpy as np
 
+from systematic_trading.lean.contracts import sha256
 from systematic_trading.market_data.analytics_store import digest, encode
 from systematic_trading.research.signal_decay import (
     HORIZONS, MIN_NAMES, forward_return, rank_ic, row_value, summarise_signal,
@@ -271,12 +275,18 @@ def build(settings, analytics, config):
     series, skipped = measure(bars, decisions)
     turnover, sigma = turnover_and_sigma(bars, decisions)
 
-    records = []
-    for name in sorted(SIGNALS):
-        records.append(summarise_signal(
+    names = sorted(SIGNALS)
+    def _summarise(name: str):
+        return summarise_signal(
             name=name, label=SIGNALS[name]["label"], ic_by_horizon=series[name],
             turnover=turnover if SIGNALS[name]["key"] else None, sigma=sigma,
-            period_sessions=21))
+            period_sessions=21)
+    max_workers = min(len(names), os.cpu_count() or 1)
+    if max_workers > 1:
+        with ThreadPoolExecutor(max_workers=max_workers, thread_name_prefix="signal-decay") as pool:
+            records = list(pool.map(_summarise, names))
+    else:
+        records = [_summarise(name) for name in names]
     return dict(
         version="signal-decay-v1",
         method="point-in-time monthly signals against next-open forward returns; rank IC across "
@@ -315,6 +325,18 @@ def build(settings, analytics, config):
     )
 
 
+def _input_fingerprint(catalog_version: str, config: dict) -> str:
+    calc = config.get("calculation", {})
+    return digest(encode(dict(
+        version="signal-decay-v1",
+        batch=catalog_version,
+        start=calc.get("start"),
+        warmup_start=calc.get("warmup_start"),
+        signal_decay_sha256=sha256(Path(__file__).with_name("signal_decay.py")),
+        signal_decay_job_sha256=sha256(Path(__file__)),
+    )))
+
+
 def refresh_signal_decay(settings, analytics):
     """Compute and publish the decay record. Returns True when published.
 
@@ -325,9 +347,19 @@ def refresh_signal_decay(settings, analytics):
     """
     from systematic_trading.research.analytics_projection import observation
 
-    if not analytics.latest("governance/catalog"):
+    catalog = analytics.latest("governance/catalog")
+    if not catalog:
         return False
     config = json.loads(settings.strategy_monitoring_config_path.read_text(encoding="utf8"))
+    fingerprint = _input_fingerprint(catalog["version"], config)
+    existing = analytics.latest(DOCUMENT)
+    if existing is not None:
+        try:
+            prior_prov = json.loads(existing.get("provenance") or "{}")
+        except (TypeError, ValueError):
+            prior_prov = {}
+        if prior_prov.get("input_fingerprint") == fingerprint:
+            return False
     report = build(settings, analytics, config)
     # The version covers the measured values, so a changed IC republishes and an
     # unchanged one is skipped. Hashing only the inputs would strand stale results.
@@ -344,4 +376,5 @@ def refresh_signal_decay(settings, analytics):
     documents = [dict(point_key="report", media_type="application/json", payload=encode(report))]
     return analytics.publish(DOCUMENT, version, observations, documents,
         provenance=dict(owner="application", batch=report["batch"], decisions=report["decisions"],
-                        price_basis=report["price_basis"], diagnostic=True))
+                        price_basis=report["price_basis"], diagnostic=True,
+                        input_fingerprint=fingerprint))

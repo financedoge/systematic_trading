@@ -143,8 +143,15 @@ def available_resources(jobs, engine):
         return resource_plan(jobs, host_cpus=host, engine=engine, available_memory_bytes=host_available_memory())
     from systematic_trading.config import AppSettings
     if AppSettings().lean_runtime_backend=='native':
-        result=resource_plan(jobs,host_cpus=host,engine='python',available_memory_bytes=host_available_memory())
-        result.update(engine='lean',runtime='windows-native',cpus_per_run=host)
+        avail_bytes=host_available_memory()
+        avail_gib=avail_bytes/(1024**3)
+        ram_slots=max(1,int(max(0.0,avail_gib-3.0)//2.0))
+        cpu_slots=max(1,host//2)
+        native_workers=max(1,min(jobs,cpu_slots,ram_slots,6))
+        per_run=max(2,host//native_workers) if host>=2 else 1
+        result=resource_plan(jobs,host_cpus=host,engine='python',available_memory_bytes=avail_bytes)
+        result.update(engine='lean',runtime='windows-native',workers=native_workers,
+            native_worker_slots=native_workers,cpus_per_run=per_run)
         return result
     result = subprocess.run(["docker", "info", "--format", '{"cpus":{{.NCPU}},"memory":{{.MemTotal}}}'],
         capture_output=True, text=True, check=True, timeout=30,
