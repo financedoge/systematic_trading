@@ -303,6 +303,15 @@ def test_repo_research_etf_recorder_config_schema_and_onboarded_etfs():
     symbols = [f["symbol"] for f in funds]
     assert len(symbols) == len(set(symbols))
     by_sym = {f["symbol"]: f for f in funds}
+    for f in funds:
+        isin = f["isin"]
+        digits = "".join(str(ord(c) - 55) if c.isalpha() else c for c in isin[:11].upper())
+        total = 0
+        for idx, ch in enumerate(reversed(digits)):
+            val = int(ch) * (2 if idx % 2 == 0 else 1)
+            total += val // 10 + val % 10
+        expected_cd = str((10 - (total % 10)) % 10)
+        assert isin[-1] == expected_cd, f"Invalid ISO 6166 check digit for {f['symbol']}: {isin}"
     for sym in ("CTA", "DBMF", "KMLM", "QUAL", "SGOV", "USMV"):
         assert sym in by_sym
         entry = by_sym[sym]
