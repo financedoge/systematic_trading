@@ -1,5 +1,9 @@
 # Execution Kanban
 
+## Optimize platform startup & guarded storage retention (single-pass scan + smart startup gate) — December 13, 2026 (completed)
+
+- Collapse 8 serial PostgreSQL JSONB full-table scans into one concurrent single-pass scan (`plan-all` in `scripts/retire_research_artifacts.py`), gate redundant startup retention on `research-retention.pending.json` / 24h cooldown / 40 GiB free headroom in `scripts/maintain_research_storage.ps1`, and expose `-SkipRetention` / `-ForceRetention` in `scripts/start_local_platform.ps1`.
+
 ## Platform stability bug fixes (API JSON errors, NATS 5GB cap, outbox log spam, SMTP TLS) — December 13, 2026 (completed)
 
 - Harden `/api/*` JSON error handling (`app.py`, `strategy_control.py`, `strategy_control_ui.py`), enforce NATS JetStream retention caps (`scripts/configure_nats_stream.py`), compact & back off outbox dispatcher logs (`scripts/dispatch_event_outbox.py`), and harden Gmail SMTP TLS/retries (`config.py`, `live/alerts.py`).

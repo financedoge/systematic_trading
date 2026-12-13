@@ -31,7 +31,9 @@ param(
     [string]$OperationLogPath = "var\log\platform_operations.jsonl",
     [string]$StartupLogPath = "var\log\platform_startup.log",
     [switch]$NoColor,
-    [switch]$NoProgress
+    [switch]$NoProgress,
+    [switch]$SkipRetention,
+    [switch]$ForceRetention
 )
 
 $ErrorActionPreference = "Stop"
@@ -345,10 +347,14 @@ try {
     Invoke-StartupProcess -FilePath $Python -ArgumentList @('.\scripts\sync_databases.py', 'prepare') -Activity 'Checking local database and restore state'
     if ($LASTEXITCODE -ne 0) { throw "Local database preparation failed; inspect local restore state and backup logs." }
     Start-StartupStage 'Guarded storage retention'
-    if ($MarketDataStoreBackend -eq 'parquet') {
-        Invoke-StartupScript -Path (Join-Path $ScriptDir 'maintain_research_storage.ps1') -Activity 'Checking protected artifacts and guarded retention'
+    if ($SkipRetention) {
+        Complete-StartupStage -Status SKIP -Message 'Guarded storage retention skipped by request.'
+    } elseif ($MarketDataStoreBackend -eq 'parquet') {
+        $retArgs = if ($ForceRetention) { @('-Force') } else { @() }
+        Invoke-StartupScript -Path (Join-Path $ScriptDir 'maintain_research_storage.ps1') -ArgumentList $retArgs -Activity 'Checking protected artifacts and guarded retention'
+    } else {
+        Complete-StartupStage -Status SKIP -Message 'Not using the Parquet backend.'
     }
-    if ($MarketDataStoreBackend -ne 'parquet') { Complete-StartupStage -Status SKIP -Message 'Not using the Parquet backend.' }
 
     Start-StartupStage 'Backup supervisor'
     $syncConfig = Get-Content (Join-Path $RepoRoot "config\database-sync.json") -Raw | ConvertFrom-Json

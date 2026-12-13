@@ -1,5 +1,13 @@
 # Project Log
 
+## 2026-12-13 — Optimize platform startup & guarded storage retention (single-pass DB scan + smart gate)
+
+Eliminated the 192–439s startup bottleneck in Stage 04 (`Guarded storage retention`) while preserving every safety, protection, and disk-headroom guard:
+- **`scripts/retire_research_artifacts.py`**: Added `scan_operational_references(...)` (using a single materialized `LIKE ANY(...)` CTE + `UNION ALL` per JSON/JSONB column executed concurrently across up to 4 worker connections) and `plan_all(...)` (`action = plan-all`) so all 4 scopes (`tracked`, `models`, `closed_studies`, `governance`) share one DB scan and one `protection()` pass instead of 8 serial full-table scans across 4 separate Python processes.
+- **`config/storage-retention.json` & `scripts/maintain_research_storage.ps1`**: Added `"startup_cooldown_hours": 24` and `"startup_min_free_gib": 40`; switched `maintain_research_storage.ps1` to single-invocation `plan-all`, and skipped redundant startup scans when `research-retention.pending.json` is absent, free disk space on repo + `bulk_root` is `>= 40 GiB`, and a clean check (`var/run/research-retention.last-clean.json`) completed within 24 hours.
+- **`scripts/start_local_platform.ps1`**: Added `-SkipRetention` and `-ForceRetention` switches.
+- **Verification**: PowerShell AST parse (`maintain_research_storage.ps1` and `start_local_platform.ps1`): **0 errors**; `pytest tests/test_artifact_retention.py tests/test_artifact_budget.py tests/test_startup_console.py tests/test_operator_scripts.py tests/test_postgres_readiness.py`: **37 passed, 10 skipped** (DB-gated); `ruff check`: **exit 0**; `check_strategy_dependencies.py --contracts-only` & `check_strategy_assets.py --contracts-only`: **exit 0**.
+
 ## 2026-12-13 — Migrate EIA `petroleum` recorder to working `psw00.json` endpoint
 
 Updated the EIA `petroleum` recorder after `ir.eia.gov/wpsr/table1.csv` and `table9.csv` began returning upstream `HTTP 403 Forbidden`:

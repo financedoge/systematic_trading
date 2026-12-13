@@ -1,11 +1,14 @@
 """Inventory, validate and receipt superseded tracked workspaces; no deletion here."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
 from hashlib import file_digest, sha256
 from datetime import UTC, datetime, timedelta
 import json
 from pathlib import Path
 import re
 import sys
+from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -43,7 +46,63 @@ def publish_retirement_receipt(settings,path):
     return True
 
 
-def protection(settings):
+def scan_operational_references(settings, specs, *, max_workers=4):
+    """Scan operational JSON/JSONB columns once per column across all marker specs."""
+    results = {name: set() for name in specs}
+    if not specs:
+        return results
+    with PostgresStore.from_settings(settings)._connect() as c:
+        columns = c.execute(
+            "SELECT table_schema,table_name,column_name FROM information_schema.columns "
+            "WHERE data_type IN ('json','jsonb') AND table_schema IN ('core','events','execution','portfolio')"
+        ).fetchall()
+    if not columns:
+        return results
+
+    ordered = [(name, pattern, marker) for name, (pattern, marker) in specs.items()]
+    like_any = [f"%{marker}%" for _, _, marker in ordered]
+
+    def _scan_column(col):
+        col_ident = sql.Identifier(col['column_name'])
+        schema_ident = sql.Identifier(col['table_schema'])
+        table_ident = sql.Identifier(col['table_name'])
+        branches = []
+        params = [like_any]
+        for name, pattern, marker in ordered:
+            branches.append(
+                sql.SQL("SELECT %s AS key, (regexp_matches(txt,%s,'g'))[1] AS ref FROM matched WHERE txt LIKE %s")
+            )
+            params.extend([name, pattern, f"%{marker}%"])
+        query = (
+            sql.SQL(
+                "WITH matched AS MATERIALIZED ("
+                "SELECT {column}::text AS txt FROM {schema}.{table} WHERE {column}::text LIKE ANY(%s)"
+                ") SELECT DISTINCT sub.key, sub.ref FROM ("
+            ).format(column=col_ident, schema=schema_ident, table=table_ident)
+            + sql.SQL(" UNION ALL ").join(branches)
+            + sql.SQL(") AS sub")
+        )
+        local = {name: set() for name in specs}
+        with PostgresStore.from_settings(settings)._connect() as conn:
+            for row in conn.execute(query, params):
+                key = row['key'] if isinstance(row, dict) else row[0]
+                ref = row['ref'] if isinstance(row, dict) else row[1]
+                local[key].add(ref)
+        return local
+
+    worker_count = min(max(1, int(max_workers)), len(columns))
+    if worker_count <= 1:
+        partials = [_scan_column(col) for col in columns]
+    else:
+        with ThreadPoolExecutor(max_workers=worker_count) as pool:
+            partials = list(pool.map(_scan_column, columns))
+    for part in partials:
+        for name, vals in part.items():
+            results[name].update(vals)
+    return results
+
+
+def protection(settings, *, precomputed_ops=None):
     store = PostgresStore.from_settings(settings)
     analytics = AnalyticsStore.from_settings(settings)
     member = membership(settings, store)
@@ -52,15 +111,10 @@ def protection(settings):
     if len(publications) < 2:
         raise ValueError("Need two verified complete publications before pruning")
     revisions = {row['version'] for row in publications[:2]}
-    operational = set()
-    with store._connect() as connection:
-        columns = connection.execute("SELECT table_schema,table_name,column_name FROM information_schema.columns "
-            "WHERE data_type IN ('json','jsonb') AND table_schema IN ('core','events','execution','portfolio')").fetchall()
-        for c in columns:
-            query = sql.SQL("SELECT DISTINCT (regexp_matches({column}::text,%s,'g'))[1] AS revision FROM {schema}.{table} "
-                            "WHERE {column}::text LIKE %s").format(
-                column=sql.Identifier(c['column_name']), schema=sql.Identifier(c['table_schema']), table=sql.Identifier(c['table_name']))
-            operational.update(row['revision'] for row in connection.execute(query, (PATH_REVISION.pattern, '%tracked_strategies%')))
+    if precomputed_ops is not None and 'tracked_strategies' in precomputed_ops:
+        operational = set(precomputed_ops['tracked_strategies'])
+    else:
+        operational = scan_operational_references(settings, {'tracked_strategies': (PATH_REVISION.pattern, 'tracked_strategies')})['tracked_strategies']
     revisions.update(operational)
     for version in publications[:2]:
         docs = analytics.pinned_rows('documents','tracked-strategies/calculations',version['version'])
@@ -89,8 +143,8 @@ def protection(settings):
     return guard, publications
 
 
-def plan(settings, destination, *, max_candidates=0):
-    guard, publications = protection(settings)
+def plan(settings, destination, *, max_candidates=0, base_protection=None, emit=True):
+    guard, publications = deepcopy(base_protection) if base_protection is not None else protection(settings)
     allowed = (settings.data_dir / 'tracked_strategies').resolve()
     complete = {p['version'] for p in publications}
     protected = [str(allowed / r) for r in guard['protected_revisions']]
@@ -110,13 +164,21 @@ def plan(settings, destination, *, max_candidates=0):
                     guard=guard, protected_paths=protected, candidates=candidates)
     manifest['manifest_sha256'] = fingerprint(manifest)
     atomic_json(destination, manifest)
-    print(canonical(dict(manifest=str(destination.resolve()), candidates=len(candidates), protected=len(protected),
+    summary_payload = dict(manifest=str(destination.resolve()), scope='tracked', candidates=len(candidates), protected=len(protected),
                          logical_gib=round(sum(c['inventory']['logical_bytes'] for c in candidates)/1024**3, 3),
-                         exclusive_content_gib=round(sum(c['inventory']['exclusive_content_bytes'] for c in candidates)/1024**3, 3))))
+                         exclusive_content_gib=round(sum(c['inventory']['exclusive_content_bytes'] for c in candidates)/1024**3, 3))
+    if emit:
+        print(canonical(summary_payload))
+    return summary_payload
 
 
-def closed_protection(settings):
-    guard,_=protection(settings)
+def closed_protection(settings, *, precomputed_ops=None, base_protection=None):
+    if base_protection is not None:
+        guard,_ = deepcopy(base_protection)
+    elif precomputed_ops is not None:
+        guard,_ = protection(settings, precomputed_ops=precomputed_ops)
+    else:
+        guard,_ = protection(settings)
     root=(settings.data_dir/'research').resolve()
     protected=[]
     evidence={}
@@ -137,15 +199,18 @@ def closed_protection(settings):
         if any(study in value for value in references):protected.append(str(root/study))
     # Execution and portfolio JSON references pin a whole selected study. Old
     # research registry rows deliberately do not, per the operator's waiver.
-    with PostgresStore.from_settings(settings)._connect() as c:
-        columns=c.execute("SELECT table_schema,table_name,column_name FROM information_schema.columns "
-            "WHERE data_type IN ('json','jsonb') AND table_schema IN ('core','events','execution','portfolio')").fetchall()
-        pattern='('+'|'.join(sorted(CLOSED_STUDIES))+')'
-        for col in columns:
-            query=sql.SQL("SELECT DISTINCT (regexp_matches({column}::text,%s,'g'))[1] AS study FROM {schema}.{table} "
-                "WHERE {column}::text LIKE %s").format(column=sql.Identifier(col['column_name']),
-                schema=sql.Identifier(col['table_schema']),table=sql.Identifier(col['table_name']))
-            protected.extend(str(root/r['study']) for r in c.execute(query,(pattern,'%research%')))
+    if precomputed_ops is not None and 'closed_studies' in precomputed_ops:
+        protected.extend(str(root/r) for r in precomputed_ops['closed_studies'])
+    else:
+        with PostgresStore.from_settings(settings)._connect() as c:
+            columns=c.execute("SELECT table_schema,table_name,column_name FROM information_schema.columns "
+                "WHERE data_type IN ('json','jsonb') AND table_schema IN ('core','events','execution','portfolio')").fetchall()
+            pattern='('+'|'.join(sorted(CLOSED_STUDIES))+')'
+            for col in columns:
+                query=sql.SQL("SELECT DISTINCT (regexp_matches({column}::text,%s,'g'))[1] AS study FROM {schema}.{table} "
+                    "WHERE {column}::text LIKE %s").format(column=sql.Identifier(col['column_name']),
+                    schema=sql.Identifier(col['table_schema']),table=sql.Identifier(col['table_name']))
+                protected.extend(str(root/r['study']) for r in c.execute(query,(pattern,'%research%')))
     guard['active_study_protocols']=evidence
     guard['protected_studies']=sorted(set(protected))
     findings_by_study={}
@@ -161,8 +226,8 @@ def closed_protection(settings):
     return guard,root,sorted(set(protected))
 
 
-def closed_plan(settings,destination,*,max_candidates=0):
-    guard,root,protected=closed_protection(settings)
+def closed_plan(settings,destination,*,max_candidates=0,precomputed_ops=None,base_protection=None,emit=True):
+    guard,root,protected=closed_protection(settings,precomputed_ops=precomputed_ops,base_protection=base_protection)
     candidates=[]
     for study in sorted(CLOSED_STUDIES):
         if str(root/study) in protected:continue
@@ -189,27 +254,26 @@ def closed_plan(settings,destination,*,max_candidates=0):
     manifest=dict(schema_version=1,scope='closed_studies',created_at=datetime.now(UTC).isoformat(),allowed_root=str(root),
         guard=guard,protected_paths=sorted(set(protected)),candidates=candidates)
     manifest['manifest_sha256']=fingerprint(manifest);atomic_json(destination,manifest)
-    print(canonical(dict(manifest=str(destination),candidates=len(candidates),protected=sorted(set(protected)),
-        exclusive_content_gib=sum(r['inventory']['exclusive_content_bytes'] for r in candidates)/1024**3)))
+    summary_payload=dict(manifest=str(destination.resolve()),scope='closed_studies',candidates=len(candidates),protected=sorted(set(protected)),
+        exclusive_content_gib=sum(r['inventory']['exclusive_content_bytes'] for r in candidates)/1024**3)
+    if emit:
+        print(canonical(summary_payload))
+    return summary_payload
 
 
 def operational_references(settings,pattern,marker):
-    found=set()
-    with PostgresStore.from_settings(settings)._connect() as c:
-        columns=c.execute("SELECT table_schema,table_name,column_name FROM information_schema.columns "
-            "WHERE data_type IN ('json','jsonb') AND table_schema IN ('core','events','execution','portfolio')").fetchall()
-        for col in columns:
-            query=sql.SQL("SELECT DISTINCT (regexp_matches({column}::text,%s,'g'))[1] AS ref FROM {schema}.{table} "
-                "WHERE {column}::text LIKE %s").format(column=sql.Identifier(col['column_name']),
-                schema=sql.Identifier(col['table_schema']),table=sql.Identifier(col['table_name']))
-            found.update(r['ref'] for r in c.execute(query,(pattern,'%'+marker+'%')))
-    return found
+    return scan_operational_references(settings,{'ref':(pattern,marker)})['ref']
 
 
-def ancillary_protection(settings,scope):
+def ancillary_protection(settings,scope,*,precomputed_ops=None,base_protection=None):
     from systematic_trading.research.governed_inputs import GovernedInputs
     from systematic_trading.lean.contracts import sha256
-    guard,publications=protection(settings)
+    if base_protection is not None:
+        guard,publications=deepcopy(base_protection)
+    elif precomputed_ops is not None:
+        guard,publications=protection(settings,precomputed_ops=precomputed_ops)
+    else:
+        guard,publications=protection(settings)
     analytics=AnalyticsStore.from_settings(settings)
     root=(settings.data_dir/('governance' if scope=='governance' else 'tracked_models')).resolve()
     texts=[];evidence={}
@@ -233,7 +297,7 @@ def ancillary_protection(settings,scope):
                 if r.get('media_type')=='application/json')
     if scope=='models':
         pattern=r'tracked_models[\\/]+([a-f0-9]{64})'
-        pins=operational_references(settings,pattern,'tracked_models')
+        pins=set(precomputed_ops['tracked_models']) if (precomputed_ops is not None and 'tracked_models' in precomputed_ops) else operational_references(settings,pattern,'tracked_models')
         for value in texts:pins.update(re.findall(pattern,value))
         protected={str(root/p) for p in pins}
         guard['protected_models']=sorted(pins)
@@ -263,8 +327,9 @@ def ancillary_protection(settings,scope):
                 live_recent+=1
                 if live_recent>=2:
                     break
-        batches.update(operational_references(settings,r'([a-f0-9]{64})','batch') & catalogs.keys())
-        direct=operational_references(settings,r'governance[\\/]+((?:listed|research)-\d{4}-\d{2}-\d{2}-[a-f0-9]{12})','governance')
+        batch_ops=set(precomputed_ops['batch']) if (precomputed_ops is not None and 'batch' in precomputed_ops) else operational_references(settings,r'([a-f0-9]{64})','batch')
+        batches.update(batch_ops & catalogs.keys())
+        direct=set(precomputed_ops['governance']) if (precomputed_ops is not None and 'governance' in precomputed_ops) else operational_references(settings,r'governance[\\/]+((?:listed|research)-\d{4}-\d{2}-\d{2}-[a-f0-9]{12})','governance')
         for value in texts:
             batches.update(set(re.findall(r'[a-f0-9]{64}',value)) & catalogs.keys())
             direct.update(re.findall(r'governance[\\/]+((?:listed|research)-\d{4}-\d{2}-\d{2}-[a-f0-9]{12})',value))
@@ -294,9 +359,9 @@ def ancillary_protection(settings,scope):
     return guard,root,sorted(protected)
 
 
-def ancillary_plan(settings,destination,scope,*,max_candidates=0):
+def ancillary_plan(settings,destination,scope,*,max_candidates=0,precomputed_ops=None,base_protection=None,emit=True):
     from systematic_trading.lean.contracts import sha256
-    guard,root,protected=ancillary_protection(settings,scope)
+    guard,root,protected=ancillary_protection(settings,scope,precomputed_ops=precomputed_ops,base_protection=base_protection)
     known={p['version'] for p in AnalyticsStore.from_settings(settings).publications('governance/catalog')} if scope=='governance' else None
     candidates=[]
     for directory in sorted(root.iterdir()):
@@ -307,25 +372,62 @@ def ancillary_plan(settings,destination,scope,*,max_candidates=0):
         elif not REVISION.fullmatch(directory.name) or not (directory/'complete.json').exists():continue
         summary=inventory(root,directory,receipt_payload=scope!='governance')
         candidates.append(dict(path=str(directory),reason='Superseded unreferenced '+scope+' projection; canonical active dependencies retained',inventory=summary))
-        print(canonical(dict(inventoried=directory.name,files=summary['file_count'])),flush=True)
+        if emit:
+            print(canonical(dict(inventoried=directory.name,files=summary['file_count'])),flush=True)
         if max_candidates>0 and len(candidates)>=max_candidates:break
     manifest=dict(schema_version=1,scope=scope,created_at=datetime.now(UTC).isoformat(),allowed_root=str(root),guard=guard,
         protected_paths=protected,candidates=candidates)
     manifest['manifest_sha256']=fingerprint(manifest);atomic_json(destination,manifest)
-    print(canonical(dict(manifest=str(destination),candidates=len(candidates),protected=len(protected),
+    summary_payload=dict(manifest=str(destination.resolve()),scope=scope,candidates=len(candidates),protected=len(protected),
         logical_gib=sum(r['inventory']['logical_bytes'] for r in candidates)/1024**3,
-        exclusive_content_gib=sum(r['inventory']['exclusive_content_bytes'] for r in candidates)/1024**3)),flush=True)
+        exclusive_content_gib=sum(r['inventory']['exclusive_content_bytes'] for r in candidates)/1024**3)
+    if emit:
+        print(canonical(summary_payload),flush=True)
+    return summary_payload
+
+
+def plan_all(settings,manifest_dir,*,max_candidates=0,prefix='startup'):
+    """Plan all 4 retention scopes in a single DB JSONB scan and shared protection pass."""
+    manifest_dir=Path(manifest_dir)
+    manifest_dir.mkdir(parents=True,exist_ok=True)
+    closed_pattern='('+'|'.join(sorted(CLOSED_STUDIES))+')'
+    ops=scan_operational_references(settings,{
+        'tracked_strategies':(PATH_REVISION.pattern,'tracked_strategies'),
+        'closed_studies':(closed_pattern,'research'),
+        'tracked_models':(r'tracked_models[\\/]+([a-f0-9]{64})','tracked_models'),
+        'batch':(r'([a-f0-9]{64})','batch'),
+        'governance':(r'governance[\\/]+((?:listed|research)-\d{4}-\d{2}-\d{2}-[a-f0-9]{12})','governance'),
+    })
+    base=protection(settings,precomputed_ops=ops)
+    token=uuid4().hex
+    summaries=[
+        plan(settings,manifest_dir/f'{prefix}-tracked-{token}.json',max_candidates=max_candidates,base_protection=base,emit=False),
+        ancillary_plan(settings,manifest_dir/f'{prefix}-models-{token}.json','models',max_candidates=max_candidates,precomputed_ops=ops,base_protection=base,emit=False),
+        closed_plan(settings,manifest_dir/f'{prefix}-closed_studies-{token}.json',max_candidates=max_candidates,precomputed_ops=ops,base_protection=base,emit=False),
+        ancillary_plan(settings,manifest_dir/f'{prefix}-governance-{token}.json','governance',max_candidates=max_candidates,precomputed_ops=ops,base_protection=base,emit=False),
+    ]
+    return summaries
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['plan', 'verify', 'intent', 'record'])
-    parser.add_argument('--manifest', type=Path, required=True)
+    parser.add_argument('action', choices=['plan', 'plan-all', 'verify', 'intent', 'record'])
+    parser.add_argument('--manifest', type=Path, required=False)
+    parser.add_argument('--manifest-dir', type=Path, required=False)
     parser.add_argument('--target')
     parser.add_argument('--scope',choices=['tracked','closed_studies','governance','models'],default='tracked')
     parser.add_argument('--max-candidates',type=int,default=0,help='Bound planned candidates per invocation (0 = unlimited).')
     args = parser.parse_args()
     settings = AppSettings()
+    if args.action == 'plan-all':
+        if not args.manifest_dir:
+            raise ValueError('--manifest-dir is required for plan-all')
+        with exclusive_lock(settings.data_dir / 'run/research-retention.lock'):
+            summaries = plan_all(settings, args.manifest_dir, max_candidates=args.max_candidates)
+        print(canonical(dict(manifests=summaries)), flush=True)
+        return
+    if not args.manifest:
+        raise ValueError('--manifest is required')
     if args.action == 'plan':
         with exclusive_lock(settings.data_dir / 'run/research-retention.lock'):
             if args.scope in ('governance','models'):ancillary_plan(settings,args.manifest,args.scope,max_candidates=args.max_candidates)

@@ -1,6 +1,7 @@
 param(
     [int]$MaxCandidatesPerScope = 25,
-    [switch]$Full
+    [switch]$Full,
+    [switch]$Force
 )
 $ErrorActionPreference = 'Stop'
 if ($Full) { $MaxCandidatesPerScope = 0 }
@@ -48,22 +49,83 @@ foreach ($PidName in @('operator_dashboard','analytics_worker','event_outbox_dis
         Remove-Item -LiteralPath $PidPath -Force
     }
 }
-$Python = Join-Path $RepoRoot '.venv\Scripts\python.exe'
-foreach ($Scope in @('tracked','models','closed_studies','governance')) {
-    $Manifest = Join-Path $RepoRoot ('var\maintenance\startup-' + $Scope + '-' + [Guid]::NewGuid().ToString('N') + '.json')
-    $PlanArgs = @((Join-Path $PSScriptRoot 'retire_research_artifacts.py'), 'plan', '--scope', $Scope, '--manifest', $Manifest)
-    if ($MaxCandidatesPerScope -gt 0) {
-        $PlanArgs += @('--max-candidates', [string]$MaxCandidatesPerScope)
+
+$Pending = Join-Path $RepoRoot 'var\run\research-retention.pending.json'
+$LastCleanPath = Join-Path $RepoRoot 'var\run\research-retention.last-clean.json'
+
+function Get-MinFreeDiskGiB {
+    $roots = @([IO.Path]::GetPathRoot($RepoRoot))
+    $runtimeCfgPath = Join-Path $RepoRoot 'config\native-runtime.json'
+    if (Test-Path -LiteralPath $runtimeCfgPath) {
+        try {
+            $rt = Get-Content -LiteralPath $runtimeCfgPath -Raw | ConvertFrom-Json
+            if ($rt.bulk_root -and (Test-Path -LiteralPath $rt.bulk_root)) {
+                $bulkDrive = [IO.Path]::GetPathRoot([IO.Path]::GetFullPath($rt.bulk_root))
+                if ($bulkDrive -and $roots -notcontains $bulkDrive) { $roots += $bulkDrive }
+            }
+        } catch {}
     }
-    & $Python @PlanArgs
-    if ($LASTEXITCODE -ne 0) { throw 'Could not establish safe retention protection set.' }
-    $PlanData = Get-Content -LiteralPath $Manifest -Raw | ConvertFrom-Json
-    if (@($PlanData.candidates).Count -eq 0) {
-        Remove-Item -LiteralPath $Manifest -Force -ErrorAction SilentlyContinue
+    $minGiB = [double]::PositiveInfinity
+    foreach ($rootPath in $roots) {
+        $drive = [IO.DriveInfo]::new($rootPath)
+        $gib = [math]::Round($drive.AvailableFreeSpace / 1GB, 2)
+        if ($gib -lt $minGiB) { $minGiB = $gib }
+    }
+    return $minGiB
+}
+
+$MinFreeGiB = Get-MinFreeDiskGiB
+$CooldownHours = if ($null -ne $Policy.startup_cooldown_hours) { [double]$Policy.startup_cooldown_hours } else { 24.0 }
+$MinRequiredGiB = if ($null -ne $Policy.startup_min_free_gib) { [double]$Policy.startup_min_free_gib } else { 40.0 }
+
+if (-not $Full -and -not $Force -and -not (Test-Path -LiteralPath $Pending) -and (Test-Path -LiteralPath $LastCleanPath) -and ($MinFreeGiB -ge $MinRequiredGiB)) {
+    try {
+        $LastClean = Get-Content -LiteralPath $LastCleanPath -Raw | ConvertFrom-Json
+        $CheckedAt = [DateTimeOffset]::Parse($LastClean.checked_at)
+        $AgeHours = ([DateTimeOffset]::UtcNow - $CheckedAt).TotalHours
+        if ($AgeHours -ge 0 -and $AgeHours -lt $CooldownHours) {
+            $RoundedAge = [math]::Round($AgeHours, 1)
+            Write-Output "Guarded storage retention skipped (clean check ${RoundedAge}h ago, ${MinFreeGiB} GiB free, no pending queue). Use -ForceRetention to run now."
+            return
+        }
+    } catch {}
+}
+
+$Python = Join-Path $RepoRoot '.venv\Scripts\python.exe'
+$ManifestDir = Join-Path $RepoRoot 'var\maintenance'
+$PlanArgs = @((Join-Path $PSScriptRoot 'retire_research_artifacts.py'), 'plan-all', '--manifest-dir', $ManifestDir)
+if ($MaxCandidatesPerScope -gt 0) {
+    $PlanArgs += @('--max-candidates', [string]$MaxCandidatesPerScope)
+}
+$RawOutput = & $Python @PlanArgs
+if ($LASTEXITCODE -ne 0) { throw 'Could not establish safe retention protection set.' }
+$SummaryLine = ($RawOutput | Where-Object { $_ -and $_.Trim().StartsWith('{') } | Select-Object -Last 1)
+if (-not $SummaryLine) { throw 'Retention planner returned no summary manifest.' }
+$PlanAll = $SummaryLine | ConvertFrom-Json
+Write-Output $SummaryLine
+
+$HitCandidateCap = $false
+$AppliedScopes = @()
+foreach ($Entry in @($PlanAll.manifests)) {
+    if ([int]$Entry.candidates -eq 0) {
+        Remove-Item -LiteralPath $Entry.manifest -Force -ErrorAction SilentlyContinue
         continue
     }
-    & (Join-Path $PSScriptRoot 'apply_research_retention.ps1') -Manifest $Manifest
+    if ($MaxCandidatesPerScope -gt 0 -and [int]$Entry.candidates -ge $MaxCandidatesPerScope) {
+        $HitCandidateCap = $true
+    }
+    & (Join-Path $PSScriptRoot 'apply_research_retention.ps1') -Manifest $Entry.manifest
     if ($LASTEXITCODE -ne 0) { throw 'Guarded research retention did not complete.' }
+    $AppliedScopes += $Entry.scope
 }
-$Pending = Join-Path $RepoRoot 'var\run\research-retention.pending.json'
-if (Test-Path -LiteralPath $Pending) { Remove-Item -LiteralPath $Pending }
+
+if (-not $HitCandidateCap) {
+    $Stamp = @{
+        checked_at = [DateTimeOffset]::UtcNow.ToString('o')
+        min_free_gib = $MinFreeGiB
+        scopes_applied = $AppliedScopes
+    } | ConvertTo-Json -Compress
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $LastCleanPath) | Out-Null
+    [IO.File]::WriteAllText($LastCleanPath, $Stamp, [Text.UTF8Encoding]::new($false))
+    if (Test-Path -LiteralPath $Pending) { Remove-Item -LiteralPath $Pending }
+}

@@ -253,3 +253,81 @@ def test_governance_protection_ignores_receipted_retired_direct_references_and_f
     direct_refs.add('listed-2026-12-07-999999999999')
     with pytest.raises(FileNotFoundError, match='Unretired protected governance directory missing'):
         cli.ancillary_protection(settings, 'governance')
+
+
+def test_scan_operational_references_single_pass_and_plan_all_reuses_protection(tmp_path, monkeypatch):
+    from contextlib import nullcontext
+    from pathlib import Path
+    from types import SimpleNamespace
+    from scripts import retire_research_artifacts as cli
+    from systematic_trading.storage.artifact_retention import validate_manifest
+
+    executed_sql = []
+
+    class _FakeConn:
+        def execute(self, query, params=None):
+            text = str(query)
+            executed_sql.append((text, params))
+            if "information_schema.columns" in text:
+                return SimpleNamespace(fetchall=lambda: [
+                    {"table_schema": "events", "table_name": "platform_events", "column_name": "payload"}
+                ])
+            return [
+                {"key": "tracked_strategies", "ref": "a" * 64},
+                {"key": "tracked_models", "ref": "b" * 64},
+            ]
+
+    monkeypatch.setattr(cli.PostgresStore, "from_settings", lambda _s: SimpleNamespace(_connect=lambda: nullcontext(_FakeConn())))
+
+    ops = cli.scan_operational_references(
+        SimpleNamespace(),
+        {
+            "tracked_strategies": (cli.PATH_REVISION.pattern, "tracked_strategies"),
+            "tracked_models": (r"tracked_models[\\/]+([a-f0-9]{64})", "tracked_models"),
+        },
+    )
+    assert ops == {"tracked_strategies": {"a" * 64}, "tracked_models": {"b" * 64}}
+    # Only 2 SQL round-trips total (1 column discovery + 1 combined scan across all specs), not 1 per spec.
+    assert len(executed_sql) == 2
+    assert "LIKE ANY" in executed_sql[1][0]
+
+    # Verify plan_all executes scan_operational_references once and protection once across all 4 scopes.
+    data_dir = tmp_path / "var"
+    for d in ("tracked_strategies", "tracked_models", "research", "governance", "maintenance/windows-cutover"):
+        (data_dir / d).mkdir(parents=True, exist_ok=True)
+    (tmp_path / "config").mkdir()
+    (tmp_path / "research").mkdir()
+    (data_dir / "maintenance/windows-cutover/native-export-final-v2.json").write_text(
+        json.dumps({"sha256": "e" * 64, "catalogs": []}), encoding="utf-8"
+    )
+    monkeypatch.setattr(cli, "ROOT", tmp_path)
+    analytics = SimpleNamespace(
+        publications=lambda s: [dict(version="1" * 64, published_at="1"), dict(version="2" * 64, published_at="0")]
+        if s == "tracked-strategies/calculations" else [],
+        latest=lambda _s: None,
+        publication=lambda _s, _v: None,
+        pinned_rows=lambda *args: [],
+    )
+    monkeypatch.setattr(cli.AnalyticsStore, "from_settings", lambda _s: analytics)
+    monkeypatch.setattr(cli, "membership", lambda *args: dict(revision=1, monitored=[]))
+    monkeypatch.setattr(cli, "control_state", lambda _st: dict(revision=1, sota_key="sota", active={}, pending=None))
+
+    scan_calls = []
+    orig_scan = cli.scan_operational_references
+    monkeypatch.setattr(cli, "scan_operational_references", lambda s, sp, **kw: (scan_calls.append(list(sp)), orig_scan(s, sp, **kw))[1])
+
+    prot_calls = []
+    orig_prot = cli.protection
+    monkeypatch.setattr(cli, "protection", lambda s, **kw: (prot_calls.append(True), orig_prot(s, **kw))[1])
+
+    manifest_dir = data_dir / "maintenance"
+    summaries = cli.plan_all(SimpleNamespace(data_dir=data_dir), manifest_dir)
+    assert len(scan_calls) == 1
+    assert len(prot_calls) == 1
+    assert [s["scope"] for s in summaries] == ["tracked", "models", "closed_studies", "governance"]
+    for s in summaries:
+        manifest = json.loads(Path(s["manifest"]).read_text(encoding="utf-8"))
+        # Each scope guard stays isolated (no tracked_models leaked into tracked guard, etc.).
+        if s["scope"] == "tracked":
+            assert "protected_models" not in manifest["guard"]
+            validate_manifest(manifest, manifest["guard"], data_dir / "tracked_strategies")
